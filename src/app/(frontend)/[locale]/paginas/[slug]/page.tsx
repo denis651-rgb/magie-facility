@@ -3,7 +3,9 @@ import AboutPage from "@/components/about/AboutPage";
 import ServiceCatalog from "@/components/services/ServiceCatalog";
 import { notFound } from "next/navigation";
 import { RichText } from "@payloadcms/richtext-lexical/react";
-import { publicPage } from "@/lib/public-pages";
+import { publicPage, publicCatalogPath } from "@/lib/public-pages";
+import { pagePath } from "@/lib/menu-routes";
+import ServicesLanding from "@/components/services/ServicesLanding";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +28,13 @@ export default async function ContentPage({ params }: Props) {
   if (!page) notFound();
   if (page.pageDesign === "about")
     return <AboutPage page={page} locale={locale} />;
+  if (page.pageDesign === "services")
+    return <ServicesLanding page={page} locale={locale} />;
+  if (
+    page.showServices &&
+    (await publicCatalogPath(locale)) === pagePath(locale, slug)
+  )
+    return <ServicesLanding page={page} locale={locale} />;
   const image = page.heroImage;
   return (
     <main className="services-site">

@@ -1,3 +1,4 @@
+import ServicesLanding from "@/components/services/ServicesLanding";
 import { isLocale } from "@/i18n/config";
 import { publicMessages } from "@/i18n/public-messages";
 import {
@@ -49,16 +50,7 @@ export default async function SectionPage({
   if (key === serviceSegments[locale]) {
     const catalog = await publicCatalogPath(locale);
     if (catalog !== "/" + locale + "/" + key) redirect(catalog);
-    return (
-      <main className="services-site">
-        <section className="catalog-intro">
-          <p className="eyebrow">{t.catalogEyebrow}</p>
-          <h1>{t.catalogTitle}</h1>
-          <p>{t.catalogIntro}</p>
-        </section>
-        <ServiceCatalog locale={locale} />
-      </main>
-    );
+    return <ServicesLanding locale={locale} />;
   }
   if (!Object.hasOwn(names, key)) notFound();
   const home = key === "";

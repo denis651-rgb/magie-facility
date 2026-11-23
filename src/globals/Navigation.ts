@@ -30,14 +30,15 @@ export const Navigation: GlobalConfig = {
       label: "Opciones del menú",
       type: "array",
       labels: { singular: "Opción", plural: "Opciones" },
-      defaultValue: mainRoutes.map((route) => ({ destination: route.value })),
+      defaultValue: [],
       fields: [
         {
           name: "destination",
           label: "Página",
           type: "select",
           required: true,
-          defaultValue: "home",
+          defaultValue: "page",
+          admin: { hidden: true },
           options: [
             ...mainRoutes.map((route) => ({
               label: route.labelES,
@@ -48,13 +49,14 @@ export const Navigation: GlobalConfig = {
         },
         {
           name: "page",
-          label: "Página publicada",
+          label: "Página",
           type: "relationship",
           relationTo: "pages",
-          filterOptions: { _status: { equals: "published" } },
+          validate: (value: unknown) =>
+            Boolean(value) || "Selecciona una página creada.",
           admin: {
             description:
-              "Elige una página creada para mostrar su contenido. Si lo dejas vacío, se abrirá la sección original.",
+              "Selecciona una de tus páginas creadas. Aparecerá en el menú público cuando esté publicada y tenga contenido en el idioma correspondiente.",
           },
         },
         {
@@ -84,6 +86,7 @@ export const Navigation: GlobalConfig = {
       label: "Texto del pie de página",
       type: "textarea",
       localized: true,
+      admin: { hidden: true },
     },
   ],
 };

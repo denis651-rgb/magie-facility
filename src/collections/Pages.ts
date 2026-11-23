@@ -9,6 +9,7 @@ import {
 import { automaticSlugField, deriveSlugFrom } from "../hooks/automaticSlug";
 
 import { aboutFields } from "../blocks/AboutFields";
+import { servicesFields } from "../blocks/ServicesFields";
 
 export const Pages: CollectionConfig = {
   slug: "pages",
@@ -26,6 +27,20 @@ export const Pages: CollectionConfig = {
   },
   fields: [
     {
+      name: "title",
+      label: "Título",
+      type: "text",
+      localized: true,
+      required: true,
+    },
+    {
+      name: "heroImage",
+      label: "Imagen principal (opcional)",
+      type: "upload",
+      relationTo: "media",
+    },
+    { ...automaticSlugField, unique: true },
+    {
       name: "pageDesign",
       label: "Diseño de página",
       type: "select",
@@ -33,54 +48,58 @@ export const Pages: CollectionConfig = {
       options: [
         { label: "Página de contenido", value: "standard" },
         { label: "Nosotros", value: "about" },
+        { label: "Servicios", value: "services" },
       ],
     },
     aboutFields,
+    servicesFields,
     {
       name: "showServices",
       label: "Mostrar catálogo de servicios al final",
       type: "checkbox",
       defaultValue: false,
       admin: {
+        condition: (data) => !["about", "services"].includes(data.pageDesign),
         description:
           "Añade automáticamente los servicios publicados, sus fotos y el enlace a cada ficha después del contenido de esta página.",
       },
     },
     {
-      name: "title",
-      label: "Título",
-      type: "text",
-      localized: true,
-      required: true,
-    },
-    { ...automaticSlugField, unique: true },
-    {
-      name: "heroImage",
-      label: "Imagen principal (opcional)",
-      type: "upload",
-      relationTo: "media",
-    },
-    {
-      name: "content",
-      label: "Contenido",
-      type: "richText",
-      localized: true,
+      type: "row",
       admin: {
-        description:
-          "Escribe el texto de la página. Puedes usar títulos, listas y enlaces. Guarda un borrador o publica cuando esté lista.",
+        condition: (data) => !["about", "services"].includes(data.pageDesign),
       },
+      fields: [
+        {
+          name: "content",
+          label: "Contenido",
+          type: "richText",
+          localized: true,
+          admin: {
+            description:
+              "Escribe el texto de la página. Puedes usar títulos, listas y enlaces. Guarda un borrador o publica cuando esté lista.",
+          },
+        },
+      ],
     },
     {
-      name: "seoTitle",
-      label: "Título en buscadores (opcional)",
-      type: "text",
-      localized: true,
-    },
-    {
-      name: "seoDescription",
-      label: "Resumen en buscadores (opcional)",
-      type: "textarea",
-      localized: true,
+      type: "collapsible",
+      label: "Opciones para Google",
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          name: "seoTitle",
+          label: "Título en buscadores (opcional)",
+          type: "text",
+          localized: true,
+        },
+        {
+          name: "seoDescription",
+          label: "Resumen en buscadores (opcional)",
+          type: "textarea",
+          localized: true,
+        },
+      ],
     },
   ],
 };

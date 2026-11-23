@@ -159,7 +159,10 @@ export async function publicCatalogPath(
     ? [preferred]
     : items.filter((item) => item.page)) {
     const id = typeof item.page === "object" ? item.page?.id : item.page;
-    const page = pages.find((page) => page.id === id && page.showServices);
+    const page = pages.find(
+      (page) =>
+        page.id === id && (page.pageDesign === "services" || page.showServices),
+    );
     if (page && localized(page.title, locale) && localized(page.slug, locale))
       return page.id === homeID
         ? "/" + locale

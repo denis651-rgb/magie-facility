@@ -8,6 +8,8 @@ import * as migration_20261117_200927_page_service_catalog from './20261117_2009
 import * as migration_20261118_011121_about_page_design from './20261118_011121_about_page_design';
 import * as migration_20261118_020558_whatsapp_widget_text from './20261118_020558_whatsapp_widget_text';
 import * as migration_20261118_034714_french_italian_locales from './20261118_034714_french_italian_locales';
+import * as migration_20261118_051525_services_page_fields from './20261118_051525_services_page_fields';
+import * as migration_20261118_053612_services_hero from './20261118_053612_services_hero';
 
 export const migrations = [
   {
@@ -58,6 +60,16 @@ export const migrations = [
   {
     up: migration_20261118_034714_french_italian_locales.up,
     down: migration_20261118_034714_french_italian_locales.down,
-    name: '20261118_034714_french_italian_locales'
+    name: '20261118_034714_french_italian_locales',
+  },
+  {
+    up: migration_20261118_051525_services_page_fields.up,
+    down: migration_20261118_051525_services_page_fields.down,
+    name: '20261118_051525_services_page_fields',
+  },
+  {
+    up: migration_20261118_053612_services_hero.up,
+    down: migration_20261118_053612_services_hero.down,
+    name: '20261118_053612_services_hero'
   },
 ];

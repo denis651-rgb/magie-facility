@@ -1,0 +1,103 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, type CSSProperties } from "react";
+
+type Props = {
+  eyebrow: string;
+  title: string;
+  subtitle?: string | null;
+  image?: string;
+  focalX?: number | null;
+  focalY?: number | null;
+  overlay: number;
+  parallax: boolean;
+};
+
+export default function ServicesHero({
+  eyebrow,
+  title,
+  subtitle,
+  image,
+  focalX,
+  focalY,
+  overlay,
+  parallax,
+}: Props) {
+  const root = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const element = root.current;
+    if (!element || !parallax || !image) return;
+    const media = window.matchMedia(
+      "(prefers-reduced-motion: no-preference) and (min-width: 801px)",
+    );
+    let cleanup: (() => void) | undefined;
+    const configure = () => {
+      cleanup?.();
+      element.style.setProperty("--hero-scroll", "0px");
+      if (!media.matches) return;
+      let visible = true;
+      let frame = 0;
+      const update = () => {
+        frame = 0;
+        const top = element.getBoundingClientRect().top;
+        element.style.setProperty(
+          "--hero-scroll",
+          Math.min(72, Math.max(0, -top * 0.16)) + "px",
+        );
+      };
+      const onScroll = () => {
+        if (visible && !frame) frame = requestAnimationFrame(update);
+      };
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) onScroll();
+      });
+      observer.observe(element);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+      cleanup = () => {
+        observer.disconnect();
+        window.removeEventListener("scroll", onScroll);
+        cancelAnimationFrame(frame);
+      };
+    };
+    configure();
+    media.addEventListener("change", configure);
+    return () => {
+      cleanup?.();
+      media.removeEventListener("change", configure);
+      element.style.removeProperty("--hero-scroll");
+    };
+  }, [parallax, image]);
+
+  const style = { "--hero-overlay": overlay } as CSSProperties;
+  return (
+    <section
+      className="services-cover"
+      ref={root}
+      style={style}
+      aria-labelledby="services-cover-title"
+    >
+      {image && (
+        <div className="services-cover__background" aria-hidden="true">
+          <Image
+            className="services-cover__image"
+            src={image}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            style={{ objectPosition: `${focalX ?? 50}% ${focalY ?? 50}%` }}
+          />
+        </div>
+      )}
+      <div className="services-cover__shade" aria-hidden="true" />
+      <div className="services-cover__content">
+        <p className="services-cover__eyebrow">{eyebrow}</p>
+        <h1 id="services-cover-title">{title}</h1>
+        {subtitle && <p className="services-cover__subtitle">{subtitle}</p>}
+      </div>
+    </section>
+  );
+}
