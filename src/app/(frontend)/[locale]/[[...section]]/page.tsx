@@ -9,8 +9,7 @@ import {
   servicePath,
 } from "@/lib/menu-routes";
 import { publicCatalogPath } from "@/lib/public-pages";
-import ServiceCatalog from "@/components/services/ServiceCatalog";
-import { RichText } from "@payloadcms/richtext-lexical/react";
+import PublishedPage from "@/components/layout/PublishedPage";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getPayload } from "payload";
@@ -105,34 +104,7 @@ export default async function SectionPage({
         },
       });
       const page = pages.docs[0];
-      if (page?.title) {
-        const image = page.heroImage;
-        return (
-          <main className="services-site">
-            <article className="service-detail">
-              <h1>{page.title}</h1>
-              {image && (
-                <img
-                  className="service-cover"
-                  src={
-                    "/media/paginas/" +
-                    page.id +
-                    "?media=" +
-                    (typeof image === "object" ? image.id : image)
-                  }
-                  alt={typeof image === "object" ? image.alt : ""}
-                />
-              )}
-              {page.content && (
-                <div className="service-copy">
-                  <RichText data={page.content} />
-                </div>
-              )}
-            </article>
-            {page.showServices && <ServiceCatalog locale={locale} />}{" "}
-          </main>
-        );
-      }
+      if (page?.title) return <PublishedPage page={page} locale={locale} />;
     }
   }
   const company = await payload.findGlobal({
@@ -354,7 +326,6 @@ export default async function SectionPage({
           )}
         </section>
       )}
-      <footer>{companyName}</footer>
     </main>
   );
 }

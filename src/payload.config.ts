@@ -19,11 +19,18 @@ import { SiteSettings } from "./globals/SiteSettings";
 import { defaultLocale, locales, localeLabels } from "./i18n/config";
 
 const srcDir = path.dirname(fileURLToPath(import.meta.url));
+const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
+const localOrigin = process.env.NODE_ENV === "development"
+  ? serverURL?.match(/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/)
+  : undefined;
 
 export default buildConfig({
   admin: {
     user: Users.slug,
     theme: "light",
+    meta: {
+      icons: { icon: { url: "/icons/magie-favicon.png", type: "image/png", sizes: "64x64" } },
+    },
     components: {
       beforeDashboard: ["@/components/layout/AdminShortcuts"],
       graphics: {
@@ -50,7 +57,11 @@ export default buildConfig({
     defaultLocale,
     fallback: false,
   },
-  serverURL: process.env.NEXT_PUBLIC_SERVER_URL,
+  serverURL,
+  // Allow the alternate loopback hostname when using the local dev server.
+  csrf: localOrigin
+    ? [`http://${localOrigin[1] === "localhost" ? "127.0.0.1" : "localhost"}${localOrigin[2] ?? ""}`]
+    : [],
   secret: process.env.PAYLOAD_SECRET ?? "",
   typescript: { outputFile: path.join(srcDir, "payload-types.ts") },
   db: postgresAdapter({

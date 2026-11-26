@@ -721,7 +721,7 @@ export interface CompanySetting {
   createdAt?: string | null;
 }
 /**
- * Añade las páginas que quieres mostrar y arrastra las filas para ordenar el menú.
+ * Ordena los enlaces del encabezado y del pie compartidos por todas las páginas.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "navigation".
@@ -736,7 +736,7 @@ export interface Navigation {
     | {
         destination: 'home' | 'services' | 'projects' | 'about' | 'contact' | 'page';
         /**
-         * Selecciona una de tus páginas creadas. Aparecerá en el menú público cuando esté publicada y tenga contenido en el idioma correspondiente.
+         * Selecciona una página publicada. El enlace abre su diseño completo en el idioma correspondiente.
          */
         page?: (number | null) | Page;
         /**
@@ -753,6 +753,9 @@ export interface Navigation {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Este texto aparece debajo del pie en todas las páginas. Puedes editarlo en cada idioma.
+   */
   footerText?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;

@@ -164,7 +164,6 @@ export default async function ServiceDetail({
           </section>
         )}
       </article>
-      <footer>{company.name}</footer>
     </main>
   );
 }

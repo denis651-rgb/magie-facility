@@ -14,7 +14,12 @@ import { servicesFields } from "../blocks/ServicesFields";
 export const Pages: CollectionConfig = {
   slug: "pages",
   labels: { singular: "Página", plural: "Páginas" },
-  admin: { hideAPIURL: true, group: "Contenido", useAsTitle: "title" },
+  admin: {
+    hideAPIURL: true,
+    group: "Contenido",
+    useAsTitle: "title",
+    defaultColumns: ["title", "heroImage", "pageDesign", "_status", "updatedAt"],
+  },
   versions: { drafts: true },
   access: {
     ...adminWrites,

@@ -10,7 +10,7 @@ export const Navigation: GlobalConfig = {
     hideAPIURL: true,
     group: "Configuración",
     description:
-      "Añade las páginas que quieres mostrar y arrastra las filas para ordenar el menú.",
+      "Ordena los enlaces del encabezado y del pie compartidos por todas las páginas.",
   },
   access: { read: administratorOnly, update: administratorOnly },
   fields: [
@@ -52,11 +52,12 @@ export const Navigation: GlobalConfig = {
           label: "Página",
           type: "relationship",
           relationTo: "pages",
+          filterOptions: { _status: { equals: "published" } },
           validate: (value: unknown) =>
             Boolean(value) || "Selecciona una página creada.",
           admin: {
             description:
-              "Selecciona una de tus páginas creadas. Aparecerá en el menú público cuando esté publicada y tenga contenido en el idioma correspondiente.",
+              "Selecciona una página publicada. El enlace abre su diseño completo en el idioma correspondiente.",
           },
         },
         {
@@ -86,7 +87,7 @@ export const Navigation: GlobalConfig = {
       label: "Texto del pie de página",
       type: "textarea",
       localized: true,
-      admin: { hidden: true },
+      admin: { description: "Este texto aparece debajo del pie en todas las páginas. Puedes editarlo en cada idioma." },
     },
   ],
 };

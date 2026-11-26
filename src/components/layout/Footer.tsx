@@ -10,19 +10,23 @@ import FooterServices from "./FooterServices";
 type Props = {
   locale: Locale;
   company: CompanySetting;
+  logoSrc: string;
   menu: MenuEntry[];
   services: Service[];
   quoteHref: string;
   legalLinks: { title: string; href: string }[];
+  text: string;
 };
 
 export async function Footer({
   locale,
   company,
+  logoSrc,
   menu,
   services,
   quoteHref,
   legalLinks,
+  text,
 }: Props) {
   const t = publicMessages[locale];
   const categories = await publicServiceCategories(locale);
@@ -60,7 +64,7 @@ export async function Footer({
         <section className="corporate-footer__company">
           <Link href={"/" + locale} aria-label={name}>
             <img
-              src="/images/magie-logo.jpg"
+              src={logoSrc}
               alt={name}
               width={88}
               height={88}
@@ -119,7 +123,7 @@ export async function Footer({
       </div>
       <div className="about-container corporate-footer__bottom">
         <p>
-          © {new Date().getFullYear()} {name}
+          {text || `© ${new Date().getFullYear()} ${name}`}
         </p>
         {!!legalLinks.length && (
           <nav aria-label={t.legal}>

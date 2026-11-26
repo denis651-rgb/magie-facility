@@ -8,19 +8,15 @@ import { RichText } from "@payloadcms/richtext-lexical/react";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import type { Media, Page } from "@/payload-types";
-import { publicMenu } from "@/lib/public-pages";
-import { publicServices } from "@/lib/public-services";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
-import "./about.css";
 
 type Props = { page: Page; locale: Locale };
 
 export default async function AboutPage({ page, locale }: Props) {
   const t = publicMessages[locale];
   const payload = await getPayload({ config });
-  const [company, settings, menu, services, legal] = await Promise.all([
+  const [company, settings] = await Promise.all([
     payload.findGlobal({
       slug: "company-settings",
       locale,
@@ -34,43 +30,6 @@ export default async function AboutPage({ page, locale }: Props) {
       fallbackLocale: false,
       overrideAccess: true,
       depth: 0,
-    }),
-    publicMenu(),
-    publicServices(locale),
-    payload.find({
-      collection: "pages",
-      locale,
-      fallbackLocale: false,
-      overrideAccess: true,
-      draft: false,
-      depth: 0,
-      limit: 20,
-      where: {
-        and: [
-          { _status: { equals: "published" } },
-          {
-            or: [
-              {
-                slug: {
-                  in: [
-                    "privacidad",
-                    "aviso-legal",
-                    "politica-de-privacidad",
-                    "datenschutz",
-                    "impressum",
-                    "confidentialite",
-                    "mentions-legales",
-                    "politique-de-confidentialite",
-                    "privacy",
-                    "informativa-sulla-privacy",
-                    "note-legali",
-                  ],
-                },
-              },
-            ],
-          },
-        ],
-      },
     }),
   ]);
   const about = page.about;
@@ -234,19 +193,6 @@ export default async function AboutPage({ page, locale }: Props) {
           </div>
         </section>
       </main>
-      <Footer
-        locale={locale}
-        company={company}
-        menu={menu}
-        services={services}
-        quoteHref={quoteHref}
-        legalLinks={legal.docs
-          .filter((item) => item.title && item.slug)
-          .map((item) => ({
-            title: item.title!,
-            href: "/" + locale + "/paginas/" + encodeURIComponent(item.slug!),
-          }))}
-      />
       {validPhone && (
         <WhatsAppButton
           phone={phone}

@@ -69,40 +69,6 @@
 .services-landing-shell .services-hero__copy {
   max-width: 900px;
 }
-/* Se conserva el mismo encabezado sticky y su navegación. */
-body:has(.services-landing-shell) .public-header {
-  background: #153c43;
-  color: #fff;
-  border-bottom-color: #ffffff24;
-}
-body:has(.services-landing-shell) .public-navigation nav a:hover,
-body:has(.services-landing-shell)
-  .public-navigation
-  nav
-  a[aria-current="page"] {
-  color: #fff;
-}
-body:has(.services-landing-shell)
-  .public-navigation
-  nav
-  a[aria-current="page"] {
-  box-shadow: inset 0 -2px #c3e2d4;
-}
-body:has(.services-landing-shell) .language-switch a[aria-current="true"] {
-  background: #ffffff24;
-}
-body:has(.services-landing-shell) .language-switch span {
-  color: #b8ccce;
-}
-body:has(.services-landing-shell) .menu-toggle {
-  color: #fff;
-  background: #ffffff12;
-  border-color: #ffffff45;
-}
-body:has(.services-landing-shell) .public-header a:focus-visible,
-body:has(.services-landing-shell) .menu-toggle:focus-visible {
-  outline-color: #c3e2d4;
-}
 @keyframes services-cover-background {
   from {
     transform: scale(1.06);

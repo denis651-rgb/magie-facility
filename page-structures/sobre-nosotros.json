@@ -1,0 +1,22 @@
+{
+  "pageDesign": "about",
+  "showServices": false,
+  "translations": {
+    "es": {
+      "slug": "sobre-nosotros",
+      "title": "Nuestra Empresa"
+    },
+    "de": {
+      "slug": "ueber-uns",
+      "title": "Über uns"
+    },
+    "fr": {
+      "slug": "notre-entreprise",
+      "title": "Notre entreprise"
+    },
+    "it": {
+      "slug": "la-nostra-azienda",
+      "title": "La nostra azienda"
+    }
+  }
+}

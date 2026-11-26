@@ -17,11 +17,13 @@ import { publicMessages } from "@/i18n/public-messages";
 
 export default function PublicHeader({
   name,
+  logoSrc,
   phone,
   menu,
   languageRoutes,
 }: {
   name: string;
+  logoSrc: string;
   phone?: string;
   menu: MenuEntry[];
   languageRoutes: LanguagePaths[];
@@ -54,10 +56,14 @@ export default function PublicHeader({
           onClick={() => setOpen(false)}
           aria-label={name + " · " + t.home}
         >
-          <img src="/images/magie-logo.jpg" alt="" width={66} height={66} />
+          <img src={logoSrc} alt="" width={66} height={66} />
           <span>
-            <strong>MAGIE</strong>
-            <small>FACILITY SERVICE C&amp;D</small>
+            {/^magie facility service c\s*&\s*d$/i.test(name) ? (
+              <>
+                <strong>MAGIE</strong>
+                <small>FACILITY SERVICE C&amp;D</small>
+              </>
+            ) : <strong>{name}</strong>}
           </span>
         </Link>
         <button
@@ -92,7 +98,7 @@ export default function PublicHeader({
             <nav className="language-switch" aria-label={t.language}>
               {locales.map((code) =>
                 alternatives?.[code] ? (
-                  <Link
+                  <a
                     key={code}
                     href={alternatives[code]!}
                     lang={code}
@@ -101,7 +107,7 @@ export default function PublicHeader({
                     onClick={() => setOpen(false)}
                   >
                     {code.toUpperCase()}
-                  </Link>
+                  </a>
                 ) : (
                   <span
                     key={code}

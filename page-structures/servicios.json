@@ -1,0 +1,22 @@
+{
+  "pageDesign": "services",
+  "showServices": true,
+  "translations": {
+    "es": {
+      "slug": "servicios",
+      "title": "Servicios"
+    },
+    "de": {
+      "slug": "leistungen",
+      "title": "Leistungen"
+    },
+    "fr": {
+      "slug": "services",
+      "title": "Services"
+    },
+    "it": {
+      "slug": "servizi",
+      "title": "Servizi"
+    }
+  }
+}
