@@ -21,7 +21,7 @@ export const BannerImageField: UIFieldClientComponent = ({ readOnly }) => {
         admin: {
           sortOptions: "-updatedAt",
           description:
-            "Esta imagen se muestra únicamente en el banner de presentación. Si la quitas, se utiliza la ilustración de MAGIE.",
+            "Esta imagen se muestra únicamente en el banner de presentación. Si la quitas, se muestra el espacio Imagen pendiente.",
         },
       }}
     />

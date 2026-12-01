@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "company": {
+    "tradeName": "MAGIE Facility Service C&D",
+    "legalName": null,
+    "phone": "+591 75095035",
+    "whatsapp": "+591 75095035",
+    "email": "servicemagie@gmail.com",
+    "address": "Wabernstrasse 90",
+    "postalCode": "3007",
+    "city": "Bern",
+    "country": "Suiza",
+    "socialLinks": []
+  },
+  "translations": {
+    "es": {
+      "company": {},
+      "site": {},
+      "footer": {}
+    },
+    "de": {
+      "company": {},
+      "site": {},
+      "footer": {}
+    },
+    "fr": {
+      "company": {},
+      "site": {},
+      "footer": {}
+    },
+    "it": {
+      "company": {},
+      "site": {},
+      "footer": {}
+    }
+  }
+}

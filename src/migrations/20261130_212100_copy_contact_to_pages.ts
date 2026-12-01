@@ -65,6 +65,6 @@ export async function up(args: MigrateUpArgs): Promise<void> {
 export async function down({ payload }: MigrateDownArgs): Promise<void> {
   // Preserve the migrated page and its edits; rollback requires an explicit data decision.
   payload.logger.warn(
-    "Contacto se conserva en PÃ¡ginas. Revisa sus datos antes de revertir la migraciÃ³n de estructura.",
+    "Contacto se conserva en Páginas. Revisa sus datos antes de revertir la migración de estructura.",
   );
 }

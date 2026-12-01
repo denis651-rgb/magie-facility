@@ -323,7 +323,7 @@ export default async function SectionPage({
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {item.title} Ã¢â€ â€”
+                      {item.title} ↗
                     </a>
                   ) : null,
                 )}
