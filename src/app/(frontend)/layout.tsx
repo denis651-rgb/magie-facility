@@ -105,10 +105,20 @@ async function PublicLayout({
       />
       <FooterVisibility
         excludedPaths={[
-          contactHref,
-          ...ownFooterPages.docs.map(
-            (page) => `/${locale}/paginas/${page.slug}`,
+          ...Object.entries(contactSegments).map(
+            ([code, segment]) => `/${code}/${segment}`,
           ),
+          ...ownFooterPages.docs.flatMap((page) => {
+            const path = `/${locale}/paginas/${page.slug}`;
+            const translations = languageRoutes.find(
+              (group) => group[locale] === path,
+            );
+            return translations
+              ? Object.values(translations).filter(
+                  (value): value is string => typeof value === "string",
+                )
+              : [path];
+          }),
         ]}
       >
         <Footer
