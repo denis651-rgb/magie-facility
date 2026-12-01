@@ -2,9 +2,11 @@ import config from "@payload-config";
 import { getPayload } from "payload";
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
+import type { Page } from "@/payload-types";
 import { contactSegments, servicePath } from "@/lib/menu-routes";
 import { companyContact } from "@/lib/public-services";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import PublicImage from "@/components/layout/PublicImage";
 import ProjectGallery from "./ProjectGallery";
 import { portfolioCopy } from "./copy";
 import "./portfolio.css";
@@ -18,9 +20,25 @@ function safeExternalLink(value: string) {
   }
 }
 
-export default async function ProjectsPage({ locale }: { locale: Locale }) {
+export default async function ProjectsPage({ locale, page }: { locale: Locale; page?: Page }) {
   const payload = await getPayload({ config });
   const t = portfolioCopy[locale];
+  const content = page?.projectsContent;
+  const eyebrow = content?.eyebrow || t.projectsEyebrow;
+  const heading = content?.title || page?.title || t.projectsTitle;
+  const intro = content?.intro || t.projectsIntro;
+  const countLabel = content?.countLabel || t.projectCount;
+  const servicesLabel = content?.servicesLabel || t.projectServices;
+  const projectContactLabel = content?.projectContactLabel || t.projectContact;
+  const projectQuoteMessage = content?.projectQuoteMessage || t.projectQuote;
+  const relatedMediaLabel = content?.relatedMediaLabel || t.relatedMedia;
+  const openPhotoLabel = content?.openPhotoLabel || t.openPhoto;
+  const emptyTitle = content?.emptyTitle || t.emptyProjectsTitle;
+  const emptyText = content?.emptyText || t.emptyProjectsText;
+  const contactTitle = content?.contactTitle || t.contactTitle;
+  const contactText = content?.contactText || t.contactText;
+  const contactLabel = content?.contactLabel || t.contact;
+  const heroImage = page?.heroImage;
   const [result, company] = await Promise.all([
     payload.find({
       collection: "projects", locale, fallbackLocale: false, draft: false,
@@ -37,10 +55,21 @@ export default async function ProjectsPage({ locale }: { locale: Locale }) {
   return (
     <main className="portfolio-page">
       <header className="portfolio-heading">
-        <p className="portfolio-eyebrow">{t.projectsEyebrow}</p>
-        <h1>{t.projectsTitle}</h1>
-        <p className="portfolio-intro">{t.projectsIntro}</p>
-        {projects.length > 0 && <p className="portfolio-project-count"><strong>{projects.length.toString().padStart(2, "0")}</strong><span>{t.projectCount}</span></p>}
+        <p className="portfolio-eyebrow">{eyebrow}</p>
+        <h1>{heading}</h1>
+        <p className="portfolio-intro">{intro}</p>
+        {projects.length > 0 && <p className="portfolio-project-count"><strong>{projects.length.toString().padStart(2, "0")}</strong><span>{countLabel}</span></p>}
+        {page && heroImage && (
+          <PublicImage
+            className="service-cover"
+            src={`/media/paginas/${page.id}?media=${typeof heroImage === "object" ? heroImage.id : heroImage}`}
+            alt={typeof heroImage === "object" ? heroImage.alt : ""}
+            variant="hero"
+            loading="eager"
+            fetchPriority="high"
+            sizes="(max-width: 900px) 94vw, 1200px"
+          />
+        )}
       </header>
       {projects.length ? (
         <div className="portfolio-projects">
@@ -57,10 +86,10 @@ export default async function ProjectsPage({ locale }: { locale: Locale }) {
             });
             return (
               <article key={project.id} className={`portfolio-project${photos.length ? "" : " portfolio-project--text"}`}>
-                {photos.length > 0 && <ProjectGallery photos={photos} title={project.title} locale={locale} />}
+                {photos.length > 0 && <ProjectGallery photos={photos} title={project.title} locale={locale} openLabel={openPhotoLabel} />}
                 <div className="portfolio-project__copy">
                   {services.length > 0 && (
-                    <ul className="portfolio-project__services" aria-label={t.projectServices}>
+                    <ul className="portfolio-project__services" aria-label={servicesLabel}>
                       {services.map((service) => typeof service === "object" && (
                         <li key={service.id}><Link href={servicePath(locale, service.slug!)}>{service.title}</Link></li>
                       ))}
@@ -69,11 +98,11 @@ export default async function ProjectsPage({ locale }: { locale: Locale }) {
                   <h2>{project.title}</h2>
                   {project.summary && <p className="portfolio-project__summary">{project.summary}</p>}
                   {external.length > 0 && (
-                    <div className="portfolio-project__external" aria-label={t.relatedMedia}>
+                    <div className="portfolio-project__external" aria-label={relatedMediaLabel}>
                       {external.map((item) => <a key={item.id} href={item.href} target="_blank" rel="noopener noreferrer">{item.title} <span aria-hidden="true">↗</span></a>)}
                     </div>
                   )}
-                  <a className="portfolio-text-link" href={hasWhatsApp ? buildWhatsAppUrl(phone, `${t.projectQuote} «${project.title}».`) : contact} target={hasWhatsApp ? "_blank" : undefined} rel={hasWhatsApp ? "noopener noreferrer" : undefined}>{t.projectContact} <span aria-hidden="true">↗</span></a>
+                  <a className="portfolio-text-link" href={hasWhatsApp ? buildWhatsAppUrl(phone, `${projectQuoteMessage} «${project.title}».`) : contact} target={hasWhatsApp ? "_blank" : undefined} rel={hasWhatsApp ? "noopener noreferrer" : undefined}>{projectContactLabel} <span aria-hidden="true">↗</span></a>
                 </div>
               </article>
             );
@@ -82,12 +111,12 @@ export default async function ProjectsPage({ locale }: { locale: Locale }) {
       ) : (
         <section className="portfolio-empty">
           <figure><img src="/images/magie-interior.webp" alt="" width={1200} height={900} /><figcaption>{t.illustrativeImage}</figcaption></figure>
-          <div><h2>{t.emptyProjectsTitle}</h2><p>{t.emptyProjectsText}</p><Link className="portfolio-text-link" href={contact}>{t.contact} <span aria-hidden="true">↗</span></Link></div>
+          <div><h2>{emptyTitle}</h2><p>{emptyText}</p><Link className="portfolio-text-link" href={contact}>{contactLabel} <span aria-hidden="true">↗</span></Link></div>
         </section>
       )}
       <section className="portfolio-cta">
-        <div><h2>{t.contactTitle}</h2><p>{t.contactText}</p></div>
-        <Link href={contact} className="portfolio-button">{t.contact} <span aria-hidden="true">↗</span></Link>
+        <div><h2>{contactTitle}</h2><p>{contactText}</p></div>
+        <Link href={contact} className="portfolio-button">{contactLabel} <span aria-hidden="true">↗</span></Link>
       </section>
     </main>
   );

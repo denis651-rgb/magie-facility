@@ -6,10 +6,21 @@ import { portfolioCopy } from "./copy";
 
 type Photo = { src: string; alt: string };
 
-export default function ProjectGallery({ photos, title, locale }: { photos: Photo[]; title: string; locale: Locale }) {
+export default function ProjectGallery({
+  photos,
+  title,
+  locale,
+  openLabel,
+}: {
+  photos: Photo[];
+  title: string;
+  locale: Locale;
+  openLabel?: string;
+}) {
   const [selected, setSelected] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
   const t = portfolioCopy[locale];
+  const openText = openLabel || t.openPhoto;
   const photo = photos[selected];
   if (!photo) return null;
 
@@ -19,9 +30,9 @@ export default function ProjectGallery({ photos, title, locale }: { photos: Phot
 
   return (
     <div className="project-gallery">
-      <button type="button" className="project-gallery__open" onClick={() => dialog.current?.showModal()} aria-label={`${t.openPhoto} · ${title}`}>
+      <button type="button" className="project-gallery__open" onClick={() => dialog.current?.showModal()} aria-label={`${openText} · ${title}`}>
         <img src={photo.src} alt={photo.alt} loading="lazy" width={900} height={650} />
-        <span className="project-gallery__enlarge" aria-hidden="true">{t.openPhoto} ↗</span>
+        <span className="project-gallery__enlarge" aria-hidden="true">{openText} ↗</span>
       </button>
       {photos.length > 1 && (
         <div className="project-gallery__thumbnails" role="group" aria-label={t.gallery}>

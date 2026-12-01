@@ -34,11 +34,14 @@ export const Navigation: GlobalConfig = {
       fields: [
         {
           name: "destination",
-          label: "Página",
+          label: "Sección o tipo de enlace",
           type: "select",
           required: true,
           defaultValue: "page",
-          admin: { hidden: true },
+          admin: {
+            description:
+              "Elige una sección fija del sitio (ej. Trabajos realizados, Contacto) o «Una página que he creado».",
+          },
           options: [
             ...mainRoutes.map((route) => ({
               label: route.labelES,
@@ -49,15 +52,20 @@ export const Navigation: GlobalConfig = {
         },
         {
           name: "page",
-          label: "Página",
+          label: "Página publicada",
           type: "relationship",
           relationTo: "pages",
           filterOptions: { _status: { equals: "published" } },
-          validate: (value: unknown) =>
-            Boolean(value) || "Selecciona una página creada.",
+          validate: (
+            value: unknown,
+            { siblingData }: { siblingData?: { destination?: string } },
+          ) =>
+            siblingData?.destination === "page"
+              ? Boolean(value) || "Selecciona una página creada."
+              : true,
           admin: {
             description:
-              "Selecciona una página publicada. El enlace abre su diseño completo en el idioma correspondiente.",
+              "Obligatorio si elegiste «Una página que he creado». En secciones fijas déjalo vacío para abrir su página propia (ej. /es/trabajos).",
           },
         },
         {

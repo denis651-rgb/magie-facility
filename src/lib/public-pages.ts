@@ -84,19 +84,38 @@ export async function publicPage(slug: string, locale: Locale) {
 }
 export async function publicMenu(): Promise<MenuEntry[]> {
   const { navigation, pages, homeID } = await navigationData();
+  const labelKeyMap = {
+    es: "labelES",
+    de: "labelDE",
+    fr: "labelFR",
+    it: "labelIT",
+  } as const;
+
   return (navigation.menuItems ?? []).flatMap((item, index) => {
     const id = typeof item.page === "object" ? item.page?.id : item.page;
-    const page = pages.find((page) => page.id === id);
-    if (!page) return [];
+    const page = pages.find((entry) => entry.id === id);
+    const route =
+      !page && !id
+        ? mainRoutes.find((entry) => entry.value === item.destination)
+        : undefined;
+    if (!page && !route) return [];
+
     const paths: LanguagePaths = {};
     for (const locale of locales) {
-      const slug = localized(page.slug, locale);
-      if (slug && localized(page.title, locale))
-        paths[locale] =
-          page.id === homeID ? "/" + locale : pagePath(locale, slug);
+      if (page) {
+        const slug = localized(page.slug, locale);
+        if (slug && localized(page.title, locale))
+          paths[locale] =
+            page.id === homeID ? "/" + locale : pagePath(locale, slug);
+      } else if (route?.[locale]) {
+        paths[locale] = route[locale];
+      }
     }
+
     const label = (locale: Locale) =>
-      localized(item.menuLabel, locale) || localized(page.title, locale);
+      localized(item.menuLabel, locale) ||
+      (page ? localized(page.title, locale) : route![labelKeyMap[locale]]);
+
     return [
       {
         ...paths,
