@@ -1,8 +1,12 @@
+import { up as ensureProjectsSchema } from "./20261201_191623_projects_page_design";
 import type { MigrateUpArgs, MigrateDownArgs } from "@payloadcms/db-postgres";
 import type { Page } from "../payload-types";
 
 // Separate transaction: PostgreSQL must commit the new page-design enum first.
-export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
+export async function up(args: MigrateUpArgs): Promise<void> {
+  const { payload, req } = args;
+  // Later idempotent DDL is required by the current Payload config used below.
+  await ensureProjectsSchema(args);
   const existing = await payload.find({
     collection: "pages",
     where: { pageDesign: { equals: "contact" } },
@@ -61,6 +65,6 @@ export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
 export async function down({ payload }: MigrateDownArgs): Promise<void> {
   // Preserve the migrated page and its edits; rollback requires an explicit data decision.
   payload.logger.warn(
-    "Contacto se conserva en Páginas. Revisa sus datos antes de revertir la migración de estructura.",
+    "Contacto se conserva en PÃ¡ginas. Revisa sus datos antes de revertir la migraciÃ³n de estructura.",
   );
 }

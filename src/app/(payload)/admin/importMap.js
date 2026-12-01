@@ -1,3 +1,4 @@
+import { default as default_22ecee5fc424535c5d16455e1ca3642a } from '@/components/admin/MediaFramingPreview'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { RscEntryLexicalField as RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { LexicalDiffComponent as LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
@@ -21,8 +22,8 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
-import { BannerImageField as BannerImageField_bff79b4c5b93b9234f1ccf8ca8e8e727 } from '@/components/admin/BannerImageField'
 import { PageHeroImageField as PageHeroImageField_bff79b4c5b93b9234f1ccf8ca8e8e727 } from '@/components/admin/BannerImageField'
+import { BannerImageField as BannerImageField_bff79b4c5b93b9234f1ccf8ca8e8e727 } from '@/components/admin/BannerImageField'
 import { AdminIcon as AdminIcon_66cdd4a9c3bf6b79287efde5c627e612 } from '@/components/layout/AdminBrand'
 import { AdminLogo as AdminLogo_66cdd4a9c3bf6b79287efde5c627e612 } from '@/components/layout/AdminBrand'
 import { default as default_946c859be44a15a64e53473166ff6352 } from '@/components/layout/AdminShortcuts'
@@ -30,6 +31,7 @@ import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } f
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  "@/components/admin/MediaFramingPreview#default": default_22ecee5fc424535c5d16455e1ca3642a,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalField": RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#LexicalDiffComponent": LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e,
@@ -53,8 +55,8 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
-  "@/components/admin/BannerImageField#BannerImageField": BannerImageField_bff79b4c5b93b9234f1ccf8ca8e8e727,
   "@/components/admin/BannerImageField#PageHeroImageField": PageHeroImageField_bff79b4c5b93b9234f1ccf8ca8e8e727,
+  "@/components/admin/BannerImageField#BannerImageField": BannerImageField_bff79b4c5b93b9234f1ccf8ca8e8e727,
   "@/components/layout/AdminBrand#AdminIcon": AdminIcon_66cdd4a9c3bf6b79287efde5c627e612,
   "@/components/layout/AdminBrand#AdminLogo": AdminLogo_66cdd4a9c3bf6b79287efde5c627e612,
   "@/components/layout/AdminShortcuts#default": default_946c859be44a15a64e53473166ff6352,

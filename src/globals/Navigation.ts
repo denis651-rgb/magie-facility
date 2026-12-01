@@ -10,7 +10,7 @@ export const Navigation: GlobalConfig = {
     hideAPIURL: true,
     group: "Configuración",
     description:
-      "Añade las páginas que quieres mostrar y arrastra las filas para ordenar el menú.",
+      "Ordena los enlaces del encabezado y del pie compartidos por todas las páginas.",
   },
   access: { read: administratorOnly, update: administratorOnly },
   fields: [
@@ -30,14 +30,18 @@ export const Navigation: GlobalConfig = {
       label: "Opciones del menú",
       type: "array",
       labels: { singular: "Opción", plural: "Opciones" },
-      defaultValue: mainRoutes.map((route) => ({ destination: route.value })),
+      defaultValue: [],
       fields: [
         {
           name: "destination",
-          label: "Página",
+          label: "Sección o tipo de enlace",
           type: "select",
           required: true,
-          defaultValue: "home",
+          defaultValue: "page",
+          admin: {
+            description:
+              "Elige una sección fija del sitio (ej. Trabajos realizados, Contacto) o «Una página que he creado».",
+          },
           options: [
             ...mainRoutes.map((route) => ({
               label: route.labelES,
@@ -52,9 +56,16 @@ export const Navigation: GlobalConfig = {
           type: "relationship",
           relationTo: "pages",
           filterOptions: { _status: { equals: "published" } },
+          validate: (
+            value: unknown,
+            { siblingData }: { siblingData?: { destination?: string } },
+          ) =>
+            siblingData?.destination === "page"
+              ? Boolean(value) || "Selecciona una página creada."
+              : true,
           admin: {
             description:
-              "Elige una página creada para mostrar su contenido. Si lo dejas vacío, se abrirá la sección original.",
+              "Obligatorio si elegiste «Una página que he creado». En secciones fijas déjalo vacío para abrir su página propia (ej. /es/trabajos).",
           },
         },
         {
@@ -84,6 +95,7 @@ export const Navigation: GlobalConfig = {
       label: "Texto del pie de página",
       type: "textarea",
       localized: true,
+      admin: { description: "Este texto aparece debajo del pie en todas las páginas. Puedes editarlo en cada idioma." },
     },
   ],
 };

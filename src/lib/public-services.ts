@@ -4,6 +4,24 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import type { Media, Service } from "@/payload-types";
 
+export async function publicServiceCategories(
+  locale: Locale,
+  withImages = false,
+) {
+  const payload = await getPayload({ config });
+  const result = await payload.find({
+    collection: "service-categories",
+    locale,
+    fallbackLocale: false,
+    overrideAccess: withImages,
+    depth: withImages ? 1 : 0,
+    pagination: false,
+    where: { active: { equals: true } },
+    sort: "sortOrder",
+  });
+  return result.docs.filter((category) => category.name);
+}
+
 export async function publicServices(locale: Locale = "es") {
   const payload = await getPayload({ config });
   const result = await payload.find({

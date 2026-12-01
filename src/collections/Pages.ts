@@ -8,14 +8,27 @@ import {
 } from "../access/roles";
 import { automaticSlugField, deriveSlugFrom } from "../hooks/automaticSlug";
 
-import { aboutFields } from "../blocks/AboutFields";
 import { whyChooseUsFields } from "../blocks/WhyChooseUsFields";
 import { contactFields } from "../blocks/ContactFields";
+import { aboutFields } from "../blocks/AboutFields";
+import { projectsFields } from "../blocks/ProjectsFields";
+import { servicesFields } from "../blocks/ServicesFields";
 
 export const Pages: CollectionConfig = {
   slug: "pages",
   labels: { singular: "Página", plural: "Páginas" },
-  admin: { hideAPIURL: true, group: "Contenido", useAsTitle: "title" },
+  admin: {
+    hideAPIURL: true,
+    group: "Contenido",
+    useAsTitle: "title",
+    defaultColumns: [
+      "title",
+      "heroImage",
+      "pageDesign",
+      "_status",
+      "updatedAt",
+    ],
+  },
   versions: { drafts: true },
   access: {
     ...adminWrites,
@@ -28,39 +41,12 @@ export const Pages: CollectionConfig = {
   },
   fields: [
     {
-      name: "pageDesign",
-      label: "Diseño de página",
-      type: "select",
-      defaultValue: "standard",
-      options: [
-        { label: "Página de contenido", value: "standard" },
-        { label: "Nosotros", value: "about" },
-        { label: "¿Por qué elegirnos?", value: "why-choose-us" },
-        { label: "Contacto", value: "contact" },
-      ],
-    },
-    aboutFields,
-    whyChooseUsFields,
-    contactFields,
-    {
-      name: "showServices",
-      label: "Mostrar catálogo de servicios al final",
-      type: "checkbox",
-      defaultValue: false,
-      admin: {
-        condition: (data) => data.pageDesign !== "contact",
-        description:
-          "Añade automáticamente los servicios publicados, sus fotos y el enlace a cada ficha después del contenido de esta página.",
-      },
-    },
-    {
       name: "title",
       label: "Título",
       type: "text",
       localized: true,
       required: true,
     },
-    { ...automaticSlugField, unique: true },
     {
       name: "heroImage",
       label: "Imagen principal (opcional)",
@@ -73,28 +59,79 @@ export const Pages: CollectionConfig = {
         },
       },
     },
+    { ...automaticSlugField, unique: true },
     {
-      name: "content",
-      label: "Contenido",
-      type: "richText",
-      localized: true,
+      name: "pageDesign",
+      label: "Diseño de página",
+      type: "select",
+      defaultValue: "standard",
+      options: [
+        { label: "Página de contenido", value: "standard" },
+        { label: "Nosotros", value: "about" },
+        { label: "¿Por qué elegirnos?", value: "why-choose-us" },
+        { label: "Contacto", value: "contact" },
+        { label: "Servicios", value: "services" },
+        { label: "Trabajos realizados", value: "projects" },
+      ],
+    },
+    aboutFields,
+    whyChooseUsFields,
+    contactFields,
+    servicesFields,
+    projectsFields,
+    {
+      name: "showServices",
+      label: "Mostrar catálogo completo de servicios",
+      type: "checkbox",
+      defaultValue: false,
       admin: {
-        condition: (data) => data.pageDesign !== "contact",
+        condition: (data) =>
+          !["about", "services", "projects", "contact"].includes(
+            data.pageDesign,
+          ),
         description:
-          "Escribe el texto de la página. Puedes usar títulos, listas y enlaces. Guarda un borrador o publica cuando esté lista.",
+          "Añade automáticamente los servicios publicados, sus fotos y los enlaces a sus fichas.",
       },
     },
     {
-      name: "seoTitle",
-      label: "Título en buscadores (opcional)",
-      type: "text",
-      localized: true,
+      type: "row",
+      admin: {
+        condition: (data) =>
+          !["about", "services", "projects", "contact"].includes(
+            data.pageDesign,
+          ),
+      },
+      fields: [
+        {
+          name: "content",
+          label: "Contenido",
+          type: "richText",
+          localized: true,
+          admin: {
+            description:
+              "Escribe el texto de la página. Puedes usar títulos, listas y enlaces. Guarda un borrador o publica cuando esté lista.",
+          },
+        },
+      ],
     },
     {
-      name: "seoDescription",
-      label: "Resumen en buscadores (opcional)",
-      type: "textarea",
-      localized: true,
+      type: "collapsible",
+      label: "Opciones para Google",
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          name: "seoTitle",
+          label: "Título en buscadores (opcional)",
+          type: "text",
+          localized: true,
+        },
+        {
+          name: "seoDescription",
+          label: "Resumen en buscadores (opcional)",
+          type: "textarea",
+          localized: true,
+        },
+      ],
     },
   ],
 };

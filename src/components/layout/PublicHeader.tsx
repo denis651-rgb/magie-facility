@@ -17,11 +17,13 @@ import { publicMessages } from "@/i18n/public-messages";
 
 export default function PublicHeader({
   name,
+  logoSrc,
   phone,
   menu,
   languageRoutes,
 }: {
   name: string;
+  logoSrc: string;
   phone?: string;
   menu: MenuEntry[];
   languageRoutes: LanguagePaths[];
@@ -29,6 +31,7 @@ export default function PublicHeader({
   const pathname = usePathname();
   const segment = pathname.split("/")[1];
   const locale = isLocale(segment) ? segment : "es";
+  const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
   const t = publicMessages[locale];
   const whatsapp = phone ? buildWhatsAppUrl(phone, t.quoteMessage) : undefined;
   useEffect(() => {
@@ -45,19 +48,29 @@ export default function PublicHeader({
   const alternatives = languageRoutes.find(
     (group) => group[locale] === pathname,
   );
+  const triggerHomeClean = () => {
+    window.dispatchEvent(new CustomEvent("magie:clean-intro"));
+  };
   return (
-    <header className="public-header">
+    <header className={"public-header" + (isHome ? " public-header--home" : "")}>
       <div className="public-header__inner">
         <Link
           href={"/" + locale}
           className="public-brand"
-          onClick={() => setOpen(false)}
+          onClick={() => {
+            setOpen(false);
+            triggerHomeClean();
+          }}
           aria-label={name + " · " + t.home}
         >
-          <img src="/images/magie-logo.jpg" alt="" width={66} height={66} />
+          <img src={logoSrc} alt="" width={66} height={66} />
           <span>
-            <strong>MAGIE</strong>
-            <small>FACILITY SERVICE C&amp;D</small>
+            {/^magie facility service c\s*&\s*d$/i.test(name) ? (
+              <>
+                <strong>MAGIE</strong>
+                <small>FACILITY SERVICE C&amp;D</small>
+              </>
+            ) : <strong>{name}</strong>}
           </span>
         </Link>
         <button
@@ -77,22 +90,29 @@ export default function PublicHeader({
           <nav aria-label={t.mainNavigation}>
             {menu
               .filter((route) => route[locale])
-              .map((route) => (
-                <Link
-                  key={route.key}
-                  href={route[locale]!}
-                  aria-current={current === route ? "page" : undefined}
-                  onClick={() => setOpen(false)}
-                >
-                  {menuLabel(route, locale)}
-                </Link>
-              ))}
+              .map((route) => {
+                const href = route[locale]!;
+                const isHomeRoute = route.section === "home" || href === `/${locale}` || href === `/${locale}/`;
+                return (
+                  <Link
+                    key={route.key}
+                    href={href}
+                    aria-current={current === route ? "page" : undefined}
+                    onClick={() => {
+                      setOpen(false);
+                      if (isHomeRoute) triggerHomeClean();
+                    }}
+                  >
+                    {menuLabel(route, locale)}
+                  </Link>
+                );
+              })}
           </nav>
           <div className="header-actions">
             <nav className="language-switch" aria-label={t.language}>
               {locales.map((code) =>
                 alternatives?.[code] ? (
-                  <Link
+                  <a
                     key={code}
                     href={alternatives[code]!}
                     lang={code}
@@ -101,7 +121,7 @@ export default function PublicHeader({
                     onClick={() => setOpen(false)}
                   >
                     {code.toUpperCase()}
-                  </Link>
+                  </a>
                 ) : (
                   <span
                     key={code}

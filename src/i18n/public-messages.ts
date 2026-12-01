@@ -1,10 +1,11 @@
 import type { Locale } from "./config";
 
 const es = {
+  why: "¿Por qué elegirnos?",
   home: "Inicio",
   services: "Servicios",
-  projects: "Trabajos",
-  about: "Nosotros",
+  projects: "Trabajos realizados",
+  about: "Sobre nosotros",
   contact: "Contacto",
   mainNavigation: "Menú principal",
   language: "Idioma",
@@ -67,6 +68,7 @@ const es = {
 export const publicMessages: Record<Locale, typeof es> = {
   es,
   de: {
+    why: "Warum MAGIE?",
     home: "Startseite",
     services: "Leistungen",
     projects: "Referenzen",
@@ -131,6 +133,7 @@ export const publicMessages: Record<Locale, typeof es> = {
     conversationContinues: "Die Unterhaltung wird in WhatsApp fortgesetzt.",
   },
   fr: {
+    why: "Pourquoi nous?",
     home: "Accueil",
     services: "Services",
     projects: "Réalisations",
@@ -196,6 +199,7 @@ export const publicMessages: Record<Locale, typeof es> = {
     conversationContinues: "La conversation se poursuivra sur WhatsApp.",
   },
   it: {
+    why: "Perché sceglierci?",
     home: "Home",
     services: "Servizi",
     projects: "Lavori",

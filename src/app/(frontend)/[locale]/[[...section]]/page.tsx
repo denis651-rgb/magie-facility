@@ -1,7 +1,9 @@
+import ServicesLanding from "@/components/services/ServicesLanding";
 import { isLocale } from "@/i18n/config";
 import { publicMessages } from "@/i18n/public-messages";
 import {
   serviceSegments,
+  whySegments,
   projectSegments,
   aboutSegments,
   contactSegments,
@@ -11,6 +13,11 @@ import { publicCatalogPath } from "@/lib/public-pages";
 import ServiceCatalog from "@/components/services/ServiceCatalog";
 import ContactPage, { contactPageData } from "@/components/contact/ContactPage";
 import { RichText } from "@payloadcms/richtext-lexical/react";
+import HomePage from "@/components/home/HomePage";
+import ProjectsPage from "@/components/portfolio/ProjectsPage";
+import PublishedPage from "@/components/layout/PublishedPage";
+import PublicImage from "@/components/layout/PublicImage";
+
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getPayload } from "payload";
@@ -54,6 +61,28 @@ export default async function SectionPage({
   const { locale, section = [] } = await params;
   if (!isLocale(locale)) notFound();
   const key = section.join("/");
+  if (key === whySegments[locale]) {
+    const payload = await getPayload({ config });
+    const result = await payload.find({
+      collection: "pages",
+      locale,
+      depth: 0,
+      draft: false,
+      overrideAccess: true,
+      where: {
+        and: [
+          { pageDesign: { equals: "why-choose-us" } },
+          { _status: { equals: "published" } },
+        ],
+      },
+      limit: 1,
+    });
+    if (result.docs[0]?.slug)
+      redirect(`/${locale}/paginas/${result.docs[0].slug}`);
+    notFound();
+  }
+
+  if (key === "") return <HomePage locale={locale} />;
   const t = publicMessages[locale];
   const names: Record<string, string> = {
     "": t.homeTitle,
@@ -65,16 +94,29 @@ export default async function SectionPage({
   if (key === serviceSegments[locale]) {
     const catalog = await publicCatalogPath(locale);
     if (catalog !== "/" + locale + "/" + key) redirect(catalog);
-    return (
-      <main className="services-site">
-        <section className="catalog-intro">
-          <p className="eyebrow">{t.catalogEyebrow}</p>
-          <h1>{t.catalogTitle}</h1>
-          <p>{t.catalogIntro}</p>
-        </section>
-        <ServiceCatalog locale={locale} />
-      </main>
-    );
+    return <ServicesLanding locale={locale} />;
+  }
+  if (key === projectSegments[locale]) {
+    const payload = await getPayload({ config });
+    const result = await payload.find({
+      collection: "pages",
+      locale,
+      fallbackLocale: false,
+      draft: false,
+      overrideAccess: true,
+      depth: 0,
+      limit: 1,
+      where: {
+        and: [
+          { pageDesign: { equals: "projects" } },
+          { _status: { equals: "published" } },
+        ],
+      },
+    });
+    const page = result.docs[0];
+    if (page?.title && page.slug)
+      redirect("/" + locale + "/paginas/" + encodeURIComponent(page.slug));
+    return <ProjectsPage locale={locale} />;
   }
   if (!Object.hasOwn(names, key)) notFound();
   if (key === contactSegments[locale]) return <ContactPage locale={locale} />;
@@ -129,34 +171,7 @@ export default async function SectionPage({
         },
       });
       const page = pages.docs[0];
-      if (page?.title) {
-        const image = page.heroImage;
-        return (
-          <main className="services-site">
-            <article className="service-detail">
-              <h1>{page.title}</h1>
-              {image && (
-                <img
-                  className="service-cover"
-                  src={
-                    "/media/paginas/" +
-                    page.id +
-                    "?media=" +
-                    (typeof image === "object" ? image.id : image)
-                  }
-                  alt={typeof image === "object" ? image.alt : ""}
-                />
-              )}
-              {page.content && (
-                <div className="service-copy">
-                  <RichText data={page.content} />
-                </div>
-              )}
-            </article>
-            {page.showServices && <ServiceCatalog locale={locale} />}{" "}
-          </main>
-        );
-      }
+      if (page?.title) return <PublishedPage page={page} locale={locale} />;
     }
   }
   const company = await payload.findGlobal({
@@ -243,8 +258,9 @@ export default async function SectionPage({
             {featuredServices.map((service) => (
               <article className="service-card" key={service.id}>
                 {service.coverImage && (
-                  <img
+                  <PublicImage
                     src={serviceImage(service, service.coverImage)}
+                    sizes="auto, (max-width: 600px) 90vw, 35vw"
                     alt={
                       typeof service.coverImage === "object"
                         ? service.coverImage.alt
@@ -285,7 +301,7 @@ export default async function SectionPage({
               {project.summary && <p>{project.summary}</p>}
               <div className="gallery">
                 {project.gallery?.map((image) => (
-                  <img
+                  <PublicImage
                     key={typeof image === "object" ? image.id : image}
                     src={
                       "/media/trabajos/" +
@@ -294,7 +310,7 @@ export default async function SectionPage({
                       (typeof image === "object" ? image.id : image)
                     }
                     alt={typeof image === "object" ? image.alt : ""}
-                    loading="lazy"
+                    sizes="auto, (max-width: 600px) 90vw, 38vw"
                   />
                 ))}
               </div>
@@ -307,7 +323,7 @@ export default async function SectionPage({
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {item.title} ↗
+                      {item.title} Ã¢â€ â€”
                     </a>
                   ) : null,
                 )}

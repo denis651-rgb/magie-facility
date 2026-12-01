@@ -5,7 +5,7 @@ import { automaticSlugField, deriveSlugFrom } from '../hooks/automaticSlug'
 
 export const Projects: CollectionConfig = {
   slug: 'projects',
-  labels: { singular: 'Trabajo', plural: 'Trabajos' },
+  labels: { singular: 'Trabajo', plural: 'Trabajos realizados' },
   admin: { hideAPIURL: true, group: 'Contenido', useAsTitle: 'title' },
   versions: { drafts: true },
   access: { ...adminWrites, read: publishedOrAdministrator, readVersions: administratorOnly },

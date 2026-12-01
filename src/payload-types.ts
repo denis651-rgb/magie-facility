@@ -168,6 +168,8 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Las fotos nuevas reciben un punto de enfoque automático si no has elegido uno. Puedes ajustarlo al editar la imagen para indicar qué zona debe mantenerse visible en portadas, categorías y círculos. La foto original se conserva.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
@@ -294,7 +296,10 @@ export interface Project {
  */
 export interface Page {
   id: number;
-  pageDesign?: ('standard' | 'about' | 'why-choose-us' | 'contact') | null;
+  title: string;
+  heroImage?: (number | null) | Media;
+  slug?: string | null;
+  pageDesign?: ('standard' | 'about' | 'why-choose-us' | 'contact' | 'services' | 'projects') | null;
   about?: {
     bannerTitle?: string | null;
     bannerSubtitle?: string | null;
@@ -394,13 +399,58 @@ export interface Page {
     socialTitle?: string | null;
     socialDescription?: string | null;
   };
+  servicesContent?: {
+    heroEyebrow?: string | null;
+    heroTitle?: string | null;
+    heroSubtitle?: string | null;
+    /**
+     * Entre 0,45 y 0,85. Un valor mayor oscurece más la fotografía para facilitar la lectura.
+     */
+    heroOverlay?: number | null;
+    /**
+     * Solo se aplica en escritorio. Se desactiva cuando el visitante prefiere movimiento reducido.
+     */
+    heroParallax?: boolean | null;
+    introTitle?: string | null;
+    introText?: string | null;
+    approachTitle?: string | null;
+    approachText?: string | null;
+    catalogTitle?: string | null;
+    catalogIntro?: string | null;
+    allLabel?: string | null;
+    readLabel?: string | null;
+    emptyText?: string | null;
+    quoteTitle?: string | null;
+    quoteText?: string | null;
+    quoteLabel?: string | null;
+    /**
+     * Mensaje que recibirá la empresa cuando el visitante abra WhatsApp. El número se configura en Datos de la empresa.
+     */
+    quoteMessage?: string | null;
+  };
+  projectsContent?: {
+    eyebrow?: string | null;
+    title?: string | null;
+    intro?: string | null;
+    countLabel?: string | null;
+    servicesLabel?: string | null;
+    projectContactLabel?: string | null;
+    /**
+     * Prefijo del mensaje cuando el visitante solicita una cotización similar; el nombre del trabajo se añade al final.
+     */
+    projectQuoteMessage?: string | null;
+    relatedMediaLabel?: string | null;
+    openPhotoLabel?: string | null;
+    emptyTitle?: string | null;
+    emptyText?: string | null;
+    contactTitle?: string | null;
+    contactText?: string | null;
+    contactLabel?: string | null;
+  };
   /**
-   * Añade automáticamente los servicios publicados, sus fotos y el enlace a cada ficha después del contenido de esta página.
+   * Añade automáticamente los servicios publicados, sus fotos y los enlaces a sus fichas.
    */
   showServices?: boolean | null;
-  title: string;
-  slug?: string | null;
-  heroImage?: (number | null) | Media;
   /**
    * Escribe el texto de la página. Puedes usar títulos, listas y enlaces. Guarda un borrador o publica cuando esté lista.
    */
@@ -637,6 +687,9 @@ export interface ProjectsSelect<T extends boolean = true> {
  * via the `definition` "pages_select".
  */
 export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  heroImage?: T;
+  slug?: T;
   pageDesign?: T;
   about?:
     | T
@@ -728,10 +781,47 @@ export interface PagesSelect<T extends boolean = true> {
         socialTitle?: T;
         socialDescription?: T;
       };
+  servicesContent?:
+    | T
+    | {
+        heroEyebrow?: T;
+        heroTitle?: T;
+        heroSubtitle?: T;
+        heroOverlay?: T;
+        heroParallax?: T;
+        introTitle?: T;
+        introText?: T;
+        approachTitle?: T;
+        approachText?: T;
+        catalogTitle?: T;
+        catalogIntro?: T;
+        allLabel?: T;
+        readLabel?: T;
+        emptyText?: T;
+        quoteTitle?: T;
+        quoteText?: T;
+        quoteLabel?: T;
+        quoteMessage?: T;
+      };
+  projectsContent?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        intro?: T;
+        countLabel?: T;
+        servicesLabel?: T;
+        projectContactLabel?: T;
+        projectQuoteMessage?: T;
+        relatedMediaLabel?: T;
+        openPhotoLabel?: T;
+        emptyTitle?: T;
+        emptyText?: T;
+        contactTitle?: T;
+        contactText?: T;
+        contactLabel?: T;
+      };
   showServices?: T;
-  title?: T;
-  slug?: T;
-  heroImage?: T;
   content?: T;
   seoTitle?: T;
   seoDescription?: T;
@@ -808,7 +898,7 @@ export interface CompanySetting {
   createdAt?: string | null;
 }
 /**
- * Añade las páginas que quieres mostrar y arrastra las filas para ordenar el menú.
+ * Ordena los enlaces del encabezado y del pie compartidos por todas las páginas.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "navigation".
@@ -821,9 +911,12 @@ export interface Navigation {
   homePage?: (number | null) | Page;
   menuItems?:
     | {
-        destination: 'home' | 'services' | 'projects' | 'about' | 'contact' | 'page';
         /**
-         * Elige una página creada para mostrar su contenido. Si lo dejas vacío, se abrirá la sección original.
+         * Elige una sección fija del sitio (ej. Trabajos realizados, Contacto) o «Una página que he creado».
+         */
+        destination: 'home' | 'services' | 'projects' | 'about' | 'contact' | 'why' | 'page';
+        /**
+         * Obligatorio si elegiste «Una página que he creado». En secciones fijas déjalo vacío para abrir su página propia (ej. /es/trabajos).
          */
         page?: (number | null) | Page;
         /**
@@ -840,6 +933,9 @@ export interface Navigation {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Este texto aparece debajo del pie en todas las páginas. Puedes editarlo en cada idioma.
+   */
   footerText?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
