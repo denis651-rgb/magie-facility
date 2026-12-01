@@ -16,6 +16,7 @@ import { Users } from "./collections/Users";
 import { CompanySettings } from "./globals/CompanySettings";
 import { Navigation } from "./globals/Navigation";
 import { SiteSettings } from "./globals/SiteSettings";
+import { ContactPage } from "./globals/ContactPage";
 import { defaultLocale, locales, localeLabels } from "./i18n/config";
 
 const srcDir = path.dirname(fileURLToPath(import.meta.url));
@@ -42,7 +43,7 @@ export default buildConfig({
     Projects,
     Pages,
   ],
-  globals: [CompanySettings, Navigation, SiteSettings],
+  globals: [CompanySettings, Navigation, SiteSettings, ContactPage],
   editor: lexicalEditor(),
   i18n: { fallbackLanguage: "es", supportedLanguages: { es } },
   localization: {

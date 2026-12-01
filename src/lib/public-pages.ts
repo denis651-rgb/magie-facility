@@ -8,6 +8,7 @@ import {
   pagePath,
   servicePath,
   serviceSegments,
+  contactSegments,
   type MenuEntry,
   type LanguagePaths,
 } from "./menu-routes";
@@ -81,7 +82,11 @@ export async function publicMenu(): Promise<MenuEntry[]> {
         const slug = localized(page.slug, locale);
         if (slug && localized(page.title, locale))
           paths[locale] =
-            page.id === homeID ? "/" + locale : pagePath(locale, slug);
+            page.pageDesign === "contact"
+              ? `/${locale}/${contactSegments[locale]}`
+              : page.id === homeID
+                ? "/" + locale
+                : pagePath(locale, slug);
       } else if (route) paths[locale] = route[locale];
     }
     const label = (locale: Locale) =>
@@ -131,7 +136,10 @@ export async function publicLanguageRoutes(): Promise<LanguagePaths[]> {
     for (const locale of locales) {
       const slug = localized(page.slug, locale);
       if (slug && localized(page.title, locale)) {
-        canonical[locale] = pagePath(locale, slug);
+        canonical[locale] =
+          page.pageDesign === "contact"
+            ? `/${locale}/${contactSegments[locale]}`
+            : pagePath(locale, slug);
         paths[locale] = page.id === homeID ? "/" + locale : canonical[locale];
       }
     }

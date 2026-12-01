@@ -102,11 +102,13 @@ export interface Config {
     'company-settings': CompanySetting;
     navigation: Navigation;
     'site-settings': SiteSetting;
+    'contact-page': ContactPage;
   };
   globalsSelect: {
     'company-settings': CompanySettingsSelect<false> | CompanySettingsSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
   };
   locale: 'es' | 'de' | 'fr' | 'it';
   widgets: {
@@ -292,7 +294,7 @@ export interface Project {
  */
 export interface Page {
   id: number;
-  pageDesign?: ('standard' | 'about') | null;
+  pageDesign?: ('standard' | 'about' | 'why-choose-us' | 'contact') | null;
   about?: {
     bannerTitle?: string | null;
     bannerSubtitle?: string | null;
@@ -320,6 +322,77 @@ export interface Page {
      * Hasta que marques esta opción se mostrará una nota de contenido provisional.
      */
     approved?: boolean | null;
+  };
+  whyChooseUs?: {
+    eyebrow?: string | null;
+    headline?: string | null;
+    intro?: string | null;
+    buttonLabel?: string | null;
+    benefitsTitle?: string | null;
+    benefitsIntro?: string | null;
+    benefits?:
+      | {
+          title: string;
+          description: string;
+          icon?: ('calidad' | 'seguridad' | 'responsabilidad' | 'puntualidad' | 'compromiso' | 'mission') | null;
+          id?: string | null;
+        }[]
+      | null;
+    processTitle?: string | null;
+    processIntro?: string | null;
+    steps?:
+      | {
+          title: string;
+          description: string;
+          id?: string | null;
+        }[]
+      | null;
+    commitmentsTitle?: string | null;
+    commitmentsIntro?: string | null;
+    commitments?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    ctaTitle?: string | null;
+    ctaDescription?: string | null;
+    /**
+     * Mientras esté desmarcado, la página identifica estos textos como propuesta pendiente de validación.
+     */
+    reviewed?: boolean | null;
+  };
+  /**
+   * El logo, teléfono, correo y perfiles se editan en Datos de la empresa.
+   */
+  contact?: {
+    eyebrow?: string | null;
+    title?: string | null;
+    intro?: string | null;
+    sideTitle?: string | null;
+    sideDescription?: string | null;
+    formTitle?: string | null;
+    formDescription?: string | null;
+    /**
+     * Se prepara una solicitud que el visitante revisa y envía desde WhatsApp o su correo. No se almacenan solicitudes ni se envían correos automáticamente. Configura el destinatario en Datos de la empresa.
+     */
+    submissionChannel: 'whatsapp' | 'email';
+    buttonLabel?: string | null;
+    messagePrefix?: string | null;
+    firstNameLabel?: string | null;
+    firstNamePlaceholder?: string | null;
+    lastNameLabel?: string | null;
+    lastNamePlaceholder?: string | null;
+    cityLabel?: string | null;
+    cityPlaceholder?: string | null;
+    subjectLabel?: string | null;
+    subjectPlaceholder?: string | null;
+    messageLabel?: string | null;
+    messagePlaceholder?: string | null;
+    showSocial?: boolean | null;
+    socialEyebrow?: string | null;
+    socialTitle?: string | null;
+    socialDescription?: string | null;
   };
   /**
    * Añade automáticamente los servicios publicados, sus fotos y el enlace a cada ficha después del contenido de esta página.
@@ -589,6 +662,72 @@ export interface PagesSelect<T extends boolean = true> {
         vision?: T;
         approved?: T;
       };
+  whyChooseUs?:
+    | T
+    | {
+        eyebrow?: T;
+        headline?: T;
+        intro?: T;
+        buttonLabel?: T;
+        benefitsTitle?: T;
+        benefitsIntro?: T;
+        benefits?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              icon?: T;
+              id?: T;
+            };
+        processTitle?: T;
+        processIntro?: T;
+        steps?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+        commitmentsTitle?: T;
+        commitmentsIntro?: T;
+        commitments?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        ctaTitle?: T;
+        ctaDescription?: T;
+        reviewed?: T;
+      };
+  contact?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        intro?: T;
+        sideTitle?: T;
+        sideDescription?: T;
+        formTitle?: T;
+        formDescription?: T;
+        submissionChannel?: T;
+        buttonLabel?: T;
+        messagePrefix?: T;
+        firstNameLabel?: T;
+        firstNamePlaceholder?: T;
+        lastNameLabel?: T;
+        lastNamePlaceholder?: T;
+        cityLabel?: T;
+        cityPlaceholder?: T;
+        subjectLabel?: T;
+        subjectPlaceholder?: T;
+        messageLabel?: T;
+        messagePlaceholder?: T;
+        showSocial?: T;
+        socialEyebrow?: T;
+        socialTitle?: T;
+        socialDescription?: T;
+      };
   showServices?: T;
   title?: T;
   slug?: T;
@@ -653,6 +792,7 @@ export interface CompanySetting {
   socialLinks?:
     | {
         platform: string;
+        handle?: string | null;
         url: string;
         id?: string | null;
       }[]
@@ -720,6 +860,44 @@ export interface SiteSetting {
   createdAt?: string | null;
 }
 /**
+ * Edita el diseño de Contacto. El logotipo, teléfono, correo y perfiles se gestionan en Datos de la empresa.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-page".
+ */
+export interface ContactPage {
+  id: number;
+  eyebrow?: string | null;
+  title?: string | null;
+  intro?: string | null;
+  sideTitle?: string | null;
+  sideDescription?: string | null;
+  formTitle?: string | null;
+  formDescription?: string | null;
+  /**
+   * Se prepara una solicitud que el visitante revisa y envía desde WhatsApp o su correo. No se almacenan solicitudes ni se envían correos automáticamente. Configura el destinatario en Datos de la empresa.
+   */
+  submissionChannel: 'whatsapp' | 'email';
+  buttonLabel?: string | null;
+  messagePrefix?: string | null;
+  firstNameLabel?: string | null;
+  firstNamePlaceholder?: string | null;
+  lastNameLabel?: string | null;
+  lastNamePlaceholder?: string | null;
+  cityLabel?: string | null;
+  cityPlaceholder?: string | null;
+  subjectLabel?: string | null;
+  subjectPlaceholder?: string | null;
+  messageLabel?: string | null;
+  messagePlaceholder?: string | null;
+  showSocial?: boolean | null;
+  socialEyebrow?: string | null;
+  socialTitle?: string | null;
+  socialDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "company-settings_select".
  */
@@ -732,6 +910,7 @@ export interface CompanySettingsSelect<T extends boolean = true> {
     | T
     | {
         platform?: T;
+        handle?: T;
         url?: T;
         id?: T;
       };
@@ -783,6 +962,39 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   whatsappDefaultMessage?: T;
   seoDefaultTitle?: T;
   seoDefaultDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-page_select".
+ */
+export interface ContactPageSelect<T extends boolean = true> {
+  eyebrow?: T;
+  title?: T;
+  intro?: T;
+  sideTitle?: T;
+  sideDescription?: T;
+  formTitle?: T;
+  formDescription?: T;
+  submissionChannel?: T;
+  buttonLabel?: T;
+  messagePrefix?: T;
+  firstNameLabel?: T;
+  firstNamePlaceholder?: T;
+  lastNameLabel?: T;
+  lastNamePlaceholder?: T;
+  cityLabel?: T;
+  cityPlaceholder?: T;
+  subjectLabel?: T;
+  subjectPlaceholder?: T;
+  messageLabel?: T;
+  messagePlaceholder?: T;
+  showSocial?: T;
+  socialEyebrow?: T;
+  socialTitle?: T;
+  socialDescription?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

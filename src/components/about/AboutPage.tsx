@@ -12,7 +12,6 @@ import { publicMenu } from "@/lib/public-pages";
 import { publicServices } from "@/lib/public-services";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { Footer } from "@/components/layout/Footer";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import "./about.css";
 
 type Props = { page: Page; locale: Locale };
@@ -247,16 +246,6 @@ export default async function AboutPage({ page, locale }: Props) {
             href: "/" + locale + "/paginas/" + encodeURIComponent(item.slug!),
           }))}
       />
-      {validPhone && (
-        <WhatsAppButton
-          phone={phone}
-          message={message}
-          label={settings.whatsappGreeting || t.widgetHello}
-          welcomeText={settings.whatsappWelcome || t.widgetWelcome}
-          locale={locale}
-          className="about-floating-whatsapp"
-        />
-      )}
     </AboutMotion>
   );
 }

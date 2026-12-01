@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import { isLocale } from "@/i18n/config";
 import { publicMenu, publicLanguageRoutes } from "@/lib/public-pages";
 import PublicHeader from "@/components/layout/PublicHeader";
+import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
 import { companyContact } from "@/lib/public-services";
 import "./services.css";
 import type { Metadata } from "next";
@@ -30,6 +31,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
           languageRoutes={languageRoutes}
         />
         {children}
+        <FloatingWhatsApp phone={company.whatsapp} />
       </body>
     </html>
   );

@@ -9,6 +9,7 @@ import {
 } from "@/lib/menu-routes";
 import { publicCatalogPath } from "@/lib/public-pages";
 import ServiceCatalog from "@/components/services/ServiceCatalog";
+import ContactPage, { contactPageData } from "@/components/contact/ContactPage";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -29,6 +30,21 @@ function safeLink(value: string) {
 }
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; section?: string[] }>;
+}) {
+  const { locale, section = [] } = await params;
+  if (!isLocale(locale) || section.join("/") !== contactSegments[locale])
+    return {};
+  const { copy, page } = await contactPageData(locale);
+  return {
+    title: page.seoTitle || copy.title,
+    description: page.seoDescription || copy.intro,
+  };
+}
 
 export default async function SectionPage({
   params,
@@ -61,9 +77,9 @@ export default async function SectionPage({
     );
   }
   if (!Object.hasOwn(names, key)) notFound();
+  if (key === contactSegments[locale]) return <ContactPage locale={locale} />;
   const home = key === "";
   const about = key === aboutSegments[locale];
-  const contact = key === contactSegments[locale];
   const projectsPage = key === projectSegments[locale];
   const payload = await getPayload({ config });
   if (about) {
@@ -208,7 +224,7 @@ export default async function SectionPage({
           ) : (
             <p>{t.companyIntro}</p>
           ))}
-        {quote && (home || contact) && (
+        {quote && home && (
           <a
             className="quote-button"
             href={quote}
@@ -301,67 +317,6 @@ export default async function SectionPage({
         </section>
       )}
 
-      {contact && (
-        <section className="connected-section contact-grid">
-          <div>
-            <h2>{t.contactData}</h2>
-            {company.phone && (
-              <p>
-                <strong>{t.phone}</strong>
-                <br />
-                <a href={"tel:" + company.phone.replace(/[^+\d]/g, "")}>
-                  {company.phone}
-                </a>
-              </p>
-            )}
-            {company.email && (
-              <p>
-                <strong>{t.email}</strong>
-                <br />
-                <a href={"mailto:" + company.email}>{company.email}</a>
-              </p>
-            )}
-            {[
-              company.address,
-              company.postalCode,
-              company.city,
-              company.country,
-            ].filter(Boolean).length > 0 && (
-              <p>
-                <strong>{t.address}</strong>
-                <br />
-                {[
-                  company.address,
-                  company.postalCode,
-                  company.city,
-                  company.country,
-                ]
-                  .filter(Boolean)
-                  .join(", ")}
-              </p>
-            )}
-          </div>
-          {!!company.socialLinks?.length && (
-            <div>
-              <h2>{t.social}</h2>
-              <div className="external-links">
-                {company.socialLinks.map((item) =>
-                  safeLink(item.url) ? (
-                    <a
-                      key={item.id}
-                      href={safeLink(item.url)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {item.platform} ↗
-                    </a>
-                  ) : null,
-                )}
-              </div>
-            </div>
-          )}
-        </section>
-      )}
       <footer>{companyName}</footer>
     </main>
   );
