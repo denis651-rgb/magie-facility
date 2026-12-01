@@ -6,14 +6,24 @@ const text = (
   multiline = false,
 ): TextField | TextareaField =>
   multiline
-    ? { name, label, type: "textarea", localized: true }
-    : { name, label, type: "text", localized: true };
+    ? { name, label, type: "textarea" }
+    : { name, label, type: "text" };
 
 export const homeFields: Field = {
   name: "home",
   label: "Contenido de Inicio",
-  type: "group",
-  admin: { condition: (data) => data.pageDesign === "home" },
+  type: "array",
+  localized: true,
+  minRows: 1,
+  maxRows: 1,
+  labels: {
+    singular: "Configuración de Inicio",
+    plural: "Configuración de Inicio",
+  },
+  admin: {
+    condition: (data) => data.pageDesign === "home",
+    initCollapsed: false,
+  },
   fields: [
     {
       type: "tabs",
@@ -36,7 +46,6 @@ export const homeFields: Field = {
               name: "pillars",
               label: "Pilares clave",
               type: "array",
-              localized: true,
               fields: [
                 { name: "title", label: "Título", type: "text", required: true },
                 { name: "text", label: "Descripción", type: "textarea", required: true },
@@ -58,7 +67,6 @@ export const homeFields: Field = {
               name: "compareItems",
               label: "Comparativas",
               type: "array",
-              localized: true,
               fields: [
                 { name: "tag", label: "Etiqueta", type: "text", required: true },
                 { name: "title", label: "Título", type: "text", required: true },
@@ -81,7 +89,6 @@ export const homeFields: Field = {
               name: "sectors",
               label: "Sectores que atendemos",
               type: "array",
-              localized: true,
               fields: [
                 { name: "tag", label: "Etiqueta", type: "text", required: true },
                 { name: "title", label: "Título", type: "text", required: true },
@@ -100,7 +107,6 @@ export const homeFields: Field = {
               name: "qualities",
               label: "Ventajas destacadas",
               type: "array",
-              localized: true,
               fields: [
                 { name: "title", label: "Título", type: "text", required: true },
                 { name: "text", label: "Descripción", type: "textarea", required: true },
@@ -118,7 +124,6 @@ export const homeFields: Field = {
               name: "testimonials",
               label: "Testimonios",
               type: "array",
-              localized: true,
               fields: [
                 { name: "name", label: "Nombre", type: "text", required: true },
                 { name: "role", label: "Cargo o tipo de cliente", type: "text", required: true },
@@ -133,7 +138,6 @@ export const homeFields: Field = {
               name: "steps",
               label: "Pasos de trabajo",
               type: "array",
-              localized: true,
               fields: [
                 { name: "title", label: "Paso", type: "text", required: true },
                 { name: "text", label: "Descripción", type: "textarea", required: true },
@@ -150,7 +154,6 @@ export const homeFields: Field = {
               name: "cantons",
               label: "Cantones y regiones",
               type: "array",
-              localized: true,
               fields: [
                 { name: "label", label: "Cantón o ciudad", type: "text", required: true },
               ],
@@ -173,7 +176,6 @@ export const homeFields: Field = {
               name: "quoteServices",
               label: "Servicios del selector de cotización",
               type: "array",
-              localized: true,
               fields: [
                 { name: "label", label: "Servicio", type: "text", required: true },
               ],

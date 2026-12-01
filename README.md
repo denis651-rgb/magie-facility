@@ -52,6 +52,10 @@ También puedes importar páginas concretas con `npm.cmd run pages:import -- ser
 
 Los archivos incluyen el diseño, la opción de catálogo, los títulos e identificadores por idioma, el contenido con formato, el SEO y los textos específicos de Servicios, Nosotros y Trabajos realizados. Las imágenes asignadas en destino se conservan. Las imágenes y relaciones locales insertadas en el editor quedan fuera del JSON, al igual que las asignaciones del menú y de la página principal.
 
+## Compartir Contacto y ¿Por qué elegirnos?
+
+Para recibir o exportar específicamente **Contacto y ¿Por qué elegirnos?**, consulta [la guía de nuestro avance](docs/compartir-nuestro-avance.md). Después de integrar el código y ejecutar las migraciones, `npm.cmd run our:import` carga sus textos en cuatro idiomas y completa los datos públicos de contacto que estén vacíos, sin imágenes ni videos. Para volver a exportar estas dos páginas desde el administrador local, ejecuta `npm.cmd run our:export`.
+
 ## Compartir categorías y fichas de servicios
 
 Ejecuta `npm.cmd run catalog:export` en la base que tiene el catálogo y sube `catalog.json` a Git. El archivo guarda las categorías y las fichas publicadas, sus textos por idioma, el orden y la categoría de cada ficha.

@@ -61,7 +61,7 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
     : undefined;
   const selectedPage = passedPage ?? pages?.docs[0];
   const page = selectedPage?.title ? selectedPage : undefined;
-  const h = page?.home;
+  const h = page?.home?.[0];
   const pageMediaSrc = (media: number | Media | null | undefined, fallback: string) => {
     const mediaID = typeof media === "object" ? media?.id : media;
     return mediaID && page ? `/media/paginas/${page.id}?media=${mediaID}` : fallback;

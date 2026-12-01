@@ -8,6 +8,8 @@ import {
 } from "../access/roles";
 import { automaticSlugField, deriveSlugFrom } from "../hooks/automaticSlug";
 
+import { whyChooseUsFields } from "../blocks/WhyChooseUsFields";
+import { contactFields } from "../blocks/ContactFields";
 import { aboutFields } from "../blocks/AboutFields";
 import { homeFields } from "../blocks/HomeFields";
 import { projectsFields } from "../blocks/ProjectsFields";
@@ -20,7 +22,13 @@ export const Pages: CollectionConfig = {
     hideAPIURL: true,
     group: "Contenido",
     useAsTitle: "title",
-    defaultColumns: ["title", "heroImage", "pageDesign", "_status", "updatedAt"],
+    defaultColumns: [
+      "title",
+      "heroImage",
+      "pageDesign",
+      "_status",
+      "updatedAt",
+    ],
   },
   versions: { drafts: true },
   access: {
@@ -45,6 +53,12 @@ export const Pages: CollectionConfig = {
       label: "Imagen principal (opcional)",
       type: "upload",
       relationTo: "media",
+      admin: {
+        condition: (data) => data.pageDesign !== "contact",
+        components: {
+          Field: "@/components/admin/BannerImageField#PageHeroImageField",
+        },
+      },
     },
     { ...automaticSlugField, unique: true },
     {
@@ -56,12 +70,16 @@ export const Pages: CollectionConfig = {
         { label: "Inicio", value: "home" },
         { label: "Página de contenido", value: "standard" },
         { label: "Nosotros", value: "about" },
+        { label: "¿Por qué elegirnos?", value: "why-choose-us" },
+        { label: "Contacto", value: "contact" },
         { label: "Servicios", value: "services" },
         { label: "Trabajos realizados", value: "projects" },
       ],
     },
     homeFields,
     aboutFields,
+    whyChooseUsFields,
+    contactFields,
     servicesFields,
     projectsFields,
     {
@@ -71,7 +89,9 @@ export const Pages: CollectionConfig = {
       defaultValue: false,
       admin: {
         condition: (data) =>
-          !["about", "services", "projects"].includes(data.pageDesign),
+          !["about", "services", "projects", "contact"].includes(
+            data.pageDesign,
+          ),
         description:
           "Añade automáticamente los servicios publicados, sus fotos y los enlaces a sus fichas.",
       },
@@ -80,7 +100,9 @@ export const Pages: CollectionConfig = {
       type: "row",
       admin: {
         condition: (data) =>
-          !["home", "about", "services", "projects"].includes(data.pageDesign),
+          !["home", "about", "services", "projects", "contact"].includes(
+            data.pageDesign,
+          ),
       },
       fields: [
         {

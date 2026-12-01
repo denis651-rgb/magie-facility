@@ -102,11 +102,13 @@ export interface Config {
     'company-settings': CompanySetting;
     navigation: Navigation;
     'site-settings': SiteSetting;
+    'contact-page': ContactPage;
   };
   globalsSelect: {
     'company-settings': CompanySettingsSelect<false> | CompanySettingsSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'contact-page': ContactPageSelect<false> | ContactPageSelect<true>;
   };
   locale: 'es' | 'de' | 'fr' | 'it';
   widgets: {
@@ -297,118 +299,121 @@ export interface Page {
   title: string;
   heroImage?: (number | null) | Media;
   slug?: string | null;
-  pageDesign?: ('home' | 'standard' | 'about' | 'services' | 'projects') | null;
-  home?: {
-    headline?: string | null;
-    intro?: string | null;
-    purposeEyebrow?: string | null;
-    purposeTitle?: string | null;
-    purposeIntro?: string | null;
-    missionTitle?: string | null;
-    missionText?: string | null;
-    visionTitle?: string | null;
-    visionText?: string | null;
-    pillars?:
-      | {
-          title: string;
-          text: string;
-          id?: string | null;
-        }[]
-      | null;
-    compareEyebrow?: string | null;
-    compareTitle?: string | null;
-    compareIntro?: string | null;
-    compareBeforeLabel?: string | null;
-    compareAfterLabel?: string | null;
-    compareItems?:
-      | {
-          tag: string;
-          title: string;
-          description: string;
-          beforeAlt?: string | null;
-          afterAlt?: string | null;
-          beforeImage?: (number | null) | Media;
-          afterImage?: (number | null) | Media;
-          id?: string | null;
-        }[]
-      | null;
-    serviceTitle?: string | null;
-    sectorsTitle?: string | null;
-    sectorsIntro?: string | null;
-    sectors?:
-      | {
-          tag: string;
-          title: string;
-          description: string;
-          id?: string | null;
-        }[]
-      | null;
-    whyEyebrow?: string | null;
-    whyTitle?: string | null;
-    whyText?: string | null;
-    qualities?:
-      | {
-          title: string;
-          text: string;
-          id?: string | null;
-        }[]
-      | null;
-    projectText?: string | null;
-    testimonialsTitle?: string | null;
-    testimonialsIntro?: string | null;
-    testimonials?:
-      | {
-          name: string;
-          role: string;
-          location: string;
-          text: string;
-          rating?: number | null;
-          id?: string | null;
-        }[]
-      | null;
-    processEyebrow?: string | null;
-    processTitle?: string | null;
-    steps?:
-      | {
-          title: string;
-          text: string;
-          id?: string | null;
-        }[]
-      | null;
-    coverageTitle?: string | null;
-    coverageIntro?: string | null;
-    cantons?:
-      | {
-          label: string;
-          id?: string | null;
-        }[]
-      | null;
-    guaranteeTitle?: string | null;
-    guaranteeText?: string | null;
-    quoteEyebrow?: string | null;
-    quoteTitle?: string | null;
-    quoteIntro?: string | null;
-    quoteBadge?: string | null;
-    quoteNameLabel?: string | null;
-    quoteNamePlaceholder?: string | null;
-    quotePhoneLabel?: string | null;
-    quotePhonePlaceholder?: string | null;
-    quoteCantonLabel?: string | null;
-    quoteCantonPlaceholder?: string | null;
-    quoteServiceLabel?: string | null;
-    quoteServicePlaceholder?: string | null;
-    quoteServices?:
-      | {
-          label: string;
-          id?: string | null;
-        }[]
-      | null;
-    quoteMessageLabel?: string | null;
-    quoteMessagePlaceholder?: string | null;
-    quoteSubmitButton?: string | null;
-    quoteDisclaimer?: string | null;
-    quoteWhatsAppPrompt?: string | null;
-  };
+  pageDesign?: ('home' | 'standard' | 'about' | 'why-choose-us' | 'contact' | 'services' | 'projects') | null;
+  home?:
+    | {
+        headline?: string | null;
+        intro?: string | null;
+        purposeEyebrow?: string | null;
+        purposeTitle?: string | null;
+        purposeIntro?: string | null;
+        missionTitle?: string | null;
+        missionText?: string | null;
+        visionTitle?: string | null;
+        visionText?: string | null;
+        pillars?:
+          | {
+              title: string;
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        compareEyebrow?: string | null;
+        compareTitle?: string | null;
+        compareIntro?: string | null;
+        compareBeforeLabel?: string | null;
+        compareAfterLabel?: string | null;
+        compareItems?:
+          | {
+              tag: string;
+              title: string;
+              description: string;
+              beforeAlt?: string | null;
+              afterAlt?: string | null;
+              beforeImage?: (number | null) | Media;
+              afterImage?: (number | null) | Media;
+              id?: string | null;
+            }[]
+          | null;
+        serviceTitle?: string | null;
+        sectorsTitle?: string | null;
+        sectorsIntro?: string | null;
+        sectors?:
+          | {
+              tag: string;
+              title: string;
+              description: string;
+              id?: string | null;
+            }[]
+          | null;
+        whyEyebrow?: string | null;
+        whyTitle?: string | null;
+        whyText?: string | null;
+        qualities?:
+          | {
+              title: string;
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        projectText?: string | null;
+        testimonialsTitle?: string | null;
+        testimonialsIntro?: string | null;
+        testimonials?:
+          | {
+              name: string;
+              role: string;
+              location: string;
+              text: string;
+              rating?: number | null;
+              id?: string | null;
+            }[]
+          | null;
+        processEyebrow?: string | null;
+        processTitle?: string | null;
+        steps?:
+          | {
+              title: string;
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        coverageTitle?: string | null;
+        coverageIntro?: string | null;
+        cantons?:
+          | {
+              label: string;
+              id?: string | null;
+            }[]
+          | null;
+        guaranteeTitle?: string | null;
+        guaranteeText?: string | null;
+        quoteEyebrow?: string | null;
+        quoteTitle?: string | null;
+        quoteIntro?: string | null;
+        quoteBadge?: string | null;
+        quoteNameLabel?: string | null;
+        quoteNamePlaceholder?: string | null;
+        quotePhoneLabel?: string | null;
+        quotePhonePlaceholder?: string | null;
+        quoteCantonLabel?: string | null;
+        quoteCantonPlaceholder?: string | null;
+        quoteServiceLabel?: string | null;
+        quoteServicePlaceholder?: string | null;
+        quoteServices?:
+          | {
+              label: string;
+              id?: string | null;
+            }[]
+          | null;
+        quoteMessageLabel?: string | null;
+        quoteMessagePlaceholder?: string | null;
+        quoteSubmitButton?: string | null;
+        quoteDisclaimer?: string | null;
+        quoteWhatsAppPrompt?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   about?: {
     bannerTitle?: string | null;
     bannerSubtitle?: string | null;
@@ -436,6 +441,77 @@ export interface Page {
      * Hasta que marques esta opción se mostrará una nota de contenido provisional.
      */
     approved?: boolean | null;
+  };
+  whyChooseUs?: {
+    eyebrow?: string | null;
+    headline?: string | null;
+    intro?: string | null;
+    buttonLabel?: string | null;
+    benefitsTitle?: string | null;
+    benefitsIntro?: string | null;
+    benefits?:
+      | {
+          title: string;
+          description: string;
+          icon?: ('calidad' | 'seguridad' | 'responsabilidad' | 'puntualidad' | 'compromiso' | 'mission') | null;
+          id?: string | null;
+        }[]
+      | null;
+    processTitle?: string | null;
+    processIntro?: string | null;
+    steps?:
+      | {
+          title: string;
+          description: string;
+          id?: string | null;
+        }[]
+      | null;
+    commitmentsTitle?: string | null;
+    commitmentsIntro?: string | null;
+    commitments?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    ctaTitle?: string | null;
+    ctaDescription?: string | null;
+    /**
+     * Mientras esté desmarcado, la página identifica estos textos como propuesta pendiente de validación.
+     */
+    reviewed?: boolean | null;
+  };
+  /**
+   * El logo, teléfono, correo y perfiles se editan en Datos de la empresa.
+   */
+  contact?: {
+    eyebrow?: string | null;
+    title?: string | null;
+    intro?: string | null;
+    sideTitle?: string | null;
+    sideDescription?: string | null;
+    formTitle?: string | null;
+    formDescription?: string | null;
+    /**
+     * Se prepara una solicitud que el visitante revisa y envía desde WhatsApp o su correo. No se almacenan solicitudes ni se envían correos automáticamente. Configura el destinatario en Datos de la empresa.
+     */
+    submissionChannel: 'whatsapp' | 'email';
+    buttonLabel?: string | null;
+    messagePrefix?: string | null;
+    firstNameLabel?: string | null;
+    firstNamePlaceholder?: string | null;
+    lastNameLabel?: string | null;
+    lastNamePlaceholder?: string | null;
+    cityLabel?: string | null;
+    cityPlaceholder?: string | null;
+    subjectLabel?: string | null;
+    subjectPlaceholder?: string | null;
+    messageLabel?: string | null;
+    messagePlaceholder?: string | null;
+    showSocial?: boolean | null;
+    socialEyebrow?: string | null;
+    socialTitle?: string | null;
+    socialDescription?: string | null;
   };
   servicesContent?: {
     heroEyebrow?: string | null;
@@ -841,6 +917,7 @@ export interface PagesSelect<T extends boolean = true> {
         quoteSubmitButton?: T;
         quoteDisclaimer?: T;
         quoteWhatsAppPrompt?: T;
+        id?: T;
       };
   about?:
     | T
@@ -865,6 +942,72 @@ export interface PagesSelect<T extends boolean = true> {
         visionTitle?: T;
         vision?: T;
         approved?: T;
+      };
+  whyChooseUs?:
+    | T
+    | {
+        eyebrow?: T;
+        headline?: T;
+        intro?: T;
+        buttonLabel?: T;
+        benefitsTitle?: T;
+        benefitsIntro?: T;
+        benefits?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              icon?: T;
+              id?: T;
+            };
+        processTitle?: T;
+        processIntro?: T;
+        steps?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+        commitmentsTitle?: T;
+        commitmentsIntro?: T;
+        commitments?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        ctaTitle?: T;
+        ctaDescription?: T;
+        reviewed?: T;
+      };
+  contact?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        intro?: T;
+        sideTitle?: T;
+        sideDescription?: T;
+        formTitle?: T;
+        formDescription?: T;
+        submissionChannel?: T;
+        buttonLabel?: T;
+        messagePrefix?: T;
+        firstNameLabel?: T;
+        firstNamePlaceholder?: T;
+        lastNameLabel?: T;
+        lastNamePlaceholder?: T;
+        cityLabel?: T;
+        cityPlaceholder?: T;
+        subjectLabel?: T;
+        subjectPlaceholder?: T;
+        messageLabel?: T;
+        messagePlaceholder?: T;
+        showSocial?: T;
+        socialEyebrow?: T;
+        socialTitle?: T;
+        socialDescription?: T;
       };
   servicesContent?:
     | T
@@ -967,6 +1110,7 @@ export interface CompanySetting {
   socialLinks?:
     | {
         platform: string;
+        handle?: string | null;
         url: string;
         id?: string | null;
       }[]
@@ -1040,6 +1184,44 @@ export interface SiteSetting {
   createdAt?: string | null;
 }
 /**
+ * Edita el diseño de Contacto. El logotipo, teléfono, correo y perfiles se gestionan en Datos de la empresa.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-page".
+ */
+export interface ContactPage {
+  id: number;
+  eyebrow?: string | null;
+  title?: string | null;
+  intro?: string | null;
+  sideTitle?: string | null;
+  sideDescription?: string | null;
+  formTitle?: string | null;
+  formDescription?: string | null;
+  /**
+   * Se prepara una solicitud que el visitante revisa y envía desde WhatsApp o su correo. No se almacenan solicitudes ni se envían correos automáticamente. Configura el destinatario en Datos de la empresa.
+   */
+  submissionChannel: 'whatsapp' | 'email';
+  buttonLabel?: string | null;
+  messagePrefix?: string | null;
+  firstNameLabel?: string | null;
+  firstNamePlaceholder?: string | null;
+  lastNameLabel?: string | null;
+  lastNamePlaceholder?: string | null;
+  cityLabel?: string | null;
+  cityPlaceholder?: string | null;
+  subjectLabel?: string | null;
+  subjectPlaceholder?: string | null;
+  messageLabel?: string | null;
+  messagePlaceholder?: string | null;
+  showSocial?: boolean | null;
+  socialEyebrow?: string | null;
+  socialTitle?: string | null;
+  socialDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "company-settings_select".
  */
@@ -1052,6 +1234,7 @@ export interface CompanySettingsSelect<T extends boolean = true> {
     | T
     | {
         platform?: T;
+        handle?: T;
         url?: T;
         id?: T;
       };
@@ -1103,6 +1286,39 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   whatsappDefaultMessage?: T;
   seoDefaultTitle?: T;
   seoDefaultDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-page_select".
+ */
+export interface ContactPageSelect<T extends boolean = true> {
+  eyebrow?: T;
+  title?: T;
+  intro?: T;
+  sideTitle?: T;
+  sideDescription?: T;
+  formTitle?: T;
+  formDescription?: T;
+  submissionChannel?: T;
+  buttonLabel?: T;
+  messagePrefix?: T;
+  firstNameLabel?: T;
+  firstNamePlaceholder?: T;
+  lastNameLabel?: T;
+  lastNamePlaceholder?: T;
+  cityLabel?: T;
+  cityPlaceholder?: T;
+  subjectLabel?: T;
+  subjectPlaceholder?: T;
+  messageLabel?: T;
+  messagePlaceholder?: T;
+  showSocial?: T;
+  socialEyebrow?: T;
+  socialTitle?: T;
+  socialDescription?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

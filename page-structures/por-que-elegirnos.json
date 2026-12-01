@@ -1,0 +1,540 @@
+{
+  "pageDesign": "why-choose-us",
+  "showServices": false,
+  "translations": {
+    "es": {
+      "slug": "por-que-elegirnos",
+      "title": "¿Por qué elegirnos?",
+      "editorial": {
+        "seoTitle": null,
+        "seoDescription": null,
+        "content": null,
+        "about": {
+          "bannerTitle": null,
+          "bannerSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "buttonLabel": null,
+          "valuesTitle": null,
+          "purposeTitle": null,
+          "missionTitle": null,
+          "mission": null,
+          "visionTitle": null,
+          "vision": null,
+          "approved": false
+        },
+        "servicesContent": {
+          "heroEyebrow": null,
+          "heroTitle": null,
+          "heroSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "approachTitle": null,
+          "approachText": null,
+          "catalogTitle": null,
+          "catalogIntro": null,
+          "allLabel": null,
+          "readLabel": null,
+          "emptyText": null,
+          "quoteTitle": null,
+          "quoteText": null,
+          "quoteLabel": null,
+          "quoteMessage": null,
+          "heroOverlay": 0.6,
+          "heroParallax": true
+        },
+        "projectsContent": {
+          "eyebrow": null,
+          "title": null,
+          "intro": null,
+          "countLabel": null,
+          "servicesLabel": null,
+          "projectContactLabel": null,
+          "projectQuoteMessage": null,
+          "relatedMediaLabel": null,
+          "openPhotoLabel": null,
+          "emptyTitle": null,
+          "emptyText": null,
+          "contactTitle": null,
+          "contactText": null,
+          "contactLabel": null
+        },
+        "whyChooseUs": {
+          "eyebrow": "Una elección que se nota",
+          "headline": "Tu espacio merece una atención especial.",
+          "intro": "Cada espacio tiene su ritmo y sus necesidades. En MAGIE queremos ayudarte a cuidarlo con una propuesta de limpieza y mantenimiento adaptada a ti.",
+          "buttonLabel": "Solicitar presupuesto",
+          "benefitsTitle": "Los detalles hacen la diferencia.",
+          "benefitsIntro": "Estas son las bases de la atención que queremos ofrecerte. Una forma de trabajar que empieza por entender lo que necesitas.",
+          "processTitle": "Del primer contacto a un espacio cuidado.",
+          "processIntro": "Un recorrido sencillo para organizar el servicio contigo, paso a paso.",
+          "commitmentsTitle": "Lo importante, desde el principio.",
+          "commitmentsIntro": "La confianza se construye con expectativas claras y una comunicación que te permita tomar decisiones.",
+          "ctaTitle": "Cuéntanos qué espacio quieres cuidar.",
+          "ctaDescription": "Hablemos de tus necesidades y de cómo podemos ayudarte. El primer paso es una conversación.",
+          "reviewed": false,
+          "benefits": [
+            {
+              "title": "Tu espacio, tu propuesta",
+              "description": "Definimos contigo qué necesitas cuidar, qué tareas priorizar y qué alcance tendrá el servicio.",
+              "icon": "mission"
+            },
+            {
+              "title": "Cuidado en cada detalle",
+              "description": "El tipo de superficie, el uso del espacio y sus particularidades orientan la planificación del trabajo.",
+              "icon": "seguridad"
+            },
+            {
+              "title": "Claridad desde el inicio",
+              "description": "Acordamos las tareas y condiciones antes de empezar para que sepas qué incluye tu propuesta.",
+              "icon": "responsabilidad"
+            },
+            {
+              "title": "Organización que acompaña",
+              "description": "Coordinamos los horarios y la frecuencia contigo, teniendo en cuenta la actividad de tus espacios.",
+              "icon": "puntualidad"
+            },
+            {
+              "title": "Atención al resultado",
+              "description": "Escuchar tus observaciones nos ayuda a identificar los detalles que necesitan especial atención.",
+              "icon": "calidad"
+            },
+            {
+              "title": "Una conversación cercana",
+              "description": "Cuéntanos tus dudas y necesidades. Empezamos por escucharte para preparar el siguiente paso.",
+              "icon": "compromiso"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Te escuchamos",
+              "description": "Cuéntanos qué tipo de espacio tienes y qué necesitas resolver."
+            },
+            {
+              "title": "Preparamos la propuesta",
+              "description": "Concretamos el alcance, las condiciones y el presupuesto del servicio."
+            },
+            {
+              "title": "Coordinamos el trabajo",
+              "description": "Acordamos contigo los detalles necesarios para organizar la atención."
+            },
+            {
+              "title": "Revisamos contigo",
+              "description": "Recogemos tus observaciones sobre el resultado y las próximas necesidades."
+            }
+          ],
+          "commitments": [
+            {
+              "text": "Una propuesta con alcance y condiciones definidos."
+            },
+            {
+              "text": "Atención a las particularidades de tu espacio."
+            },
+            {
+              "text": "Un canal de contacto para tus consultas."
+            }
+          ]
+        }
+      }
+    },
+    "de": {
+      "slug": "warum-magie-waehlen",
+      "title": "Warum MAGIE wählen?",
+      "editorial": {
+        "seoTitle": null,
+        "seoDescription": null,
+        "content": null,
+        "about": {
+          "bannerTitle": null,
+          "bannerSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "buttonLabel": null,
+          "valuesTitle": null,
+          "purposeTitle": null,
+          "missionTitle": null,
+          "mission": null,
+          "visionTitle": null,
+          "vision": null,
+          "approved": false
+        },
+        "servicesContent": {
+          "heroEyebrow": null,
+          "heroTitle": null,
+          "heroSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "approachTitle": null,
+          "approachText": null,
+          "catalogTitle": null,
+          "catalogIntro": null,
+          "allLabel": null,
+          "readLabel": null,
+          "emptyText": null,
+          "quoteTitle": null,
+          "quoteText": null,
+          "quoteLabel": null,
+          "quoteMessage": null
+        },
+        "projectsContent": {
+          "eyebrow": null,
+          "title": null,
+          "intro": null,
+          "countLabel": null,
+          "servicesLabel": null,
+          "projectContactLabel": null,
+          "projectQuoteMessage": null,
+          "relatedMediaLabel": null,
+          "openPhotoLabel": null,
+          "emptyTitle": null,
+          "emptyText": null,
+          "contactTitle": null,
+          "contactText": null,
+          "contactLabel": null
+        },
+        "whyChooseUs": {
+          "eyebrow": "Eine Wahl, die den Unterschied macht",
+          "headline": "Ihre Räume verdienen besondere Aufmerksamkeit.",
+          "intro": "Jeder Raum hat seinen eigenen Rhythmus und seine eigenen Bedürfnisse. Bei MAGIE möchten wir Sie mit einem auf Sie abgestimmten Angebot für Reinigung und Unterhalt unterstützen.",
+          "buttonLabel": "Offerte anfordern",
+          "benefitsTitle": "Die Details machen den Unterschied.",
+          "benefitsIntro": "Diese Grundsätze prägen die Betreuung, die wir Ihnen bieten möchten. Unsere Arbeit beginnt damit, Ihre Bedürfnisse zu verstehen.",
+          "processTitle": "Vom ersten Kontakt zu gepflegten Räumen.",
+          "processIntro": "Ein einfacher Ablauf, mit dem wir Ihren Service gemeinsam Schritt für Schritt organisieren.",
+          "commitmentsTitle": "Das Wichtige, von Anfang an.",
+          "commitmentsIntro": "Vertrauen entsteht durch klare Erwartungen und eine Kommunikation, die Ihnen fundierte Entscheidungen ermöglicht.",
+          "ctaTitle": "Erzählen Sie uns, welche Räume Sie pflegen möchten.",
+          "ctaDescription": "Sprechen wir über Ihre Bedürfnisse und darüber, wie wir Sie unterstützen können. Der erste Schritt ist ein Gespräch.",
+          "reviewed": false,
+          "benefits": [
+            {
+              "title": "Ihre Räume, Ihr Angebot",
+              "description": "Gemeinsam klären wir, welche Bereiche gepflegt werden sollen, welche Aufgaben Vorrang haben und was der Service umfasst.",
+              "icon": "mission"
+            },
+            {
+              "title": "Sorgfalt in jedem Detail",
+              "description": "Die Art der Oberflächen, die Nutzung der Räume und ihre Besonderheiten bestimmen die Planung unserer Arbeit.",
+              "icon": "seguridad"
+            },
+            {
+              "title": "Klarheit von Anfang an",
+              "description": "Wir vereinbaren Aufgaben und Bedingungen vor Beginn, damit Sie wissen, was Ihr Angebot beinhaltet.",
+              "icon": "responsabilidad"
+            },
+            {
+              "title": "Organisation, die zu Ihnen passt",
+              "description": "Wir stimmen Zeiten und Häufigkeit mit Ihnen ab und berücksichtigen dabei die Nutzung Ihrer Räume.",
+              "icon": "puntualidad"
+            },
+            {
+              "title": "Das Ergebnis im Blick",
+              "description": "Ihr Feedback hilft uns, Details zu erkennen, die besondere Aufmerksamkeit benötigen.",
+              "icon": "calidad"
+            },
+            {
+              "title": "Ein persönliches Gespräch",
+              "description": "Teilen Sie uns Ihre Fragen und Bedürfnisse mit. Wir hören Ihnen zuerst zu, um den nächsten Schritt vorzubereiten.",
+              "icon": "compromiso"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Wir hören Ihnen zu",
+              "description": "Erzählen Sie uns von Ihren Räumen und davon, welche Unterstützung Sie benötigen."
+            },
+            {
+              "title": "Wir erstellen das Angebot",
+              "description": "Wir legen Umfang, Bedingungen und Kosten des Service fest."
+            },
+            {
+              "title": "Wir koordinieren die Arbeit",
+              "description": "Wir stimmen die notwendigen Details zur Organisation des Service mit Ihnen ab."
+            },
+            {
+              "title": "Wir besprechen das Ergebnis",
+              "description": "Wir nehmen Ihre Rückmeldungen zum Ergebnis und zu künftigen Bedürfnissen auf."
+            }
+          ],
+          "commitments": [
+            {
+              "text": "Ein Angebot mit klar definiertem Umfang und Bedingungen."
+            },
+            {
+              "text": "Aufmerksamkeit für die Besonderheiten Ihrer Räume."
+            },
+            {
+              "text": "Ein Kontaktweg für Ihre Fragen."
+            }
+          ]
+        }
+      }
+    },
+    "fr": {
+      "slug": "pourquoi-choisir-magie",
+      "title": "Pourquoi choisir MAGIE ?",
+      "editorial": {
+        "seoTitle": null,
+        "seoDescription": null,
+        "content": null,
+        "about": {
+          "bannerTitle": null,
+          "bannerSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "buttonLabel": null,
+          "valuesTitle": null,
+          "purposeTitle": null,
+          "missionTitle": null,
+          "mission": null,
+          "visionTitle": null,
+          "vision": null,
+          "approved": false
+        },
+        "servicesContent": {
+          "heroEyebrow": null,
+          "heroTitle": null,
+          "heroSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "approachTitle": null,
+          "approachText": null,
+          "catalogTitle": null,
+          "catalogIntro": null,
+          "allLabel": null,
+          "readLabel": null,
+          "emptyText": null,
+          "quoteTitle": null,
+          "quoteText": null,
+          "quoteLabel": null,
+          "quoteMessage": null
+        },
+        "projectsContent": {
+          "eyebrow": null,
+          "title": null,
+          "intro": null,
+          "countLabel": null,
+          "servicesLabel": null,
+          "projectContactLabel": null,
+          "projectQuoteMessage": null,
+          "relatedMediaLabel": null,
+          "openPhotoLabel": null,
+          "emptyTitle": null,
+          "emptyText": null,
+          "contactTitle": null,
+          "contactText": null,
+          "contactLabel": null
+        },
+        "whyChooseUs": {
+          "eyebrow": "Un choix qui fait la différence",
+          "headline": "Vos espaces méritent une attention particulière.",
+          "intro": "Chaque espace a son rythme et ses besoins. Chez MAGIE, nous souhaitons vous aider à en prendre soin avec une proposition de nettoyage et d’entretien adaptée à vos attentes.",
+          "buttonLabel": "Demander un devis",
+          "benefitsTitle": "Les détails font la différence.",
+          "benefitsIntro": "Voici les principes de l’accompagnement que nous souhaitons vous offrir. Une façon de travailler qui commence par comprendre vos besoins.",
+          "processTitle": "Du premier contact à des espaces soignés.",
+          "processIntro": "Un parcours simple pour organiser la prestation avec vous, étape par étape.",
+          "commitmentsTitle": "L’essentiel, dès le départ.",
+          "commitmentsIntro": "La confiance se construit avec des attentes claires et une communication qui vous permet de prendre vos décisions.",
+          "ctaTitle": "Parlez-nous des espaces dont vous souhaitez prendre soin.",
+          "ctaDescription": "Échangeons sur vos besoins et sur la manière dont nous pouvons vous aider. La première étape est une conversation.",
+          "reviewed": false,
+          "benefits": [
+            {
+              "title": "Vos espaces, votre proposition",
+              "description": "Nous définissons avec vous les espaces à entretenir, les tâches prioritaires et le périmètre de la prestation.",
+              "icon": "mission"
+            },
+            {
+              "title": "Le soin de chaque détail",
+              "description": "Le type de surface, l’usage des espaces et leurs particularités guident la planification du travail.",
+              "icon": "seguridad"
+            },
+            {
+              "title": "La clarté dès le départ",
+              "description": "Nous convenons des tâches et des conditions avant de commencer pour que vous sachiez ce que comprend notre proposition.",
+              "icon": "responsabilidad"
+            },
+            {
+              "title": "Une organisation à vos côtés",
+              "description": "Nous coordonnons avec vous les horaires et la fréquence, en tenant compte de l’activité de vos espaces.",
+              "icon": "puntualidad"
+            },
+            {
+              "title": "L’attention portée au résultat",
+              "description": "Vos remarques nous aident à repérer les détails qui nécessitent une attention particulière.",
+              "icon": "calidad"
+            },
+            {
+              "title": "Un échange à votre écoute",
+              "description": "Faites-nous part de vos questions et de vos besoins. Nous commençons par vous écouter pour préparer la prochaine étape.",
+              "icon": "compromiso"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Nous vous écoutons",
+              "description": "Présentez-nous vos espaces et les besoins auxquels vous souhaitez répondre."
+            },
+            {
+              "title": "Nous préparons la proposition",
+              "description": "Nous précisons le périmètre, les conditions et le budget de la prestation."
+            },
+            {
+              "title": "Nous coordonnons le travail",
+              "description": "Nous convenons avec vous des détails nécessaires à l’organisation de la prestation."
+            },
+            {
+              "title": "Nous faisons le point ensemble",
+              "description": "Nous recueillons vos remarques sur le résultat et sur vos besoins à venir."
+            }
+          ],
+          "commitments": [
+            {
+              "text": "Une proposition avec un périmètre et des conditions définis."
+            },
+            {
+              "text": "Une attention aux particularités de vos espaces."
+            },
+            {
+              "text": "Un moyen de contact pour vos questions."
+            }
+          ]
+        }
+      }
+    },
+    "it": {
+      "slug": "perche-scegliere-magie",
+      "title": "Perché scegliere MAGIE?",
+      "editorial": {
+        "seoTitle": null,
+        "seoDescription": null,
+        "content": null,
+        "about": {
+          "bannerTitle": null,
+          "bannerSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "buttonLabel": null,
+          "valuesTitle": null,
+          "purposeTitle": null,
+          "missionTitle": null,
+          "mission": null,
+          "visionTitle": null,
+          "vision": null,
+          "approved": false
+        },
+        "servicesContent": {
+          "heroEyebrow": null,
+          "heroTitle": null,
+          "heroSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "approachTitle": null,
+          "approachText": null,
+          "catalogTitle": null,
+          "catalogIntro": null,
+          "allLabel": null,
+          "readLabel": null,
+          "emptyText": null,
+          "quoteTitle": null,
+          "quoteText": null,
+          "quoteLabel": null,
+          "quoteMessage": null
+        },
+        "projectsContent": {
+          "eyebrow": null,
+          "title": null,
+          "intro": null,
+          "countLabel": null,
+          "servicesLabel": null,
+          "projectContactLabel": null,
+          "projectQuoteMessage": null,
+          "relatedMediaLabel": null,
+          "openPhotoLabel": null,
+          "emptyTitle": null,
+          "emptyText": null,
+          "contactTitle": null,
+          "contactText": null,
+          "contactLabel": null
+        },
+        "whyChooseUs": {
+          "eyebrow": "Una scelta che si nota",
+          "headline": "I tuoi spazi meritano un’attenzione speciale.",
+          "intro": "Ogni spazio ha il suo ritmo e le sue esigenze. In MAGIE vogliamo aiutarti a prendertene cura con una proposta di pulizia e manutenzione su misura per te.",
+          "buttonLabel": "Richiedi un preventivo",
+          "benefitsTitle": "I dettagli fanno la differenza.",
+          "benefitsIntro": "Questi sono i principi dell’attenzione che desideriamo offrirti. Un modo di lavorare che inizia dalla comprensione delle tue esigenze.",
+          "processTitle": "Dal primo contatto a spazi curati.",
+          "processIntro": "Un percorso semplice per organizzare il servizio insieme a te, passo dopo passo.",
+          "commitmentsTitle": "Ciò che conta, fin dall’inizio.",
+          "commitmentsIntro": "La fiducia si costruisce con aspettative chiare e una comunicazione che ti permetta di prendere decisioni consapevoli.",
+          "ctaTitle": "Raccontaci di quali spazi vuoi prenderti cura.",
+          "ctaDescription": "Parliamo delle tue esigenze e di come possiamo aiutarti. Il primo passo è una conversazione.",
+          "reviewed": false,
+          "benefits": [
+            {
+              "title": "I tuoi spazi, la tua proposta",
+              "description": "Definiamo insieme quali spazi curare, quali attività hanno la priorità e cosa comprenderà il servizio.",
+              "icon": "mission"
+            },
+            {
+              "title": "Cura in ogni dettaglio",
+              "description": "Il tipo di superficie, l’utilizzo degli spazi e le loro particolarità guidano la pianificazione del lavoro.",
+              "icon": "seguridad"
+            },
+            {
+              "title": "Chiarezza fin dall’inizio",
+              "description": "Concordiamo attività e condizioni prima di iniziare, così sai cosa comprende la proposta.",
+              "icon": "responsabilidad"
+            },
+            {
+              "title": "Un’organizzazione al tuo fianco",
+              "description": "Coordiniamo con te gli orari e la frequenza, tenendo conto delle attività nei tuoi spazi.",
+              "icon": "puntualidad"
+            },
+            {
+              "title": "Attenzione al risultato",
+              "description": "Ascoltare le tue osservazioni ci aiuta a individuare i dettagli che richiedono un’attenzione particolare.",
+              "icon": "calidad"
+            },
+            {
+              "title": "Un dialogo vicino a te",
+              "description": "Raccontaci i tuoi dubbi e le tue esigenze. Iniziamo ascoltandoti per preparare il passo successivo.",
+              "icon": "compromiso"
+            }
+          ],
+          "steps": [
+            {
+              "title": "Ti ascoltiamo",
+              "description": "Raccontaci che tipo di spazio hai e quali esigenze desideri soddisfare."
+            },
+            {
+              "title": "Prepariamo la proposta",
+              "description": "Definiamo l’ambito, le condizioni e il preventivo del servizio."
+            },
+            {
+              "title": "Coordiniamo il lavoro",
+              "description": "Concordiamo con te i dettagli necessari per organizzare il servizio."
+            },
+            {
+              "title": "Verifichiamo insieme",
+              "description": "Raccogliamo le tue osservazioni sul risultato e sulle esigenze future."
+            }
+          ],
+          "commitments": [
+            {
+              "text": "Una proposta con ambito e condizioni definiti."
+            },
+            {
+              "text": "Attenzione alle particolarità dei tuoi spazi."
+            },
+            {
+              "text": "Un canale di contatto per le tue domande."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -8,6 +8,7 @@ import {
   pagePath,
   servicePath,
   serviceSegments,
+  contactSegments,
   type MenuEntry,
   type LanguagePaths,
 } from "./menu-routes";
@@ -47,9 +48,17 @@ const navigationData = cache(async () => {
 });
 
 const legalSlugs = new Set([
-  "privacidad", "aviso-legal", "politica-de-privacidad", "datenschutz",
-  "impressum", "confidentialite", "mentions-legales", "politique-de-confidentialite",
-  "privacy", "informativa-sulla-privacy", "note-legali",
+  "privacidad",
+  "aviso-legal",
+  "politica-de-privacidad",
+  "datenschutz",
+  "impressum",
+  "confidentialite",
+  "mentions-legales",
+  "politique-de-confidentialite",
+  "privacy",
+  "informativa-sulla-privacy",
+  "note-legali",
 ]);
 
 export async function publicFooterContent(locale: Locale) {
@@ -106,7 +115,11 @@ export async function publicMenu(): Promise<MenuEntry[]> {
         const slug = localized(page.slug, locale);
         if (slug && localized(page.title, locale))
           paths[locale] =
-            page.id === homeID ? "/" + locale : pagePath(locale, slug);
+            page.pageDesign === "contact"
+              ? `/${locale}/${contactSegments[locale]}`
+              : page.id === homeID
+                ? "/" + locale
+                : pagePath(locale, slug);
       } else if (route?.[locale]) {
         paths[locale] = route[locale];
       }
@@ -149,7 +162,10 @@ export async function publicLanguageRoutes(): Promise<LanguagePaths[]> {
     for (const locale of locales) {
       const slug = localized(page.slug, locale);
       if (slug && localized(page.title, locale)) {
-        canonical[locale] = pagePath(locale, slug);
+        canonical[locale] =
+          page.pageDesign === "contact"
+            ? `/${locale}/${contactSegments[locale]}`
+            : pagePath(locale, slug);
         paths[locale] = page.id === homeID ? "/" + locale : canonical[locale];
       }
     }
@@ -190,9 +206,13 @@ export async function publicCatalogPage(locale: Locale) {
   );
 }
 
-export async function publicCatalogPath(locale: Locale = "es"): Promise<string> {
+export async function publicCatalogPath(
+  locale: Locale = "es",
+): Promise<string> {
   const page = await publicCatalogPage(locale);
   if (!page) return "/" + locale + "/" + serviceSegments[locale];
   const { homeID } = await navigationData();
-  return page.id === homeID ? "/" + locale : pagePath(locale, localized(page.slug, locale));
+  return page.id === homeID
+    ? "/" + locale
+    : pagePath(locale, localized(page.slug, locale));
 }

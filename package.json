@@ -18,6 +18,10 @@
     "catalog:import": "payload run scripts/catalog.ts import",
     "projects:export": "payload run scripts/projects.ts export",
     "projects:import": "payload run scripts/projects.ts import",
+    "contact:export": "payload run scripts/contact-settings.ts export",
+    "contact:import": "payload run scripts/contact-settings.ts import",
+    "our:export": "npm run pages:export -- por-que-elegirnos contacto && npm run contact:export",
+    "our:import": "npm run pages:import -- por-que-elegirnos contacto && npm run contact:import && npm run payload -- run scripts/link-imported-pages.ts",
     "generate:types": "payload generate:types",
     "generate:importmap": "payload generate:importmap"
   },
