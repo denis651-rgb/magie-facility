@@ -297,7 +297,118 @@ export interface Page {
   title: string;
   heroImage?: (number | null) | Media;
   slug?: string | null;
-  pageDesign?: ('standard' | 'about' | 'services' | 'projects') | null;
+  pageDesign?: ('home' | 'standard' | 'about' | 'services' | 'projects') | null;
+  home?: {
+    headline?: string | null;
+    intro?: string | null;
+    purposeEyebrow?: string | null;
+    purposeTitle?: string | null;
+    purposeIntro?: string | null;
+    missionTitle?: string | null;
+    missionText?: string | null;
+    visionTitle?: string | null;
+    visionText?: string | null;
+    pillars?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    compareEyebrow?: string | null;
+    compareTitle?: string | null;
+    compareIntro?: string | null;
+    compareBeforeLabel?: string | null;
+    compareAfterLabel?: string | null;
+    compareItems?:
+      | {
+          tag: string;
+          title: string;
+          description: string;
+          beforeAlt?: string | null;
+          afterAlt?: string | null;
+          beforeImage?: (number | null) | Media;
+          afterImage?: (number | null) | Media;
+          id?: string | null;
+        }[]
+      | null;
+    serviceTitle?: string | null;
+    sectorsTitle?: string | null;
+    sectorsIntro?: string | null;
+    sectors?:
+      | {
+          tag: string;
+          title: string;
+          description: string;
+          id?: string | null;
+        }[]
+      | null;
+    whyEyebrow?: string | null;
+    whyTitle?: string | null;
+    whyText?: string | null;
+    qualities?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    projectText?: string | null;
+    testimonialsTitle?: string | null;
+    testimonialsIntro?: string | null;
+    testimonials?:
+      | {
+          name: string;
+          role: string;
+          location: string;
+          text: string;
+          rating?: number | null;
+          id?: string | null;
+        }[]
+      | null;
+    processEyebrow?: string | null;
+    processTitle?: string | null;
+    steps?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    coverageTitle?: string | null;
+    coverageIntro?: string | null;
+    cantons?:
+      | {
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    guaranteeTitle?: string | null;
+    guaranteeText?: string | null;
+    quoteEyebrow?: string | null;
+    quoteTitle?: string | null;
+    quoteIntro?: string | null;
+    quoteBadge?: string | null;
+    quoteNameLabel?: string | null;
+    quoteNamePlaceholder?: string | null;
+    quotePhoneLabel?: string | null;
+    quotePhonePlaceholder?: string | null;
+    quoteCantonLabel?: string | null;
+    quoteCantonPlaceholder?: string | null;
+    quoteServiceLabel?: string | null;
+    quoteServicePlaceholder?: string | null;
+    quoteServices?:
+      | {
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    quoteMessageLabel?: string | null;
+    quoteMessagePlaceholder?: string | null;
+    quoteSubmitButton?: string | null;
+    quoteDisclaimer?: string | null;
+    quoteWhatsAppPrompt?: string | null;
+  };
   about?: {
     bannerTitle?: string | null;
     bannerSubtitle?: string | null;
@@ -618,6 +729,119 @@ export interface PagesSelect<T extends boolean = true> {
   heroImage?: T;
   slug?: T;
   pageDesign?: T;
+  home?:
+    | T
+    | {
+        headline?: T;
+        intro?: T;
+        purposeEyebrow?: T;
+        purposeTitle?: T;
+        purposeIntro?: T;
+        missionTitle?: T;
+        missionText?: T;
+        visionTitle?: T;
+        visionText?: T;
+        pillars?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+        compareEyebrow?: T;
+        compareTitle?: T;
+        compareIntro?: T;
+        compareBeforeLabel?: T;
+        compareAfterLabel?: T;
+        compareItems?:
+          | T
+          | {
+              tag?: T;
+              title?: T;
+              description?: T;
+              beforeAlt?: T;
+              afterAlt?: T;
+              beforeImage?: T;
+              afterImage?: T;
+              id?: T;
+            };
+        serviceTitle?: T;
+        sectorsTitle?: T;
+        sectorsIntro?: T;
+        sectors?:
+          | T
+          | {
+              tag?: T;
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+        whyEyebrow?: T;
+        whyTitle?: T;
+        whyText?: T;
+        qualities?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+        projectText?: T;
+        testimonialsTitle?: T;
+        testimonialsIntro?: T;
+        testimonials?:
+          | T
+          | {
+              name?: T;
+              role?: T;
+              location?: T;
+              text?: T;
+              rating?: T;
+              id?: T;
+            };
+        processEyebrow?: T;
+        processTitle?: T;
+        steps?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+        coverageTitle?: T;
+        coverageIntro?: T;
+        cantons?:
+          | T
+          | {
+              label?: T;
+              id?: T;
+            };
+        guaranteeTitle?: T;
+        guaranteeText?: T;
+        quoteEyebrow?: T;
+        quoteTitle?: T;
+        quoteIntro?: T;
+        quoteBadge?: T;
+        quoteNameLabel?: T;
+        quoteNamePlaceholder?: T;
+        quotePhoneLabel?: T;
+        quotePhonePlaceholder?: T;
+        quoteCantonLabel?: T;
+        quoteCantonPlaceholder?: T;
+        quoteServiceLabel?: T;
+        quoteServicePlaceholder?: T;
+        quoteServices?:
+          | T
+          | {
+              label?: T;
+              id?: T;
+            };
+        quoteMessageLabel?: T;
+        quoteMessagePlaceholder?: T;
+        quoteSubmitButton?: T;
+        quoteDisclaimer?: T;
+        quoteWhatsAppPrompt?: T;
+      };
   about?:
     | T
     | {

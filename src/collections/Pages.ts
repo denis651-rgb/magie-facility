@@ -9,6 +9,7 @@ import {
 import { automaticSlugField, deriveSlugFrom } from "../hooks/automaticSlug";
 
 import { aboutFields } from "../blocks/AboutFields";
+import { homeFields } from "../blocks/HomeFields";
 import { projectsFields } from "../blocks/ProjectsFields";
 import { servicesFields } from "../blocks/ServicesFields";
 
@@ -52,12 +53,14 @@ export const Pages: CollectionConfig = {
       type: "select",
       defaultValue: "standard",
       options: [
+        { label: "Inicio", value: "home" },
         { label: "Página de contenido", value: "standard" },
         { label: "Nosotros", value: "about" },
         { label: "Servicios", value: "services" },
         { label: "Trabajos realizados", value: "projects" },
       ],
     },
+    homeFields,
     aboutFields,
     servicesFields,
     projectsFields,
@@ -77,7 +80,7 @@ export const Pages: CollectionConfig = {
       type: "row",
       admin: {
         condition: (data) =>
-          !["about", "services", "projects"].includes(data.pageDesign),
+          !["home", "about", "services", "projects"].includes(data.pageDesign),
       },
       fields: [
         {

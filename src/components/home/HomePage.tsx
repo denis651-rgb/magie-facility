@@ -6,6 +6,7 @@ import { getPayload } from "payload";
 import ServiceCatalog from "@/components/services/ServiceCatalog";
 import HeroVideo from "./HeroVideo";
 import type { Locale } from "@/i18n/config";
+import type { Media, Page } from "@/payload-types";
 import { publicMessages } from "@/i18n/public-messages";
 import { aboutSegments, contactSegments, projectSegments, servicePath, whySegments } from "@/lib/menu-routes";
 import { publicCatalogPath } from "@/lib/public-pages";
@@ -17,7 +18,7 @@ import HomeQuoteForm from "./HomeQuoteForm";
 import Reveal from "./Reveal";
 import "./home.css";
 
-export default async function HomePage({ locale }: { locale: Locale }) {
+export default async function HomePage({ locale, page: passedPage }: { locale: Locale; page?: Page }) {
   const payload = await getPayload({ config });
   const t = publicMessages[locale];
   const copy = homeCopy[locale];
@@ -48,7 +49,7 @@ export default async function HomePage({ locale }: { locale: Locale }) {
   ]);
   const selected = navigation.homePage;
   const homeID = typeof selected === "object" ? selected?.id : selected;
-  const pages = homeID
+  const pages = !passedPage && homeID
     ? await payload.find({
         collection: "pages",
         ...scope,
@@ -58,8 +59,13 @@ export default async function HomePage({ locale }: { locale: Locale }) {
         where: { ...published, id: { equals: homeID } },
       })
     : undefined;
-  const selectedPage = pages?.docs[0];
+  const selectedPage = passedPage ?? pages?.docs[0];
   const page = selectedPage?.title ? selectedPage : undefined;
+  const h = page?.home;
+  const pageMediaSrc = (media: number | Media | null | undefined, fallback: string) => {
+    const mediaID = typeof media === "object" ? media?.id : media;
+    return mediaID && page ? `/media/paginas/${page.id}?media=${mediaID}` : fallback;
+  };
   const selectedImage = page?.heroImage;
   const image = selectedImage && typeof selectedImage === "object" &&
     typeof company.logo === "object" && company.logo?.id === selectedImage.id
@@ -70,7 +76,82 @@ export default async function HomePage({ locale }: { locale: Locale }) {
     ? `/media/paginas/${page.id}?media=${imageID}`
     : "/images/magie-cleaning.webp";
   const pageTitleIsDefault = !page?.title || /^(inicio|home|startseite|accueil)(?:\s*[|:–-].*)?$/i.test(page.title.trim());
-  const heroHeadline = pageTitleIsDefault ? copy.headline : page.title!;
+  const heroHeadline = h?.headline || (pageTitleIsDefault ? copy.headline : page.title!);
+  const heroIntro = h?.intro || copy.intro;
+  const purpose = {
+    eyebrow: h?.purposeEyebrow || copy.purpose.eyebrow,
+    title: h?.purposeTitle || copy.purpose.title,
+    intro: h?.purposeIntro || copy.purpose.intro,
+    missionTitle: h?.missionTitle || copy.purpose.missionTitle,
+    missionText: h?.missionText || copy.purpose.missionText,
+    visionTitle: h?.visionTitle || copy.purpose.visionTitle,
+    visionText: h?.visionText || copy.purpose.visionText,
+    pillars: h?.pillars?.length ? h.pillars : copy.purpose.pillars,
+  };
+  const compare = {
+    eyebrow: h?.compareEyebrow || copy.compare.eyebrow,
+    title: h?.compareTitle || copy.compare.title,
+    intro: h?.compareIntro || copy.compare.intro,
+    beforeLabel: h?.compareBeforeLabel || copy.compare.beforeLabel,
+    afterLabel: h?.compareAfterLabel || copy.compare.afterLabel,
+    items: h?.compareItems?.length
+      ? h.compareItems.map((item, idx) => {
+          const base = copy.compare.items[idx] || copy.compare.items[0];
+          return {
+            id: item.id || base.id,
+            tag: item.tag,
+            title: item.title,
+            description: item.description,
+            beforeSrc: pageMediaSrc(item.beforeImage, base.beforeSrc),
+            afterSrc: pageMediaSrc(item.afterImage, base.afterSrc),
+            beforeAlt: item.beforeAlt || base.beforeAlt,
+            afterAlt: item.afterAlt || base.afterAlt,
+          };
+        })
+      : copy.compare.items,
+  };
+  const serviceTitle = h?.serviceTitle || copy.serviceTitle;
+  const sectorsTitle = h?.sectorsTitle || copy.sectorsTitle;
+  const sectorsIntro = h?.sectorsIntro || copy.sectorsIntro;
+  const sectors = h?.sectors?.length ? h.sectors : copy.sectors;
+  const whyEyebrow = h?.whyEyebrow || copy.why;
+  const whyTitle = h?.whyTitle || copy.whyTitle;
+  const whyText = h?.whyText || copy.whyText;
+  const qualities = h?.qualities?.length ? h.qualities : copy.qualities;
+  const projectText = h?.projectText || copy.projectText;
+  const testimonialsTitle = h?.testimonialsTitle || copy.testimonialsTitle;
+  const testimonialsIntro = h?.testimonialsIntro || copy.testimonialsIntro;
+  const testimonials = h?.testimonials?.length
+    ? h.testimonials.map((item) => ({ ...item, rating: Math.min(5, Math.max(1, item.rating ?? 5)) }))
+    : copy.testimonials;
+  const processEyebrow = h?.processEyebrow || copy.process;
+  const processTitle = h?.processTitle || copy.processTitle;
+  const steps = h?.steps?.length ? h.steps : copy.steps;
+  const coverageTitle = h?.coverageTitle || copy.coverageTitle;
+  const coverageIntro = h?.coverageIntro || copy.coverageIntro;
+  const cantons = h?.cantons?.length ? h.cantons.map((c) => c.label) : copy.cantons;
+  const guaranteeTitle = h?.guaranteeTitle || copy.guaranteeTitle;
+  const guaranteeText = h?.guaranteeText || copy.guaranteeText;
+  const quoteForm = {
+    eyebrow: h?.quoteEyebrow || copy.quoteForm.eyebrow,
+    title: h?.quoteTitle || copy.quoteForm.title,
+    intro: h?.quoteIntro || copy.quoteForm.intro,
+    badge: h?.quoteBadge || copy.quoteForm.badge,
+    nameLabel: h?.quoteNameLabel || copy.quoteForm.nameLabel,
+    namePlaceholder: h?.quoteNamePlaceholder || copy.quoteForm.namePlaceholder,
+    phoneLabel: h?.quotePhoneLabel || copy.quoteForm.phoneLabel,
+    phonePlaceholder: h?.quotePhonePlaceholder || copy.quoteForm.phonePlaceholder,
+    cantonLabel: h?.quoteCantonLabel || copy.quoteForm.cantonLabel,
+    cantonPlaceholder: h?.quoteCantonPlaceholder || copy.quoteForm.cantonPlaceholder,
+    serviceLabel: h?.quoteServiceLabel || copy.quoteForm.serviceLabel,
+    servicePlaceholder: h?.quoteServicePlaceholder || copy.quoteForm.servicePlaceholder,
+    servicesList: h?.quoteServices?.length ? h.quoteServices.map((s) => s.label) : copy.quoteForm.servicesList,
+    messageLabel: h?.quoteMessageLabel || copy.quoteForm.messageLabel,
+    messagePlaceholder: h?.quoteMessagePlaceholder || copy.quoteForm.messagePlaceholder,
+    submitButton: h?.quoteSubmitButton || copy.quoteForm.submitButton,
+    disclaimer: h?.quoteDisclaimer || copy.quoteForm.disclaimer,
+    directWhatsAppPrompt: h?.quoteWhatsAppPrompt || copy.quoteForm.directWhatsAppPrompt,
+  };
   const headlineSplit = heroHeadline.lastIndexOf(". ");
   const headlineLead = headlineSplit > 0 ? heroHeadline.slice(0, headlineSplit + 1) : heroHeadline;
   const headlineAccent = headlineSplit > 0 ? heroHeadline.slice(headlineSplit + 2) : "";
@@ -104,7 +185,7 @@ export default async function HomePage({ locale }: { locale: Locale }) {
             <span>{headlineLead}</span>
             {headlineAccent && <em>{headlineAccent}</em>}
           </h1>
-          <p>{copy.intro}</p>
+          <p>{heroIntro}</p>
           <div className="magie-home__actions">
             {quoteButton()}
             <Link className="magie-home__button" href={catalogHref}>{t.services}</Link>
@@ -122,26 +203,26 @@ export default async function HomePage({ locale }: { locale: Locale }) {
       <Reveal><section data-reveal-item className="magie-purpose magie-home__section" aria-labelledby="home-purpose-heading">
         <div className="magie-home__section-heading">
           <div>
-            <p className="magie-home__eyebrow">{copy.purpose.eyebrow}</p>
-            <h2 id="home-purpose-heading">{copy.purpose.title}</h2>
-            <p className="magie-purpose__intro">{copy.purpose.intro}</p>
+            <p className="magie-home__eyebrow">{purpose.eyebrow}</p>
+            <h2 id="home-purpose-heading">{purpose.title}</h2>
+            <p className="magie-purpose__intro">{purpose.intro}</p>
           </div>
           <Link className="magie-home__section-link" href={`/${locale}/${aboutSegments[locale]}`}>{t.about} <span aria-hidden="true">→</span></Link>
         </div>
 
         <div className="magie-purpose__grid">
           <div className="magie-purpose__card magie-purpose__card--mission">
-            <span className="magie-purpose__card-tag">{copy.purpose.missionTitle}</span>
-            <p>{copy.purpose.missionText}</p>
+            <span className="magie-purpose__card-tag">{purpose.missionTitle}</span>
+            <p>{purpose.missionText}</p>
           </div>
           <div className="magie-purpose__card magie-purpose__card--vision">
-            <span className="magie-purpose__card-tag">{copy.purpose.visionTitle}</span>
-            <p>{copy.purpose.visionText}</p>
+            <span className="magie-purpose__card-tag">{purpose.visionTitle}</span>
+            <p>{purpose.visionText}</p>
           </div>
         </div>
 
         <div className="magie-purpose__pillars">
-          {copy.purpose.pillars.map((pillar) => (
+          {purpose.pillars.map((pillar) => (
             <div key={pillar.title} className="magie-purpose__pillar">
               <span className="magie-purpose__pillar-check" aria-hidden="true">✓</span>
               <div>
@@ -156,12 +237,12 @@ export default async function HomePage({ locale }: { locale: Locale }) {
       <Reveal><div data-reveal-item className="magie-home__section">
         <BeforeAfterSlider
           locale={locale}
-          eyebrow={copy.compare.eyebrow}
-          title={copy.compare.title}
-          intro={copy.compare.intro}
-          beforeLabel={copy.compare.beforeLabel}
-          afterLabel={copy.compare.afterLabel}
-          items={copy.compare.items}
+          eyebrow={compare.eyebrow}
+          title={compare.title}
+          intro={compare.intro}
+          beforeLabel={compare.beforeLabel}
+          afterLabel={compare.afterLabel}
+          items={compare.items}
         />
       </div></Reveal>
 
@@ -174,7 +255,7 @@ export default async function HomePage({ locale }: { locale: Locale }) {
           <div className="magie-home__section-heading">
             <div>
               <p className="magie-home__eyebrow">{t.services}</p>
-              <h2 id="home-services-heading">{copy.serviceTitle}</h2>
+              <h2 id="home-services-heading">{serviceTitle}</h2>
             </div>
             <Link className="magie-home__section-link" href={catalog}>{t.allServices} <span aria-hidden="true">→</span></Link>
           </div>
@@ -205,12 +286,12 @@ export default async function HomePage({ locale }: { locale: Locale }) {
         <div className="magie-home__section-heading">
           <div>
             <p className="magie-home__eyebrow">{t.services}</p>
-            <h2 id="home-sectors-heading">{copy.sectorsTitle}</h2>
-            <p>{copy.sectorsIntro}</p>
+            <h2 id="home-sectors-heading">{sectorsTitle}</h2>
+            <p>{sectorsIntro}</p>
           </div>
         </div>
         <div className="magie-home__sectors-grid">
-          {copy.sectors.map((sector) => (
+          {sectors.map((sector) => (
             <article data-reveal-item key={sector.title} className="magie-home__sector-card">
               <span className="magie-home__sector-tag">{sector.tag}</span>
               <h3>{sector.title}</h3>
@@ -222,13 +303,13 @@ export default async function HomePage({ locale }: { locale: Locale }) {
 
       <Reveal><section data-reveal-item className="magie-home__why magie-home__section" aria-labelledby="home-why-heading">
         <div className="magie-home__why-intro">
-          <p className="magie-home__eyebrow">{copy.why}</p>
-          <h2 id="home-why-heading">{copy.whyTitle}</h2>
-          <p>{copy.whyText}</p>
-          <Link href={`/${locale}/${whySegments[locale]}`}>{copy.why} <span aria-hidden="true">→</span></Link>
+          <p className="magie-home__eyebrow">{whyEyebrow}</p>
+          <h2 id="home-why-heading">{whyTitle}</h2>
+          <p>{whyText}</p>
+          <Link href={`/${locale}/${whySegments[locale]}`}>{whyEyebrow} <span aria-hidden="true">→</span></Link>
         </div>
         <div className="magie-home__qualities">
-          {copy.qualities.map((quality) => (
+          {qualities.map((quality) => (
             <article data-reveal-item key={quality.title}>
               <span aria-hidden="true">✓</span>
               <div><h3>{quality.title}</h3><p>{quality.text}</p></div>
@@ -243,7 +324,7 @@ export default async function HomePage({ locale }: { locale: Locale }) {
             <div>
               <p className="magie-home__eyebrow">{t.projects}</p>
               <h2 id="home-projects-heading">{t.completedProjects}</h2>
-              <p>{copy.projectText}</p>
+              <p>{projectText}</p>
             </div>
             <Link className="magie-home__section-link" href={`/${locale}/${projectSegments[locale]}`}>{t.projectsTitle} <span aria-hidden="true">→</span></Link>
           </div>
@@ -281,12 +362,12 @@ export default async function HomePage({ locale }: { locale: Locale }) {
         <div className="magie-home__section-heading">
           <div>
             <p className="magie-home__eyebrow">{t.about}</p>
-            <h2 id="home-testimonials-heading">{copy.testimonialsTitle}</h2>
-            <p>{copy.testimonialsIntro}</p>
+            <h2 id="home-testimonials-heading">{testimonialsTitle}</h2>
+            <p>{testimonialsIntro}</p>
           </div>
         </div>
         <div className="magie-home__testimonials-grid">
-          {copy.testimonials.map((item) => (
+          {testimonials.map((item) => (
             <article data-reveal-item key={item.name} className="magie-home__testimonial-card">
               <div className="magie-home__testimonial-stars" aria-label={`${item.rating} / 5`}>
                 {Array.from({ length: item.rating }).map((_, i) => (
@@ -306,10 +387,10 @@ export default async function HomePage({ locale }: { locale: Locale }) {
       </section></Reveal>
 
       <Reveal><section data-reveal-item className="magie-home__process magie-home__section" aria-labelledby="home-process-heading">
-        <p className="magie-home__eyebrow">{copy.process}</p>
-        <h2 id="home-process-heading">{copy.processTitle}</h2>
+        <p className="magie-home__eyebrow">{processEyebrow}</p>
+        <h2 id="home-process-heading">{processTitle}</h2>
         <ol>
-          {copy.steps.map((step) => (
+          {steps.map((step) => (
             <li data-reveal-item key={step.title}><h3>{step.title}</h3><p>{step.text}</p></li>
           ))}
         </ol>
@@ -318,11 +399,11 @@ export default async function HomePage({ locale }: { locale: Locale }) {
       <Reveal><section data-reveal-item className="magie-home__coverage-guarantee magie-home__section" aria-labelledby="home-coverage-heading">
         <div className="magie-home__coverage-guarantee-grid">
           <div className="magie-home__coverage-block">
-            <p className="magie-home__eyebrow">{copy.coverageTitle}</p>
-            <h2 id="home-coverage-heading">{copy.coverageTitle}</h2>
-            <p className="magie-home__coverage-intro">{copy.coverageIntro}</p>
+            <p className="magie-home__eyebrow">{coverageTitle}</p>
+            <h2 id="home-coverage-heading">{coverageTitle}</h2>
+            <p className="magie-home__coverage-intro">{coverageIntro}</p>
             <div className="magie-home__cantons-list">
-              {copy.cantons.map((canton) => (
+              {cantons.map((canton) => (
                 <span key={canton} className="magie-home__canton-pill">
                   {canton}
                 </span>
@@ -331,8 +412,8 @@ export default async function HomePage({ locale }: { locale: Locale }) {
           </div>
           <div className="magie-home__guarantee-card">
             <div className="magie-home__guarantee-badge" aria-hidden="true">✓</div>
-            <h3>{copy.guaranteeTitle}</h3>
-            <p>{copy.guaranteeText}</p>
+            <h3>{guaranteeTitle}</h3>
+            <p>{guaranteeText}</p>
             {quoteButton()}
           </div>
         </div>
@@ -342,7 +423,7 @@ export default async function HomePage({ locale }: { locale: Locale }) {
         <HomeQuoteForm
           locale={locale}
           phone={phone}
-          copy={copy.quoteForm}
+          copy={quoteForm}
         />
       </div></Reveal>
     </main>

@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import type { Page } from "@/payload-types";
 import AboutPage from "@/components/about/AboutPage";
+import HomePage from "@/components/home/HomePage";
 import ProjectsPage from "@/components/portfolio/ProjectsPage";
 import ServiceCatalog from "@/components/services/ServiceCatalog";
 import ServicesLanding from "@/components/services/ServicesLanding";
@@ -9,6 +10,8 @@ import { RichText } from "@payloadcms/richtext-lexical/react";
 import PublicImage from "./PublicImage";
 
 export default async function PublishedPage({ page, locale }: { page: Page; locale: Locale }) {
+  if (page.pageDesign === "home")
+    return <HomePage locale={locale} page={page} />;
   if (page.pageDesign === "about")
     return <AboutPage page={page} locale={locale} />;
   if (page.pageDesign === "projects")
