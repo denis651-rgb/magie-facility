@@ -1,0 +1,11 @@
+# Store text with portable line endings. Binary assets remain unchanged.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.mp4 binary
+*.ico binary
+*.zip binary
