@@ -12,6 +12,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "payload": "payload",
+    "pages:export": "payload run scripts/page-structures.ts export",
+    "pages:import": "payload run scripts/page-structures.ts import",
     "generate:types": "payload generate:types",
     "generate:importmap": "payload generate:importmap"
   },

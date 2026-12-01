@@ -10,7 +10,7 @@ export const Navigation: GlobalConfig = {
     hideAPIURL: true,
     group: "Configuración",
     description:
-      "Añade las páginas que quieres mostrar y arrastra las filas para ordenar el menú.",
+      "Ordena los enlaces del encabezado y del pie compartidos por todas las páginas.",
   },
   access: { read: administratorOnly, update: administratorOnly },
   fields: [
@@ -30,14 +30,15 @@ export const Navigation: GlobalConfig = {
       label: "Opciones del menú",
       type: "array",
       labels: { singular: "Opción", plural: "Opciones" },
-      defaultValue: mainRoutes.map((route) => ({ destination: route.value })),
+      defaultValue: [],
       fields: [
         {
           name: "destination",
           label: "Página",
           type: "select",
           required: true,
-          defaultValue: "home",
+          defaultValue: "page",
+          admin: { hidden: true },
           options: [
             ...mainRoutes.map((route) => ({
               label: route.labelES,
@@ -48,13 +49,15 @@ export const Navigation: GlobalConfig = {
         },
         {
           name: "page",
-          label: "Página publicada",
+          label: "Página",
           type: "relationship",
           relationTo: "pages",
           filterOptions: { _status: { equals: "published" } },
+          validate: (value: unknown) =>
+            Boolean(value) || "Selecciona una página creada.",
           admin: {
             description:
-              "Elige una página creada para mostrar su contenido. Si lo dejas vacío, se abrirá la sección original.",
+              "Selecciona una página publicada. El enlace abre su diseño completo en el idioma correspondiente.",
           },
         },
         {
@@ -84,6 +87,7 @@ export const Navigation: GlobalConfig = {
       label: "Texto del pie de página",
       type: "textarea",
       localized: true,
+      admin: { description: "Este texto aparece debajo del pie en todas las páginas. Puedes editarlo en cada idioma." },
     },
   ],
 };

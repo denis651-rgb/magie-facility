@@ -1,7 +1,6 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
+import { servePublicImage } from "@/lib/serve-public-image";
 
 export const dynamic = "force-dynamic";
 
@@ -42,28 +41,5 @@ export async function GET(
     limit: 1,
     where: { id: { equals: mediaID } },
   });
-  const media = files.docs[0];
-  if (
-    !media?.filename ||
-    !["image/jpeg", "image/png", "image/webp", "image/avif"].includes(
-      media.mimeType || "",
-    )
-  )
-    return new Response(null, { status: 404 });
-  const root = path.resolve(
-    payload.collections.media.config.upload.staticDir || "media",
-  );
-  const file = path.resolve(root, media.filename);
-  if (path.dirname(file) !== root) return new Response(null, { status: 404 });
-  try {
-    return new Response(await readFile(file), {
-      headers: {
-        "Content-Type": media.mimeType!,
-        "X-Content-Type-Options": "nosniff",
-        "Cache-Control": "no-store",
-      },
-    });
-  } catch {
-    return new Response(null, { status: 404 });
-  }
+  return servePublicImage(request, files.docs[0]);
 }

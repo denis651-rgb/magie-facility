@@ -15,8 +15,10 @@ type Args = {
   }>
 }
 
-export const generateMetadata = ({ params, searchParams }: Args): Promise<Metadata> =>
-  generatePageMetadata({ config, params, searchParams })
+export const generateMetadata = async ({ params, searchParams }: Args): Promise<Metadata> => ({
+  ...(await generatePageMetadata({ config, params, searchParams })),
+  title: { absolute: 'MAGIE Facility Service C&D' },
+})
 
 const Page = ({ params, searchParams }: Args) =>
   RootPage({ config, params, searchParams, importMap })

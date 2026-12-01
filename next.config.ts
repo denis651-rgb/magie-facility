@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
   images: {
     localPatterns: [
       {
+        pathname: '/media/paginas/*',
+      },
+      {
         pathname: '/api/media/file/**',
       },
     ],

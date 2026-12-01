@@ -9,11 +9,17 @@ import {
 import { automaticSlugField, deriveSlugFrom } from "../hooks/automaticSlug";
 
 import { aboutFields } from "../blocks/AboutFields";
+import { servicesFields } from "../blocks/ServicesFields";
 
 export const Pages: CollectionConfig = {
   slug: "pages",
   labels: { singular: "Página", plural: "Páginas" },
-  admin: { hideAPIURL: true, group: "Contenido", useAsTitle: "title" },
+  admin: {
+    hideAPIURL: true,
+    group: "Contenido",
+    useAsTitle: "title",
+    defaultColumns: ["title", "heroImage", "pageDesign", "_status", "updatedAt"],
+  },
   versions: { drafts: true },
   access: {
     ...adminWrites,
@@ -26,6 +32,20 @@ export const Pages: CollectionConfig = {
   },
   fields: [
     {
+      name: "title",
+      label: "Título",
+      type: "text",
+      localized: true,
+      required: true,
+    },
+    {
+      name: "heroImage",
+      label: "Imagen principal (opcional)",
+      type: "upload",
+      relationTo: "media",
+    },
+    { ...automaticSlugField, unique: true },
+    {
       name: "pageDesign",
       label: "Diseño de página",
       type: "select",
@@ -33,60 +53,58 @@ export const Pages: CollectionConfig = {
       options: [
         { label: "Página de contenido", value: "standard" },
         { label: "Nosotros", value: "about" },
+        { label: "Servicios", value: "services" },
       ],
     },
     aboutFields,
+    servicesFields,
     {
       name: "showServices",
       label: "Mostrar catálogo completo de servicios",
       type: "checkbox",
       defaultValue: false,
       admin: {
+        condition: (data) => !["about", "services"].includes(data.pageDesign),
         description:
           "Añade automáticamente los servicios publicados, sus fotos y los enlaces a sus fichas.",
       },
     },
     {
-      name: "title",
-      label: "Título",
-      type: "text",
-      localized: true,
-      required: true,
+      type: "row",
       admin: {
-        description: "En la portada, este texto será el titular principal que verán tus clientes.",
+        condition: (data) => !["about", "services"].includes(data.pageDesign),
       },
-    },
-    { ...automaticSlugField, unique: true },
-    {
-      name: "heroImage",
-      label: "Imagen principal (opcional)",
-      type: "upload",
-      relationTo: "media",
-      admin: {
-        description: "Si eliges esta página como portada, la imagen se mostrará junto al título de Inicio.",
-      },
-    },
-    {
-      name: "content",
-      label: "Contenido",
-      type: "richText",
-      localized: true,
-      admin: {
-        description:
-          "En la portada, este texto aparece en la presentación de la empresa. Puedes usar títulos, listas y enlaces.",
-      },
+      fields: [
+        {
+          name: "content",
+          label: "Contenido",
+          type: "richText",
+          localized: true,
+          admin: {
+            description:
+              "Escribe el texto de la página. Puedes usar títulos, listas y enlaces. Guarda un borrador o publica cuando esté lista.",
+          },
+        },
+      ],
     },
     {
-      name: "seoTitle",
-      label: "Título en buscadores (opcional)",
-      type: "text",
-      localized: true,
-    },
-    {
-      name: "seoDescription",
-      label: "Resumen en buscadores (opcional)",
-      type: "textarea",
-      localized: true,
+      type: "collapsible",
+      label: "Opciones para Google",
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          name: "seoTitle",
+          label: "Título en buscadores (opcional)",
+          type: "text",
+          localized: true,
+        },
+        {
+          name: "seoDescription",
+          label: "Resumen en buscadores (opcional)",
+          type: "textarea",
+          localized: true,
+        },
+      ],
     },
   ],
 };

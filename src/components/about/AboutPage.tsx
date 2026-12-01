@@ -3,24 +3,20 @@ import { publicMessages } from "@/i18n/public-messages";
 import { contactSegments } from "@/lib/menu-routes";
 import AboutMotion from "./AboutMotion";
 import ValueIcon from "./ValueIcon";
-import Image from "next/image";
+import PublicImage from "@/components/layout/PublicImage";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import type { Media, Page } from "@/payload-types";
-import { publicMenu } from "@/lib/public-pages";
-import { publicServices } from "@/lib/public-services";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
-import "./about.css";
 
 type Props = { page: Page; locale: Locale };
 
 export default async function AboutPage({ page, locale }: Props) {
   const t = publicMessages[locale];
   const payload = await getPayload({ config });
-  const [company, settings, menu, services, legal] = await Promise.all([
+  const [company, settings] = await Promise.all([
     payload.findGlobal({
       slug: "company-settings",
       locale,
@@ -34,43 +30,6 @@ export default async function AboutPage({ page, locale }: Props) {
       fallbackLocale: false,
       overrideAccess: true,
       depth: 0,
-    }),
-    publicMenu(),
-    publicServices(locale),
-    payload.find({
-      collection: "pages",
-      locale,
-      fallbackLocale: false,
-      overrideAccess: true,
-      draft: false,
-      depth: 0,
-      limit: 20,
-      where: {
-        and: [
-          { _status: { equals: "published" } },
-          {
-            or: [
-              {
-                slug: {
-                  in: [
-                    "privacidad",
-                    "aviso-legal",
-                    "politica-de-privacidad",
-                    "datenschutz",
-                    "impressum",
-                    "confidentialite",
-                    "mentions-legales",
-                    "politique-de-confidentialite",
-                    "privacy",
-                    "informativa-sulla-privacy",
-                    "note-legali",
-                  ],
-                },
-              },
-            ],
-          },
-        ],
-      },
     }),
   ]);
   const about = page.about;
@@ -92,15 +51,19 @@ export default async function AboutPage({ page, locale }: Props) {
     (typeof image === "object" ? image.id : image);
   const first = about?.firstImage || page.heroImage;
   const second = about?.secondImage;
+  const position = (image: Media | number, defaultY = 50) =>
+    typeof image === "object"
+      ? `${image.focalX ?? 50}% ${image.focalY ?? defaultY}%`
+      : undefined;
   const photo = (image: Media | number, secondary = false) => (
-    <Image
+    <PublicImage
       src={imageSrc(image)}
       alt={typeof image === "object" ? image.alt : ""}
       width={640}
       height={800}
-      sizes="(max-width: 767px) 48vw, 25vw"
+      sizes="auto, (max-width: 767px) 90vw, 45vw"
       className={secondary ? "about-photo about-photo--second" : "about-photo"}
-      unoptimized
+      style={{ objectPosition: position(image) }}
       data-reveal={secondary ? "up" : "down"}
     />
   );
@@ -109,14 +72,15 @@ export default async function AboutPage({ page, locale }: Props) {
       <main className="about-page" lang={locale}>
         <section className="about-banner" aria-labelledby="about-title">
           {page.heroImage && (
-            <Image
+            <PublicImage
               src={imageSrc(page.heroImage)}
               alt=""
-              fill
-              priority
+              variant="hero"
+              loading="eager"
+              fetchPriority="high"
               sizes="100vw"
               className="about-banner__image"
-              unoptimized
+              style={{ objectPosition: position(page.heroImage, 42) }}
             />
           )}
           <div className="about-banner__shade" />
@@ -234,19 +198,6 @@ export default async function AboutPage({ page, locale }: Props) {
           </div>
         </section>
       </main>
-      <Footer
-        locale={locale}
-        company={company}
-        menu={menu}
-        services={services}
-        quoteHref={quoteHref}
-        legalLinks={legal.docs
-          .filter((item) => item.title && item.slug)
-          .map((item) => ({
-            title: item.title!,
-            href: "/" + locale + "/paginas/" + encodeURIComponent(item.slug!),
-          }))}
-      />
       {validPhone && (
         <WhatsAppButton
           phone={phone}

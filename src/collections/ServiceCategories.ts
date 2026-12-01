@@ -8,7 +8,7 @@ export const ServiceCategories: CollectionConfig = {
   labels: { singular: 'Categoría de servicio', plural: 'Categorías de servicios' },
   admin: { hideAPIURL: true, group: 'Catálogo', useAsTitle: 'name' },
   access: { ...adminWrites, read: activeCategoryOrAdministrator },
-  hooks: { beforeValidate: [deriveSlugFrom('name')] },
+  hooks: { beforeValidate: [deriveSlugFrom('name', { syncWithLabel: true })] },
   fields: [
     { name: 'name', label: 'Nombre', type: 'text', localized: true, required: true },
     automaticSlugField,
