@@ -4,25 +4,51 @@ import { menuLabel, servicePath } from "@/lib/menu-routes";
 import Link from "next/link";
 import type { CompanySetting, Service } from "@/payload-types";
 import type { MenuEntry } from "@/lib/menu-routes";
+import { publicServiceCategories } from "@/lib/public-services";
+import FooterServices from "./FooterServices";
 
 type Props = {
   locale: Locale;
   company: CompanySetting;
+  logoSrc: string;
   menu: MenuEntry[];
   services: Service[];
   quoteHref: string;
   legalLinks: { title: string; href: string }[];
+  text: string;
 };
 
-export function Footer({
+export async function Footer({
   locale,
   company,
+  logoSrc,
   menu,
   services,
   quoteHref,
   legalLinks,
+  text,
 }: Props) {
   const t = publicMessages[locale];
+  const categories = await publicServiceCategories(locale);
+  const categoryGroups = categories.map((category) => ({
+    id: category.id,
+    name: category.name!,
+    services: services
+      .filter(
+        (service) =>
+          service._status === "published" &&
+          service.title &&
+          service.slug &&
+          (typeof service.category === "object"
+            ? service.category?.id
+            : service.category) === category.id,
+      )
+      .map((service) => ({
+        id: service.id,
+        title: service.title!,
+        href: servicePath(locale, service.slug!),
+      })),
+  }));
   const name = company.tradeName || "MAGIE Facility Service C&D";
   const social = (company.socialLinks || []).filter((item) => {
     try {
@@ -38,7 +64,7 @@ export function Footer({
         <section className="corporate-footer__company">
           <Link href={"/" + locale} aria-label={name}>
             <img
-              src="/images/magie-logo.jpg"
+              src={logoSrc}
               alt={name}
               width={88}
               height={88}
@@ -80,17 +106,7 @@ export function Footer({
         </section>
         <section>
           <h2>{t.services}</h2>
-          <ul>
-            {services
-              .filter((item) => item.title && item.slug)
-              .map((item) => (
-                <li key={item.id}>
-                  <Link href={servicePath(locale, item.slug!)}>
-                    {item.title}
-                  </Link>
-                </li>
-              ))}
-          </ul>
+          <FooterServices categories={categoryGroups} />
         </section>
         <section>
           <h2>{t.socialNetworks}</h2>
@@ -107,7 +123,7 @@ export function Footer({
       </div>
       <div className="about-container corporate-footer__bottom">
         <p>
-          © {new Date().getFullYear()} {name}
+          {text || `© ${new Date().getFullYear()} ${name}`}
         </p>
         {!!legalLinks.length && (
           <nav aria-label={t.legal}>

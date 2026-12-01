@@ -10,11 +10,29 @@ export const automaticSlugField: TextField = {
   admin: { hidden: true, condition: () => false },
 }
 
-export function deriveSlugFrom(source: 'name' | 'title'): CollectionBeforeValidateHook {
+export function slugFromLabel(label: string): string {
+  return label
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/ß/g, 'ss')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+}
+
+export function deriveSlugFrom(
+  source: 'name' | 'title',
+  { syncWithLabel = false } = {},
+): CollectionBeforeValidateHook {
   return ({ data, originalDoc }) => {
     if (!data) return data
 
     const existingSlug = originalDoc?.slug
+    const incomingLabel = data[source]
+    if (syncWithLabel && typeof incomingLabel === 'string') {
+      const slug = slugFromLabel(incomingLabel)
+      if (slug) return { ...data, slug }
+    }
     if (typeof data.slug === 'string' && data.slug.trim()) return data
     if (typeof existingSlug === 'string' && existingSlug.trim()) {
       return { ...data, slug: existingSlug }
@@ -23,13 +41,7 @@ export function deriveSlugFrom(source: 'name' | 'title'): CollectionBeforeValida
     const label = data[source] ?? originalDoc?.[source]
     if (typeof label !== 'string' || !label.trim()) return data
 
-    const slug = label
-      .normalize('NFKD')
-      .replace(/\p{M}/gu, '')
-      .toLowerCase()
-      .replace(/ß/g, 'ss')
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '')
+    const slug = slugFromLabel(label)
 
     return { ...data, slug: slug || `ficha-${randomUUID()}` }
   }

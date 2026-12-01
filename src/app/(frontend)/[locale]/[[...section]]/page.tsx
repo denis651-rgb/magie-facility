@@ -1,3 +1,4 @@
+import ServicesLanding from "@/components/services/ServicesLanding";
 import { isLocale } from "@/i18n/config";
 import { publicMessages } from "@/i18n/public-messages";
 import {
@@ -8,8 +9,8 @@ import {
   servicePath,
 } from "@/lib/menu-routes";
 import { publicCatalogPath } from "@/lib/public-pages";
-import ServiceCatalog from "@/components/services/ServiceCatalog";
-import { RichText } from "@payloadcms/richtext-lexical/react";
+import PublishedPage from "@/components/layout/PublishedPage";
+import PublicImage from "@/components/layout/PublicImage";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getPayload } from "payload";
@@ -49,16 +50,7 @@ export default async function SectionPage({
   if (key === serviceSegments[locale]) {
     const catalog = await publicCatalogPath(locale);
     if (catalog !== "/" + locale + "/" + key) redirect(catalog);
-    return (
-      <main className="services-site">
-        <section className="catalog-intro">
-          <p className="eyebrow">{t.catalogEyebrow}</p>
-          <h1>{t.catalogTitle}</h1>
-          <p>{t.catalogIntro}</p>
-        </section>
-        <ServiceCatalog locale={locale} />
-      </main>
-    );
+    return <ServicesLanding locale={locale} />;
   }
   if (!Object.hasOwn(names, key)) notFound();
   const home = key === "";
@@ -113,34 +105,7 @@ export default async function SectionPage({
         },
       });
       const page = pages.docs[0];
-      if (page?.title) {
-        const image = page.heroImage;
-        return (
-          <main className="services-site">
-            <article className="service-detail">
-              <h1>{page.title}</h1>
-              {image && (
-                <img
-                  className="service-cover"
-                  src={
-                    "/media/paginas/" +
-                    page.id +
-                    "?media=" +
-                    (typeof image === "object" ? image.id : image)
-                  }
-                  alt={typeof image === "object" ? image.alt : ""}
-                />
-              )}
-              {page.content && (
-                <div className="service-copy">
-                  <RichText data={page.content} />
-                </div>
-              )}
-            </article>
-            {page.showServices && <ServiceCatalog locale={locale} />}{" "}
-          </main>
-        );
-      }
+      if (page?.title) return <PublishedPage page={page} locale={locale} />;
     }
   }
   const company = await payload.findGlobal({
@@ -227,8 +192,9 @@ export default async function SectionPage({
             {featuredServices.map((service) => (
               <article className="service-card" key={service.id}>
                 {service.coverImage && (
-                  <img
+                  <PublicImage
                     src={serviceImage(service, service.coverImage)}
+                    sizes="auto, (max-width: 600px) 90vw, 35vw"
                     alt={
                       typeof service.coverImage === "object"
                         ? service.coverImage.alt
@@ -269,7 +235,7 @@ export default async function SectionPage({
               {project.summary && <p>{project.summary}</p>}
               <div className="gallery">
                 {project.gallery?.map((image) => (
-                  <img
+                  <PublicImage
                     key={typeof image === "object" ? image.id : image}
                     src={
                       "/media/trabajos/" +
@@ -278,7 +244,7 @@ export default async function SectionPage({
                       (typeof image === "object" ? image.id : image)
                     }
                     alt={typeof image === "object" ? image.alt : ""}
-                    loading="lazy"
+                    sizes="auto, (max-width: 600px) 90vw, 38vw"
                   />
                 ))}
               </div>
@@ -362,7 +328,6 @@ export default async function SectionPage({
           )}
         </section>
       )}
-      <footer>{companyName}</footer>
     </main>
   );
 }

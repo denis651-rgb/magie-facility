@@ -27,6 +27,10 @@
   text-align: center;
 }
 .about-banner__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center 42%;
   z-index: -2;
@@ -577,4 +581,51 @@
   .whatsapp-widget__panel {
     animation: none;
   }
+}
+
+.footer-category__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  padding: 2px 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.footer-category__toggle:hover { color: var(--about-teal); }
+.footer-category__toggle:focus-visible {
+  outline: 2px solid var(--about-teal);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+.footer-category__toggle svg {
+  flex-shrink: 0;
+  transition: transform 240ms ease;
+}
+.footer-category__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.footer-category__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 240ms ease, visibility 240ms;
+}
+.footer-category__panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+.footer-category__clip { overflow: hidden; min-height: 0; }
+.corporate-footer .footer-category__clip ul {
+  padding: 12px 0 4px 12px;
+  margin: 6px 0 0;
+  border-left: 2px solid var(--about-line);
+  gap: 10px;
+}
+.footer-category__clip a { display: inline-block; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) {
+  .footer-category__panel, .footer-category__toggle svg { transition: none; }
 }

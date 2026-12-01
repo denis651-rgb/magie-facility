@@ -166,6 +166,8 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Las fotos nuevas reciben un punto de enfoque automático si no has elegido uno. Puedes ajustarlo al editar la imagen para indicar qué zona debe mantenerse visible en portadas, categorías y círculos. La foto original se conserva.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
@@ -292,7 +294,10 @@ export interface Project {
  */
 export interface Page {
   id: number;
-  pageDesign?: ('standard' | 'about') | null;
+  title: string;
+  heroImage?: (number | null) | Media;
+  slug?: string | null;
+  pageDesign?: ('standard' | 'about' | 'services') | null;
   about?: {
     bannerTitle?: string | null;
     bannerSubtitle?: string | null;
@@ -321,13 +326,39 @@ export interface Page {
      */
     approved?: boolean | null;
   };
+  servicesContent?: {
+    heroEyebrow?: string | null;
+    heroTitle?: string | null;
+    heroSubtitle?: string | null;
+    /**
+     * Entre 0,45 y 0,85. Un valor mayor oscurece más la fotografía para facilitar la lectura.
+     */
+    heroOverlay?: number | null;
+    /**
+     * Solo se aplica en escritorio. Se desactiva cuando el visitante prefiere movimiento reducido.
+     */
+    heroParallax?: boolean | null;
+    introTitle?: string | null;
+    introText?: string | null;
+    approachTitle?: string | null;
+    approachText?: string | null;
+    catalogTitle?: string | null;
+    catalogIntro?: string | null;
+    allLabel?: string | null;
+    readLabel?: string | null;
+    emptyText?: string | null;
+    quoteTitle?: string | null;
+    quoteText?: string | null;
+    quoteLabel?: string | null;
+    /**
+     * Mensaje que recibirá la empresa cuando el visitante abra WhatsApp. El número se configura en Datos de la empresa.
+     */
+    quoteMessage?: string | null;
+  };
   /**
    * Añade automáticamente los servicios publicados, sus fotos y el enlace a cada ficha después del contenido de esta página.
    */
   showServices?: boolean | null;
-  title: string;
-  slug?: string | null;
-  heroImage?: (number | null) | Media;
   /**
    * Escribe el texto de la página. Puedes usar títulos, listas y enlaces. Guarda un borrador o publica cuando esté lista.
    */
@@ -564,6 +595,9 @@ export interface ProjectsSelect<T extends boolean = true> {
  * via the `definition` "pages_select".
  */
 export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  heroImage?: T;
+  slug?: T;
   pageDesign?: T;
   about?:
     | T
@@ -589,10 +623,29 @@ export interface PagesSelect<T extends boolean = true> {
         vision?: T;
         approved?: T;
       };
+  servicesContent?:
+    | T
+    | {
+        heroEyebrow?: T;
+        heroTitle?: T;
+        heroSubtitle?: T;
+        heroOverlay?: T;
+        heroParallax?: T;
+        introTitle?: T;
+        introText?: T;
+        approachTitle?: T;
+        approachText?: T;
+        catalogTitle?: T;
+        catalogIntro?: T;
+        allLabel?: T;
+        readLabel?: T;
+        emptyText?: T;
+        quoteTitle?: T;
+        quoteText?: T;
+        quoteLabel?: T;
+        quoteMessage?: T;
+      };
   showServices?: T;
-  title?: T;
-  slug?: T;
-  heroImage?: T;
   content?: T;
   seoTitle?: T;
   seoDescription?: T;
@@ -668,7 +721,7 @@ export interface CompanySetting {
   createdAt?: string | null;
 }
 /**
- * Añade las páginas que quieres mostrar y arrastra las filas para ordenar el menú.
+ * Ordena los enlaces del encabezado y del pie compartidos por todas las páginas.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "navigation".
@@ -683,7 +736,7 @@ export interface Navigation {
     | {
         destination: 'home' | 'services' | 'projects' | 'about' | 'contact' | 'page';
         /**
-         * Elige una página creada para mostrar su contenido. Si lo dejas vacío, se abrirá la sección original.
+         * Selecciona una página publicada. El enlace abre su diseño completo en el idioma correspondiente.
          */
         page?: (number | null) | Page;
         /**
@@ -700,6 +753,9 @@ export interface Navigation {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Este texto aparece debajo del pie en todas las páginas. Puedes editarlo en cada idioma.
+   */
   footerText?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;

@@ -1,0 +1,272 @@
+{
+  "pageDesign": "about",
+  "showServices": false,
+  "translations": {
+    "es": {
+      "slug": "sobre-nosotros",
+      "title": "Nuestra Empresa",
+      "editorial": {
+        "seoTitle": null,
+        "seoDescription": null,
+        "content": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [],
+                "direction": null,
+                "textStyle": "",
+                "textFormat": 0
+              }
+            ],
+            "direction": null
+          }
+        },
+        "about": {
+          "bannerTitle": "SOBRE NOSOTROS ",
+          "bannerSubtitle": "Profesionales en limpieza y mantenimiento integral de instalaciones",
+          "introTitle": "¿Quiénes somos?",
+          "introText": "MAGIE FACILITY SERVICE C&D es una empresa especializada en servicios profesionales de limpieza y mantenimiento de instalaciones. Nuestro compromiso es ofrecer soluciones eficientes, responsables y adaptadas a las necesidades de cada cliente.",
+          "buttonLabel": "Solicitar cotización",
+          "valuesTitle": "Valores Corporativos",
+          "purposeTitle": "Limpieza profesional y mantenimiento integral con compromiso y calidad",
+          "missionTitle": "Nuestra misión",
+          "mission": "Ofrecer servicios profesionales de limpieza y mantenimiento que contribuyan al bienestar, seguridad y conservación de los espacios de nuestros clientes, mediante soluciones eficientes, responsables y sostenibles.",
+          "visionTitle": "Nuestra visión",
+          "vision": "Ser una empresa reconocida por la calidad de sus servicios, la confianza de sus clientes, la innovación y el compromiso con el cuidado de las instalaciones y el medio ambiente.",
+          "approved": true,
+          "values": [
+            {
+              "label": "Responsabilidad"
+            },
+            {
+              "label": "Puntualidad"
+            },
+            {
+              "label": "Compromiso"
+            },
+            {
+              "label": "Calidad"
+            },
+            {
+              "label": "Seguridad"
+            },
+            {
+              "label": "Respeto al medio ambiente"
+            }
+          ]
+        },
+        "servicesContent": {
+          "heroEyebrow": null,
+          "heroTitle": null,
+          "heroSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "approachTitle": null,
+          "approachText": null,
+          "catalogTitle": null,
+          "catalogIntro": null,
+          "allLabel": null,
+          "readLabel": null,
+          "emptyText": null,
+          "quoteTitle": null,
+          "quoteText": null,
+          "quoteLabel": null,
+          "quoteMessage": null,
+          "heroOverlay": 0.6,
+          "heroParallax": true
+        }
+      }
+    },
+    "de": {
+      "slug": "ueber-uns",
+      "title": "Über uns",
+      "editorial": {
+        "seoTitle": null,
+        "seoDescription": null,
+        "content": null,
+        "about": {
+          "bannerTitle": "Über uns",
+          "bannerSubtitle": "Professionelle Reinigung und umfassende Gebäudebetreuung",
+          "introTitle": "Wer sind wir?",
+          "introText": "MAGIE FACILITY SERVICE C&D ist auf professionelle Reinigung und Gebäudebetreuung spezialisiert. Unser Anspruch sind effiziente, verantwortungsvolle Lösungen, die auf die Bedürfnisse unserer Kunden abgestimmt sind.",
+          "buttonLabel": "Offerte anfragen",
+          "valuesTitle": "Unsere Werte",
+          "purposeTitle": "Professionelle Reinigung und Gebäudebetreuung mit Engagement und Qualität",
+          "missionTitle": "Unsere Mission",
+          "mission": "Mit professioneller Reinigung und Gebäudebetreuung zum Wohlbefinden, zur Sicherheit und zum Werterhalt der Räume unserer Kunden beitragen – durch effiziente, verantwortungsvolle und nachhaltige Lösungen.",
+          "visionTitle": "Unsere Vision",
+          "vision": "Als Unternehmen für Servicequalität, Kundenvertrauen, Innovation sowie den Schutz von Gebäuden und Umwelt anerkannt werden.",
+          "approved": false,
+          "values": [
+            {
+              "label": "Verantwortung"
+            },
+            {
+              "label": "Pünktlichkeit"
+            },
+            {
+              "label": "Engagement"
+            },
+            {
+              "label": "Qualität"
+            },
+            {
+              "label": "Sicherheit"
+            },
+            {
+              "label": "Umweltbewusstsein"
+            }
+          ]
+        },
+        "servicesContent": {
+          "heroEyebrow": null,
+          "heroTitle": null,
+          "heroSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "approachTitle": null,
+          "approachText": null,
+          "catalogTitle": null,
+          "catalogIntro": null,
+          "allLabel": null,
+          "readLabel": null,
+          "emptyText": null,
+          "quoteTitle": null,
+          "quoteText": null,
+          "quoteLabel": null,
+          "quoteMessage": null
+        }
+      }
+    },
+    "fr": {
+      "slug": "notre-entreprise",
+      "title": "Notre entreprise",
+      "editorial": {
+        "seoTitle": null,
+        "seoDescription": null,
+        "content": null,
+        "about": {
+          "bannerTitle": "À PROPOS DE NOUS",
+          "bannerSubtitle": "Spécialistes du nettoyage professionnel et de l’entretien complet des installations",
+          "introTitle": "Qui sommes-nous ?",
+          "introText": "MAGIE FACILITY SERVICE C&D est une entreprise spécialisée dans les services professionnels de nettoyage et d’entretien des installations. Nous nous engageons à proposer des solutions efficaces, responsables et adaptées aux besoins de chaque client.",
+          "buttonLabel": "Demander un devis",
+          "valuesTitle": "Nos valeurs",
+          "purposeTitle": "Nettoyage professionnel et entretien complet des installations avec engagement et qualité",
+          "missionTitle": "Notre mission",
+          "mission": "Proposer des services professionnels de nettoyage et d’entretien qui contribuent au bien-être, à la sécurité et à la préservation des espaces de nos clients, grâce à des solutions efficaces, responsables et durables.",
+          "visionTitle": "Notre vision",
+          "vision": "Être une entreprise reconnue pour la qualité de ses services, la confiance de ses clients, son esprit d’innovation et son engagement en faveur de l’entretien des installations et de la protection de l’environnement.",
+          "approved": false,
+          "values": [
+            {
+              "label": "Responsabilité"
+            },
+            {
+              "label": "Ponctualité"
+            },
+            {
+              "label": "Engagement"
+            },
+            {
+              "label": "Qualité"
+            },
+            {
+              "label": "Sécurité"
+            },
+            {
+              "label": "Respect de l’environnement"
+            }
+          ]
+        },
+        "servicesContent": {
+          "heroEyebrow": null,
+          "heroTitle": null,
+          "heroSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "approachTitle": null,
+          "approachText": null,
+          "catalogTitle": null,
+          "catalogIntro": null,
+          "allLabel": null,
+          "readLabel": null,
+          "emptyText": null,
+          "quoteTitle": null,
+          "quoteText": null,
+          "quoteLabel": null,
+          "quoteMessage": null
+        }
+      }
+    },
+    "it": {
+      "slug": "la-nostra-azienda",
+      "title": "La nostra azienda",
+      "editorial": {
+        "seoTitle": null,
+        "seoDescription": null,
+        "content": null,
+        "about": {
+          "bannerTitle": "CHI SIAMO",
+          "bannerSubtitle": "Professionisti della pulizia e della manutenzione completa degli immobili",
+          "introTitle": "Chi siamo?",
+          "introText": "MAGIE FACILITY SERVICE C&D è un’azienda specializzata in servizi professionali di pulizia e manutenzione degli immobili. Ci impegniamo a offrire soluzioni efficienti, responsabili e su misura per le esigenze di ogni cliente.",
+          "buttonLabel": "Richiedi un preventivo",
+          "valuesTitle": "I nostri valori",
+          "purposeTitle": "Pulizia professionale e manutenzione completa degli immobili con impegno e qualità",
+          "missionTitle": "La nostra missione",
+          "mission": "Offrire servizi professionali di pulizia e manutenzione che contribuiscano al benessere, alla sicurezza e alla conservazione degli spazi dei nostri clienti, attraverso soluzioni efficienti, responsabili e sostenibili.",
+          "visionTitle": "La nostra visione",
+          "vision": "Essere un’azienda riconosciuta per la qualità dei suoi servizi, la fiducia dei suoi clienti, l’innovazione e l’impegno nella cura degli immobili e nella tutela dell’ambiente.",
+          "approved": false,
+          "values": [
+            {
+              "label": "Responsabilità"
+            },
+            {
+              "label": "Puntualità"
+            },
+            {
+              "label": "Impegno"
+            },
+            {
+              "label": "Qualità"
+            },
+            {
+              "label": "Sicurezza"
+            },
+            {
+              "label": "Rispetto dell’ambiente"
+            }
+          ]
+        },
+        "servicesContent": {
+          "heroEyebrow": null,
+          "heroTitle": null,
+          "heroSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "approachTitle": null,
+          "approachText": null,
+          "catalogTitle": null,
+          "catalogIntro": null,
+          "allLabel": null,
+          "readLabel": null,
+          "emptyText": null,
+          "quoteTitle": null,
+          "quoteText": null,
+          "quoteLabel": null,
+          "quoteMessage": null
+        }
+      }
+    }
+  }
+}
