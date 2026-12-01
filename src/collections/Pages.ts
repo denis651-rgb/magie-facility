@@ -9,6 +9,7 @@ import {
 import { automaticSlugField, deriveSlugFrom } from "../hooks/automaticSlug";
 
 import { aboutFields } from "../blocks/AboutFields";
+import { projectsFields } from "../blocks/ProjectsFields";
 import { servicesFields } from "../blocks/ServicesFields";
 
 export const Pages: CollectionConfig = {
@@ -54,25 +55,29 @@ export const Pages: CollectionConfig = {
         { label: "Página de contenido", value: "standard" },
         { label: "Nosotros", value: "about" },
         { label: "Servicios", value: "services" },
+        { label: "Trabajos realizados", value: "projects" },
       ],
     },
     aboutFields,
     servicesFields,
+    projectsFields,
     {
       name: "showServices",
-      label: "Mostrar catálogo de servicios al final",
+      label: "Mostrar catálogo completo de servicios",
       type: "checkbox",
       defaultValue: false,
       admin: {
-        condition: (data) => !["about", "services"].includes(data.pageDesign),
+        condition: (data) =>
+          !["about", "services", "projects"].includes(data.pageDesign),
         description:
-          "Añade automáticamente los servicios publicados, sus fotos y el enlace a cada ficha después del contenido de esta página.",
+          "Añade automáticamente los servicios publicados, sus fotos y los enlaces a sus fichas.",
       },
     },
     {
       type: "row",
       admin: {
-        condition: (data) => !["about", "services"].includes(data.pageDesign),
+        condition: (data) =>
+          !["about", "services", "projects"].includes(data.pageDesign),
       },
       fields: [
         {

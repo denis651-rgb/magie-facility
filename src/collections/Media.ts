@@ -7,7 +7,7 @@ import { mediaStoragePath } from "../lib/media-storage";
 
 export const Media: CollectionConfig = {
   slug: "media",
-  labels: { singular: "Archivo multimedia", plural: "Archivos multimedia" },
+  labels: { singular: "Archivo", plural: "Fotos y archivos" },
   access: { ...adminWrites, read: administratorOnly },
   hooks: {
     beforeOperation: [automaticImageFocus],

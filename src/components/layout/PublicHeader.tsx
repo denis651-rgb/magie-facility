@@ -31,6 +31,7 @@ export default function PublicHeader({
   const pathname = usePathname();
   const segment = pathname.split("/")[1];
   const locale = isLocale(segment) ? segment : "es";
+  const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
   const t = publicMessages[locale];
   const whatsapp = phone ? buildWhatsAppUrl(phone, t.quoteMessage) : undefined;
   useEffect(() => {
@@ -47,13 +48,19 @@ export default function PublicHeader({
   const alternatives = languageRoutes.find(
     (group) => group[locale] === pathname,
   );
+  const triggerHomeClean = () => {
+    window.dispatchEvent(new CustomEvent("magie:clean-intro"));
+  };
   return (
-    <header className="public-header">
+    <header className={"public-header" + (isHome ? " public-header--home" : "")}>
       <div className="public-header__inner">
         <Link
           href={"/" + locale}
           className="public-brand"
-          onClick={() => setOpen(false)}
+          onClick={() => {
+            setOpen(false);
+            triggerHomeClean();
+          }}
           aria-label={name + " · " + t.home}
         >
           <img src={logoSrc} alt="" width={66} height={66} />
@@ -83,16 +90,23 @@ export default function PublicHeader({
           <nav aria-label={t.mainNavigation}>
             {menu
               .filter((route) => route[locale])
-              .map((route) => (
-                <Link
-                  key={route.key}
-                  href={route[locale]!}
-                  aria-current={current === route ? "page" : undefined}
-                  onClick={() => setOpen(false)}
-                >
-                  {menuLabel(route, locale)}
-                </Link>
-              ))}
+              .map((route) => {
+                const href = route[locale]!;
+                const isHomeRoute = route.section === "home" || href === `/${locale}` || href === `/${locale}/`;
+                return (
+                  <Link
+                    key={route.key}
+                    href={href}
+                    aria-current={current === route ? "page" : undefined}
+                    onClick={() => {
+                      setOpen(false);
+                      if (isHomeRoute) triggerHomeClean();
+                    }}
+                  >
+                    {menuLabel(route, locale)}
+                  </Link>
+                );
+              })}
           </nav>
           <div className="header-actions">
             <nav className="language-switch" aria-label={t.language}>

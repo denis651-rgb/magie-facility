@@ -15,7 +15,7 @@ import config from "../src/payload.config";
 import type { Page } from "../src/payload-types";
 import { asObject, keepLocalUploads, portableRichText } from "./portable-content";
 
-type Editorial = Pick<Page, "content" | "seoTitle" | "seoDescription" | "about" | "servicesContent">;
+type Editorial = Pick<Page, "content" | "seoTitle" | "seoDescription" | "about" | "servicesContent" | "projectsContent">;
 type Translation = { slug: string; title: string; editorial?: Editorial };
 type Structure = {
   pageDesign: NonNullable<Page["pageDesign"]>;
@@ -25,10 +25,10 @@ type Structure = {
 
 const directory = path.resolve("page-structures");
 const validSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const designs = ["standard", "about", "services"] as const satisfies readonly Structure["pageDesign"][];
+const designs = ["standard", "about", "services", "projects"] as const satisfies readonly Structure["pageDesign"][];
 const selection = {
   title: true, slug: true, pageDesign: true, showServices: true, _status: true,
-  content: true, seoTitle: true, seoDescription: true, about: true, servicesContent: true,
+  content: true, seoTitle: true, seoDescription: true, about: true, servicesContent: true, projectsContent: true,
 } as const;
 const aboutText = [
   "bannerTitle", "bannerSubtitle", "introTitle", "introText", "buttonLabel",
@@ -38,6 +38,11 @@ const servicesText = [
   "heroEyebrow", "heroTitle", "heroSubtitle", "introTitle", "introText",
   "approachTitle", "approachText", "catalogTitle", "catalogIntro", "allLabel",
   "readLabel", "emptyText", "quoteTitle", "quoteText", "quoteLabel", "quoteMessage",
+] as const;
+const projectsText = [
+  "eyebrow", "title", "intro", "countLabel", "servicesLabel",
+  "projectContactLabel", "projectQuoteMessage", "relatedMediaLabel",
+  "openPhotoLabel", "emptyTitle", "emptyText", "contactTitle", "contactText", "contactLabel",
 ] as const;
 function textFields(source: Record<string, unknown>, keys: readonly string[]) {
   return Object.fromEntries(keys.flatMap((key) =>
@@ -72,6 +77,10 @@ function readEditorial(value: unknown): Editorial {
     servicesFields.heroParallax = services.heroParallax;
   }
   if (Object.keys(servicesFields).length) editorial.servicesContent = servicesFields;
+
+  const projects = asObject(data.projectsContent);
+  const projectsFields: NonNullable<Page["projectsContent"]> = textFields(projects, projectsText);
+  if (Object.keys(projectsFields).length) editorial.projectsContent = projectsFields;
   return editorial;
 }
 
@@ -91,6 +100,7 @@ function localizedEditorial(page: Partial<Page> | undefined, locale: Locale): Ed
         heroParallax: page?.servicesContent?.heroParallax,
       } : {}),
     },
+    projectsContent: localizedGroup(page?.projectsContent),
   });
 }
 
@@ -242,7 +252,7 @@ async function importStructure(payload: Payload, slug: string, structure: Struct
             : null;
           if (!isDeepStrictEqual(merged, previous ?? null)) editorialChanges.content = merged;
         }
-        for (const group of ["about", "servicesContent"] as const) {
+        for (const group of ["about", "servicesContent", "projectsContent"] as const) {
           const previous = asObject(current[group]);
           const changedFields = Object.entries(asObject(editorial[group])).filter(
             ([field, value]) => !isDeepStrictEqual(value, previous[field]),

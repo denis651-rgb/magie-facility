@@ -7,10 +7,21 @@
   font-family: "Segoe UI", sans-serif;
   line-height: 1.6;
 }
+html {
+  overflow-x: clip;
+  max-width: 100%;
+}
 body {
-  --site-background: #f6f8f7;
+  --site-background: #f3faf7;
   margin: 0;
-  background: var(--site-background);
+  overflow-x: clip;
+  max-width: 100%;
+  background:
+    radial-gradient(circle at 10% 18%, rgba(185, 221, 72, 0.16) 0%, transparent 40%),
+    radial-gradient(circle at 90% 24%, rgba(0, 184, 148, 0.14) 0%, transparent 44%),
+    radial-gradient(circle at 14% 62%, rgba(9, 132, 227, 0.11) 0%, transparent 46%),
+    radial-gradient(circle at 86% 84%, rgba(185, 221, 72, 0.14) 0%, transparent 44%),
+    var(--site-background);
 }
 .services-site a {
   color: inherit;
@@ -173,6 +184,23 @@ body {
   font-family: "Segoe UI", sans-serif;
   color: #163247;
 }
+.public-header--home {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(180deg, #04191dcc 0%, #04191d94 68%, transparent 100%);
+  border-bottom-color: #ffffff25;
+  color: #fff;
+}
+.public-header--home .public-brand { color: #fff; }
+.public-header--home .public-brand img { padding: 4px; border-radius: 8px; background: #fff; }
+.public-header--home .public-navigation nav a:hover,
+.public-header--home .public-navigation nav a[aria-current="page"] { color: #d7ed35; }
+.public-header--home .public-navigation nav a[aria-current="page"] { box-shadow: inset 0 -2px #d7ed35; }
+.public-header--home .header-quote { border-radius: 999px; background: #08733d; color: #fff; }
+.public-header--home .header-quote:hover { background: #0b8a4a; }
+.public-header--home .menu-toggle { border-color: #ffffff5e; background: #ffffff1a; color: white; }
 .public-header__inner {
   max-width: 1360px;
   margin: auto;
@@ -315,6 +343,12 @@ body {
     align-items: stretch;
     gap: 20px;
   }
+  .public-header--home .public-navigation.is-open {
+    padding: 12px 16px 18px;
+    border: 1px solid #ffffff2b;
+    border-radius: 12px;
+    background: #062b31f5;
+  }
   .public-navigation > nav {
     flex-direction: column;
     align-items: stretch;
@@ -324,6 +358,7 @@ body {
     padding: 14px 8px;
     border-bottom: 1px solid #e5ede8;
   }
+  .public-header--home .public-navigation > nav a { border-bottom-color: #ffffff24; }
   .header-actions {
     justify-content: space-between;
     flex-wrap: wrap;

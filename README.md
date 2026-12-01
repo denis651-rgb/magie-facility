@@ -17,12 +17,13 @@ Requisitos: Docker Desktop, Git, npm y Node.js compatible con `package.json` (22
    npm.cmd run payload -- migrate
    npm.cmd run pages:import
    npm.cmd run catalog:import
+   npm.cmd run projects:import
    npm.cmd run dev
    ```
 
 3. Abre [el panel local](http://localhost:3000/admin) y crea tu cuenta de Administrador desde el formulario inicial.
 
-PostgreSQL escucha en `127.0.0.1:55432`. Docker conserva los datos en un volumen local al detener e iniciar el servicio. Mantén los valores de `.env.local` para volver a conectar con la base existente.
+PostgreSQL escucha en `127.0.0.1:5433`. Docker conserva los datos en un volumen local al detener e iniciar el servicio. Mantén los valores de `.env.local` para volver a conectar con la base existente.
 
 Payload guarda los archivos multimedia en `media/` por defecto. Para moverlos a otro directorio, detén la aplicación, copia los archivos existentes a la nueva ubicación, configura `MEDIA_STORAGE_PATH` en `.env.local` y vuelve a iniciarla. PostgreSQL conserva sus referencias. El respaldo requiere la base y ese directorio.
 
@@ -49,12 +50,18 @@ npm.cmd run pages:import
 
 También puedes importar páginas concretas con `npm.cmd run pages:import -- servicios sobre-nosotros`. La importación busca cada página por su URL en español. Si ya existe, aplica el diseño y la opción de catálogo, completa los títulos e identificadores que falten y actualiza los textos que trae el JSON. Un campo editorial ausente conserva su valor local y un valor explícitamente vacío lo limpia. Los archivos antiguos sin contenido editorial siguen funcionando. Si el último cambio local es un borrador, los cambios se guardan en ese borrador para que puedas revisarlos y publicarlos desde Payload. Las páginas nuevas se crean publicadas.
 
-Los archivos incluyen el diseño, la opción de catálogo, los títulos e identificadores por idioma, el contenido con formato, el SEO y los textos específicos de Servicios y Nosotros. Las imágenes asignadas en destino se conservan. Las imágenes y relaciones locales insertadas en el editor quedan fuera del JSON, al igual que las asignaciones del menú y de la página principal.
+Los archivos incluyen el diseño, la opción de catálogo, los títulos e identificadores por idioma, el contenido con formato, el SEO y los textos específicos de Servicios, Nosotros y Trabajos realizados. Las imágenes asignadas en destino se conservan. Las imágenes y relaciones locales insertadas en el editor quedan fuera del JSON, al igual que las asignaciones del menú y de la página principal.
 
 ## Compartir categorías y fichas de servicios
 
 Ejecuta `npm.cmd run catalog:export` en la base que tiene el catálogo y sube `catalog.json` a Git. El archivo guarda las categorías y las fichas publicadas, sus textos por idioma, el orden y la categoría de cada ficha.
 
 Después de descargar los cambios y aplicar las migraciones, ejecuta `npm.cmd run catalog:import` para completar el catálogo de Servicios. El comando actualiza los registros con el mismo identificador en español y conserva las imágenes y los enlaces multimedia locales. Si una ficha ya tiene un borrador, aplica los cambios a ese borrador. En caso de identificadores en conflicto, la importación se revierte.
+
+## Compartir fichas de trabajos realizados
+
+Ejecuta `npm.cmd run projects:export` en la base que tiene los trabajos y sube `projects.json` junto con `projects-media/` a Git. El archivo guarda las fichas publicadas, sus textos por idioma, la marca de destacado, los servicios vinculados y las fotografías de galería.
+
+Después de descargar los cambios y aplicar las migraciones, ejecuta `npm.cmd run projects:import` para crear o actualizar los trabajos realizados e incorporar sus fotografías en `media/` sin duplicar archivos locales existentes.
 
 El [registro de decisiones](docs/decisions.md) y la [guía técnica](docs/next-steps.md) describen el alcance y los pasos pendientes.

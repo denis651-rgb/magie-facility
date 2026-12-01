@@ -9,6 +9,8 @@ import {
   servicePath,
 } from "@/lib/menu-routes";
 import { publicCatalogPath } from "@/lib/public-pages";
+import HomePage from "@/components/home/HomePage";
+import ProjectsPage from "@/components/portfolio/ProjectsPage";
 import PublishedPage from "@/components/layout/PublishedPage";
 import PublicImage from "@/components/layout/PublicImage";
 import Link from "next/link";
@@ -39,6 +41,7 @@ export default async function SectionPage({
   const { locale, section = [] } = await params;
   if (!isLocale(locale)) notFound();
   const key = section.join("/");
+  if (key === "") return <HomePage locale={locale} />;
   const t = publicMessages[locale];
   const names: Record<string, string> = {
     "": t.homeTitle,
@@ -51,6 +54,28 @@ export default async function SectionPage({
     const catalog = await publicCatalogPath(locale);
     if (catalog !== "/" + locale + "/" + key) redirect(catalog);
     return <ServicesLanding locale={locale} />;
+  }
+  if (key === projectSegments[locale]) {
+    const payload = await getPayload({ config });
+    const result = await payload.find({
+      collection: "pages",
+      locale,
+      fallbackLocale: false,
+      draft: false,
+      overrideAccess: true,
+      depth: 0,
+      limit: 1,
+      where: {
+        and: [
+          { pageDesign: { equals: "projects" } },
+          { _status: { equals: "published" } },
+        ],
+      },
+    });
+    const page = result.docs[0];
+    if (page?.title && page.slug)
+      redirect("/" + locale + "/paginas/" + encodeURIComponent(page.slug));
+    return <ProjectsPage locale={locale} />;
   }
   if (!Object.hasOwn(names, key)) notFound();
   const home = key === "";

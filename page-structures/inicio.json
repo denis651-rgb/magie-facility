@@ -1,0 +1,266 @@
+{
+  "pageDesign": "standard",
+  "showServices": false,
+  "translations": {
+    "es": {
+      "slug": "inicio",
+      "title": "INICIO",
+      "editorial": {
+        "seoTitle": null,
+        "seoDescription": null,
+        "content": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "En MAGIE cuidamos los espacios donde vives y trabajas. Ofrecemos limpieza y mantenimiento adaptados a cada lugar, con atención cercana y una propuesta clara desde el primer contacto. Cuéntanos qué necesitas y coordinaremos los siguientes pasos contigo.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "textStyle": "",
+                "textFormat": 0
+              }
+            ],
+            "direction": "ltr"
+          }
+        },
+        "about": {
+          "bannerTitle": null,
+          "bannerSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "buttonLabel": null,
+          "valuesTitle": null,
+          "purposeTitle": null,
+          "missionTitle": null,
+          "mission": null,
+          "visionTitle": null,
+          "vision": null,
+          "approved": false
+        },
+        "servicesContent": {
+          "heroEyebrow": null,
+          "heroTitle": null,
+          "heroSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "approachTitle": null,
+          "approachText": null,
+          "catalogTitle": null,
+          "catalogIntro": null,
+          "allLabel": null,
+          "readLabel": null,
+          "emptyText": null,
+          "quoteTitle": null,
+          "quoteText": null,
+          "quoteLabel": null,
+          "quoteMessage": null,
+          "heroOverlay": 0.6,
+          "heroParallax": true
+        },
+        "projectsContent": {
+          "eyebrow": null,
+          "title": null,
+          "intro": null,
+          "countLabel": null,
+          "servicesLabel": null,
+          "projectContactLabel": null,
+          "projectQuoteMessage": null,
+          "relatedMediaLabel": null,
+          "openPhotoLabel": null,
+          "emptyTitle": null,
+          "emptyText": null,
+          "contactTitle": null,
+          "contactText": null,
+          "contactLabel": null
+        }
+      }
+    },
+    "de": {
+      "slug": "startseite",
+      "title": "Startseite",
+      "editorial": {
+        "seoTitle": null,
+        "seoDescription": null,
+        "content": null,
+        "about": {
+          "bannerTitle": null,
+          "bannerSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "buttonLabel": null,
+          "valuesTitle": null,
+          "purposeTitle": null,
+          "missionTitle": null,
+          "mission": null,
+          "visionTitle": null,
+          "vision": null,
+          "approved": false
+        },
+        "servicesContent": {
+          "heroEyebrow": null,
+          "heroTitle": null,
+          "heroSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "approachTitle": null,
+          "approachText": null,
+          "catalogTitle": null,
+          "catalogIntro": null,
+          "allLabel": null,
+          "readLabel": null,
+          "emptyText": null,
+          "quoteTitle": null,
+          "quoteText": null,
+          "quoteLabel": null,
+          "quoteMessage": null
+        },
+        "projectsContent": {
+          "eyebrow": null,
+          "title": null,
+          "intro": null,
+          "countLabel": null,
+          "servicesLabel": null,
+          "projectContactLabel": null,
+          "projectQuoteMessage": null,
+          "relatedMediaLabel": null,
+          "openPhotoLabel": null,
+          "emptyTitle": null,
+          "emptyText": null,
+          "contactTitle": null,
+          "contactText": null,
+          "contactLabel": null
+        }
+      }
+    },
+    "fr": {
+      "slug": "accueil",
+      "title": "Accueil",
+      "editorial": {
+        "seoTitle": null,
+        "seoDescription": null,
+        "content": null,
+        "about": {
+          "bannerTitle": null,
+          "bannerSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "buttonLabel": null,
+          "valuesTitle": null,
+          "purposeTitle": null,
+          "missionTitle": null,
+          "mission": null,
+          "visionTitle": null,
+          "vision": null,
+          "approved": false
+        },
+        "servicesContent": {
+          "heroEyebrow": null,
+          "heroTitle": null,
+          "heroSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "approachTitle": null,
+          "approachText": null,
+          "catalogTitle": null,
+          "catalogIntro": null,
+          "allLabel": null,
+          "readLabel": null,
+          "emptyText": null,
+          "quoteTitle": null,
+          "quoteText": null,
+          "quoteLabel": null,
+          "quoteMessage": null
+        },
+        "projectsContent": {
+          "eyebrow": null,
+          "title": null,
+          "intro": null,
+          "countLabel": null,
+          "servicesLabel": null,
+          "projectContactLabel": null,
+          "projectQuoteMessage": null,
+          "relatedMediaLabel": null,
+          "openPhotoLabel": null,
+          "emptyTitle": null,
+          "emptyText": null,
+          "contactTitle": null,
+          "contactText": null,
+          "contactLabel": null
+        }
+      }
+    },
+    "it": {
+      "slug": "home",
+      "title": "Home",
+      "editorial": {
+        "seoTitle": null,
+        "seoDescription": null,
+        "content": null,
+        "about": {
+          "bannerTitle": null,
+          "bannerSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "buttonLabel": null,
+          "valuesTitle": null,
+          "purposeTitle": null,
+          "missionTitle": null,
+          "mission": null,
+          "visionTitle": null,
+          "vision": null,
+          "approved": false
+        },
+        "servicesContent": {
+          "heroEyebrow": null,
+          "heroTitle": null,
+          "heroSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "approachTitle": null,
+          "approachText": null,
+          "catalogTitle": null,
+          "catalogIntro": null,
+          "allLabel": null,
+          "readLabel": null,
+          "emptyText": null,
+          "quoteTitle": null,
+          "quoteText": null,
+          "quoteLabel": null,
+          "quoteMessage": null
+        },
+        "projectsContent": {
+          "eyebrow": null,
+          "title": null,
+          "intro": null,
+          "countLabel": null,
+          "servicesLabel": null,
+          "projectContactLabel": null,
+          "projectQuoteMessage": null,
+          "relatedMediaLabel": null,
+          "openPhotoLabel": null,
+          "emptyTitle": null,
+          "emptyText": null,
+          "contactTitle": null,
+          "contactText": null,
+          "contactLabel": null
+        }
+      }
+    }
+  }
+}

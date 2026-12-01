@@ -297,7 +297,7 @@ export interface Page {
   title: string;
   heroImage?: (number | null) | Media;
   slug?: string | null;
-  pageDesign?: ('standard' | 'about' | 'services') | null;
+  pageDesign?: ('standard' | 'about' | 'services' | 'projects') | null;
   about?: {
     bannerTitle?: string | null;
     bannerSubtitle?: string | null;
@@ -355,8 +355,27 @@ export interface Page {
      */
     quoteMessage?: string | null;
   };
+  projectsContent?: {
+    eyebrow?: string | null;
+    title?: string | null;
+    intro?: string | null;
+    countLabel?: string | null;
+    servicesLabel?: string | null;
+    projectContactLabel?: string | null;
+    /**
+     * Prefijo del mensaje cuando el visitante solicita una cotización similar; el nombre del trabajo se añade al final.
+     */
+    projectQuoteMessage?: string | null;
+    relatedMediaLabel?: string | null;
+    openPhotoLabel?: string | null;
+    emptyTitle?: string | null;
+    emptyText?: string | null;
+    contactTitle?: string | null;
+    contactText?: string | null;
+    contactLabel?: string | null;
+  };
   /**
-   * Añade automáticamente los servicios publicados, sus fotos y el enlace a cada ficha después del contenido de esta página.
+   * Añade automáticamente los servicios publicados, sus fotos y los enlaces a sus fichas.
    */
   showServices?: boolean | null;
   /**
@@ -645,6 +664,24 @@ export interface PagesSelect<T extends boolean = true> {
         quoteLabel?: T;
         quoteMessage?: T;
       };
+  projectsContent?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        intro?: T;
+        countLabel?: T;
+        servicesLabel?: T;
+        projectContactLabel?: T;
+        projectQuoteMessage?: T;
+        relatedMediaLabel?: T;
+        openPhotoLabel?: T;
+        emptyTitle?: T;
+        emptyText?: T;
+        contactTitle?: T;
+        contactText?: T;
+        contactLabel?: T;
+      };
   showServices?: T;
   content?: T;
   seoTitle?: T;
@@ -734,9 +771,12 @@ export interface Navigation {
   homePage?: (number | null) | Page;
   menuItems?:
     | {
-        destination: 'home' | 'services' | 'projects' | 'about' | 'contact' | 'page';
         /**
-         * Selecciona una página publicada. El enlace abre su diseño completo en el idioma correspondiente.
+         * Elige una sección fija del sitio (ej. Trabajos realizados, Contacto) o «Una página que he creado».
+         */
+        destination: 'home' | 'services' | 'projects' | 'about' | 'contact' | 'why' | 'page';
+        /**
+         * Obligatorio si elegiste «Una página que he creado». En secciones fijas déjalo vacío para abrir su página propia (ej. /es/trabajos).
          */
         page?: (number | null) | Page;
         /**

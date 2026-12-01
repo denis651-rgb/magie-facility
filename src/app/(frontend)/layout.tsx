@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import { isLocale, type Locale } from "@/i18n/config";
 import { publicFooterContent, publicMenu, publicLanguageRoutes } from "@/lib/public-pages";
+import CleaningIntroReveal from "@/components/home/CleaningIntroReveal";
 import PublicHeader from "@/components/layout/PublicHeader";
 import { Footer } from "@/components/layout/Footer";
 import { publicServices } from "@/lib/public-services";
@@ -28,6 +29,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang={locale}>
       <body>
+        <CleaningIntroReveal />
         <PublicLoading>
           <Suspense fallback={<Loading />}>
             <PublicLayout locale={locale}>{children}</PublicLayout>
