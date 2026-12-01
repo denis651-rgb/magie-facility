@@ -1,17 +1,17 @@
-const logo = '/images/magie-logo.jpg'
+export const adminLogo = '/images/magie-admin-logo.jpg'
 
 export function AdminIcon() {
-  return <img className="magie-mark" src={logo} alt="" width={24} height={24} />
+  return <img className="magie-mark" src={adminLogo} alt="" width={24} height={24} />
 }
 
 export function AdminLogo() {
   return (
     <img
       className="magie-brand"
-      src={logo}
+      src={adminLogo}
       alt="MAGIE Facility Service C&D"
-      width={132}
-      height={132}
+      width={176}
+      height={176}
     />
   )
 }

@@ -322,14 +322,20 @@ export interface Page {
     approved?: boolean | null;
   };
   /**
-   * Añade automáticamente los servicios publicados, sus fotos y el enlace a cada ficha después del contenido de esta página.
+   * Añade automáticamente los servicios publicados, sus fotos y los enlaces a sus fichas.
    */
   showServices?: boolean | null;
+  /**
+   * En la portada, este texto será el titular principal que verán tus clientes.
+   */
   title: string;
   slug?: string | null;
+  /**
+   * Si eliges esta página como portada, la imagen se mostrará junto al título de Inicio.
+   */
   heroImage?: (number | null) | Media;
   /**
-   * Escribe el texto de la página. Puedes usar títulos, listas y enlaces. Guarda un borrador o publica cuando esté lista.
+   * En la portada, este texto aparece en la presentación de la empresa. Puedes usar títulos, listas y enlaces.
    */
   content?: {
     root: {
@@ -681,7 +687,7 @@ export interface Navigation {
   homePage?: (number | null) | Page;
   menuItems?:
     | {
-        destination: 'home' | 'services' | 'projects' | 'about' | 'contact' | 'page';
+        destination: 'home' | 'services' | 'projects' | 'about' | 'contact' | 'why' | 'page';
         /**
          * Elige una página creada para mostrar su contenido. Si lo dejas vacío, se abrirá la sección original.
          */

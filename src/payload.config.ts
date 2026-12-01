@@ -25,7 +25,9 @@ export default buildConfig({
     user: Users.slug,
     theme: "light",
     components: {
-      beforeDashboard: ["@/components/layout/AdminShortcuts"],
+      views: {
+        dashboard: { Component: "@/components/layout/AdminShortcuts" },
+      },
       graphics: {
         Icon: "@/components/layout/AdminBrand#AdminIcon",
         Logo: "@/components/layout/AdminBrand#AdminLogo",

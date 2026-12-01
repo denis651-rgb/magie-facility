@@ -38,12 +38,12 @@ export const Pages: CollectionConfig = {
     aboutFields,
     {
       name: "showServices",
-      label: "Mostrar catálogo de servicios al final",
+      label: "Mostrar catálogo completo de servicios",
       type: "checkbox",
       defaultValue: false,
       admin: {
         description:
-          "Añade automáticamente los servicios publicados, sus fotos y el enlace a cada ficha después del contenido de esta página.",
+          "Añade automáticamente los servicios publicados, sus fotos y los enlaces a sus fichas.",
       },
     },
     {
@@ -52,6 +52,9 @@ export const Pages: CollectionConfig = {
       type: "text",
       localized: true,
       required: true,
+      admin: {
+        description: "En la portada, este texto será el titular principal que verán tus clientes.",
+      },
     },
     { ...automaticSlugField, unique: true },
     {
@@ -59,6 +62,9 @@ export const Pages: CollectionConfig = {
       label: "Imagen principal (opcional)",
       type: "upload",
       relationTo: "media",
+      admin: {
+        description: "Si eliges esta página como portada, la imagen se mostrará junto al título de Inicio.",
+      },
     },
     {
       name: "content",
@@ -67,7 +73,7 @@ export const Pages: CollectionConfig = {
       localized: true,
       admin: {
         description:
-          "Escribe el texto de la página. Puedes usar títulos, listas y enlaces. Guarda un borrador o publica cuando esté lista.",
+          "En la portada, este texto aparece en la presentación de la empresa. Puedes usar títulos, listas y enlaces.",
       },
     },
     {

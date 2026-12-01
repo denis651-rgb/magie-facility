@@ -4,7 +4,7 @@ import { administratorOnly, adminWrites } from '../access/roles'
 
 export const Media: CollectionConfig = {
   slug: 'media',
-  labels: { singular: 'Archivo multimedia', plural: 'Archivos multimedia' },
+  labels: { singular: 'Archivo', plural: 'Fotos y archivos' },
   access: { ...adminWrites, read: administratorOnly },
   upload: { pasteURL: false, mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'] },
   admin: { hideAPIURL: true, group: 'Contenido', useAsTitle: 'alt' },

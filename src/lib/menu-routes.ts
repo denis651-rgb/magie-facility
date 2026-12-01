@@ -25,6 +25,12 @@ export const contactSegments: Record<Locale, string> = {
   fr: "contact",
   it: "contatti",
 };
+export const whySegments: Record<Locale, string> = {
+  es: "por-que-elegirnos",
+  de: "warum-wir",
+  fr: "pourquoi-nous",
+  it: "perche-sceglierci",
+};
 export type LanguagePaths = Partial<Record<Locale, string>>;
 export type MenuEntry = LanguagePaths & {
   key: string;
@@ -61,6 +67,7 @@ const definitions = [
   { value: "projects", paths: projectSegments },
   { value: "about", paths: aboutSegments },
   { value: "contact", paths: contactSegments },
+  { value: "why", paths: whySegments },
 ] as const;
 
 export const mainRoutes = definitions.map((item) => ({

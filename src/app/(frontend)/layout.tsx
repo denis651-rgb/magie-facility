@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import { isLocale } from "@/i18n/config";
 import { publicMenu, publicLanguageRoutes } from "@/lib/public-pages";
+import CleaningIntroReveal from "@/components/home/CleaningIntroReveal";
 import PublicHeader from "@/components/layout/PublicHeader";
 import { companyContact } from "@/lib/public-services";
 import "./services.css";
@@ -23,6 +24,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang={locale}>
       <body>
+        <CleaningIntroReveal />
         <PublicHeader
           name={company.name}
           phone={/^[1-9]\d{6,14}$/.test(phone) ? phone : undefined}

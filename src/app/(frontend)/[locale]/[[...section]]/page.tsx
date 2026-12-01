@@ -9,6 +9,8 @@ import {
 } from "@/lib/menu-routes";
 import { publicCatalogPath } from "@/lib/public-pages";
 import ServiceCatalog from "@/components/services/ServiceCatalog";
+import HomePage from "@/components/home/HomePage";
+import ProjectsPage from "@/components/portfolio/ProjectsPage";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -38,6 +40,7 @@ export default async function SectionPage({
   const { locale, section = [] } = await params;
   if (!isLocale(locale)) notFound();
   const key = section.join("/");
+  if (key === "") return <HomePage locale={locale} />;
   const t = publicMessages[locale];
   const names: Record<string, string> = {
     "": t.homeTitle,
@@ -60,6 +63,7 @@ export default async function SectionPage({
       </main>
     );
   }
+  if (key === projectSegments[locale]) return <ProjectsPage locale={locale} />;
   if (!Object.hasOwn(names, key)) notFound();
   const home = key === "";
   const about = key === aboutSegments[locale];
