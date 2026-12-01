@@ -13,9 +13,25 @@ import {
 import { defaultLocale, locales, type Locale } from "../src/i18n/config";
 import config from "../src/payload.config";
 import type { Page } from "../src/payload-types";
-import { asObject, keepLocalUploads, portableRichText } from "./portable-content";
+import {
+  asObject,
+  keepLocalUploads,
+  portableRichText,
+} from "./portable-content";
 
-type Editorial = Pick<Page, "content" | "seoTitle" | "seoDescription" | "about" | "servicesContent" | "projectsContent">;
+import { extraEditorial } from "./extra-page-editorial";
+
+type Editorial = Pick<
+  Page,
+  | "content"
+  | "seoTitle"
+  | "seoDescription"
+  | "about"
+  | "servicesContent"
+  | "projectsContent"
+  | "whyChooseUs"
+  | "contact"
+>;
 type Translation = { slug: string; title: string; editorial?: Editorial };
 type Structure = {
   pageDesign: NonNullable<Page["pageDesign"]>;
@@ -25,29 +41,84 @@ type Structure = {
 
 const directory = path.resolve("page-structures");
 const validSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const designs = ["standard", "about", "services", "projects"] as const satisfies readonly Structure["pageDesign"][];
+const designs = [
+  "standard",
+  "about",
+  "services",
+  "projects",
+  "why-choose-us",
+  "contact",
+] as const satisfies readonly Structure["pageDesign"][];
 const selection = {
-  title: true, slug: true, pageDesign: true, showServices: true, _status: true,
-  content: true, seoTitle: true, seoDescription: true, about: true, servicesContent: true, projectsContent: true,
+  title: true,
+  slug: true,
+  pageDesign: true,
+  showServices: true,
+  _status: true,
+  content: true,
+  seoTitle: true,
+  seoDescription: true,
+  about: true,
+  servicesContent: true,
+  projectsContent: true,
+  whyChooseUs: true,
+  contact: true,
 } as const;
 const aboutText = [
-  "bannerTitle", "bannerSubtitle", "introTitle", "introText", "buttonLabel",
-  "valuesTitle", "purposeTitle", "missionTitle", "mission", "visionTitle", "vision",
+  "bannerTitle",
+  "bannerSubtitle",
+  "introTitle",
+  "introText",
+  "buttonLabel",
+  "valuesTitle",
+  "purposeTitle",
+  "missionTitle",
+  "mission",
+  "visionTitle",
+  "vision",
 ] as const;
 const servicesText = [
-  "heroEyebrow", "heroTitle", "heroSubtitle", "introTitle", "introText",
-  "approachTitle", "approachText", "catalogTitle", "catalogIntro", "allLabel",
-  "readLabel", "emptyText", "quoteTitle", "quoteText", "quoteLabel", "quoteMessage",
+  "heroEyebrow",
+  "heroTitle",
+  "heroSubtitle",
+  "introTitle",
+  "introText",
+  "approachTitle",
+  "approachText",
+  "catalogTitle",
+  "catalogIntro",
+  "allLabel",
+  "readLabel",
+  "emptyText",
+  "quoteTitle",
+  "quoteText",
+  "quoteLabel",
+  "quoteMessage",
 ] as const;
 const projectsText = [
-  "eyebrow", "title", "intro", "countLabel", "servicesLabel",
-  "projectContactLabel", "projectQuoteMessage", "relatedMediaLabel",
-  "openPhotoLabel", "emptyTitle", "emptyText", "contactTitle", "contactText", "contactLabel",
+  "eyebrow",
+  "title",
+  "intro",
+  "countLabel",
+  "servicesLabel",
+  "projectContactLabel",
+  "projectQuoteMessage",
+  "relatedMediaLabel",
+  "openPhotoLabel",
+  "emptyTitle",
+  "emptyText",
+  "contactTitle",
+  "contactText",
+  "contactLabel",
 ] as const;
 function textFields(source: Record<string, unknown>, keys: readonly string[]) {
-  return Object.fromEntries(keys.flatMap((key) =>
-    typeof source[key] === "string" || source[key] === null ? [[key, source[key]]] : [],
-  ));
+  return Object.fromEntries(
+    keys.flatMap((key) =>
+      typeof source[key] === "string" || source[key] === null
+        ? [[key, source[key]]]
+        : [],
+    ),
+  );
 }
 
 function readEditorial(value: unknown): Editorial {
@@ -58,7 +129,8 @@ function readEditorial(value: unknown): Editorial {
 
   const about = asObject(data.about);
   const aboutFields: NonNullable<Page["about"]> = textFields(about, aboutText);
-  if (typeof about.approved === "boolean" || about.approved === null) aboutFields.approved = about.approved;
+  if (typeof about.approved === "boolean" || about.approved === null)
+    aboutFields.approved = about.approved;
   if (about.values === null) aboutFields.values = null;
   else if (Array.isArray(about.values)) {
     aboutFields.values = about.values.flatMap((value) => {
@@ -69,25 +141,46 @@ function readEditorial(value: unknown): Editorial {
   if (Object.keys(aboutFields).length) editorial.about = aboutFields;
 
   const services = asObject(data.servicesContent);
-  const servicesFields: NonNullable<Page["servicesContent"]> = textFields(services, servicesText);
-  if (typeof services.heroOverlay === "number" || services.heroOverlay === null) {
+  const servicesFields: NonNullable<Page["servicesContent"]> = textFields(
+    services,
+    servicesText,
+  );
+  if (
+    typeof services.heroOverlay === "number" ||
+    services.heroOverlay === null
+  ) {
     servicesFields.heroOverlay = services.heroOverlay;
   }
-  if (typeof services.heroParallax === "boolean" || services.heroParallax === null) {
+  if (
+    typeof services.heroParallax === "boolean" ||
+    services.heroParallax === null
+  ) {
     servicesFields.heroParallax = services.heroParallax;
   }
-  if (Object.keys(servicesFields).length) editorial.servicesContent = servicesFields;
+  if (Object.keys(servicesFields).length)
+    editorial.servicesContent = servicesFields;
 
   const projects = asObject(data.projectsContent);
-  const projectsFields: NonNullable<Page["projectsContent"]> = textFields(projects, projectsText);
-  if (Object.keys(projectsFields).length) editorial.projectsContent = projectsFields;
-  return editorial;
+  const projectsFields: NonNullable<Page["projectsContent"]> = textFields(
+    projects,
+    projectsText,
+  );
+  if (Object.keys(projectsFields).length)
+    editorial.projectsContent = projectsFields;
+  return { ...editorial, ...extraEditorial(data) };
 }
 
-function localizedEditorial(page: Partial<Page> | undefined, locale: Locale): Editorial {
-  const localizedGroup = (group: unknown) => Object.fromEntries(
-    Object.entries(asObject(group)).map(([field, value]) => [field, asObject(value)[locale]]),
-  );
+function localizedEditorial(
+  page: Partial<Page> | undefined,
+  locale: Locale,
+): Editorial {
+  const localizedGroup = (group: unknown) =>
+    Object.fromEntries(
+      Object.entries(asObject(group)).map(([field, value]) => [
+        field,
+        asObject(value)[locale],
+      ]),
+    );
   return readEditorial({
     content: asObject(page?.content)[locale],
     seoTitle: asObject(page?.seoTitle)[locale],
@@ -95,12 +188,30 @@ function localizedEditorial(page: Partial<Page> | undefined, locale: Locale): Ed
     about: localizedGroup(page?.about),
     servicesContent: {
       ...localizedGroup(page?.servicesContent),
-      ...(locale === defaultLocale ? {
-        heroOverlay: page?.servicesContent?.heroOverlay,
-        heroParallax: page?.servicesContent?.heroParallax,
-      } : {}),
+      ...(locale === defaultLocale
+        ? {
+            heroOverlay: page?.servicesContent?.heroOverlay,
+            heroParallax: page?.servicesContent?.heroParallax,
+          }
+        : {}),
     },
     projectsContent: localizedGroup(page?.projectsContent),
+    ...(page?.pageDesign === "why-choose-us"
+      ? { whyChooseUs: localizedGroup(page.whyChooseUs) }
+      : {}),
+    ...(page?.pageDesign === "contact"
+      ? {
+          contact: {
+            ...localizedGroup(page.contact),
+            ...(locale === defaultLocale
+              ? {
+                  submissionChannel: page.contact?.submissionChannel,
+                  showSocial: page.contact?.showSocial,
+                }
+              : {}),
+          },
+        }
+      : {}),
   });
 }
 
@@ -116,10 +227,14 @@ function readStructure(value: unknown, slug: string): Structure {
     if (!(locale in input)) continue;
     const translation = asObject(input[locale]);
     if (
-      typeof translation.slug !== "string" || !validSlug.test(translation.slug) ||
-      typeof translation.title !== "string" || !translation.title.trim()
+      typeof translation.slug !== "string" ||
+      !validSlug.test(translation.slug) ||
+      typeof translation.title !== "string" ||
+      !translation.title.trim()
     ) {
-      throw new Error(`${slug}: el título o la URL de ${locale} no son válidos.`);
+      throw new Error(
+        `${slug}: el título o la URL de ${locale} no son válidos.`,
+      );
     }
     const editorial = readEditorial(translation.editorial);
     translations[locale] = {
@@ -129,12 +244,19 @@ function readStructure(value: unknown, slug: string): Structure {
     };
   }
   if (translations[defaultLocale]?.slug !== slug) {
-    throw new Error(`${slug}: el nombre del archivo debe coincidir con la URL en español.`);
+    throw new Error(
+      `${slug}: el nombre del archivo debe coincidir con la URL en español.`,
+    );
   }
   return { pageDesign, showServices: data.showServices, translations };
 }
 
-async function findPage(payload: Payload, locale: Locale, slug: string, req?: PayloadRequest) {
+async function findPage(
+  payload: Payload,
+  locale: Locale,
+  slug: string,
+  req?: PayloadRequest,
+) {
   const result = await payload.find({
     collection: "pages",
     locale,
@@ -160,46 +282,73 @@ async function latestPage(payload: Payload, id: number, req?: PayloadRequest) {
     select: { version: selection },
     req,
   });
-  return result.docs[0]?.version ?? await payload.findByID({
-    collection: "pages", id, locale: "all", fallbackLocale: false, depth: 0, select: selection, req,
-  });
+  return (
+    result.docs[0]?.version ??
+    (await payload.findByID({
+      collection: "pages",
+      id,
+      locale: "all",
+      fallbackLocale: false,
+      depth: 0,
+      select: selection,
+      req,
+    }))
+  );
 }
 
 async function exportStructures(payload: Payload, slugs: string[]) {
   const structures = [];
   for (const slug of slugs) {
     const page = await findPage(payload, defaultLocale, slug);
-    if (!page) throw new Error(`No se encontró la página con URL en español «${slug}».`);
+    if (!page)
+      throw new Error(`No se encontró la página con URL en español «${slug}».`);
     const latest = await latestPage(payload, page.id);
     const titles = asObject(latest.title);
     const urls = asObject(latest.slug);
     const translations = Object.fromEntries(
       locales.flatMap((locale) =>
-        titles[locale] && urls[locale] ? [[locale, {
-          title: titles[locale],
-          slug: urls[locale],
-          editorial: localizedEditorial(latest, locale),
-        }]] : [],
+        titles[locale] && urls[locale]
+          ? [
+              [
+                locale,
+                {
+                  title: titles[locale],
+                  slug: urls[locale],
+                  editorial: localizedEditorial(latest, locale),
+                },
+              ],
+            ]
+          : [],
       ),
     );
     structures.push({
       slug,
-      structure: readStructure({
-        pageDesign: latest.pageDesign ?? "standard",
-        showServices: latest.showServices ?? false,
-        translations,
-      }, slug),
+      structure: readStructure(
+        {
+          pageDesign: latest.pageDesign ?? "standard",
+          showServices: latest.showServices ?? false,
+          translations,
+        },
+        slug,
+      ),
     });
   }
 
   await mkdir(directory, { recursive: true });
   for (const { slug, structure } of structures) {
-    await writeFile(path.join(directory, `${slug}.json`), JSON.stringify(structure, null, 2) + "\n");
+    await writeFile(
+      path.join(directory, `${slug}.json`),
+      JSON.stringify(structure, null, 2) + "\n",
+    );
     console.log(`Exportada: page-structures/${slug}.json`);
   }
 }
 
-async function importStructure(payload: Payload, slug: string, structure: Structure) {
+async function importStructure(
+  payload: Payload,
+  slug: string,
+  structure: Structure,
+) {
   const req = await createLocalReq({}, payload);
   await initTransaction(req);
   try {
@@ -209,18 +358,34 @@ async function importStructure(payload: Payload, slug: string, structure: Struct
       if (locale === defaultLocale || !translation) continue;
       const owner = await findPage(payload, locale, translation.slug, req);
       if (owner && owner.id !== existing?.id) {
-        throw new Error(`${slug}: la URL «${translation.slug}» (${locale}) pertenece a otra página.`);
+        throw new Error(
+          `${slug}: la URL «${translation.slug}» (${locale}) pertenece a otra página.`,
+        );
       }
     }
 
-    const latest = existing && await latestPage(payload, existing.id, req);
+    const latest = existing && (await latestPage(payload, existing.id, req));
     const draft = latest?._status === "draft";
-    const layout = { pageDesign: structure.pageDesign, showServices: structure.showServices };
+    const layout = {
+      pageDesign: structure.pageDesign,
+      showServices: structure.showServices,
+    };
     const label = structure.translations[defaultLocale]!;
-    const page = existing ?? await payload.create({
-      collection: "pages", req, locale: defaultLocale, depth: 0,
-      data: { ...layout, slug: label.slug, title: label.title, ...label.editorial, _status: "published" },
-    });
+    const page =
+      existing ??
+      (await payload.create({
+        collection: "pages",
+        req,
+        locale: defaultLocale,
+        depth: 0,
+        data: {
+          ...layout,
+          slug: label.slug,
+          title: label.title,
+          ...label.editorial,
+          _status: "published",
+        },
+      }));
     const titles = asObject(latest?.title);
     const urls = asObject(latest?.slug);
     let changed = !existing;
@@ -229,7 +394,9 @@ async function importStructure(payload: Payload, slug: string, structure: Struct
       const translation = structure.translations[locale];
       const missingTitle = translation && !titles[locale];
       const missingSlug = translation && !urls[locale];
-      const layoutChanged = locale === defaultLocale && latest &&
+      const layoutChanged =
+        locale === defaultLocale &&
+        latest &&
         ((latest.pageDesign ?? "standard") !== layout.pageDesign ||
           (latest.showServices ?? false) !== layout.showServices);
       if (locale === defaultLocale && !existing) continue;
@@ -238,31 +405,67 @@ async function importStructure(payload: Payload, slug: string, structure: Struct
       const editorialChanges: Editorial = {};
       if (editorial) {
         for (const field of ["seoTitle", "seoDescription"] as const) {
-          if (field in editorial && !isDeepStrictEqual(editorial[field], current[field])) {
+          if (
+            field in editorial &&
+            !isDeepStrictEqual(editorial[field], current[field])
+          ) {
             Object.assign(editorialChanges, { [field]: editorial[field] });
           }
         }
-        if ("content" in editorial && !isDeepStrictEqual(editorial.content, current.content)) {
-          const previous = asObject(latest && latest.content)[locale] as Page["content"];
+        if (
+          "content" in editorial &&
+          !isDeepStrictEqual(editorial.content, current.content)
+        ) {
+          const previous = asObject(latest && latest.content)[
+            locale
+          ] as Page["content"];
           const incoming = editorial.content;
           const root = incoming?.root ?? previous?.root;
-          const children = keepLocalUploads(incoming?.root.children ?? [], previous?.root.children ?? []);
-          const merged = root && (incoming || children.length)
-            ? { root: { ...root, children } }
-            : null;
-          if (!isDeepStrictEqual(merged, previous ?? null)) editorialChanges.content = merged;
+          const children = keepLocalUploads(
+            incoming?.root.children ?? [],
+            previous?.root.children ?? [],
+          );
+          const merged =
+            root && (incoming || children.length)
+              ? { root: { ...root, children } }
+              : null;
+          if (!isDeepStrictEqual(merged, previous ?? null))
+            editorialChanges.content = merged;
         }
-        for (const group of ["about", "servicesContent", "projectsContent"] as const) {
+        for (const group of [
+          "about",
+          "servicesContent",
+          "projectsContent",
+          "whyChooseUs",
+          "contact",
+        ] as const) {
           const previous = asObject(current[group]);
-          const changedFields = Object.entries(asObject(editorial[group])).filter(
+          const changedFields = Object.entries(
+            asObject(editorial[group]),
+          ).filter(
             ([field, value]) => !isDeepStrictEqual(value, previous[field]),
           );
-          if (changedFields.length) editorialChanges[group] = Object.fromEntries(changedFields);
+          if (changedFields.length)
+            Object.assign(editorialChanges, {
+              [group]: Object.fromEntries(changedFields),
+            });
         }
       }
-      if (!layoutChanged && !missingTitle && !missingSlug && !Object.keys(editorialChanges).length) continue;
+      if (
+        !layoutChanged &&
+        !missingTitle &&
+        !missingSlug &&
+        !Object.keys(editorialChanges).length
+      )
+        continue;
       await payload.update({
-        collection: "pages", id: page.id, req, locale, draft, fallbackLocale: false, depth: 0,
+        collection: "pages",
+        id: page.id,
+        req,
+        locale,
+        draft,
+        fallbackLocale: false,
+        depth: 0,
         data: {
           ...(layoutChanged ? layout : {}),
           ...(missingTitle ? { title: translation.title } : {}),
@@ -274,8 +477,14 @@ async function importStructure(payload: Payload, slug: string, structure: Struct
     }
 
     await commitTransaction(req);
-    const result = !existing ? "Creada" : changed ? "Actualizada" : "Sin cambios";
-    console.log(`${result}: /es/paginas/${slug}${draft && changed ? " (borrador)" : ""}`);
+    const result = !existing
+      ? "Creada"
+      : changed
+        ? "Actualizada"
+        : "Sin cambios";
+    console.log(
+      `${result}: /es/paginas/${slug}${draft && changed ? " (borrador)" : ""}`,
+    );
   } catch (error) {
     await killTransaction(req);
     throw error;
@@ -284,26 +493,44 @@ async function importStructure(payload: Payload, slug: string, structure: Struct
 
 async function importStructures(payload: Payload, slugs: string[]) {
   if (!slugs.length) {
-    const files = await readdir(directory).catch((error: NodeJS.ErrnoException) => {
-      if (error.code === "ENOENT") return [];
-      throw error;
-    });
-    slugs = files.filter((file) => file.endsWith(".json")).map((file) => file.slice(0, -5)).sort();
+    const files = await readdir(directory).catch(
+      (error: NodeJS.ErrnoException) => {
+        if (error.code === "ENOENT") return [];
+        throw error;
+      },
+    );
+    slugs = files
+      .filter(
+        (file) => file.endsWith(".json") && file !== "contact-settings.json",
+      )
+      .map((file) => file.slice(0, -5))
+      .sort();
   }
-  if (!slugs.length) console.log("Todavía no hay archivos en page-structures/.");
+  if (!slugs.length)
+    console.log("Todavía no hay archivos en page-structures/.");
 
-  const structures = await Promise.all(slugs.map(async (slug) => {
-    if (!validSlug.test(slug)) throw new Error(`URL no válida: ${slug}`);
-    const data = JSON.parse(await readFile(path.join(directory, `${slug}.json`), "utf8"));
-    return { slug, structure: readStructure(data, slug) };
-  }));
-  for (const { slug, structure } of structures) await importStructure(payload, slug, structure);
+  const structures = await Promise.all(
+    slugs.map(async (slug) => {
+      if (!validSlug.test(slug)) throw new Error(`URL no válida: ${slug}`);
+      const data = JSON.parse(
+        await readFile(path.join(directory, `${slug}.json`), "utf8"),
+      );
+      return { slug, structure: readStructure(data, slug) };
+    }),
+  );
+  for (const { slug, structure } of structures)
+    await importStructure(payload, slug, structure);
 }
 
 const [action, ...args] = process.argv.slice(2);
 const slugs = [...new Set(args)];
-if (slugs.some((slug) => !validSlug.test(slug)) || (action === "export" && !slugs.length)) {
-  throw new Error("Indica los identificadores en español, por ejemplo: servicios sobre-nosotros.");
+if (
+  slugs.some((slug) => !validSlug.test(slug)) ||
+  (action === "export" && !slugs.length)
+) {
+  throw new Error(
+    "Indica los identificadores en español, por ejemplo: servicios sobre-nosotros.",
+  );
 }
 const payload = await getPayload({ config });
 try {

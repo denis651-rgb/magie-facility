@@ -56,7 +56,10 @@ function idOf(value: number | { id: number } | null | undefined) {
 
 function localeFields(doc: object, locale: Locale) {
   return Object.fromEntries(
-    Object.entries(doc).map(([field, values]) => [field, asObject(values)[locale]]),
+    Object.entries(doc).map(([field, values]) => [
+      field,
+      asObject(values)[locale],
+    ]),
   );
 }
 
@@ -77,7 +80,11 @@ function primary(entry: Entry): string {
 }
 
 function safeFilename(name: unknown): string {
-  if (typeof name !== "string" || !name.trim() || path.basename(name) !== name) {
+  if (
+    typeof name !== "string" ||
+    !name.trim() ||
+    path.basename(name) !== name
+  ) {
     throw new Error("Nombre de archivo de imagen no válido.");
   }
   return name;
@@ -85,9 +92,13 @@ function safeFilename(name: unknown): string {
 
 function validateExport(data: PortfolioExport): PortfolioExport {
   for (const locale of locales) {
-    const keys = data.projects.flatMap((entry) => entry.translations[locale]?.slug ?? []);
+    const keys = data.projects.flatMap(
+      (entry) => entry.translations[locale]?.slug ?? [],
+    );
     if (new Set(keys).size !== keys.length) {
-      throw new Error(`Hay identificadores de trabajos duplicados en ${locale}.`);
+      throw new Error(
+        `Hay identificadores de trabajos duplicados en ${locale}.`,
+      );
     }
   }
   for (const project of data.projects) primary(project);
@@ -109,7 +120,9 @@ function readPortfolio(value: unknown): PortfolioExport {
           return fields ? [[locale, projectText(asObject(fields))]] : [];
         }),
       ) as Translations<ProjectText>;
-      const services = Array.isArray(data.services) ? data.services.map(slug) : [];
+      const services = Array.isArray(data.services)
+        ? data.services.map(slug)
+        : [];
       const gallery = Array.isArray(data.gallery)
         ? data.gallery.map((photo) => {
             const item = asObject(photo);
@@ -117,7 +130,9 @@ function readPortfolio(value: unknown): PortfolioExport {
             const alt = Object.fromEntries(
               locales.flatMap((locale) => {
                 const text = asObject(item.alt)[locale];
-                return typeof text === "string" && text.trim() ? [[locale, text]] : [];
+                return typeof text === "string" && text.trim()
+                  ? [[locale, text]]
+                  : [];
               }),
             ) as Translations<string>;
             return { filename, alt };
@@ -151,7 +166,10 @@ async function exportProjects(payload: Payload) {
   ]);
 
   const serviceSlugs = new Map(
-    services.docs.map((doc) => [doc.id, optionalText(asObject(doc.slug)[defaultLocale])]),
+    services.docs.map((doc) => [
+      doc.id,
+      optionalText(asObject(doc.slug)[defaultLocale]),
+    ]),
   );
   const mediaMap = new Map(media.docs.map((doc) => [doc.id, doc]));
   await mkdir(mediaDir, { recursive: true });
@@ -161,7 +179,9 @@ async function exportProjects(payload: Payload) {
     const translations = Object.fromEntries(
       locales.flatMap((locale) => {
         const fields = localeFields(doc, locale);
-        return fields.title && fields.slug ? [[locale, projectText(fields)]] : [];
+        return fields.title && fields.slug
+          ? [[locale, projectText(fields)]]
+          : [];
       }),
     ) as Translations<ProjectText>;
 
@@ -180,12 +200,17 @@ async function exportProjects(payload: Payload) {
       const alt = Object.fromEntries(
         locales.flatMap((locale) => {
           const text = asObject(asset.alt)[locale];
-          return typeof text === "string" && text.trim() ? [[locale, text]] : [];
+          return typeof text === "string" && text.trim()
+            ? [[locale, text]]
+            : [];
         }),
       ) as Translations<string>;
       const source = mediaFilePath(filename);
       if (source) {
-        const exists = await stat(source).then((info) => info.isFile(), () => false);
+        const exists = await stat(source).then(
+          (info) => info.isFile(),
+          () => false,
+        );
         if (exists) await copyFile(source, path.join(mediaDir, filename));
       }
       gallery.push({ filename, alt });
@@ -223,7 +248,9 @@ function matchExisting(docs: Project[], source: Entry) {
     const key = source.translations[locale]?.slug;
     if (
       key &&
-      docs.some((doc) => doc.id !== match?.id && asObject(doc.slug)[locale] === key)
+      docs.some(
+        (doc) => doc.id !== match?.id && asObject(doc.slug)[locale] === key,
+      )
     ) {
       throw new Error(
         `El identificador ${key} (${locale}) ya pertenece a otro trabajo.`,
@@ -256,7 +283,10 @@ async function ensureGalleryIds(
     let asset = mediaByName.get(photo.filename);
     if (!asset) {
       const srcPath = path.join(mediaDir, photo.filename);
-      const exists = await stat(srcPath).then((info) => info.isFile(), () => false);
+      const exists = await stat(srcPath).then(
+        (info) => info.isFile(),
+        () => false,
+      );
       if (!exists) continue;
       asset = await payload.create({
         collection: "media",
@@ -287,17 +317,28 @@ async function importProjects(payload: Payload, data: PortfolioExport) {
   const req = await createLocalReq({}, payload);
   await initTransaction(req);
   try {
-    const [projects, services, media] = await Promise.all([
-      payload.find({ ...query, collection: "projects", pagination: false, req }),
-      payload.find({
+    // A transaction owns one PostgreSQL client: run its reads sequentially.
+    const [projects, services, media] = [
+      await payload.find({
+        ...query,
+        collection: "projects",
+        pagination: false,
+        req,
+      }),
+      await payload.find({
         ...query,
         collection: "services",
         pagination: false,
         req,
         where: { _status: { equals: "published" } },
       }),
-      payload.find({ ...query, collection: "media", pagination: false, req }),
-    ]);
+      await payload.find({
+        ...query,
+        collection: "media",
+        pagination: false,
+        req,
+      }),
+    ];
 
     const serviceIdsBySlug = new Map(
       services.docs.flatMap((doc) => {
@@ -306,22 +347,27 @@ async function importProjects(payload: Payload, data: PortfolioExport) {
       }),
     );
     const mediaByName = new Map(
-      media.docs.flatMap((doc) => (doc.filename ? [[doc.filename, doc] as const] : [])),
+      media.docs.flatMap((doc) =>
+        doc.filename ? [[doc.filename, doc] as const] : [],
+      ),
     );
 
     let changed = 0;
     for (const entry of data.projects) {
       const current = matchExisting(projects.docs, entry);
       const latest = current
-        ? (
+        ? ((
             await payload.findVersions({
               ...query,
               collection: "projects",
               limit: 1,
               req,
-              where: { latest: { equals: true }, parent: { equals: current.id } },
+              where: {
+                latest: { equals: true },
+                parent: { equals: current.id },
+              },
             })
-          ).docs[0]?.version ?? current
+          ).docs[0]?.version ?? current)
         : undefined;
       const draft = latest?._status === "draft";
       const base = entry.translations[defaultLocale]!;
@@ -342,7 +388,9 @@ async function importProjects(payload: Payload, data: PortfolioExport) {
         const id = idOf(item);
         return typeof id === "number" ? [id] : [];
       });
-      const linkedServices = existingServices.length ? existingServices : resolvedServices;
+      const linkedServices = existingServices.length
+        ? existingServices
+        : resolvedServices;
 
       const settings = {
         featured: entry.featured,
@@ -370,7 +418,9 @@ async function importProjects(payload: Payload, data: PortfolioExport) {
             ? changes(settings, {
                 featured: latest.featured === true,
                 ...(gallery.length ? { gallery: existingGallery } : {}),
-                ...(linkedServices.length ? { services: existingServices } : {}),
+                ...(linkedServices.length
+                  ? { services: existingServices }
+                  : {}),
               })
             : {}),
         };
@@ -405,7 +455,11 @@ if (action !== "export" && action !== "import") {
 const payload = await getPayload({ config });
 try {
   if (action === "export") await exportProjects(payload);
-  else await importProjects(payload, readPortfolio(JSON.parse(await readFile(file, "utf8"))));
+  else
+    await importProjects(
+      payload,
+      readPortfolio(JSON.parse(await readFile(file, "utf8"))),
+    );
 } finally {
   await payload.destroy();
 }

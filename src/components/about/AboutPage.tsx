@@ -9,7 +9,6 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import type { Media, Page } from "@/payload-types";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 
 type Props = { page: Page; locale: Locale };
 
@@ -198,16 +197,6 @@ export default async function AboutPage({ page, locale }: Props) {
           </div>
         </section>
       </main>
-      {validPhone && (
-        <WhatsAppButton
-          phone={phone}
-          message={message}
-          label={settings.whatsappGreeting || t.widgetHello}
-          welcomeText={settings.whatsappWelcome || t.widgetWelcome}
-          locale={locale}
-          className="about-floating-whatsapp"
-        />
-      )}
     </AboutMotion>
   );
 }

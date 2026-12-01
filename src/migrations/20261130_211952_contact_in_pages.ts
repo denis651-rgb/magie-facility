@@ -1,0 +1,123 @@
+import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
+
+export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
+  await db.execute(sql`
+   CREATE TYPE "public"."enum_pages_contact_submission_channel" AS ENUM('whatsapp', 'email');
+  CREATE TYPE "public"."enum__pages_v_version_contact_submission_channel" AS ENUM('whatsapp', 'email');
+  ALTER TYPE "public"."enum_pages_page_design" ADD VALUE 'contact';
+  ALTER TYPE "public"."enum__pages_v_version_page_design" ADD VALUE 'contact';
+  ALTER TABLE "pages" ADD COLUMN "contact_submission_channel" "enum_pages_contact_submission_channel" DEFAULT 'whatsapp';
+  ALTER TABLE "pages" ADD COLUMN "contact_show_social" boolean DEFAULT true;
+  ALTER TABLE "pages_locales" ADD COLUMN "contact_eyebrow" varchar;
+  ALTER TABLE "pages_locales" ADD COLUMN "contact_title" varchar;
+  ALTER TABLE "pages_locales" ADD COLUMN "contact_intro" varchar;
+  ALTER TABLE "pages_locales" ADD COLUMN "contact_side_title" varchar;
+  ALTER TABLE "pages_locales" ADD COLUMN "contact_side_description" varchar;
+  ALTER TABLE "pages_locales" ADD COLUMN "contact_form_title" varchar;
+  ALTER TABLE "pages_locales" ADD COLUMN "contact_form_description" varchar;
+  ALTER TABLE "pages_locales" ADD COLUMN "contact_button_label" varchar;
+  ALTER TABLE "pages_locales" ADD COLUMN "contact_message_prefix" varchar;
+  ALTER TABLE "pages_locales" ADD COLUMN "contact_first_name_label" varchar;
+  ALTER TABLE "pages_locales" ADD COLUMN "contact_first_name_placeholder" varchar;
+  ALTER TABLE "pages_locales" ADD COLUMN "contact_last_name_label" varchar;
+  ALTER TABLE "pages_locales" ADD COLUMN "contact_last_name_placeholder" varchar;
+  ALTER TABLE "pages_locales" ADD COLUMN "contact_city_label" varchar;
+  ALTER TABLE "pages_locales" ADD COLUMN "contact_city_placeholder" varchar;
+  ALTER TABLE "pages_locales" ADD COLUMN "contact_subject_label" varchar;
+  ALTER TABLE "pages_locales" ADD COLUMN "contact_subject_placeholder" varchar;
+  ALTER TABLE "pages_locales" ADD COLUMN "contact_message_label" varchar;
+  ALTER TABLE "pages_locales" ADD COLUMN "contact_message_placeholder" varchar;
+  ALTER TABLE "pages_locales" ADD COLUMN "contact_social_eyebrow" varchar;
+  ALTER TABLE "pages_locales" ADD COLUMN "contact_social_title" varchar;
+  ALTER TABLE "pages_locales" ADD COLUMN "contact_social_description" varchar;
+  ALTER TABLE "_pages_v" ADD COLUMN "version_contact_submission_channel" "enum__pages_v_version_contact_submission_channel" DEFAULT 'whatsapp';
+  ALTER TABLE "_pages_v" ADD COLUMN "version_contact_show_social" boolean DEFAULT true;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_contact_eyebrow" varchar;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_contact_title" varchar;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_contact_intro" varchar;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_contact_side_title" varchar;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_contact_side_description" varchar;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_contact_form_title" varchar;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_contact_form_description" varchar;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_contact_button_label" varchar;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_contact_message_prefix" varchar;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_contact_first_name_label" varchar;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_contact_first_name_placeholder" varchar;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_contact_last_name_label" varchar;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_contact_last_name_placeholder" varchar;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_contact_city_label" varchar;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_contact_city_placeholder" varchar;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_contact_subject_label" varchar;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_contact_subject_placeholder" varchar;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_contact_message_label" varchar;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_contact_message_placeholder" varchar;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_contact_social_eyebrow" varchar;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_contact_social_title" varchar;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_contact_social_description" varchar;`)
+}
+
+export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {
+  await db.execute(sql`
+   ALTER TABLE "pages" ALTER COLUMN "page_design" SET DATA TYPE text;
+  ALTER TABLE "pages" ALTER COLUMN "page_design" SET DEFAULT 'standard'::text;
+  DROP TYPE "public"."enum_pages_page_design";
+  CREATE TYPE "public"."enum_pages_page_design" AS ENUM('standard', 'about', 'why-choose-us');
+  ALTER TABLE "pages" ALTER COLUMN "page_design" SET DEFAULT 'standard'::"public"."enum_pages_page_design";
+  ALTER TABLE "pages" ALTER COLUMN "page_design" SET DATA TYPE "public"."enum_pages_page_design" USING "page_design"::"public"."enum_pages_page_design";
+  ALTER TABLE "_pages_v" ALTER COLUMN "version_page_design" SET DATA TYPE text;
+  ALTER TABLE "_pages_v" ALTER COLUMN "version_page_design" SET DEFAULT 'standard'::text;
+  DROP TYPE "public"."enum__pages_v_version_page_design";
+  CREATE TYPE "public"."enum__pages_v_version_page_design" AS ENUM('standard', 'about', 'why-choose-us');
+  ALTER TABLE "_pages_v" ALTER COLUMN "version_page_design" SET DEFAULT 'standard'::"public"."enum__pages_v_version_page_design";
+  ALTER TABLE "_pages_v" ALTER COLUMN "version_page_design" SET DATA TYPE "public"."enum__pages_v_version_page_design" USING "version_page_design"::"public"."enum__pages_v_version_page_design";
+  ALTER TABLE "pages" DROP COLUMN "contact_submission_channel";
+  ALTER TABLE "pages" DROP COLUMN "contact_show_social";
+  ALTER TABLE "pages_locales" DROP COLUMN "contact_eyebrow";
+  ALTER TABLE "pages_locales" DROP COLUMN "contact_title";
+  ALTER TABLE "pages_locales" DROP COLUMN "contact_intro";
+  ALTER TABLE "pages_locales" DROP COLUMN "contact_side_title";
+  ALTER TABLE "pages_locales" DROP COLUMN "contact_side_description";
+  ALTER TABLE "pages_locales" DROP COLUMN "contact_form_title";
+  ALTER TABLE "pages_locales" DROP COLUMN "contact_form_description";
+  ALTER TABLE "pages_locales" DROP COLUMN "contact_button_label";
+  ALTER TABLE "pages_locales" DROP COLUMN "contact_message_prefix";
+  ALTER TABLE "pages_locales" DROP COLUMN "contact_first_name_label";
+  ALTER TABLE "pages_locales" DROP COLUMN "contact_first_name_placeholder";
+  ALTER TABLE "pages_locales" DROP COLUMN "contact_last_name_label";
+  ALTER TABLE "pages_locales" DROP COLUMN "contact_last_name_placeholder";
+  ALTER TABLE "pages_locales" DROP COLUMN "contact_city_label";
+  ALTER TABLE "pages_locales" DROP COLUMN "contact_city_placeholder";
+  ALTER TABLE "pages_locales" DROP COLUMN "contact_subject_label";
+  ALTER TABLE "pages_locales" DROP COLUMN "contact_subject_placeholder";
+  ALTER TABLE "pages_locales" DROP COLUMN "contact_message_label";
+  ALTER TABLE "pages_locales" DROP COLUMN "contact_message_placeholder";
+  ALTER TABLE "pages_locales" DROP COLUMN "contact_social_eyebrow";
+  ALTER TABLE "pages_locales" DROP COLUMN "contact_social_title";
+  ALTER TABLE "pages_locales" DROP COLUMN "contact_social_description";
+  ALTER TABLE "_pages_v" DROP COLUMN "version_contact_submission_channel";
+  ALTER TABLE "_pages_v" DROP COLUMN "version_contact_show_social";
+  ALTER TABLE "_pages_v_locales" DROP COLUMN "version_contact_eyebrow";
+  ALTER TABLE "_pages_v_locales" DROP COLUMN "version_contact_title";
+  ALTER TABLE "_pages_v_locales" DROP COLUMN "version_contact_intro";
+  ALTER TABLE "_pages_v_locales" DROP COLUMN "version_contact_side_title";
+  ALTER TABLE "_pages_v_locales" DROP COLUMN "version_contact_side_description";
+  ALTER TABLE "_pages_v_locales" DROP COLUMN "version_contact_form_title";
+  ALTER TABLE "_pages_v_locales" DROP COLUMN "version_contact_form_description";
+  ALTER TABLE "_pages_v_locales" DROP COLUMN "version_contact_button_label";
+  ALTER TABLE "_pages_v_locales" DROP COLUMN "version_contact_message_prefix";
+  ALTER TABLE "_pages_v_locales" DROP COLUMN "version_contact_first_name_label";
+  ALTER TABLE "_pages_v_locales" DROP COLUMN "version_contact_first_name_placeholder";
+  ALTER TABLE "_pages_v_locales" DROP COLUMN "version_contact_last_name_label";
+  ALTER TABLE "_pages_v_locales" DROP COLUMN "version_contact_last_name_placeholder";
+  ALTER TABLE "_pages_v_locales" DROP COLUMN "version_contact_city_label";
+  ALTER TABLE "_pages_v_locales" DROP COLUMN "version_contact_city_placeholder";
+  ALTER TABLE "_pages_v_locales" DROP COLUMN "version_contact_subject_label";
+  ALTER TABLE "_pages_v_locales" DROP COLUMN "version_contact_subject_placeholder";
+  ALTER TABLE "_pages_v_locales" DROP COLUMN "version_contact_message_label";
+  ALTER TABLE "_pages_v_locales" DROP COLUMN "version_contact_message_placeholder";
+  ALTER TABLE "_pages_v_locales" DROP COLUMN "version_contact_social_eyebrow";
+  ALTER TABLE "_pages_v_locales" DROP COLUMN "version_contact_social_title";
+  ALTER TABLE "_pages_v_locales" DROP COLUMN "version_contact_social_description";
+  DROP TYPE "public"."enum_pages_contact_submission_channel";
+  DROP TYPE "public"."enum__pages_v_version_contact_submission_channel";`)
+}
