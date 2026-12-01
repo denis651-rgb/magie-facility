@@ -1,85 +1,35 @@
-.overlay {
+.navigationProgress {
   position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: grid;
-  place-items: center;
-  isolation: isolate;
+  inset: 0 0 auto;
+  z-index: 9998;
+  height: 3px;
   overflow: hidden;
-  background: var(--site-background, #f6f8f7);
-  opacity: 1;
-  transition: opacity 300ms ease;
-}
-
-.overlay[data-intro="true"] {
-  background: #101116;
-}
-
-:global(body):has(.overlay[data-intro="true"]) {
-  overflow: hidden;
-}
-
-.overlay[data-fading="true"] {
-  opacity: 0;
   pointer-events: none;
+  visibility: hidden;
+  animation: show-progress 0s 150ms forwards;
 }
 
-.logo {
-  display: none;
-}
-
-.video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
+.navigationProgress::before {
+  content: "";
+  display: block;
+  width: 35%;
   height: 100%;
-  object-fit: cover;
+  background: #14615a;
+  animation: move-progress 1s ease-in-out infinite;
 }
 
-.skip {
-  position: absolute;
-  top: max(1rem, env(safe-area-inset-top));
-  right: max(1rem, env(safe-area-inset-right));
-  min-height: 44px;
-  padding: 0.55rem 1rem;
-  border: 1px solid rgb(255 255 255 / 40%);
-  border-radius: 999px;
-  background: rgb(16 17 22 / 82%);
-  color: #fff;
-  font: inherit;
-  font-size: 0.875rem;
-  cursor: pointer;
+@keyframes show-progress {
+  to { visibility: visible; }
 }
 
-.skip:hover {
-  background: #101116;
-}
-
-.skip:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: -4px;
+@keyframes move-progress {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(286%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .overlay {
-    transition: none;
-    background: var(--site-background, #f6f8f7);
-  }
-
-  .logo {
-    display: block;
-    width: min(38vw, 170px);
-    aspect-ratio: 1;
-    background: url("/images/magie-logo.jpg") center / contain no-repeat;
-    filter: brightness(1.075);
-    mix-blend-mode: multiply;
-    mask-image: linear-gradient(to right, transparent, black 3% 97%, transparent),
-      linear-gradient(transparent, black 3% 97%, transparent);
-    mask-composite: intersect;
-  }
-
-  .video,
-  .skip {
-    display: none;
+  .navigationProgress::before {
+    width: 100%;
+    animation: none;
   }
 }

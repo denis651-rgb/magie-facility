@@ -1,4 +1,6 @@
 "use client";
+
+import PublicImage from "@/components/layout/PublicImage";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import ServiceTile from "./ServiceTile";
 import type { Locale } from "@/i18n/config";
@@ -164,8 +166,9 @@ export default function CatalogExplorer({
               }}
             >
               {category.image && (
-                <img
+                <PublicImage
                   src={category.image}
+                  sizes="auto, (max-width: 540px) 92vw, (max-width: 800px) 46vw, (max-width: 1440px) 31vw, 450px"
                   alt=""
                   loading="lazy"
                   style={{

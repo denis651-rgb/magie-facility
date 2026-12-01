@@ -5,6 +5,7 @@ import ServiceCatalog from "@/components/services/ServiceCatalog";
 import ServicesLanding from "@/components/services/ServicesLanding";
 import { publicCatalogPage } from "@/lib/public-pages";
 import { RichText } from "@payloadcms/richtext-lexical/react";
+import PublicImage from "./PublicImage";
 
 export default async function PublishedPage({ page, locale }: { page: Page; locale: Locale }) {
   if (page.pageDesign === "about")
@@ -21,10 +22,14 @@ export default async function PublishedPage({ page, locale }: { page: Page; loca
       <article className="service-detail">
         <h1>{page.title}</h1>
         {image && (
-          <img
+          <PublicImage
             className="service-cover"
             src={`/media/paginas/${page.id}?media=${typeof image === "object" ? image.id : image}`}
             alt={typeof image === "object" ? image.alt : ""}
+            variant="hero"
+            loading="eager"
+            fetchPriority="high"
+            sizes="(max-width: 900px) 94vw, 1200px"
           />
         )}
         {page.content && (

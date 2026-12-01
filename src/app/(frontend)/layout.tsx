@@ -7,6 +7,7 @@ import { publicServices } from "@/lib/public-services";
 import { contactSegments } from "@/lib/menu-routes";
 import { publicMessages } from "@/i18n/public-messages";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { brandFaviconUrl, brandLogoUrl } from "@/lib/brand-media";
 import config from "@payload-config";
 import { getPayload } from "payload";
 import "./services.css";
@@ -18,7 +19,7 @@ import { PublicLoading } from "./public-loading";
 
 export const metadata: Metadata = {
   title: "MAGIE FACILITY SERVICE C&D",
-  icons: { icon: { url: "/icons/magie-favicon.png", type: "image/png", sizes: "64x64" } },
+  icons: { icon: { url: brandFaviconUrl, type: "image/png", sizes: "64x64" } },
 };
 
 export default async function Layout({ children }: { children: ReactNode }) {
@@ -27,7 +28,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang={locale}>
       <body>
-        <PublicLoading skipIntroLabel={publicMessages[locale].skipIntro}>
+        <PublicLoading>
           <Suspense fallback={<Loading />}>
             <PublicLayout locale={locale}>{children}</PublicLayout>
           </Suspense>
@@ -50,7 +51,7 @@ async function PublicLayout({ children, locale }: { children: ReactNode; locale:
   const phone = /^[1-9]\d{6,14}$/.test(digits) ? digits : undefined;
   const contactHref = "/" + locale + "/" + contactSegments[locale];
   const quoteHref = phone ? buildWhatsAppUrl(phone, publicMessages[locale].quoteMessage) : contactHref;
-  const logoSrc = company.logo ? "/media/logotipo" : "/images/magie-logo.jpg";
+  const logoSrc = brandLogoUrl;
   return (
     <>
       <PublicHeader

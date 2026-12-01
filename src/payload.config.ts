@@ -17,6 +17,7 @@ import { CompanySettings } from "./globals/CompanySettings";
 import { Navigation } from "./globals/Navigation";
 import { SiteSettings } from "./globals/SiteSettings";
 import { defaultLocale, locales, localeLabels } from "./i18n/config";
+import { brandFaviconUrl } from "./lib/brand-media";
 
 const srcDir = path.dirname(fileURLToPath(import.meta.url));
 const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
@@ -29,7 +30,7 @@ export default buildConfig({
     user: Users.slug,
     theme: "light",
     meta: {
-      icons: { icon: { url: "/icons/magie-favicon.png", type: "image/png", sizes: "64x64" } },
+      icons: { icon: { url: brandFaviconUrl, type: "image/png", sizes: "64x64" } },
     },
     components: {
       beforeDashboard: ["@/components/layout/AdminShortcuts"],

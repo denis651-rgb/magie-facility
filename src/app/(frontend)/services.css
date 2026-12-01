@@ -282,9 +282,18 @@ body {
     padding: 10px 20px;
     gap: 12px;
   }
+  .public-brand {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .public-brand > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
   .menu-toggle {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
     gap: 12px;
     padding: 10px 14px;
     background: #eef4f1;
@@ -318,6 +327,28 @@ body {
   .header-actions {
     justify-content: space-between;
     flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .public-header__inner {
+    padding-inline: 14px;
+    gap: 10px;
+  }
+  .public-brand {
+    gap: 8px;
+  }
+  .public-brand img {
+    width: 46px;
+    height: 46px;
+  }
+  .public-brand strong {
+    font-size: clamp(0.875rem, 3.7vw, 1.25rem);
+    letter-spacing: 0.07em;
+  }
+  .menu-toggle {
+    gap: 6px;
+    padding-inline: 10px;
   }
 }
 

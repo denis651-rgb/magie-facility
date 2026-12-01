@@ -1,6 +1,7 @@
 "use client";
 import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import Link from "next/link";
+import PublicImage from "@/components/layout/PublicImage";
 type Props = {
   service: {
     id: number;
@@ -72,10 +73,11 @@ export default function ServiceTile({ service, index, onOpen }: Props) {
       >
         <span className="service-tile__visual">
           {service.image ? (
-            <img
+            <PublicImage
               src={service.image}
               alt={service.alt}
               loading="lazy"
+              sizes="auto, (max-width: 600px) 90vw, 35vw"
               style={{
                 objectPosition: `${service.focalX ?? 50}% ${service.focalY ?? 50}%`,
               }}

@@ -4,19 +4,653 @@
   "translations": {
     "es": {
       "slug": "servicios",
-      "title": "Servicios"
+      "title": "Servicios",
+      "editorial": {
+        "seoTitle": "Servicios de limpieza y mantenimiento | MAGIE",
+        "seoDescription": "Consulta los servicios de limpieza y mantenimiento de MAGIE por categoría. Conoce cada servicio y solicita un presupuesto adaptado a tus necesidades.",
+        "content": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Limpieza y mantenimiento para cada tipo de espacio",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "En MAGIE FACILITY SERVICE C&D ofrecemos servicios profesionales de limpieza y mantenimiento de instalaciones. Cuéntanos qué necesitas y consulta las opciones disponibles para tu espacio.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Una propuesta adaptada a tus necesidades",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "El tipo de instalación, las tareas necesarias y la frecuencia del trabajo nos ayudan a definir el alcance de cada solicitud. Antes de contratar, acordamos contigo qué actividades incluirá el servicio.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Explora nuestras áreas de servicio",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Selecciona una categoría para ver sus servicios. Abre cada ficha para conocer la descripción, consultar las imágenes y solicitar información o un presupuesto por WhatsApp.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              }
+            ],
+            "direction": null
+          }
+        },
+        "about": {
+          "bannerTitle": null,
+          "bannerSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "buttonLabel": null,
+          "valuesTitle": null,
+          "purposeTitle": null,
+          "missionTitle": null,
+          "mission": null,
+          "visionTitle": null,
+          "vision": null,
+          "approved": false
+        },
+        "servicesContent": {
+          "heroEyebrow": "MAGIE FACILITY SERVICE C&D ",
+          "heroTitle": "Nuestros servicios",
+          "heroSubtitle": "Soluciones profesionales de limpieza y mantenimiento.",
+          "introTitle": "Limpieza y mantenimiento para cada tipo de espacio",
+          "introText": "En MAGIE FACILITY SERVICE C&D ofrecemos servicios profesionales de limpieza y mantenimiento de instalaciones. Cuéntanos qué necesitas y consulta las opciones disponibles para tu espacio.",
+          "approachTitle": "Una propuesta adaptada a tus necesidades",
+          "approachText": "El tipo de instalación, las tareas necesarias y la frecuencia del trabajo nos ayudan a definir el alcance de cada solicitud. Antes de contratar, acordamos contigo qué actividades incluirá el servicio.",
+          "catalogTitle": " QUE SERVICIO BUSCAS?",
+          "catalogIntro": "Selecciona un área para consultar sus servicios. \nEn cada ficha encontrarás la descripción de cada servicio.",
+          "allLabel": "Todos los servicios",
+          "readLabel": "Conocer el servicio",
+          "emptyText": "Todavía no hay servicios publicados en esta categoría.",
+          "quoteTitle": "Hablemos de tus necesidades",
+          "quoteText": "Cuéntanos qué espacio necesitas atender, dónde se encuentra y con qué frecuencia requieres el servicio. Con esa información podremos preparar una propuesta adaptada a tu solicitud.",
+          "quoteLabel": "Solicitar presupuesto por WhatsApp",
+          "quoteMessage": "Hola, quisiera solicitar un presupuesto.",
+          "heroOverlay": 0.6,
+          "heroParallax": true
+        }
+      }
     },
     "de": {
       "slug": "leistungen",
-      "title": "Leistungen"
+      "title": "Leistungen",
+      "editorial": {
+        "seoTitle": "Reinigung und Gebäudebetreuung | MAGIE",
+        "seoDescription": "Entdecken Sie die Reinigungs- und Unterhaltsleistungen von MAGIE nach Kategorien. Erfahren Sie mehr und fragen Sie eine passende Offerte an.",
+        "content": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Reinigung und Unterhalt für unterschiedliche Räume",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "MAGIE FACILITY SERVICE C&D bietet professionelle Reinigung und Gebäudebetreuung an. Teilen Sie uns Ihre Bedürfnisse mit und entdecken Sie die passenden Leistungen für Ihre Räume.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Ein Angebot, das auf Ihre Bedürfnisse abgestimmt ist",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Die Art der Einrichtung, die erforderlichen Arbeiten und deren Häufigkeit helfen uns, den Umfang Ihrer Anfrage festzulegen. Vor der Beauftragung vereinbaren wir mit Ihnen, welche Tätigkeiten die Leistung umfasst.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Entdecken Sie unsere Leistungsbereiche",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Wählen Sie eine Kategorie aus, um deren Leistungen zu sehen. Öffnen Sie die jeweilige Leistungsseite, um die Beschreibung und Bilder anzusehen und Informationen oder eine Offerte per WhatsApp anzufragen.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              }
+            ],
+            "direction": null
+          }
+        },
+        "about": {
+          "bannerTitle": null,
+          "bannerSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "buttonLabel": null,
+          "valuesTitle": null,
+          "purposeTitle": null,
+          "missionTitle": null,
+          "mission": null,
+          "visionTitle": null,
+          "vision": null,
+          "approved": false
+        },
+        "servicesContent": {
+          "heroEyebrow": "MAGIE FACILITY SERVICE C&D ",
+          "heroTitle": "Unsere Leistungen",
+          "heroSubtitle": "Professionelle Lösungen für Reinigung und Gebäudebetreuung.",
+          "introTitle": "Reinigung und Unterhalt für unterschiedliche Räume",
+          "introText": "MAGIE FACILITY SERVICE C&D bietet professionelle Reinigung und Gebäudebetreuung an. Teilen Sie uns Ihre Bedürfnisse mit und entdecken Sie die passenden Leistungen für Ihre Räume.",
+          "approachTitle": "Ein Angebot, das auf Ihre Bedürfnisse abgestimmt ist",
+          "approachText": "Die Art der Einrichtung, die erforderlichen Arbeiten und deren Häufigkeit helfen uns, den Umfang Ihrer Anfrage festzulegen. Vor der Beauftragung vereinbaren wir mit Ihnen, welche Tätigkeiten die Leistung umfasst.",
+          "catalogTitle": "Welche Leistung suchen Sie?",
+          "catalogIntro": "Wählen Sie einen Bereich aus, um dessen Leistungen zu sehen.\nAuf jeder Leistungsseite finden Sie eine Beschreibung des jeweiligen Angebots.",
+          "allLabel": "Alle Leistungen",
+          "readLabel": "Mehr zur Leistung",
+          "emptyText": "In dieser Kategorie sind noch keine Leistungen veröffentlicht.",
+          "quoteTitle": "Sprechen wir über Ihre Bedürfnisse",
+          "quoteText": "Beschreiben Sie uns die zu betreuenden Räume, deren Standort und die gewünschte Häufigkeit. Mit diesen Angaben können wir ein auf Ihre Anfrage abgestimmtes Angebot vorbereiten.",
+          "quoteLabel": "Offerte per WhatsApp anfragen",
+          "quoteMessage": "Guten Tag, ich möchte eine Offerte anfragen."
+        }
+      }
     },
     "fr": {
       "slug": "services",
-      "title": "Services"
+      "title": "Services",
+      "editorial": {
+        "seoTitle": "Services de nettoyage et d’entretien | MAGIE",
+        "seoDescription": "Découvrez les services de nettoyage et d’entretien de MAGIE par catégorie. Consultez chaque prestation et demandez un devis adapté à vos besoins.",
+        "content": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Nettoyage et entretien pour chaque type d’espace",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Chez MAGIE FACILITY SERVICE C&D, nous proposons des services professionnels de nettoyage et d’entretien des installations. Faites-nous part de vos besoins et découvrez les prestations disponibles pour vos espaces.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Une proposition adaptée à vos besoins",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Le type d’installation, les tâches nécessaires et la fréquence des interventions nous aident à définir le périmètre de chaque demande. Avant toute prestation, nous convenons avec vous des activités qui seront incluses.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Découvrez nos domaines d’intervention",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Sélectionnez une catégorie pour découvrir ses services. Ouvrez chaque fiche pour consulter la description et les images, puis demander des informations ou un devis sur WhatsApp.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              }
+            ],
+            "direction": null
+          }
+        },
+        "about": {
+          "bannerTitle": null,
+          "bannerSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "buttonLabel": null,
+          "valuesTitle": null,
+          "purposeTitle": null,
+          "missionTitle": null,
+          "mission": null,
+          "visionTitle": null,
+          "vision": null,
+          "approved": false
+        },
+        "servicesContent": {
+          "heroEyebrow": "MAGIE FACILITY SERVICE C&D ",
+          "heroTitle": "Nos services",
+          "heroSubtitle": "Des solutions professionnelles de nettoyage et d’entretien.",
+          "introTitle": "Nettoyage et entretien pour chaque type d’espace",
+          "introText": "Chez MAGIE FACILITY SERVICE C&D, nous proposons des services professionnels de nettoyage et d’entretien des installations. Faites-nous part de vos besoins et découvrez les prestations disponibles pour vos espaces.",
+          "approachTitle": "Une proposition adaptée à vos besoins",
+          "approachText": "Le type d’installation, les tâches nécessaires et la fréquence des interventions nous aident à définir le périmètre de chaque demande. Avant toute prestation, nous convenons avec vous des activités qui seront incluses.",
+          "catalogTitle": "Quel service recherchez-vous ?",
+          "catalogIntro": "Sélectionnez un domaine pour consulter ses services.\nChaque fiche présente une description de la prestation.",
+          "allLabel": "Tous les services",
+          "readLabel": "Découvrir le service",
+          "emptyText": "Aucun service n’est encore publié dans cette catégorie.",
+          "quoteTitle": "Parlons de vos besoins",
+          "quoteText": "Précisez les espaces à entretenir, leur emplacement et la fréquence souhaitée. Ces informations nous permettront de préparer une proposition adaptée à votre demande.",
+          "quoteLabel": "Demander un devis sur WhatsApp",
+          "quoteMessage": "Bonjour, je souhaite demander un devis."
+        }
+      }
     },
     "it": {
       "slug": "servizi",
-      "title": "Servizi"
+      "title": "Servizi",
+      "editorial": {
+        "seoTitle": "Servizi di pulizia e manutenzione | MAGIE",
+        "seoDescription": "Scopri i servizi di pulizia e manutenzione di MAGIE per categoria. Consulta ogni servizio e richiedi un preventivo adatto alle tue esigenze.",
+        "content": {
+          "root": {
+            "type": "root",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "children": [
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Pulizia e manutenzione per ogni tipo di spazio",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "MAGIE FACILITY SERVICE C&D offre servizi professionali di pulizia e manutenzione degli immobili. Raccontaci le tue esigenze e scopri le soluzioni disponibili per i tuoi spazi.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Una proposta su misura per le tue esigenze",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Il tipo di struttura, le attività necessarie e la frequenza degli interventi ci aiutano a definire l’ambito di ogni richiesta. Prima di affidare il servizio, concordiamo con te le attività che saranno incluse.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "tag": "h2",
+                "type": "heading",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Esplora le nostre aree di servizio",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              },
+              {
+                "type": "paragraph",
+                "format": "",
+                "indent": 0,
+                "version": 1,
+                "children": [
+                  {
+                    "mode": "normal",
+                    "text": "Seleziona una categoria per visualizzarne i servizi. Apri ogni scheda per leggere la descrizione, consultare le immagini e richiedere informazioni o un preventivo su WhatsApp.",
+                    "type": "text",
+                    "style": "",
+                    "detail": 0,
+                    "format": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": null
+              }
+            ],
+            "direction": null
+          }
+        },
+        "about": {
+          "bannerTitle": null,
+          "bannerSubtitle": null,
+          "introTitle": null,
+          "introText": null,
+          "buttonLabel": null,
+          "valuesTitle": null,
+          "purposeTitle": null,
+          "missionTitle": null,
+          "mission": null,
+          "visionTitle": null,
+          "vision": null,
+          "approved": false
+        },
+        "servicesContent": {
+          "heroEyebrow": "MAGIE FACILITY SERVICE C&D ",
+          "heroTitle": "I nostri servizi",
+          "heroSubtitle": "Soluzioni professionali di pulizia e manutenzione.",
+          "introTitle": "Pulizia e manutenzione per ogni tipo di spazio",
+          "introText": "MAGIE FACILITY SERVICE C&D offre servizi professionali di pulizia e manutenzione degli immobili. Raccontaci le tue esigenze e scopri le soluzioni disponibili per i tuoi spazi.",
+          "approachTitle": "Una proposta su misura per le tue esigenze",
+          "approachText": "Il tipo di struttura, le attività necessarie e la frequenza degli interventi ci aiutano a definire l’ambito di ogni richiesta. Prima di affidare il servizio, concordiamo con te le attività che saranno incluse.",
+          "catalogTitle": "Quale servizio cerchi?",
+          "catalogIntro": "Seleziona un’area per consultarne i servizi.\nIn ogni scheda troverai la descrizione del servizio.",
+          "allLabel": "Tutti i servizi",
+          "readLabel": "Scopri il servizio",
+          "emptyText": "Non ci sono ancora servizi pubblicati in questa categoria.",
+          "quoteTitle": "Parliamo delle tue esigenze",
+          "quoteText": "Descrivi gli spazi da trattare, dove si trovano e la frequenza desiderata. Queste informazioni ci permetteranno di preparare una proposta adatta alla tua richiesta.",
+          "quoteLabel": "Richiedi un preventivo su WhatsApp",
+          "quoteMessage": "Buongiorno, vorrei richiedere un preventivo."
+        }
+      }
     }
   }
 }

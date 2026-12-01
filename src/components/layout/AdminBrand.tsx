@@ -1,4 +1,4 @@
-const logo = '/images/magie-logo.jpg'
+import { brandLogoUrl as logo } from '@/lib/brand-media'
 
 export function AdminIcon() {
   return <img className="magie-mark" src={logo} alt="" width={24} height={24} />

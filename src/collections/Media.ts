@@ -2,6 +2,8 @@ import type { CollectionConfig } from "payload";
 
 import { administratorOnly, adminWrites } from "../access/roles";
 import { automaticImageFocus } from "../hooks/automaticImageFocus";
+import { preventLinkedMediaDeletion } from "../hooks/preventLinkedMediaDeletion";
+import { mediaStoragePath } from "../lib/media-storage";
 
 export const Media: CollectionConfig = {
   slug: "media",
@@ -9,22 +11,31 @@ export const Media: CollectionConfig = {
   access: { ...adminWrites, read: administratorOnly },
   hooks: {
     beforeOperation: [automaticImageFocus],
+    beforeDelete: [preventLinkedMediaDeletion],
     afterRead: [
       ({ doc, req }) => {
-        const { serverURL, routes } = req.payload.config;
-        const localFiles = `${serverURL}${routes.api}/media/file/`;
-        // Keep private file requests on the same origin as the admin session.
+        const { serverURL, routes, csrf } = req.payload.config;
+        const localFiles = `${routes.api}/media/file/`;
+        const requestHost = req.headers.get("host");
+        const localOrigin = process.env.NODE_ENV === "development" && requestHost
+          ? csrf.find((origin) => /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin) &&
+            origin.slice("http://".length) === requestHost)
+          : undefined;
+        // Upload fields resolve relative paths against serverURL, even on a local alias.
         for (const field of ["url", "thumbnailURL"] as const) {
           const url = doc[field];
-          if (serverURL && typeof url === "string" && url.startsWith(localFiles)) {
-            doc[field] = url.slice(serverURL.length);
-          }
+          if (typeof url !== "string") continue;
+          const filePath = serverURL && url.startsWith(serverURL + localFiles)
+            ? url.slice(serverURL.length)
+            : url;
+          if (filePath.startsWith(localFiles)) doc[field] = (localOrigin ?? "") + filePath;
         }
         return doc;
       },
     ],
   },
   upload: {
+    staticDir: mediaStoragePath,
     pasteURL: false,
     mimeTypes: ["image/jpeg", "image/png", "image/webp", "image/avif"],
   },
@@ -58,5 +69,4 @@ export const Media: CollectionConfig = {
       admin: { placeholder: "Ej.: Foto de MAGIE Facility Service" },
     },
   ],
-  // TODO: política de tamaño, almacenaje persistente y control de borrado.
 };

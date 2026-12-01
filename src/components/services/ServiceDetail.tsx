@@ -1,4 +1,5 @@
 import "./service-detail.css";
+import PublicImage from "@/components/layout/PublicImage";
 import type { Locale } from "@/i18n/config";
 import { publicMessages } from "@/i18n/public-messages";
 import { publicCatalogPath } from "@/lib/public-pages";
@@ -48,7 +49,7 @@ export default async function ServiceDetail({
         >
           {service.coverImage && (
             <figure className="service-info__photo">
-              <img
+              <PublicImage
                 src={serviceImage(service, service.coverImage)}
                 alt={
                   typeof service.coverImage === "object"
@@ -56,6 +57,12 @@ export default async function ServiceDetail({
                     : ""
                 }
                 fetchPriority="high"
+                loading="eager"
+                variant="hero"
+                sizes="(max-width: 900px) 92vw, 50vw"
+                style={typeof service.coverImage === "object" ? {
+                  objectPosition: `${service.coverImage.focalX ?? 50}% ${service.coverImage.focalY ?? 50}%`,
+                } : undefined}
               />
             </figure>
           )}
@@ -132,11 +139,12 @@ export default async function ServiceDetail({
             <h2>{t.gallery}</h2>
             <div className="gallery">
               {service.gallery.map((image) => (
-                <img
+                <PublicImage
                   key={typeof image === "object" ? image.id : image}
                   src={serviceImage(service, image)}
                   alt={typeof image === "object" ? image.alt : ""}
                   loading="lazy"
+                  sizes="auto, (max-width: 600px) 90vw, 38vw"
                 />
               ))}
             </div>

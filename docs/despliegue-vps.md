@@ -16,7 +16,7 @@ Antes de contratar, confirma el precio final en el carrito, los impuestos, el co
 - **Linux** en el VPS, con una versión de Node.js compatible con [`package.json`](../package.json).
 - **Next.js y Payload** en la misma aplicación. El sitio público y `/admin` se sirven por HTTPS detrás de un proxy inverso como Caddy o Nginx. La aplicación puede escuchar en la interfaz local.
 - **PostgreSQL 17** con almacenamiento persistente y acceso desde la aplicación. Si mantienes la configuración de [`compose.yaml`](../compose.yaml) y ejecutas Node.js en el host, PostgreSQL queda publicado solo en `127.0.0.1:55432`. Si también ejecutas Node.js en un contenedor, conecta ambos servicios por la red privada de Docker y usa el nombre del servicio `postgres` y el puerto `5432` en `DATABASE_URL`.
-- **Archivos multimedia** en un directorio persistente o en almacenamiento de objetos configurado en Payload. El respaldo de PostgreSQL conserva los registros de medios, pero los archivos subidos localmente se trasladan por separado.
+- **Archivos multimedia** en un directorio persistente fuera del checkout, por ejemplo `/srv/magie/data/media`. Configuren `MEDIA_STORAGE_PATH` con esa ruta y den permisos de lectura y escritura al usuario de Next.js. Si la aplicación se ejecuta en un contenedor, monten el directorio del servidor y configuren la ruta visible desde ese contenedor.
 - **Variables de entorno** según [`.env.example`](../.env.example). Configura `DATABASE_URL`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SERVER_URL` con la URL HTTPS final y `POSTGRES_PASSWORD` si usas el Compose actual. Guarda los valores privados en el servidor y mantenlos fuera de GitHub. Configura las variables públicas antes de compilar.
 
 ## Cómo reunir las cuatro páginas existentes
@@ -26,6 +26,8 @@ Antes de contratar, confirma el precio final en el carrito, los impuestos, el co
 3. **Incorporen solo las dos páginas de la segunda base.** Si ya existe una página equivalente en el destino, actualícenla en lugar de duplicarla. Trasladen todos los idiomas configurados, el orden de los bloques, el contenido enriquecido y el estado de publicación. Identifiquen las relaciones con medios, servicios, categorías y otras páginas. Asignen los IDs del destino al importar, porque las dos bases pueden haber generado IDs distintos para el mismo contenido.
 4. **Copien los archivos multimedia necesarios** y comprueben que las imágenes y sus variantes se abran desde la URL del sitio. Revisen también los enlaces internos, los menús y las cuentas de Payload que se hayan trasladado con el respaldo.
 5. **Validen las cuatro páginas en la URL de pruebas** con ambos colaboradores. Comparen el resultado con las versiones locales antes de apuntar el dominio público.
+
+Para preparar un respaldo coherente, pausen las escrituras editoriales mientras crean el volcado de PostgreSQL y la copia del directorio multimedia. Guarden ambos con el mismo identificador de captura. Para verificar una restauración, recuperen el volcado en una base vacía, extraigan los archivos en un directorio aparte y arranquen una instancia de prueba con las dos rutas restauradas. Comprueben el logotipo, el favicon y al menos una portada y una galería antes de usar la copia para producción. Las variantes WebP se generan al solicitarlas a partir de los originales restaurados.
 
 Las migraciones de [`src/migrations`](../src/migrations) actualizan el esquema de la base de datos. La restauración y la importación son las que trasladan el contenido que cada persona configuró desde el panel.
 

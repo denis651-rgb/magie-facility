@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import PublicImage from "@/components/layout/PublicImage";
 import { useEffect, useRef, type CSSProperties } from "react";
 
 type Props = {
@@ -81,12 +81,13 @@ export default function ServicesHero({
     >
       {image && (
         <div className="services-cover__background" aria-hidden="true">
-          <Image
+          <PublicImage
             className="services-cover__image"
             src={image}
+            variant="hero"
             alt=""
-            fill
-            priority
+            fetchPriority="high"
+            loading="eager"
             sizes="100vw"
             style={{ objectPosition: `${focalX ?? 50}% ${focalY ?? 50}%` }}
           />

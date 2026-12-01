@@ -1,5 +1,6 @@
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { isDeepStrictEqual } from "node:util";
 import {
   commitTransaction,
   createLocalReq,
@@ -13,7 +14,8 @@ import { defaultLocale, locales, type Locale } from "../src/i18n/config";
 import config from "../src/payload.config";
 import type { Page } from "../src/payload-types";
 
-type Translation = { slug: string; title: string };
+type Editorial = Pick<Page, "content" | "seoTitle" | "seoDescription" | "about" | "servicesContent">;
+type Translation = { slug: string; title: string; editorial?: Editorial };
 type Structure = {
   pageDesign: NonNullable<Page["pageDesign"]>;
   showServices: boolean;
@@ -23,11 +25,132 @@ type Structure = {
 const directory = path.resolve("page-structures");
 const validSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const designs = ["standard", "about", "services"] as const satisfies readonly Structure["pageDesign"][];
-const selection = { title: true, slug: true, pageDesign: true, showServices: true, _status: true } as const;
+const selection = {
+  title: true, slug: true, pageDesign: true, showServices: true, _status: true,
+  content: true, seoTitle: true, seoDescription: true, about: true, servicesContent: true,
+} as const;
+const aboutText = [
+  "bannerTitle", "bannerSubtitle", "introTitle", "introText", "buttonLabel",
+  "valuesTitle", "purposeTitle", "missionTitle", "mission", "visionTitle", "vision",
+] as const;
+const servicesText = [
+  "heroEyebrow", "heroTitle", "heroSubtitle", "introTitle", "introText",
+  "approachTitle", "approachText", "catalogTitle", "catalogIntro", "allLabel",
+  "readLabel", "emptyText", "quoteTitle", "quoteText", "quoteLabel", "quoteMessage",
+] as const;
+const richTextTypes = new Set([
+  "paragraph", "heading", "quote", "text", "tab", "linebreak",
+  "list", "listitem", "link", "autolink", "horizontalrule",
+]);
 
 function asObject(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {};
   return value as Record<string, unknown>;
+}
+
+function textFields(source: Record<string, unknown>, keys: readonly string[]) {
+  return Object.fromEntries(keys.flatMap((key) =>
+    typeof source[key] === "string" || source[key] === null ? [[key, source[key]]] : [],
+  ));
+}
+
+function richTextNodes(children: unknown[]): Record<string, unknown>[] {
+  return children.flatMap((child) => {
+    const node = asObject(child);
+    if (typeof node.type !== "string" || !richTextTypes.has(node.type)) return [];
+    const nested = Array.isArray(node.children) ? richTextNodes(node.children) : undefined;
+    const fields = asObject(node.fields);
+    if (node.type === "link" || node.type === "autolink") {
+      if (fields.linkType === "internal" || fields.doc) return nested ?? [];
+      const url = typeof fields.url === "string" ? fields.url : node.url;
+      if (
+        typeof url !== "string" ||
+        /^(data:|blob:)|(?:^|\/)(?:api\/)?media\//i.test(url.trim())
+      ) return nested ?? [];
+      return [{ ...node, fields: { url, linkType: "custom", newTab: fields.newTab === true }, children: nested ?? [] }];
+    }
+    return [{ ...node, ...(nested ? { children: nested } : {}) }];
+  });
+}
+
+function keepLocalUploads(
+  incoming: NonNullable<Page["content"]>["root"]["children"],
+  current: NonNullable<Page["content"]>["root"]["children"],
+): NonNullable<Page["content"]>["root"]["children"] {
+  const merged = [...incoming];
+  const collectUploads = (nodes: typeof current): typeof current => nodes.flatMap((node) =>
+    node.type === "upload" ? [node] : Array.isArray(node.children) ? collectUploads(node.children) : [],
+  );
+  let offset = 0;
+  current.forEach((node, index) => {
+    if (node.type === "upload") {
+      merged.splice(Math.min(index, merged.length), 0, node);
+      return;
+    }
+    const target = merged[index - offset];
+    if (Array.isArray(node.children)) {
+      if (target?.type === node.type && Array.isArray(target.children)) {
+        merged[index - offset] = { ...target, children: keepLocalUploads(target.children, node.children) };
+      } else {
+        merged.push(...collectUploads(node.children));
+      }
+    }
+    if (!richTextTypes.has(node.type)) offset++;
+  });
+  return merged;
+}
+
+function readEditorial(value: unknown): Editorial {
+  const data = asObject(value);
+  const editorial: Editorial = textFields(data, ["seoTitle", "seoDescription"]);
+  const richText = asObject(data.content);
+  const root = asObject(richText.root);
+  if (data.content === null) editorial.content = null;
+  else if (root.type === "root" && Array.isArray(root.children)) {
+    editorial.content = { root: { ...root, children: richTextNodes(root.children) } } as Page["content"];
+  }
+
+  const about = asObject(data.about);
+  const aboutFields: NonNullable<Page["about"]> = textFields(about, aboutText);
+  if (typeof about.approved === "boolean" || about.approved === null) aboutFields.approved = about.approved;
+  if (about.values === null) aboutFields.values = null;
+  else if (Array.isArray(about.values)) {
+    aboutFields.values = about.values.flatMap((value) => {
+      const { label } = asObject(value);
+      return typeof label === "string" && label.trim() ? [{ label }] : [];
+    });
+  }
+  if (Object.keys(aboutFields).length) editorial.about = aboutFields;
+
+  const services = asObject(data.servicesContent);
+  const servicesFields: NonNullable<Page["servicesContent"]> = textFields(services, servicesText);
+  if (typeof services.heroOverlay === "number" || services.heroOverlay === null) {
+    servicesFields.heroOverlay = services.heroOverlay;
+  }
+  if (typeof services.heroParallax === "boolean" || services.heroParallax === null) {
+    servicesFields.heroParallax = services.heroParallax;
+  }
+  if (Object.keys(servicesFields).length) editorial.servicesContent = servicesFields;
+  return editorial;
+}
+
+function localizedEditorial(page: Partial<Page> | undefined, locale: Locale): Editorial {
+  const localizedGroup = (group: unknown) => Object.fromEntries(
+    Object.entries(asObject(group)).map(([field, value]) => [field, asObject(value)[locale]]),
+  );
+  return readEditorial({
+    content: asObject(page?.content)[locale],
+    seoTitle: asObject(page?.seoTitle)[locale],
+    seoDescription: asObject(page?.seoDescription)[locale],
+    about: localizedGroup(page?.about),
+    servicesContent: {
+      ...localizedGroup(page?.servicesContent),
+      ...(locale === defaultLocale ? {
+        heroOverlay: page?.servicesContent?.heroOverlay,
+        heroParallax: page?.servicesContent?.heroParallax,
+      } : {}),
+    },
+  });
 }
 
 function readStructure(value: unknown, slug: string): Structure {
@@ -47,7 +170,12 @@ function readStructure(value: unknown, slug: string): Structure {
     ) {
       throw new Error(`${slug}: el título o la URL de ${locale} no son válidos.`);
     }
-    translations[locale] = { slug: translation.slug, title: translation.title };
+    const editorial = readEditorial(translation.editorial);
+    translations[locale] = {
+      slug: translation.slug,
+      title: translation.title,
+      ...(Object.keys(editorial).length ? { editorial } : {}),
+    };
   }
   if (translations[defaultLocale]?.slug !== slug) {
     throw new Error(`${slug}: el nombre del archivo debe coincidir con la URL en español.`);
@@ -63,7 +191,7 @@ async function findPage(payload: Payload, locale: Locale, slug: string, req?: Pa
     depth: 0,
     limit: 1,
     where: { slug: { equals: slug } },
-    select: selection,
+    select: { slug: true },
     req,
   });
   return result.docs[0];
@@ -96,7 +224,11 @@ async function exportStructures(payload: Payload, slugs: string[]) {
     const urls = asObject(latest.slug);
     const translations = Object.fromEntries(
       locales.flatMap((locale) =>
-        titles[locale] && urls[locale] ? [[locale, { title: titles[locale], slug: urls[locale] }]] : [],
+        titles[locale] && urls[locale] ? [[locale, {
+          title: titles[locale],
+          slug: urls[locale],
+          editorial: localizedEditorial(latest, locale),
+        }]] : [],
       ),
     );
     structures.push({
@@ -136,7 +268,7 @@ async function importStructure(payload: Payload, slug: string, structure: Struct
     const label = structure.translations[defaultLocale]!;
     const page = existing ?? await payload.create({
       collection: "pages", req, locale: defaultLocale, depth: 0,
-      data: { ...layout, ...label, _status: "published" },
+      data: { ...layout, slug: label.slug, title: label.title, ...label.editorial, _status: "published" },
     });
     const titles = asObject(latest?.title);
     const urls = asObject(latest?.slug);
@@ -150,13 +282,41 @@ async function importStructure(payload: Payload, slug: string, structure: Struct
         ((latest.pageDesign ?? "standard") !== layout.pageDesign ||
           (latest.showServices ?? false) !== layout.showServices);
       if (locale === defaultLocale && !existing) continue;
-      if (!layoutChanged && !missingTitle && !missingSlug) continue;
+      const editorial = translation?.editorial;
+      const current = localizedEditorial(latest || undefined, locale);
+      const editorialChanges: Editorial = {};
+      if (editorial) {
+        for (const field of ["seoTitle", "seoDescription"] as const) {
+          if (field in editorial && !isDeepStrictEqual(editorial[field], current[field])) {
+            Object.assign(editorialChanges, { [field]: editorial[field] });
+          }
+        }
+        if ("content" in editorial && !isDeepStrictEqual(editorial.content, current.content)) {
+          const previous = asObject(latest && latest.content)[locale] as Page["content"];
+          const incoming = editorial.content;
+          const root = incoming?.root ?? previous?.root;
+          const children = keepLocalUploads(incoming?.root.children ?? [], previous?.root.children ?? []);
+          const merged = root && (incoming || children.length)
+            ? { root: { ...root, children } }
+            : null;
+          if (!isDeepStrictEqual(merged, previous ?? null)) editorialChanges.content = merged;
+        }
+        for (const group of ["about", "servicesContent"] as const) {
+          const previous = asObject(current[group]);
+          const changedFields = Object.entries(asObject(editorial[group])).filter(
+            ([field, value]) => !isDeepStrictEqual(value, previous[field]),
+          );
+          if (changedFields.length) editorialChanges[group] = Object.fromEntries(changedFields);
+        }
+      }
+      if (!layoutChanged && !missingTitle && !missingSlug && !Object.keys(editorialChanges).length) continue;
       await payload.update({
         collection: "pages", id: page.id, req, locale, draft, fallbackLocale: false, depth: 0,
         data: {
           ...(layoutChanged ? layout : {}),
           ...(missingTitle ? { title: translation.title } : {}),
           ...(missingSlug ? { slug: translation.slug } : {}),
+          ...editorialChanges,
         },
       });
       changed = true;

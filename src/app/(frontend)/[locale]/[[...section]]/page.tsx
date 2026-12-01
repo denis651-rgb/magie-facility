@@ -10,6 +10,7 @@ import {
 } from "@/lib/menu-routes";
 import { publicCatalogPath } from "@/lib/public-pages";
 import PublishedPage from "@/components/layout/PublishedPage";
+import PublicImage from "@/components/layout/PublicImage";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getPayload } from "payload";
@@ -191,8 +192,9 @@ export default async function SectionPage({
             {featuredServices.map((service) => (
               <article className="service-card" key={service.id}>
                 {service.coverImage && (
-                  <img
+                  <PublicImage
                     src={serviceImage(service, service.coverImage)}
+                    sizes="auto, (max-width: 600px) 90vw, 35vw"
                     alt={
                       typeof service.coverImage === "object"
                         ? service.coverImage.alt
@@ -233,7 +235,7 @@ export default async function SectionPage({
               {project.summary && <p>{project.summary}</p>}
               <div className="gallery">
                 {project.gallery?.map((image) => (
-                  <img
+                  <PublicImage
                     key={typeof image === "object" ? image.id : image}
                     src={
                       "/media/trabajos/" +
@@ -242,7 +244,7 @@ export default async function SectionPage({
                       (typeof image === "object" ? image.id : image)
                     }
                     alt={typeof image === "object" ? image.alt : ""}
-                    loading="lazy"
+                    sizes="auto, (max-width: 600px) 90vw, 38vw"
                   />
                 ))}
               </div>

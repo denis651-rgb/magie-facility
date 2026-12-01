@@ -8,6 +8,7 @@ import {
   serviceImage,
 } from "@/lib/public-services";
 import CatalogExplorer from "./CatalogExplorer";
+import PublicImage from "@/components/layout/PublicImage";
 import type { Page } from "@/payload-types";
 
 export default async function ServiceCatalog({
@@ -108,14 +109,14 @@ export default async function ServiceCatalog({
         {services.map((service) => (
           <article className="service-card" key={service.id}>
             {service.coverImage && (
-              <img
+              <PublicImage
                 src={serviceImage(service, service.coverImage)}
                 alt={
                   typeof service.coverImage === "object"
                     ? service.coverImage.alt
                     : ""
                 }
-                loading="lazy"
+                sizes="auto, (max-width: 600px) 90vw, 35vw"
               />
             )}
             <div>

@@ -3,7 +3,7 @@ import { publicMessages } from "@/i18n/public-messages";
 import { contactSegments } from "@/lib/menu-routes";
 import AboutMotion from "./AboutMotion";
 import ValueIcon from "./ValueIcon";
-import Image from "next/image";
+import PublicImage from "@/components/layout/PublicImage";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { getPayload } from "payload";
 import config from "@payload-config";
@@ -51,15 +51,19 @@ export default async function AboutPage({ page, locale }: Props) {
     (typeof image === "object" ? image.id : image);
   const first = about?.firstImage || page.heroImage;
   const second = about?.secondImage;
+  const position = (image: Media | number, defaultY = 50) =>
+    typeof image === "object"
+      ? `${image.focalX ?? 50}% ${image.focalY ?? defaultY}%`
+      : undefined;
   const photo = (image: Media | number, secondary = false) => (
-    <Image
+    <PublicImage
       src={imageSrc(image)}
       alt={typeof image === "object" ? image.alt : ""}
       width={640}
       height={800}
-      sizes="(max-width: 767px) 48vw, 25vw"
+      sizes="auto, (max-width: 767px) 90vw, 45vw"
       className={secondary ? "about-photo about-photo--second" : "about-photo"}
-      unoptimized
+      style={{ objectPosition: position(image) }}
       data-reveal={secondary ? "up" : "down"}
     />
   );
@@ -68,14 +72,15 @@ export default async function AboutPage({ page, locale }: Props) {
       <main className="about-page" lang={locale}>
         <section className="about-banner" aria-labelledby="about-title">
           {page.heroImage && (
-            <Image
+            <PublicImage
               src={imageSrc(page.heroImage)}
               alt=""
-              fill
-              priority
+              variant="hero"
+              loading="eager"
+              fetchPriority="high"
               sizes="100vw"
               className="about-banner__image"
-              unoptimized
+              style={{ objectPosition: position(page.heroImage, 42) }}
             />
           )}
           <div className="about-banner__shade" />
