@@ -4,39 +4,39 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   await db.execute(sql`
    CREATE TYPE "public"."enum_contact_page_submission_channel" AS ENUM('whatsapp', 'email');
   CREATE TABLE "contact_page" (
-  	"id" serial PRIMARY KEY NOT NULL,
-  	"submission_channel" "enum_contact_page_submission_channel" DEFAULT 'whatsapp' NOT NULL,
-  	"show_social" boolean DEFAULT true,
-  	"updated_at" timestamp(3) with time zone,
-  	"created_at" timestamp(3) with time zone
+    "id" serial PRIMARY KEY NOT NULL,
+    "submission_channel" "enum_contact_page_submission_channel" DEFAULT 'whatsapp' NOT NULL,
+    "show_social" boolean DEFAULT true,
+    "updated_at" timestamp(3) with time zone,
+    "created_at" timestamp(3) with time zone
   );
 
   CREATE TABLE "contact_page_locales" (
-  	"eyebrow" varchar,
-  	"title" varchar,
-  	"intro" varchar,
-  	"side_title" varchar,
-  	"side_description" varchar,
-  	"form_title" varchar,
-  	"form_description" varchar,
-  	"button_label" varchar,
-  	"message_prefix" varchar,
-  	"first_name_label" varchar,
-  	"first_name_placeholder" varchar,
-  	"last_name_label" varchar,
-  	"last_name_placeholder" varchar,
-  	"city_label" varchar,
-  	"city_placeholder" varchar,
-  	"subject_label" varchar,
-  	"subject_placeholder" varchar,
-  	"message_label" varchar,
-  	"message_placeholder" varchar,
-  	"social_eyebrow" varchar,
-  	"social_title" varchar,
-  	"social_description" varchar,
-  	"id" serial PRIMARY KEY NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"_parent_id" integer NOT NULL
+    "eyebrow" varchar,
+    "title" varchar,
+    "intro" varchar,
+    "side_title" varchar,
+    "side_description" varchar,
+    "form_title" varchar,
+    "form_description" varchar,
+    "button_label" varchar,
+    "message_prefix" varchar,
+    "first_name_label" varchar,
+    "first_name_placeholder" varchar,
+    "last_name_label" varchar,
+    "last_name_placeholder" varchar,
+    "city_label" varchar,
+    "city_placeholder" varchar,
+    "subject_label" varchar,
+    "subject_placeholder" varchar,
+    "message_label" varchar,
+    "message_placeholder" varchar,
+    "social_eyebrow" varchar,
+    "social_title" varchar,
+    "social_description" varchar,
+    "id" serial PRIMARY KEY NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "_parent_id" integer NOT NULL
   );
 
   ALTER TABLE "company_settings_social_links" ADD COLUMN "handle" varchar;

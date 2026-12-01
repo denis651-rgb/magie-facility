@@ -7,60 +7,60 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   ALTER TYPE "public"."enum_pages_page_design" ADD VALUE 'why-choose-us';
   ALTER TYPE "public"."enum__pages_v_version_page_design" ADD VALUE 'why-choose-us';
   CREATE TABLE "pages_why_choose_us_benefits" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" integer NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" varchar PRIMARY KEY NOT NULL,
-  	"title" varchar,
-  	"description" varchar,
-  	"icon" "enum_pages_why_choose_us_benefits_icon" DEFAULT 'calidad'
+    "_order" integer NOT NULL,
+    "_parent_id" integer NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" varchar PRIMARY KEY NOT NULL,
+    "title" varchar,
+    "description" varchar,
+    "icon" "enum_pages_why_choose_us_benefits_icon" DEFAULT 'calidad'
   );
 
   CREATE TABLE "pages_why_choose_us_steps" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" integer NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" varchar PRIMARY KEY NOT NULL,
-  	"title" varchar,
-  	"description" varchar
+    "_order" integer NOT NULL,
+    "_parent_id" integer NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" varchar PRIMARY KEY NOT NULL,
+    "title" varchar,
+    "description" varchar
   );
 
   CREATE TABLE "pages_why_choose_us_commitments" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" integer NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" varchar PRIMARY KEY NOT NULL,
-  	"text" varchar
+    "_order" integer NOT NULL,
+    "_parent_id" integer NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" varchar PRIMARY KEY NOT NULL,
+    "text" varchar
   );
 
   CREATE TABLE "_pages_v_version_why_choose_us_benefits" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" integer NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" serial PRIMARY KEY NOT NULL,
-  	"title" varchar,
-  	"description" varchar,
-  	"icon" "enum__pages_v_version_why_choose_us_benefits_icon" DEFAULT 'calidad',
-  	"_uuid" varchar
+    "_order" integer NOT NULL,
+    "_parent_id" integer NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" serial PRIMARY KEY NOT NULL,
+    "title" varchar,
+    "description" varchar,
+    "icon" "enum__pages_v_version_why_choose_us_benefits_icon" DEFAULT 'calidad',
+    "_uuid" varchar
   );
 
   CREATE TABLE "_pages_v_version_why_choose_us_steps" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" integer NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" serial PRIMARY KEY NOT NULL,
-  	"title" varchar,
-  	"description" varchar,
-  	"_uuid" varchar
+    "_order" integer NOT NULL,
+    "_parent_id" integer NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" serial PRIMARY KEY NOT NULL,
+    "title" varchar,
+    "description" varchar,
+    "_uuid" varchar
   );
 
   CREATE TABLE "_pages_v_version_why_choose_us_commitments" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" integer NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" serial PRIMARY KEY NOT NULL,
-  	"text" varchar,
-  	"_uuid" varchar
+    "_order" integer NOT NULL,
+    "_parent_id" integer NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" serial PRIMARY KEY NOT NULL,
+    "text" varchar,
+    "_uuid" varchar
   );
 
   ALTER TABLE "pages_locales" ADD COLUMN "why_choose_us_eyebrow" varchar;
