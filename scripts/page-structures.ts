@@ -13,6 +13,7 @@ import {
 import { defaultLocale, locales, type Locale } from "../src/i18n/config";
 import config from "../src/payload.config";
 import type { Page } from "../src/payload-types";
+import { asObject, keepLocalUploads, portableRichText } from "./portable-content";
 
 type Editorial = Pick<Page, "content" | "seoTitle" | "seoDescription" | "about" | "servicesContent">;
 type Translation = { slug: string; title: string; editorial?: Editorial };
@@ -38,77 +39,17 @@ const servicesText = [
   "approachTitle", "approachText", "catalogTitle", "catalogIntro", "allLabel",
   "readLabel", "emptyText", "quoteTitle", "quoteText", "quoteLabel", "quoteMessage",
 ] as const;
-const richTextTypes = new Set([
-  "paragraph", "heading", "quote", "text", "tab", "linebreak",
-  "list", "listitem", "link", "autolink", "horizontalrule",
-]);
-
-function asObject(value: unknown): Record<string, unknown> {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
-  return value as Record<string, unknown>;
-}
-
 function textFields(source: Record<string, unknown>, keys: readonly string[]) {
   return Object.fromEntries(keys.flatMap((key) =>
     typeof source[key] === "string" || source[key] === null ? [[key, source[key]]] : [],
   ));
 }
 
-function richTextNodes(children: unknown[]): Record<string, unknown>[] {
-  return children.flatMap((child) => {
-    const node = asObject(child);
-    if (typeof node.type !== "string" || !richTextTypes.has(node.type)) return [];
-    const nested = Array.isArray(node.children) ? richTextNodes(node.children) : undefined;
-    const fields = asObject(node.fields);
-    if (node.type === "link" || node.type === "autolink") {
-      if (fields.linkType === "internal" || fields.doc) return nested ?? [];
-      const url = typeof fields.url === "string" ? fields.url : node.url;
-      if (
-        typeof url !== "string" ||
-        /^(data:|blob:)|(?:^|\/)(?:api\/)?media\//i.test(url.trim())
-      ) return nested ?? [];
-      return [{ ...node, fields: { url, linkType: "custom", newTab: fields.newTab === true }, children: nested ?? [] }];
-    }
-    return [{ ...node, ...(nested ? { children: nested } : {}) }];
-  });
-}
-
-function keepLocalUploads(
-  incoming: NonNullable<Page["content"]>["root"]["children"],
-  current: NonNullable<Page["content"]>["root"]["children"],
-): NonNullable<Page["content"]>["root"]["children"] {
-  const merged = [...incoming];
-  const collectUploads = (nodes: typeof current): typeof current => nodes.flatMap((node) =>
-    node.type === "upload" ? [node] : Array.isArray(node.children) ? collectUploads(node.children) : [],
-  );
-  let offset = 0;
-  current.forEach((node, index) => {
-    if (node.type === "upload") {
-      merged.splice(Math.min(index, merged.length), 0, node);
-      return;
-    }
-    const target = merged[index - offset];
-    if (Array.isArray(node.children)) {
-      if (target?.type === node.type && Array.isArray(target.children)) {
-        merged[index - offset] = { ...target, children: keepLocalUploads(target.children, node.children) };
-      } else {
-        merged.push(...collectUploads(node.children));
-      }
-    }
-    if (!richTextTypes.has(node.type)) offset++;
-  });
-  return merged;
-}
-
 function readEditorial(value: unknown): Editorial {
   const data = asObject(value);
   const editorial: Editorial = textFields(data, ["seoTitle", "seoDescription"]);
-  const richText = asObject(data.content);
-  const root = asObject(richText.root);
-  if (data.content === null) editorial.content = null;
-  else if (root.type === "root" && Array.isArray(root.children)) {
-    editorial.content = { root: { ...root, children: richTextNodes(root.children) } } as Page["content"];
-  }
+  const content = portableRichText(data.content);
+  if (content !== undefined) editorial.content = content;
 
   const about = asObject(data.about);
   const aboutFields: NonNullable<Page["about"]> = textFields(about, aboutText);

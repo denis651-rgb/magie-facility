@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "active": true,
+      "sortOrder": 0,
+      "parent": null,
+      "translations": {
+        "es": {
+          "slug": "limpieza-de-espacios",
+          "name": "LIMPIEZA DE ESPACIOS",
+          "description": "Cuidamos tus espacios para que disfrutes de lo importante.\n\nEn MAGIE FACILITY SERVICE C&D ofrecemos limpieza profesional para viviendas, oficinas, edificios y locales comerciales. Adaptamos cada servicio a tus necesidades y cuidamos los detalles."
+        },
+        "de": {
+          "slug": "facility-management-gebaudemanagement-und-unterhalt",
+          "name": "FACILITY MANAGEMENT — GEBÄUDEMANAGEMENT UND UNTERHALT",
+          "description": null
+        },
+        "fr": {
+          "slug": "facility-management-gestion-et-entretien-des-installations",
+          "name": "FACILITY MANAGEMENT — GESTION ET ENTRETIEN DES INSTALLATIONS",
+          "description": null
+        },
+        "it": {
+          "slug": "facility-management-gestione-e-manutenzione-degli-immobili",
+          "name": "FACILITY MANAGEMENT — GESTIONE E MANUTENZIONE DEGLI IMMOBILI",
+          "description": null
+        }
+      }
+    },
+    {
+      "active": true,
+      "sortOrder": 0,
+      "parent": null,
+      "translations": {
+        "es": {
+          "slug": "limpiezas-puntuales-y-especializados",
+          "name": "LIMPIEZAS PUNTUALES Y ESPECIALIZADOS",
+          "description": "Limpiezas a fondo para necesidades específicas, con técnicas adecuadas para cada superficie."
+        },
+        "de": {
+          "slug": "food-reinigung-und-hygiene-in-der-lebensmittelindustrie",
+          "name": "FOOD — REINIGUNG UND HYGIENE IN DER LEBENSMITTELINDUSTRIE",
+          "description": "FOOD — REINIGUNG UND HYGIENE IN DER LEBENSMITTELINDUSTRIE"
+        },
+        "fr": {
+          "slug": "food-nettoyage-et-hygiene-dans-l-industrie-alimentaire",
+          "name": "FOOD — NETTOYAGE ET HYGIÈNE DANS L’INDUSTRIE ALIMENTAIRE",
+          "description": "FOOD — NETTOYAGE ET HYGIÈNE DANS L’INDUSTRIE ALIMENTAIRE"
+        },
+        "it": {
+          "slug": "food-pulizia-e-igiene-nell-industria-alimentare",
+          "name": "FOOD — PULIZIA E IGIENE NELL’INDUSTRIA ALIMENTARE",
+          "description": "FOOD — PULIZIA E IGIENE NELL’INDUSTRIA ALIMENTARE"
+        }
+      }
+    },
+    {
+      "active": true,
+      "sortOrder": 0,
+      "parent": null,
+      "translations": {
+        "es": {
+          "slug": "mantenimiento-y-consergeria",
+          "name": "MANTENIMIENTO Y CONSERGERIA",
+          "description": "Cuidado regular de edificios e instalaciones para mantenerlos limpios, ordenados y en buen estado."
+        },
+        "de": {
+          "slug": "healthcare-reinigung-und-dienstleistungen-im-gesundheitswesen",
+          "name": "HEALTHCARE — REINIGUNG UND DIENSTLEISTUNGEN IM GESUNDHEITSWESEN",
+          "description": "HEALTHCARE — REINIGUNG UND DIENSTLEISTUNGEN IM GESUNDHEITSWESEN"
+        },
+        "fr": {
+          "slug": "healthcare-nettoyage-et-services-pour-les-etablissements-de-sante",
+          "name": "HEALTHCARE — NETTOYAGE ET SERVICES POUR LES ÉTABLISSEMENTS DE SANTÉ",
+          "description": "HEALTHCARE — NETTOYAGE ET SERVICES POUR LES ÉTABLISSEMENTS DE SANTÉ"
+        },
+        "it": {
+          "slug": "healthcare-pulizia-e-servizi-per-le-strutture-sanitarie",
+          "name": "HEALTHCARE — PULIZIA E SERVIZI PER LE STRUTTURE SANITARIE",
+          "description": "HEALTHCARE — PULIZIA E SERVIZI PER LE STRUTTURE SANITARIE"
+        }
+      }
+    }
+  ],
+  "services": [
+    {
+      "category": "limpieza-de-espacios",
+      "featured": false,
+      "sortOrder": 0,
+      "translations": {
+        "es": {
+          "slug": "limpieza-basica",
+          "title": "Limpieza básica",
+          "summary": "Mantenimiento habitual de los espacios mediante limpieza de superficies, eliminación de polvo, aspirado y fregado de suelos, garantizando un entorno limpio y agradable.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        }
+      }
+    },
+    {
+      "category": "limpieza-de-espacios",
+      "featured": false,
+      "sortOrder": 0,
+      "translations": {
+        "es": {
+          "slug": "limpieza-de-oficinas",
+          "title": "Limpieza de oficinas.",
+          "summary": "Espacios de trabajo limpios y organizados que favorecen el bienestar, la comodidad y una imagen profesional.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "de": {
+          "slug": "buroreinigung",
+          "title": "Büroreinigung.",
+          "summary": "Reinigung von Büros und Arbeitsbereichen mit Tätigkeiten und Einsatzzeiten, die auf die Bedürfnisse der jeweiligen Räume abgestimmt sind.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "fr": {
+          "slug": "nettoyage-de-bureaux",
+          "title": "Nettoyage de bureaux.",
+          "summary": "Nettoyage de bureaux et d’espaces de travail, avec des tâches et une fréquence adaptées aux besoins de chaque lieu.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "it": {
+          "slug": "pulizia-degli-uffici",
+          "title": "Pulizia degli uffici.",
+          "summary": "Pulizia di uffici e aree di lavoro, con attività e frequenza adattate alle esigenze di ogni spazio.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        }
+      }
+    }
+  ]
+}
