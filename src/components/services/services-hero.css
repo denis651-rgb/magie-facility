@@ -17,7 +17,7 @@
   overflow: hidden;
   background: #132e37;
   color: white;
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--public-font);
 }
 
 .services-cover__background {
@@ -111,6 +111,32 @@
   background: #edf9d8;
 }
 
+.services-cover__explore {
+  display: inline-flex;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.services-cover__explore > .services-action {
+  pointer-events: none;
+}
+
+.services-cover__explore:hover > .services-action {
+  background: #edf9d8;
+}
+
+.services-cover__explore:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .services-landing-shell .services-cover__explore > .services-action {
+    transform: translate(var(--explore-x, 0px), var(--explore-y, 0px));
+    transition: transform 180ms cubic-bezier(0.2, 0.75, 0.25, 1), background-color 160ms ease;
+  }
+}
+
 .services-landing-shell .services-action--outline {
   border-color: rgb(255 255 255 / 65%);
   color: white;
@@ -167,10 +193,7 @@
 .services-presentation__block {
   min-width: 0;
   padding: clamp(18px, 4vw, 36px);
-  border: 1px solid var(--services-border);
-  border-inline-start: 4px solid var(--services-green);
-  border-radius: 12px;
-  background: #fff;
+  border-top: 1px solid var(--services-border);
 }
 
 .services-presentation__block h2 {
@@ -245,7 +268,7 @@
   width: 100%;
   overflow: hidden;
   height: 155px;
-  background: linear-gradient(145deg, #e5f2e9, #cde4dc);
+  background: var(--public-tint);
 }
 
 .catalog-area__visual img {
@@ -322,7 +345,7 @@
   margin: 0 -18px 14px;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: linear-gradient(145deg, #ecf4f0, #dceae7);
+  background: var(--public-tint);
   color: var(--services-green);
 }
 

@@ -1,7 +1,26 @@
 "use client";
 
 import PublicImage from "@/components/layout/PublicImage";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties, type PointerEvent } from "react";
+
+function moveExploreButton(event: PointerEvent<HTMLAnchorElement>) {
+  if (
+    event.pointerType !== "mouse" ||
+    !window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches
+  ) return;
+
+  const link = event.currentTarget;
+  const bounds = link.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+  link.style.setProperty("--explore-x", `${x * 14}px`);
+  link.style.setProperty("--explore-y", `${y * 10}px`);
+}
+
+function resetExploreButton(event: PointerEvent<HTMLAnchorElement>) {
+  event.currentTarget.style.removeProperty("--explore-x");
+  event.currentTarget.style.removeProperty("--explore-y");
+}
 
 type Props = {
   eyebrow: string;
@@ -107,8 +126,16 @@ export default function ServicesHero({
         <h1 id="services-cover-title">{title}</h1>
         {subtitle && <p className="services-cover__subtitle">{subtitle}</p>}
         <div className="services-cover__actions">
-          <a className="services-action services-action--primary" href="#servicios-catalogo">
-            {exploreLabel} <span aria-hidden="true">↓</span>
+          <a
+            className="services-cover__explore"
+            href="#servicios-catalogo"
+            onPointerMove={moveExploreButton}
+            onPointerLeave={resetExploreButton}
+            onPointerCancel={resetExploreButton}
+          >
+            <span className="services-action services-action--primary">
+              {exploreLabel} <span aria-hidden="true">↓</span>
+            </span>
           </a>
           <a
             className="services-action services-action--outline"

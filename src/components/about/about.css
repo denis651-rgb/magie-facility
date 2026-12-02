@@ -4,7 +4,7 @@
   --about-teal: #14615a;
   --about-line: #dce5e3;
   --about-muted: #4d6369;
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--public-font);
   color: var(--about-ink);
   line-height: 1.65;
 }

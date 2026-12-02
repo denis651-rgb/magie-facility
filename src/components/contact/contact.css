@@ -5,7 +5,7 @@
   --ct-line: #dce5df;
   color: var(--ct-ink);
   background: #f7f9f6;
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--public-font);
   line-height: 1.65;
 }
 .contact-page * {
@@ -61,7 +61,6 @@
   background: var(--ct-green);
   color: #fff;
   border-radius: 18px;
-  box-shadow: 0 18px 40px #143f3c0d;
   overflow: hidden;
 }
 .contact-form-heading {
@@ -412,7 +411,7 @@
   overflow: auto;
   padding: 32px;
   color: var(--ct-ink);
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--public-font);
   box-shadow: 0 22px 80px #17374740;
 }
 .contact-review::backdrop {

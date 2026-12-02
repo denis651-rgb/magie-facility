@@ -4,7 +4,7 @@
   max-width: 1440px;
   margin: auto;
   color: var(--ink);
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--public-font);
   line-height: 1.6;
 }
 html {
@@ -12,17 +12,38 @@ html {
   max-width: 100%;
 }
 body {
-  --site-background: #f3faf7;
+  --site-background: #f7f8f4;
+  --public-font: "Source Sans 3 Variable", system-ui, sans-serif;
+  --public-display-font: "Barlow Condensed", var(--public-font);
+  --public-line: #d6e2da;
+  --public-dark: #123f39;
+  --public-tint: #eaf2eb;
   margin: 0;
   overflow-x: clip;
   max-width: 100%;
-  background:
-    radial-gradient(circle at 10% 18%, rgba(185, 221, 72, 0.16) 0%, transparent 40%),
-    radial-gradient(circle at 90% 24%, rgba(0, 184, 148, 0.14) 0%, transparent 44%),
-    radial-gradient(circle at 14% 62%, rgba(9, 132, 227, 0.11) 0%, transparent 46%),
-    radial-gradient(circle at 86% 84%, rgba(185, 221, 72, 0.14) 0%, transparent 44%),
-    var(--site-background);
+  background: var(--site-background);
+  font-family: var(--public-font);
 }
+body :is(h1, h2) {
+  font-family: var(--public-display-font);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+body :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+body ::selection {
+  background: #cee681;
+  color: #123f39;
+}
+
+.public-header--home .language-switch a[aria-current="true"] {
+  color: #123f39;
+}
+
 .services-site a {
   color: inherit;
 }
@@ -181,7 +202,7 @@ body {
   z-index: 30;
   background: #fff;
   border-bottom: 1px solid #dce5e3;
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--public-font);
   color: #163247;
 }
 .public-header--home {
@@ -194,7 +215,7 @@ body {
   color: #fff;
 }
 .public-header--home .public-brand { color: #fff; }
-.public-header--home .public-brand img { padding: 4px; border-radius: 8px; background: #fff; }
+.public-header--home .public-brand img { border-radius: 50%; }
 .public-header--home .public-navigation nav a:hover,
 .public-header--home .public-navigation nav a[aria-current="page"] { color: #d7ed35; }
 .public-header--home .public-navigation nav a[aria-current="page"] { box-shadow: inset 0 -2px #d7ed35; }

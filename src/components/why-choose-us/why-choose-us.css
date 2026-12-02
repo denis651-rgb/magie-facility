@@ -3,7 +3,7 @@
   --why-teal: #14615a;
   --why-muted: #586d70;
   --why-line: #dce5df;
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--public-font);
   color: var(--why-ink);
   line-height: 1.65;
   background: #f8faf7;

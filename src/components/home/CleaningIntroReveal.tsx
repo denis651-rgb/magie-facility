@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import "./CleaningIntroReveal.css";
 
 const homePathRegex = /^\/(?:es|de|fr|it)?\/?$/;
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 
 interface Sparkle {
   x: number;
@@ -170,6 +171,7 @@ export default function CleaningIntroReveal() {
   const handRef = useRef<HTMLDivElement | null>(null);
 
   const triggerAnimation = useCallback(() => {
+    if (window.matchMedia(reducedMotionQuery).matches) return;
     const now = Date.now();
     if (now - lastTriggerRef.current < 250) return;
     lastTriggerRef.current = now;
@@ -217,6 +219,10 @@ export default function CleaningIntroReveal() {
 
   useEffect(() => {
     if (phase === "idle") return;
+    if (window.matchMedia(reducedMotionQuery).matches) {
+      setPhase("idle");
+      return;
+    }
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");

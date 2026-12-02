@@ -20,6 +20,12 @@
   opacity: 0;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .magie-clean-intro {
+    display: none;
+  }
+}
+
 .magie-clean-intro__canvas {
   position: absolute;
   inset: 0;
