@@ -7,278 +7,278 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
   await db.execute(sql`DO $$ BEGIN
   IF to_regclass('public.pages_home') IS NULL THEN
   CREATE TABLE "pages_home_pillars" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" varchar NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" varchar PRIMARY KEY NOT NULL,
-  	"title" varchar,
-  	"text" varchar
+    "_order" integer NOT NULL,
+    "_parent_id" varchar NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" varchar PRIMARY KEY NOT NULL,
+    "title" varchar,
+    "text" varchar
   );
-  
+
   CREATE TABLE "pages_home_compare_items" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" varchar NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" varchar PRIMARY KEY NOT NULL,
-  	"tag" varchar,
-  	"title" varchar,
-  	"description" varchar,
-  	"before_alt" varchar,
-  	"after_alt" varchar,
-  	"before_image_id" integer,
-  	"after_image_id" integer
+    "_order" integer NOT NULL,
+    "_parent_id" varchar NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" varchar PRIMARY KEY NOT NULL,
+    "tag" varchar,
+    "title" varchar,
+    "description" varchar,
+    "before_alt" varchar,
+    "after_alt" varchar,
+    "before_image_id" integer,
+    "after_image_id" integer
   );
-  
+
   CREATE TABLE "pages_home_sectors" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" varchar NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" varchar PRIMARY KEY NOT NULL,
-  	"tag" varchar,
-  	"title" varchar,
-  	"description" varchar
+    "_order" integer NOT NULL,
+    "_parent_id" varchar NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" varchar PRIMARY KEY NOT NULL,
+    "tag" varchar,
+    "title" varchar,
+    "description" varchar
   );
-  
+
   CREATE TABLE "pages_home_qualities" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" varchar NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" varchar PRIMARY KEY NOT NULL,
-  	"title" varchar,
-  	"text" varchar
+    "_order" integer NOT NULL,
+    "_parent_id" varchar NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" varchar PRIMARY KEY NOT NULL,
+    "title" varchar,
+    "text" varchar
   );
-  
+
   CREATE TABLE "pages_home_testimonials" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" varchar NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" varchar PRIMARY KEY NOT NULL,
-  	"name" varchar,
-  	"role" varchar,
-  	"location" varchar,
-  	"text" varchar,
-  	"rating" numeric DEFAULT 5
+    "_order" integer NOT NULL,
+    "_parent_id" varchar NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" varchar PRIMARY KEY NOT NULL,
+    "name" varchar,
+    "role" varchar,
+    "location" varchar,
+    "text" varchar,
+    "rating" numeric DEFAULT 5
   );
-  
+
   CREATE TABLE "pages_home_steps" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" varchar NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" varchar PRIMARY KEY NOT NULL,
-  	"title" varchar,
-  	"text" varchar
+    "_order" integer NOT NULL,
+    "_parent_id" varchar NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" varchar PRIMARY KEY NOT NULL,
+    "title" varchar,
+    "text" varchar
   );
-  
+
   CREATE TABLE "pages_home_cantons" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" varchar NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" varchar PRIMARY KEY NOT NULL,
-  	"label" varchar
+    "_order" integer NOT NULL,
+    "_parent_id" varchar NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" varchar PRIMARY KEY NOT NULL,
+    "label" varchar
   );
-  
+
   CREATE TABLE "pages_home_quote_services" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" varchar NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" varchar PRIMARY KEY NOT NULL,
-  	"label" varchar
+    "_order" integer NOT NULL,
+    "_parent_id" varchar NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" varchar PRIMARY KEY NOT NULL,
+    "label" varchar
   );
-  
+
   CREATE TABLE "pages_home" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" integer NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" varchar PRIMARY KEY NOT NULL,
-  	"headline" varchar,
-  	"intro" varchar,
-  	"purpose_eyebrow" varchar,
-  	"purpose_title" varchar,
-  	"purpose_intro" varchar,
-  	"mission_title" varchar,
-  	"mission_text" varchar,
-  	"vision_title" varchar,
-  	"vision_text" varchar,
-  	"compare_eyebrow" varchar,
-  	"compare_title" varchar,
-  	"compare_intro" varchar,
-  	"compare_before_label" varchar,
-  	"compare_after_label" varchar,
-  	"service_title" varchar,
-  	"sectors_title" varchar,
-  	"sectors_intro" varchar,
-  	"why_eyebrow" varchar,
-  	"why_title" varchar,
-  	"why_text" varchar,
-  	"project_text" varchar,
-  	"testimonials_title" varchar,
-  	"testimonials_intro" varchar,
-  	"process_eyebrow" varchar,
-  	"process_title" varchar,
-  	"coverage_title" varchar,
-  	"coverage_intro" varchar,
-  	"guarantee_title" varchar,
-  	"guarantee_text" varchar,
-  	"quote_eyebrow" varchar,
-  	"quote_title" varchar,
-  	"quote_intro" varchar,
-  	"quote_badge" varchar,
-  	"quote_name_label" varchar,
-  	"quote_name_placeholder" varchar,
-  	"quote_phone_label" varchar,
-  	"quote_phone_placeholder" varchar,
-  	"quote_canton_label" varchar,
-  	"quote_canton_placeholder" varchar,
-  	"quote_service_label" varchar,
-  	"quote_service_placeholder" varchar,
-  	"quote_message_label" varchar,
-  	"quote_message_placeholder" varchar,
-  	"quote_submit_button" varchar,
-  	"quote_disclaimer" varchar,
-  	"quote_whats_app_prompt" varchar
+    "_order" integer NOT NULL,
+    "_parent_id" integer NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" varchar PRIMARY KEY NOT NULL,
+    "headline" varchar,
+    "intro" varchar,
+    "purpose_eyebrow" varchar,
+    "purpose_title" varchar,
+    "purpose_intro" varchar,
+    "mission_title" varchar,
+    "mission_text" varchar,
+    "vision_title" varchar,
+    "vision_text" varchar,
+    "compare_eyebrow" varchar,
+    "compare_title" varchar,
+    "compare_intro" varchar,
+    "compare_before_label" varchar,
+    "compare_after_label" varchar,
+    "service_title" varchar,
+    "sectors_title" varchar,
+    "sectors_intro" varchar,
+    "why_eyebrow" varchar,
+    "why_title" varchar,
+    "why_text" varchar,
+    "project_text" varchar,
+    "testimonials_title" varchar,
+    "testimonials_intro" varchar,
+    "process_eyebrow" varchar,
+    "process_title" varchar,
+    "coverage_title" varchar,
+    "coverage_intro" varchar,
+    "guarantee_title" varchar,
+    "guarantee_text" varchar,
+    "quote_eyebrow" varchar,
+    "quote_title" varchar,
+    "quote_intro" varchar,
+    "quote_badge" varchar,
+    "quote_name_label" varchar,
+    "quote_name_placeholder" varchar,
+    "quote_phone_label" varchar,
+    "quote_phone_placeholder" varchar,
+    "quote_canton_label" varchar,
+    "quote_canton_placeholder" varchar,
+    "quote_service_label" varchar,
+    "quote_service_placeholder" varchar,
+    "quote_message_label" varchar,
+    "quote_message_placeholder" varchar,
+    "quote_submit_button" varchar,
+    "quote_disclaimer" varchar,
+    "quote_whats_app_prompt" varchar
   );
-  
+
   CREATE TABLE "_pages_v_version_home_pillars" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" integer NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" serial PRIMARY KEY NOT NULL,
-  	"title" varchar,
-  	"text" varchar,
-  	"_uuid" varchar
+    "_order" integer NOT NULL,
+    "_parent_id" integer NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" serial PRIMARY KEY NOT NULL,
+    "title" varchar,
+    "text" varchar,
+    "_uuid" varchar
   );
-  
+
   CREATE TABLE "_pages_v_version_home_compare_items" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" integer NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" serial PRIMARY KEY NOT NULL,
-  	"tag" varchar,
-  	"title" varchar,
-  	"description" varchar,
-  	"before_alt" varchar,
-  	"after_alt" varchar,
-  	"before_image_id" integer,
-  	"after_image_id" integer,
-  	"_uuid" varchar
+    "_order" integer NOT NULL,
+    "_parent_id" integer NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" serial PRIMARY KEY NOT NULL,
+    "tag" varchar,
+    "title" varchar,
+    "description" varchar,
+    "before_alt" varchar,
+    "after_alt" varchar,
+    "before_image_id" integer,
+    "after_image_id" integer,
+    "_uuid" varchar
   );
-  
+
   CREATE TABLE "_pages_v_version_home_sectors" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" integer NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" serial PRIMARY KEY NOT NULL,
-  	"tag" varchar,
-  	"title" varchar,
-  	"description" varchar,
-  	"_uuid" varchar
+    "_order" integer NOT NULL,
+    "_parent_id" integer NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" serial PRIMARY KEY NOT NULL,
+    "tag" varchar,
+    "title" varchar,
+    "description" varchar,
+    "_uuid" varchar
   );
-  
+
   CREATE TABLE "_pages_v_version_home_qualities" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" integer NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" serial PRIMARY KEY NOT NULL,
-  	"title" varchar,
-  	"text" varchar,
-  	"_uuid" varchar
+    "_order" integer NOT NULL,
+    "_parent_id" integer NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" serial PRIMARY KEY NOT NULL,
+    "title" varchar,
+    "text" varchar,
+    "_uuid" varchar
   );
-  
+
   CREATE TABLE "_pages_v_version_home_testimonials" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" integer NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" serial PRIMARY KEY NOT NULL,
-  	"name" varchar,
-  	"role" varchar,
-  	"location" varchar,
-  	"text" varchar,
-  	"rating" numeric DEFAULT 5,
-  	"_uuid" varchar
+    "_order" integer NOT NULL,
+    "_parent_id" integer NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" serial PRIMARY KEY NOT NULL,
+    "name" varchar,
+    "role" varchar,
+    "location" varchar,
+    "text" varchar,
+    "rating" numeric DEFAULT 5,
+    "_uuid" varchar
   );
-  
+
   CREATE TABLE "_pages_v_version_home_steps" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" integer NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" serial PRIMARY KEY NOT NULL,
-  	"title" varchar,
-  	"text" varchar,
-  	"_uuid" varchar
+    "_order" integer NOT NULL,
+    "_parent_id" integer NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" serial PRIMARY KEY NOT NULL,
+    "title" varchar,
+    "text" varchar,
+    "_uuid" varchar
   );
-  
+
   CREATE TABLE "_pages_v_version_home_cantons" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" integer NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" serial PRIMARY KEY NOT NULL,
-  	"label" varchar,
-  	"_uuid" varchar
+    "_order" integer NOT NULL,
+    "_parent_id" integer NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" serial PRIMARY KEY NOT NULL,
+    "label" varchar,
+    "_uuid" varchar
   );
-  
+
   CREATE TABLE "_pages_v_version_home_quote_services" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" integer NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" serial PRIMARY KEY NOT NULL,
-  	"label" varchar,
-  	"_uuid" varchar
+    "_order" integer NOT NULL,
+    "_parent_id" integer NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" serial PRIMARY KEY NOT NULL,
+    "label" varchar,
+    "_uuid" varchar
   );
-  
+
   CREATE TABLE "_pages_v_version_home" (
-  	"_order" integer NOT NULL,
-  	"_parent_id" integer NOT NULL,
-  	"_locale" "_locales" NOT NULL,
-  	"id" serial PRIMARY KEY NOT NULL,
-  	"headline" varchar,
-  	"intro" varchar,
-  	"purpose_eyebrow" varchar,
-  	"purpose_title" varchar,
-  	"purpose_intro" varchar,
-  	"mission_title" varchar,
-  	"mission_text" varchar,
-  	"vision_title" varchar,
-  	"vision_text" varchar,
-  	"compare_eyebrow" varchar,
-  	"compare_title" varchar,
-  	"compare_intro" varchar,
-  	"compare_before_label" varchar,
-  	"compare_after_label" varchar,
-  	"service_title" varchar,
-  	"sectors_title" varchar,
-  	"sectors_intro" varchar,
-  	"why_eyebrow" varchar,
-  	"why_title" varchar,
-  	"why_text" varchar,
-  	"project_text" varchar,
-  	"testimonials_title" varchar,
-  	"testimonials_intro" varchar,
-  	"process_eyebrow" varchar,
-  	"process_title" varchar,
-  	"coverage_title" varchar,
-  	"coverage_intro" varchar,
-  	"guarantee_title" varchar,
-  	"guarantee_text" varchar,
-  	"quote_eyebrow" varchar,
-  	"quote_title" varchar,
-  	"quote_intro" varchar,
-  	"quote_badge" varchar,
-  	"quote_name_label" varchar,
-  	"quote_name_placeholder" varchar,
-  	"quote_phone_label" varchar,
-  	"quote_phone_placeholder" varchar,
-  	"quote_canton_label" varchar,
-  	"quote_canton_placeholder" varchar,
-  	"quote_service_label" varchar,
-  	"quote_service_placeholder" varchar,
-  	"quote_message_label" varchar,
-  	"quote_message_placeholder" varchar,
-  	"quote_submit_button" varchar,
-  	"quote_disclaimer" varchar,
-  	"quote_whats_app_prompt" varchar,
-  	"_uuid" varchar
+    "_order" integer NOT NULL,
+    "_parent_id" integer NOT NULL,
+    "_locale" "_locales" NOT NULL,
+    "id" serial PRIMARY KEY NOT NULL,
+    "headline" varchar,
+    "intro" varchar,
+    "purpose_eyebrow" varchar,
+    "purpose_title" varchar,
+    "purpose_intro" varchar,
+    "mission_title" varchar,
+    "mission_text" varchar,
+    "vision_title" varchar,
+    "vision_text" varchar,
+    "compare_eyebrow" varchar,
+    "compare_title" varchar,
+    "compare_intro" varchar,
+    "compare_before_label" varchar,
+    "compare_after_label" varchar,
+    "service_title" varchar,
+    "sectors_title" varchar,
+    "sectors_intro" varchar,
+    "why_eyebrow" varchar,
+    "why_title" varchar,
+    "why_text" varchar,
+    "project_text" varchar,
+    "testimonials_title" varchar,
+    "testimonials_intro" varchar,
+    "process_eyebrow" varchar,
+    "process_title" varchar,
+    "coverage_title" varchar,
+    "coverage_intro" varchar,
+    "guarantee_title" varchar,
+    "guarantee_text" varchar,
+    "quote_eyebrow" varchar,
+    "quote_title" varchar,
+    "quote_intro" varchar,
+    "quote_badge" varchar,
+    "quote_name_label" varchar,
+    "quote_name_placeholder" varchar,
+    "quote_phone_label" varchar,
+    "quote_phone_placeholder" varchar,
+    "quote_canton_label" varchar,
+    "quote_canton_placeholder" varchar,
+    "quote_service_label" varchar,
+    "quote_service_placeholder" varchar,
+    "quote_message_label" varchar,
+    "quote_message_placeholder" varchar,
+    "quote_submit_button" varchar,
+    "quote_disclaimer" varchar,
+    "quote_whats_app_prompt" varchar,
+    "_uuid" varchar
   );
-  
+
   ALTER TABLE "pages_home_pillars" ADD CONSTRAINT "pages_home_pillars_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."pages_home"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "pages_home_compare_items" ADD CONSTRAINT "pages_home_compare_items_before_image_id_media_id_fk" FOREIGN KEY ("before_image_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
   ALTER TABLE "pages_home_compare_items" ADD CONSTRAINT "pages_home_compare_items_after_image_id_media_id_fk" FOREIGN KEY ("after_image_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
