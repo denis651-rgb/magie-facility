@@ -10,19 +10,29 @@ export const catalogMessages: Record<
     quoteTitle: string;
     quoteText: string;
     contact: string;
+    explore: string;
+    call: string;
+    read: string;
+    filter: string;
+    subtitle: string;
   }
 > = {
   es: {
-    areas: "Encuentra el servicio que necesitas",
+    areas: "¿Qué servicio necesitas?",
     intro:
       "Selecciona un área para consultar sus servicios. En cada ficha encontrarás la descripción, las imágenes y las opciones de contacto.",
-    all: "Todos los servicios",
+    all: "Todos",
     results: "Servicios disponibles",
     empty: "Todavía no hay servicios publicados en esta categoría.",
     quoteTitle: "Hablemos de tus necesidades",
     quoteText:
       "Cuéntanos qué espacio necesitas atender, dónde se encuentra y con qué frecuencia requieres el servicio. Con esa información podremos preparar una propuesta adaptada a tu solicitud.",
     contact: "Consultar disponibilidad",
+    explore: "Explorar servicios",
+    call: "Llamar ahora",
+    read: "Ver servicio",
+    filter: "Ver servicios",
+    subtitle: "Limpieza y mantenimiento profesional, adaptados a tu espacio.",
   },
   de: {
     areas: "Finden Sie die passende Leistung",
@@ -35,6 +45,11 @@ export const catalogMessages: Record<
     quoteText:
       "Beschreiben Sie uns Ihre Räume, deren Standort und die gewünschte Häufigkeit. So können wir eine passende Offerte vorbereiten.",
     contact: "Verfügbarkeit anfragen",
+    explore: "Leistungen entdecken",
+    call: "Jetzt anrufen",
+    read: "Leistung ansehen",
+    filter: "Leistungen anzeigen",
+    subtitle: "Professionelle Reinigung und Pflege, passend zu Ihren Räumen.",
   },
   fr: {
     areas: "Trouvez le service adapté à vos besoins",
@@ -47,6 +62,11 @@ export const catalogMessages: Record<
     quoteText:
       "Précisez les espaces concernés, leur emplacement et la fréquence souhaitée. Ces informations nous permettront de préparer une proposition adaptée à votre demande.",
     contact: "Demander les disponibilités",
+    explore: "Découvrir les services",
+    call: "Appeler maintenant",
+    read: "Voir le service",
+    filter: "Voir les services",
+    subtitle: "Nettoyage et entretien professionnels, adaptés à vos espaces.",
   },
   it: {
     areas: "Trova il servizio adatto alle tue esigenze",
@@ -59,5 +79,10 @@ export const catalogMessages: Record<
     quoteText:
       "Descrivi gli spazi da trattare, dove si trovano e la frequenza desiderata. Queste informazioni ci permetteranno di preparare una proposta adatta alla tua richiesta.",
     contact: "Verifica la disponibilità",
+    explore: "Esplora i servizi",
+    call: "Chiama ora",
+    read: "Vedi il servizio",
+    filter: "Vedi i servizi",
+    subtitle: "Pulizia e manutenzione professionale su misura per i tuoi spazi.",
   },
 };

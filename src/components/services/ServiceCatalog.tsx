@@ -10,6 +10,16 @@ import {
 import CatalogExplorer from "./CatalogExplorer";
 import PublicImage from "@/components/layout/PublicImage";
 import type { Page } from "@/payload-types";
+import { catalogMessages } from "@/i18n/catalog-messages";
+import { slugFromLabel } from "@/hooks/automaticSlug";
+
+const categoryLabels: Record<string, string> = {
+  "mantenimiento-y-consergeria": "Mantenimiento y conserjería",
+  "mantenimiento-y-conserjeria": "Mantenimiento y conserjería",
+  "limpiezas-puntuales-y-especializados": "Limpiezas puntuales y especializadas",
+  "limpiezas-puntuales-y-especializadas": "Limpiezas puntuales y especializadas",
+  "limpieza-de-espacios": "Limpieza de espacios",
+};
 
 export default async function ServiceCatalog({
   locale = "es",
@@ -20,84 +30,73 @@ export default async function ServiceCatalog({
   interactive?: boolean;
   content?: Page["servicesContent"];
 }) {
-  const services = (await publicServices(locale)).filter(
+  const [published, categories] = await Promise.all([
+    publicServices(locale),
+    interactive ? publicServiceCategories(locale, true) : [],
+  ]);
+  const services = published.filter(
     (service) => service.title && service.slug,
   );
   const t = publicMessages[locale];
   if (interactive) {
-    const categories = await publicServiceCategories(locale, true);
-    const cards = services
-      .filter((service) =>
-        categories.some(
-          (category) =>
-            category.id ===
-            (typeof service.category === "object"
-              ? service.category?.id
-              : service.category),
-        ),
-      )
-      .map((service) => ({
+    const categoryCards = categories.map((category) => ({
+      id: category.id,
+      name: (locale === "es" && categoryLabels[slugFromLabel(category.name)]) || category.name,
+      description: locale === "es" && category.description?.startsWith("Cuidamos tus espacios para que disfrutes de lo importante.")
+        ? "Limpieza profesional para viviendas, oficinas, edificios y locales comerciales."
+        : category.description,
+      focalX: typeof category.image === "object" ? category.image?.focalX : undefined,
+      focalY: typeof category.image === "object" ? category.image?.focalY : undefined,
+      image: category.image
+        ? `/media/categorias/${category.id}?media=${typeof category.image === "object" ? category.image.id : category.image}`
+        : undefined,
+    }));
+    const categoryById = new Map(categoryCards.map((category) => [category.id, category]));
+    const cards = services.flatMap((service) => {
+      const categoryId = typeof service.category === "object" ? service.category?.id : service.category;
+      const category = categoryById.get(categoryId);
+      if (!category) return [];
+      const cover = service.coverImage;
+      const image = typeof cover === "object" ? cover : undefined;
+      return [{
         id: service.id,
         title: service.title!,
         summary: service.summary,
-        category:
-          typeof service.category === "object"
-            ? service.category!.id
-            : service.category,
+        category: category.id,
+        categoryName: category.name,
         href: servicePath(locale, service.slug!),
-        image: serviceImage(service, service.coverImage),
-        focalX:
-          typeof service.coverImage === "object"
-            ? service.coverImage?.focalX
-            : undefined,
-        focalY:
-          typeof service.coverImage === "object"
-            ? service.coverImage?.focalY
-            : undefined,
-        alt:
-          typeof service.coverImage === "object"
-            ? service.coverImage?.alt || ""
-            : "",
-      }));
+        image: serviceImage(service, cover) || category.image,
+        focalX: cover ? image?.focalX : category.focalX,
+        focalY: cover ? image?.focalY : category.focalY,
+        alt: image?.alt || "",
+      }];
+    });
+    const categoriesWithServices = new Map<number, (typeof cards)[number]>();
+    for (const card of cards) {
+      if (!categoriesWithServices.has(card.category) || card.image)
+        categoriesWithServices.set(card.category, card);
+    }
+    const catalogTitle = content?.catalogTitle?.trim();
     return (
       <CatalogExplorer
         labels={{
-          title: content?.catalogTitle,
+          title: locale === "es" && catalogTitle && /^¿?que servicio buscas\??$/i.test(catalogTitle.normalize("NFD").replace(/\p{M}/gu, ""))
+            ? catalogMessages.es.areas : catalogTitle,
           intro: content?.catalogIntro,
           all: content?.allLabel,
           read: content?.readLabel,
           empty: content?.emptyText,
         }}
         locale={locale}
-        categories={categories.map((category) => ({
-          id: category.id,
-          name: category.name!,
-          description: category.description,
-          focalX: category.image
-            ? typeof category.image === "object"
-              ? category.image.focalX
-              : 50
-            : cards.find(
-                (service) => service.category === category.id && service.image,
-              )?.focalX,
-          focalY: category.image
-            ? typeof category.image === "object"
-              ? category.image.focalY
-              : 50
-            : cards.find(
-                (service) => service.category === category.id && service.image,
-              )?.focalY,
-          image: category.image
-            ? "/media/categorias/" +
-              category.id +
-              "?media=" +
-              (typeof category.image === "object"
-                ? category.image.id
-                : category.image)
-            : cards.find(
-                (service) => service.category === category.id && service.image,
-              )?.image,
-        }))}
+        categories={categoryCards.flatMap((category) => {
+          const card = categoriesWithServices.get(category.id);
+          return card ? [{
+            ...category,
+            image: category.image || card.image,
+            focalX: category.image ? category.focalX : card.focalX,
+            focalY: category.image ? category.focalY : card.focalY,
+          }] : [];
+        })}
         services={cards}
       />
     );

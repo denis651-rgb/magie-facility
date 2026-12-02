@@ -21,6 +21,7 @@ type Card = {
   title: string;
   summary?: string | null;
   category: number;
+  categoryName: string;
   href: string;
   image?: string;
   alt: string;
@@ -104,44 +105,19 @@ export default function CatalogExplorer({
         : "smooth",
     });
   }, [selected]);
-  const intro = useRef<HTMLElement>(null);
-  useLayoutEffect(() => {
-    const element = intro.current;
-    if (!element || !("IntersectionObserver" in window)) return;
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (preference.matches) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          element.classList.add("is-visible");
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 },
-    );
-    const disable = () => {
-      if (preference.matches) {
-        observer.disconnect();
-        element.classList.remove("has-motion");
-      }
-    };
-    element.classList.add("has-motion");
-    observer.observe(element);
-    preference.addEventListener("change", disable);
-    return () => {
-      observer.disconnect();
-      element.classList.remove("has-motion");
-      preference.removeEventListener("change", disable);
-    };
-  }, []);
   const id = useId();
   const t = catalogMessages[locale];
   const visible = services.filter(
     (service) => selected === null || service.category === selected,
   );
+  const select = (category: number | null) => {
+    if (selected === category) return;
+    scrollRequested.current = true;
+    setSelected(category);
+  };
   return (
-    <section className="catalog-explorer" aria-labelledby={id + "-title"}>
-      <header className="catalog-explorer__intro" ref={intro}>
+    <section id="servicios-catalogo" className="catalog-explorer" aria-labelledby={id + "-title"}>
+      <header className="catalog-explorer__intro">
         <h2 id={id + "-title"}>{labels?.title || t.areas}</h2>
         <p>{labels?.intro || t.intro}</p>
       </header>
@@ -150,6 +126,15 @@ export default function CatalogExplorer({
         role="group"
         aria-label={publicMessages[locale].services}
       >
+        <button
+          className="catalog-all"
+          type="button"
+          aria-pressed={selected === null}
+          aria-controls={id + "-results"}
+          onClick={() => select(null)}
+        >
+          {labels?.all || t.all}
+        </button>
         <div className="catalog-areas__grid">
           {categories.map((category) => (
             <button
@@ -158,37 +143,28 @@ export default function CatalogExplorer({
               type="button"
               aria-pressed={selected === category.id}
               aria-controls={id + "-results"}
-              onClick={() => {
-                scrollRequested.current = true;
-                setSelected((current) =>
-                  current === category.id ? null : category.id,
-                );
-              }}
+              onClick={() => select(category.id)}
             >
-              {category.image && (
-                <PublicImage
-                  src={category.image}
-                  sizes="auto, (max-width: 540px) 92vw, (max-width: 800px) 46vw, (max-width: 1440px) 31vw, 450px"
-                  alt=""
-                  loading="lazy"
-                  style={{
-                    objectPosition: `${category.focalX ?? 50}% ${category.focalY ?? 50}%`,
-                  }}
-                />
-              )}
+              <span className="catalog-area__visual">
+                {category.image ? (
+                  <PublicImage
+                    src={category.image}
+                    sizes="auto, (max-width: 767px) 92vw, (max-width: 1023px) 46vw, (max-width: 1440px) 31vw, 450px"
+                    alt=""
+                    style={{
+                      objectPosition: `${category.focalX ?? 50}% ${category.focalY ?? 50}%`,
+                    }}
+                  />
+                ) : <span className="catalog-area__placeholder" aria-hidden="true">↗</span>}
+              </span>
               <span className="catalog-area__body">
                 <strong>{category.name}</strong>
                 {category.description &&
                   category.description !== category.name && (
                     <span>{category.description}</span>
                   )}
-                <small>
-                  {
-                    services.filter(
-                      (service) => service.category === category.id,
-                    ).length
-                  }{" "}
-                  · {t.results}
+                <small className="catalog-area__action">
+                  {t.filter} <span aria-hidden="true">↗</span>
                 </small>
               </span>
             </button>
@@ -196,20 +172,17 @@ export default function CatalogExplorer({
         </div>
       </div>
       <div id={id + "-results"} className="catalog-results" ref={results}>
-        <h2 id="catalog-results-start">
+        <h2 id="catalog-results-start" aria-live="polite">
           {selected === null
             ? t.results
             : categories.find((category) => category.id === selected)?.name}
         </h2>
-        <p className="catalog-results__count" role="status" aria-live="polite">
-          {t.results}: {visible.length}
-        </p>
-        <div className="service-tiles">
-          {visible.map((service, index) => (
+        <div className="service-tiles" key={selected ?? "all"}>
+          {visible.map((service) => (
             <ServiceTile
-              key={(selected ?? "all") + "-" + service.id}
+              key={service.id}
               service={service}
-              index={index}
+              readLabel={labels?.read || t.read}
               onOpen={() => saveCatalogVisit(pathname, selected, service.href)}
             />
           ))}

@@ -12,6 +12,10 @@ type Props = {
   focalY?: number | null;
   overlay: number;
   parallax: boolean;
+  exploreLabel: string;
+  quoteLabel: string;
+  quoteHref: string;
+  externalQuote: boolean;
 };
 
 export default function ServicesHero({
@@ -23,6 +27,10 @@ export default function ServicesHero({
   focalY,
   overlay,
   parallax,
+  exploreLabel,
+  quoteLabel,
+  quoteHref,
+  externalQuote,
 }: Props) {
   const root = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -98,6 +106,19 @@ export default function ServicesHero({
         <p className="services-cover__eyebrow">{eyebrow}</p>
         <h1 id="services-cover-title">{title}</h1>
         {subtitle && <p className="services-cover__subtitle">{subtitle}</p>}
+        <div className="services-cover__actions">
+          <a className="services-action services-action--primary" href="#servicios-catalogo">
+            {exploreLabel} <span aria-hidden="true">↓</span>
+          </a>
+          <a
+            className="services-action services-action--outline"
+            href={quoteHref}
+            target={externalQuote ? "_blank" : undefined}
+            rel={externalQuote ? "noopener noreferrer" : undefined}
+          >
+            {quoteLabel} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
     </section>
   );

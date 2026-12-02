@@ -74,6 +74,7 @@ export async function companyContact() {
   });
   return {
     name: settings.tradeName || "MAGIE Facility Service C&D",
+    phone: settings.phone || "",
     whatsapp:
       settings.whatsapp || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
   };
