@@ -53,24 +53,39 @@ export default async function ProjectsPage({ locale, page }: { locale: Locale; p
   const contact = `/${locale}/${contactSegments[locale]}`;
 
   return (
-    <main className="portfolio-page">
-      <header className="portfolio-heading">
-        <p className="portfolio-eyebrow">{eyebrow}</p>
-        <h1>{heading}</h1>
-        <p className="portfolio-intro">{intro}</p>
-        {projects.length > 0 && <p className="portfolio-project-count"><strong>{projects.length.toString().padStart(2, "0")}</strong><span>{countLabel}</span></p>}
-        {page && heroImage && (
+    <main className="portfolio-shell">
+      <header className="portfolio-hero">
+        {page && heroImage ? (
           <PublicImage
-            className="service-cover"
+            className="portfolio-hero__image"
             src={`/media/paginas/${page.id}?media=${typeof heroImage === "object" ? heroImage.id : heroImage}`}
             alt={typeof heroImage === "object" ? heroImage.alt : ""}
             variant="hero"
             loading="eager"
             fetchPriority="high"
-            sizes="(max-width: 900px) 94vw, 1200px"
+            sizes="100vw"
+          />
+        ) : (
+          <img
+            className="portfolio-hero__image"
+            src="/images/magie-interior.webp"
+            alt=""
           />
         )}
+        <div className="portfolio-hero__shade" />
+        <div className="portfolio-hero__content">
+          <p className="portfolio-hero__eyebrow">{eyebrow}</p>
+          <h1>{heading}</h1>
+          <p className="portfolio-hero__intro">{intro}</p>
+          {projects.length > 0 && (
+            <p className="portfolio-project-count">
+              <strong>{projects.length.toString().padStart(2, "0")}</strong>
+              <span>{countLabel}</span>
+            </p>
+          )}
+        </div>
       </header>
+      <div className="portfolio-page">
       {projects.length ? (
         <div className="portfolio-projects">
           {projects.map((project) => {
@@ -118,6 +133,7 @@ export default async function ProjectsPage({ locale, page }: { locale: Locale; p
         <div><h2>{contactTitle}</h2><p>{contactText}</p></div>
         <Link href={contact} className="portfolio-button">{contactLabel} <span aria-hidden="true">↗</span></Link>
       </section>
+      </div>
     </main>
   );
 }

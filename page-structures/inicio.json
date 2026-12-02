@@ -1,10 +1,10 @@
 {
-  "pageDesign": "standard",
+  "pageDesign": "home",
   "showServices": false,
   "translations": {
     "es": {
       "slug": "inicio",
-      "title": "INICIO",
+      "title": "Inicio",
       "editorial": {
         "seoTitle": null,
         "seoDescription": null,
@@ -39,6 +39,209 @@
             "direction": "ltr"
           }
         },
+        "home": [
+          {
+            "headline": "Servicios integrales de limpieza y mantenimiento profesional en Suiza.",
+            "intro": "Soluciones de alta calidad para empresas, comunidades de propietarios y residencias. Maquinaria especializada, personal asegurado y cumplimiento estricto de estándares suizos.",
+            "purposeEyebrow": "Nuestra identidad",
+            "purposeTitle": "Una empresa con propósito",
+            "purposeIntro": "Consolidados en Suiza como una alternativa de referencia en limpieza técnica y mantenimiento para empresas, comunidades y residencias de alto nivel.",
+            "missionTitle": "Nuestra misión",
+            "missionText": "Ofrecer servicios profesionales de limpieza y mantenimiento que contribuyan al bienestar, seguridad y conservación de los espacios de nuestros clientes, mediante soluciones eficientes, responsables y sostenibles.",
+            "visionTitle": "Nuestra visión",
+            "visionText": "Ser una empresa reconocida por la calidad de sus servicios, la confianza de sus clientes, la innovación y el compromiso con el cuidado de las instalaciones y el medio ambiente.",
+            "compareEyebrow": "Resultados reales",
+            "compareTitle": "Antes & Después",
+            "compareIntro": "Desliza el separador central para comprobar la transformación que logramos en cada tipo de superficie e instalación.",
+            "compareBeforeLabel": "Antes",
+            "compareAfterLabel": "Después",
+            "serviceTitle": "Nuestros Servicios",
+            "sectorsTitle": "Sectores que atendemos",
+            "sectorsIntro": "Adaptamos nuestros protocolos y equipamiento a las exigencias técnicas de cada tipo de instalación.",
+            "whyEyebrow": "¿Por qué elegirnos?",
+            "whyTitle": "Compromiso con la excelencia suiza.",
+            "whyText": "Nos destacamos por nuestra puntualidad, rigurosidad y atención meticulosa a cada detalle.",
+            "projectText": "Una muestra de intervenciones recientes ejecutadas por nuestro equipo técnico.",
+            "testimonialsTitle": "Lo que dicen nuestros clientes",
+            "testimonialsIntro": "Empresas, administraciones inmobiliarias y particulares confían en nuestro servicio.",
+            "processEyebrow": "Nuestro proceso",
+            "processTitle": "Cómo trabajamos contigo.",
+            "coverageTitle": "Área de cobertura en Suiza",
+            "coverageIntro": "Atendemos las principales regiones y cantones con equipos móviles preparados para cualquier intervención.",
+            "guaranteeTitle": "Garantía de Satisfacción MAGIE",
+            "guaranteeText": "Si algún detalle de la intervención no queda completamente a tu entera satisfacción, nuestro equipo regresa a revisarlo y repasarlo sin coste adicional.",
+            "quoteEyebrow": "Ponte en contacto",
+            "quoteTitle": "Cotiza con nosotros",
+            "quoteIntro": "Recibe una propuesta detallada en menos de 24 horas, ajustada a tus requerimientos y sin compromiso.",
+            "quoteBadge": "Presupuesto sin compromiso en 24h · Atención multilingüe directa",
+            "quoteNameLabel": "Nombre completo o Empresa",
+            "quoteNamePlaceholder": "Ej. Jean Dupont / Régie Immobilière",
+            "quotePhoneLabel": "Teléfono / WhatsApp",
+            "quotePhonePlaceholder": "+41 79 123 45 67",
+            "quoteCantonLabel": "Cantón o Ciudad",
+            "quoteCantonPlaceholder": "Ej. Zúrich, Ginebra, Lausana, Basilea...",
+            "quoteServiceLabel": "Servicio de interés",
+            "quoteServicePlaceholder": "Selecciona el servicio que buscas",
+            "quoteMessageLabel": "Detalles del espacio o requerimiento",
+            "quoteMessagePlaceholder": "Cuéntanos sobre metros cuadrados aproximados, periodicidad o particularidades de la instalación...",
+            "quoteSubmitButton": "Solicitar cotización personalizada",
+            "quoteDisclaimer": "Tus datos son tratados con estricta confidencialidad bajo la legislación suiza de protección de datos.",
+            "quoteWhatsAppPrompt": "¿Prefieres escribirnos directamente por WhatsApp?",
+            "pillars": [
+              {
+                "title": "Seguridad y normativa SUVA",
+                "text": "Personal asegurado a todo riesgo (RC) con formación técnica y equipamiento homologado para trabajos de altura."
+              },
+              {
+                "title": "Tecnología de agua pura",
+                "text": "Sistemas de ósmosis y pértigas telescópicas para cristales y fachadas sin huellas químicas ni residuos de cal."
+              },
+              {
+                "title": "Discreción y flexibilidad",
+                "text": "Planes operativos adaptados a tus horarios comerciales o residenciales, sin alterar tu ritmo de vida ni tu privacidad."
+              }
+            ],
+            "qualities": [
+              {
+                "title": "Personal Asegurado",
+                "text": "Cobertura de responsabilidad civil y cumplimiento de normativas suizas."
+              },
+              {
+                "title": "Productos Ecológicos",
+                "text": "Utilizamos productos biodegradables y seguros para las personas y el entorno."
+              },
+              {
+                "title": "Equipos de Vanguardia",
+                "text": "Maquinaria profesional de alta eficiencia para acabados impecables."
+              }
+            ],
+            "steps": [
+              {
+                "title": "1. Consulta inicial",
+                "text": "Escríbenos por WhatsApp o llamada indicando el tipo de espacio y la intervención requerida."
+              },
+              {
+                "title": "2. Presupuesto en 24h",
+                "text": "Analizamos tu solicitud y preparamos una propuesta clara y sin sorpresas."
+              },
+              {
+                "title": "3. Ejecución profesional",
+                "text": "Acordamos la fecha idónea y nuestro equipo acude puntualmente con todo el equipo técnico necesario."
+              }
+            ],
+            "cantons": [
+              {
+                "label": "Zúrich"
+              },
+              {
+                "label": "Ginebra"
+              },
+              {
+                "label": "Vaud (Lausana, Montreux)"
+              },
+              {
+                "label": "Basilea"
+              },
+              {
+                "label": "Berna"
+              },
+              {
+                "label": "Cantones aledaños"
+              }
+            ],
+            "quoteServices": [
+              {
+                "label": "Limpieza de oficinas y espacios corporativos"
+              },
+              {
+                "label": "Mantenimiento de edificios y Régies (comunidades)"
+              },
+              {
+                "label": "Limpieza de vidrios y fachadas en altura"
+              },
+              {
+                "label": "Limpieza de entrega de piso / Fin de obra (État des lieux)"
+              },
+              {
+                "label": "Tratamiento y abrillantado de suelos nobles"
+              },
+              {
+                "label": "Limpieza residencial profunda y chalets"
+              },
+              {
+                "label": "Otro servicio especializado"
+              }
+            ],
+            "sectors": [
+              {
+                "tag": "Corporativo",
+                "title": "Empresas y Oficinas",
+                "description": "Mantenimiento periódico, salas de conferencias, áreas corporativas y despachos con total discreción."
+              },
+              {
+                "tag": "Inmobiliario",
+                "title": "Comunidades y Edificios (Régies)",
+                "description": "Zonas comunes, escaleras, cristales comunitarios y garajes con frecuencia programada."
+              },
+              {
+                "tag": "Especializado",
+                "title": "Limpieza Final de Obra",
+                "description": "Desinfección integral y entrega impecable de llaves para mudanzas e inspecciones de salida (État des lieux)."
+              },
+              {
+                "tag": "Premium",
+                "title": "Residencias Privadas y Chalets",
+                "description": "Limpieza profunda de suelos nobles, ventanales panorámicos, tapicerías y alfombras."
+              }
+            ],
+            "compareItems": [
+              {
+                "tag": "Fachadas y Vidrios",
+                "title": "Restauración integral de fachada corporativa y cristales",
+                "description": "Eliminación de manchas de polución, hollín y cal en edificio corporativo. Despliegue de agua pura desmineralizada para devolver la luminosidad y blancura arquitectónica.",
+                "beforeAlt": "Fachada y ventanales con suciedad acumulada",
+                "afterAlt": "Fachada restaurada y cristales totalmente limpios"
+              },
+              {
+                "tag": "Espacios de Trabajo",
+                "title": "Puesta a punto y desinfección de oficinas corporativas",
+                "description": "Limpieza intensiva de puestos de trabajo, aspirado e higienización de moqueta, desinfección de mobiliario y abrillantado de ventanales perimetrales.",
+                "beforeAlt": "Oficina sucia y desordenada antes de la intervención",
+                "afterAlt": "Oficina impecable, higienizada y ordenada"
+              },
+              {
+                "tag": "Zonas Comunes y Office",
+                "title": "Desengrase técnico y desinfección profunda de cocina",
+                "description": "Tratamiento desengrasante exhaustivo en azulejos, fregadero de acero inoxidable, encimeras y armarios para garantizar estándares sanitarios máximos.",
+                "beforeAlt": "Cocina con grasa y suciedad acumulada",
+                "afterAlt": "Cocina desengrasada, desinfectada y brillante"
+              }
+            ],
+            "testimonials": [
+              {
+                "name": "Marc D.",
+                "role": "Gestor de Régie Inmobiliaria",
+                "location": "Ginebra",
+                "text": "MAGIE gestiona la limpieza de tres de nuestros inmuebles en Ginebra. La regularidad y la entrega en estados de salida (État des lieux) son impecables.",
+                "rating": 5
+              },
+              {
+                "name": "Sophie M.",
+                "role": "Directora de Operaciones",
+                "location": "Zúrich",
+                "text": "Puntualidad suiza y una atención impecable al detalle en nuestras oficinas. Su equipo es muy profesional y respetuoso con la privacidad.",
+                "rating": 5
+              },
+              {
+                "name": "Christian B.",
+                "role": "Propietario Residencial",
+                "location": "Lausana",
+                "text": "Contraté el hidrolavado de terrazas y limpieza de cristales en altura. La diferencia fue asombrosa y el trato, de diez.",
+                "rating": 5
+              }
+            ]
+          }
+        ],
         "about": {
           "bannerTitle": null,
           "bannerSubtitle": null,
@@ -98,6 +301,209 @@
         "seoTitle": null,
         "seoDescription": null,
         "content": null,
+        "home": [
+          {
+            "headline": "Umfassende professionelle Reinigungs- und Wartungsdienste in der Schweiz.",
+            "intro": "Hochwertige Lösungen für Unternehmen, Eigentümergemeinschaften und Privathaushalte. Spezialisierte Ausrüstung, versichertes Personal und strenge Einhaltung von Schweizer Qualitätsstandards.",
+            "purposeEyebrow": "Unsere Identität",
+            "purposeTitle": "Ein Unternehmen mit Ziel und Vision",
+            "purposeIntro": "In der Schweiz als Referenzpartner für technische Reinigung und Unterhalt für Unternehmen, Liegenschaften und anspruchsvolle Residenzen etabliert.",
+            "missionTitle": "Unsere Mission",
+            "missionText": "Mit professioneller Reinigung und Gebäudebetreuung zum Wohlbefinden, zur Sicherheit und zum Werterhalt der Räume unserer Kunden beitragen – durch effiziente, verantwortungsvolle und nachhaltige Lösungen.",
+            "visionTitle": "Unsere Vision",
+            "visionText": "Als Unternehmen für Servicequalität, Kundenvertrauen, Innovation sowie den Schutz von Gebäuden und Umwelt anerkannt werden.",
+            "compareEyebrow": "Echte Ergebnisse",
+            "compareTitle": "Vorher & Nachher",
+            "compareIntro": "Verschieben Sie den Regler in der Mitte, um die sichtbare Verwandlung auf verschiedenen Oberflächen zu entdecken.",
+            "compareBeforeLabel": "Vorher",
+            "compareAfterLabel": "Nachher",
+            "serviceTitle": "Unsere Dienstleistungen",
+            "sectorsTitle": "Bereiche, die wir betreuen",
+            "sectorsIntro": "Wir stimmen unsere Protokolle und Maschinen präzise auf die Anforderungen Ihres Objekts ab.",
+            "whyEyebrow": "Warum wir?",
+            "whyTitle": "Schweizer Qualitätsanspruch und Präzision.",
+            "whyText": "Wir zeichnen uns durch Pünktlichkeit, Zuverlässigkeit und höchste Detailtreue aus.",
+            "projectText": "Ausgewählte Arbeiten unseres Fachteams in Schweizer Objekten.",
+            "testimonialsTitle": "Kundenstimmen",
+            "testimonialsIntro": "Unternehmen, Verwaltungen und Privatkunden schätzen unsere Verlässlichkeit.",
+            "processEyebrow": "Unser Ablauf",
+            "processTitle": "So arbeiten wir mit Ihnen.",
+            "coverageTitle": "Einsatzgebiete in der Schweiz",
+            "coverageIntro": "Mit mobilen Einheiten in den wichtigsten Kantonen rasch vor Ort.",
+            "guaranteeTitle": "MAGIE Zufriedenheitsgarantie",
+            "guaranteeText": "Sollte ein Detail nicht Ihren vollen Erwartungen entsprechen, bessert unser Team ohne Zusatzkosten nach.",
+            "quoteEyebrow": "Kontaktieren Sie uns",
+            "quoteTitle": "Offerte anfordern",
+            "quoteIntro": "Erhalten Sie ein massgeschneidertes, unverbindliches Angebot innert 24 Stunden.",
+            "quoteBadge": "Unverbindliche Offerte in 24h · 4 Sprachen verfügbar",
+            "quoteNameLabel": "Vollständiger Name oder Firma",
+            "quoteNamePlaceholder": "z.B. Hans Müller / Liegenschaftsverwaltung",
+            "quotePhoneLabel": "Telefon / WhatsApp",
+            "quotePhonePlaceholder": "+41 79 123 45 67",
+            "quoteCantonLabel": "Kanton oder Stadt",
+            "quoteCantonPlaceholder": "z.B. Zürich, Basel, Bern, Genf...",
+            "quoteServiceLabel": "Gewünschte Dienstleistung",
+            "quoteServicePlaceholder": "Wählen Sie Ihren Bereich aus",
+            "quoteMessageLabel": "Details zum Objekt oder Anliegen",
+            "quoteMessagePlaceholder": "Angaben zu Quadratmetern, Reinigungsintervall oder spezifischen Anforderungen...",
+            "quoteSubmitButton": "Persönliche Offerte anfordern",
+            "quoteDisclaimer": "Ihre Daten werden gemäss Schweizer Datenschutzgesetzgebung streng vertraulich behandelt.",
+            "quoteWhatsAppPrompt": "Möchten Sie lieber direkt per WhatsApp anfragen?",
+            "pillars": [
+              {
+                "title": "Sicherheit & SUVA-Konformität",
+                "text": "Qualifiziertes Personal mit umfassender Haftpflichtversicherung und zertifizierter Schutzausrüstung für Höhenarbeiten."
+              },
+              {
+                "title": "Reinwasser-Technologie",
+                "text": "Modernste Osmosesysteme für streifenfreie Fenster und Fassaden ohne chemische Rückstände."
+              },
+              {
+                "title": "Diskretion & Flexibilität",
+                "text": "Einsatzpläne abgestimmt auf Ihren Betriebsablauf oder Ihre Privatsphäre, ohne den Alltag zu stören."
+              }
+            ],
+            "qualities": [
+              {
+                "title": "Versichertes Personal",
+                "text": "Volle Betriebshaftpflichtversicherung und Einhaltung aller Schweizer Vorschriften."
+              },
+              {
+                "title": "Ökologische Produkte",
+                "text": "Verwendung biologisch abbaubarer und umweltschonender Reinigungsmittel."
+              },
+              {
+                "title": "Modernste Technik",
+                "text": "Hochleistungsmaschinen für makellose und langlebige Ergebnisse."
+              }
+            ],
+            "steps": [
+              {
+                "title": "1. Anfrage",
+                "text": "Kontaktieren Sie uns per WhatsApp oder Anruf mit Ihren Objektdaten."
+              },
+              {
+                "title": "2. Offerte in 24h",
+                "text": "Wir erstellen ein transparentes und massgeschneidertes Angebot."
+              },
+              {
+                "title": "3. Ausführung",
+                "text": "Unser Team erscheint pünktlich mit dem kompletten Spezialequipment."
+              }
+            ],
+            "cantons": [
+              {
+                "label": "Zürich"
+              },
+              {
+                "label": "Genf"
+              },
+              {
+                "label": "Waadt (Lausanne, Montreux)"
+              },
+              {
+                "label": "Basel"
+              },
+              {
+                "label": "Bern"
+              },
+              {
+                "label": "Umliegende Kantone"
+              }
+            ],
+            "quoteServices": [
+              {
+                "label": "Büro- und Geschäftsreinigung"
+              },
+              {
+                "label": "Liegenschaftsunterhalt & Hauswartung"
+              },
+              {
+                "label": "Fenster- und Fassadenreinigung in der Höhe"
+              },
+              {
+                "label": "Umzugs- und Baureinigung mit Abnahmegarantie"
+              },
+              {
+                "label": "Bodenpflege und Glanzversiegelung"
+              },
+              {
+                "label": "Privatreinigung für Residenzen und Chalets"
+              },
+              {
+                "label": "Weitere Spezialdienstleistungen"
+              }
+            ],
+            "sectors": [
+              {
+                "tag": "Gewerbe",
+                "title": "Unternehmen & Büros",
+                "description": "Regelmässiger Unterhalt, Konferenzräume und Arbeitsplätze mit höchster Diskretion."
+              },
+              {
+                "tag": "Immobilien",
+                "title": "Wohnanlagen & Verwaltungen",
+                "description": "Treppenhäuser, Fenster, Keller und Garagen mit verlässlicher Periodizität."
+              },
+              {
+                "tag": "Spezial",
+                "title": "Bau- & Endreinigung",
+                "description": "Gründliche Reinigung für reibungslose Wohnungsübergaben mit Abnahmegarantie."
+              },
+              {
+                "tag": "Premium",
+                "title": "Residenzen & Chalets",
+                "description": "Hochwertige Pflege von Parkett, Panoramafenstern, Teppichen und Terrassen."
+              }
+            ],
+            "compareItems": [
+              {
+                "tag": "Fassaden & Fenster",
+                "title": "Umfassende Reinigung und Sanierung von Fassade und Verglasung",
+                "description": "Beseitigung von Feinstaub, Russ und Witterungsspuren an einem Bürogebäude mit Reinwasser-Technologie.",
+                "beforeAlt": "Verschmutzte Fassade vor der Reinigung",
+                "afterAlt": "Strahlend weisse Fassade und saubere Fenster"
+              },
+              {
+                "tag": "Büro & Arbeitsplätze",
+                "title": "Tiefenreinigung und Desinfektion von Geschäftsräumen",
+                "description": "Komplette Reinigung der Arbeitsplätze, Teppich-Sprühextraktion, Möbeldesinfektion und streifenfreie Fensterreinigung.",
+                "beforeAlt": "Verschmutzte Büroräume vor der Reinigung",
+                "afterAlt": "Hygienisch saubere und geordnete Arbeitsumgebung"
+              },
+              {
+                "tag": "Teeküchen & Pausenräume",
+                "title": "Professionelle Entfettung und Desinfektion von Küchenzonen",
+                "description": "Entfettung von Plättli, Edelstahl-Spülen und Arbeitsflächen für höchste Hygiene nach Schweizer Vorschriften.",
+                "beforeAlt": "Verschmutzte Teeküche vor der Reinigung",
+                "afterAlt": "Makellos entfettete und desinfizierte Teeküche"
+              }
+            ],
+            "testimonials": [
+              {
+                "name": "Marc D.",
+                "role": "Immobilienverwalter",
+                "location": "Genf",
+                "text": "MAGIE betreut drei unserer Liegenschaften. Die Regelmässigkeit und die Wohnungsübergaben klappen stets einwandfrei.",
+                "rating": 5
+              },
+              {
+                "name": "Sophie M.",
+                "role": "Leiterin Operations",
+                "location": "Zürich",
+                "text": "Schweizer Pünktlichkeit und ausserordentliche Sorgfalt in unseren Büros. Das Team arbeitet absolut diskret.",
+                "rating": 5
+              },
+              {
+                "name": "Christian B.",
+                "role": "Hausbesitzer",
+                "location": "Lausanne",
+                "text": "Die Terrassen- und Fensterreinigung hat meine Erwartungen übertroffen. Sehr freundlicher und professioneller Service.",
+                "rating": 5
+              }
+            ]
+          }
+        ],
         "about": {
           "bannerTitle": null,
           "bannerSubtitle": null,
@@ -155,6 +561,209 @@
         "seoTitle": null,
         "seoDescription": null,
         "content": null,
+        "home": [
+          {
+            "headline": "Services complets de nettoyage et de maintenance professionnelle en Suisse.",
+            "intro": "Prestations d’excellence pour entreprises, régies immobilières et particuliers. Équipements de pointe, personnel assuré et conformité rigoureuse aux standards suisses.",
+            "purposeEyebrow": "Notre identité",
+            "purposeTitle": "Une entreprise avec une mission",
+            "purposeIntro": "Établie en Suisse comme partenaire de référence en nettoyage technique et conciergerie pour entreprises, régies et résidences d'exception.",
+            "missionTitle": "Notre mission",
+            "missionText": "Proposer des services professionnels de nettoyage et d’entretien qui contribuent au bien-être, à la sécurité et à la préservation des espaces de nos clients, grâce à des solutions efficaces, responsables et durables.",
+            "visionTitle": "Notre vision",
+            "visionText": "Être une entreprise reconnue pour la qualité de ses services, la confiance de ses clients, son esprit d’innovation et son engagement en faveur de l’entretien des installations et de la protection de l’environnement.",
+            "compareEyebrow": "Résultats concrets",
+            "compareTitle": "Avant & Après",
+            "compareIntro": "Déplacez le curseur central pour apprécier la transformation réalisée sur chaque type d'installation.",
+            "compareBeforeLabel": "Avant",
+            "compareAfterLabel": "Après",
+            "serviceTitle": "Nos Prestations",
+            "sectorsTitle": "Secteurs d’intervention",
+            "sectorsIntro": "Nous adaptons nos méthodes et nos équipements aux particularités techniques de chaque espace.",
+            "whyEyebrow": "Pourquoi nous choisir ?",
+            "whyTitle": "L'exigence et la précision helvétiques.",
+            "whyText": "Nous nous distinguons par notre ponctualité, notre rigueur et le soin apporté à chaque détail.",
+            "projectText": "Aperçu de réalisations récentes menées par notre équipe.",
+            "testimonialsTitle": "Avis de nos clients",
+            "testimonialsIntro": "Entreprises, régies immobilières et propriétaires témoignent de notre engagement.",
+            "processEyebrow": "Notre démarche",
+            "processTitle": "Comment nous collaborons.",
+            "coverageTitle": "Zone d’intervention en Suisse",
+            "coverageIntro": "Présents avec nos équipes mobiles sur les principaux cantons pour des interventions rapides.",
+            "guaranteeTitle": "Garantie de Satisfaction MAGIE",
+            "guaranteeText": "Si un aspect ne vous donne pas entière satisfaction, notre équipe revient intervenir sans aucun supplément.",
+            "quoteEyebrow": "Contactez-nous",
+            "quoteTitle": "Demandez votre devis",
+            "quoteIntro": "Recevez une proposition détaillée et sans engagement sous 24 heures.",
+            "quoteBadge": "Devis sans engagement sous 24h · Service multilingue direct",
+            "quoteNameLabel": "Nom complet ou Entreprise",
+            "quoteNamePlaceholder": "Ex. Jean Dupont / Régie Immobilière",
+            "quotePhoneLabel": "Téléphone / WhatsApp",
+            "quotePhonePlaceholder": "+41 79 123 45 67",
+            "quoteCantonLabel": "Canton ou Ville",
+            "quoteCantonPlaceholder": "Ex. Genève, Lausanne, Zurich, Bâle...",
+            "quoteServiceLabel": "Prestation souhaitée",
+            "quoteServicePlaceholder": "Sélectionnez votre prestation",
+            "quoteMessageLabel": "Détails de votre projet ou surface",
+            "quoteMessagePlaceholder": "Surface approximative (m²), fréquence ou contraintes particulières...",
+            "quoteSubmitButton": "Demander mon devis personnalisé",
+            "quoteDisclaimer": "Vos coordonnées sont traitées en toute confidentialité selon la législation suisse sur la protection des données.",
+            "quoteWhatsAppPrompt": "Vous préférez échanger directement sur WhatsApp ?",
+            "pillars": [
+              {
+                "title": "Sécurité & Normes SUVA",
+                "text": "Personnel qualifié, assuré en responsabilité civile et équipé de matériel homologué pour les travaux d'accès difficile."
+              },
+              {
+                "title": "Technologie eau pure",
+                "text": "Systèmes d'osmose et perches télescopiques pour des vitres limpides sans produits chimiques ni traces de calcaire."
+              },
+              {
+                "title": "Discrétion & Flexibilité",
+                "text": "Interventions planifiées selon vos impératifs professionnels ou résidentiels, dans le respect total de votre sphère privée."
+              }
+            ],
+            "qualities": [
+              {
+                "title": "Personnel Assuré",
+                "text": "Assurance responsabilité civile complète et conformité aux exigences suisses."
+              },
+              {
+                "title": "Produits Écologiques",
+                "text": "Utilisation de produits biodégradables et respectueux de la santé."
+              },
+              {
+                "title": "Matériel Haut de Gamme",
+                "text": "Équipements performants pour un résultat durable et soigné."
+              }
+            ],
+            "steps": [
+              {
+                "title": "1. Prise de contact",
+                "text": "Écrivez-nous par WhatsApp ou téléphone en indiquant vos besoins."
+              },
+              {
+                "title": "2. Devis en 24h",
+                "text": "Nous étudions votre demande et vous transmettons une offre claire."
+              },
+              {
+                "title": "3. Intervention soignée",
+                "text": "Notre équipe intervient ponctuellement avec tout le matériel spécialisé requis."
+              }
+            ],
+            "cantons": [
+              {
+                "label": "Zurich"
+              },
+              {
+                "label": "Genève"
+              },
+              {
+                "label": "Vaud (Lausanne, Montreux)"
+              },
+              {
+                "label": "Bâle"
+              },
+              {
+                "label": "Berne"
+              },
+              {
+                "label": "Cantons voisins"
+              }
+            ],
+            "quoteServices": [
+              {
+                "label": "Nettoyage de bureaux et surfaces commerciales"
+              },
+              {
+                "label": "Entretien d'immeubles et régies immobilières"
+              },
+              {
+                "label": "Nettoyage de vitres et façades en hauteur"
+              },
+              {
+                "label": "Nettoyage de fin de bail / État des lieux garanti"
+              },
+              {
+                "label": "Traitement et lustrage de sols nobles"
+              },
+              {
+                "label": "Nettoyage résidentiel et chalets de prestige"
+              },
+              {
+                "label": "Autre intervention spécialisée"
+              }
+            ],
+            "sectors": [
+              {
+                "tag": "Entreprises",
+                "title": "Bureaux & Entreprises",
+                "description": "Entretien régulier, salles de réunion et postes de travail avec discrétion totale."
+              },
+              {
+                "tag": "Régies",
+                "title": "Immeubles & Régies",
+                "description": "Halls d’entrée, cages d’escaliers, vitrerie commune et parkings avec planification rigoureuse."
+              },
+              {
+                "tag": "Spécialisé",
+                "title": "Fin de Chantier & Bail",
+                "description": "Nettoyage complet avec garantie de remise des clés lors de l'état des lieux."
+              },
+              {
+                "tag": "Prestige",
+                "title": "Résidences & Chalets",
+                "description": "Prestations soignées pour sols précieux, baies vitrées panoramiques et textiles."
+              }
+            ],
+            "compareItems": [
+              {
+                "tag": "Façades & Vitrages",
+                "title": "Rénovation intégrale de façade commerciale et vitres",
+                "description": "Élimination des dépôts de pollution, de suie et de calcaire sur un immeuble de bureaux à l'eau pure déminéralisée.",
+                "beforeAlt": "Façade encrassée avant intervention",
+                "afterAlt": "Façade restaurée et vitres éclatantes"
+              },
+              {
+                "tag": "Bureaux & Entreprises",
+                "title": "Nettoyage en profondeur et assainissement d'espaces de travail",
+                "description": "Désinfection des postes de travail, aspiration et détachage de moquette, nettoyage des vitrages panoramiques.",
+                "beforeAlt": "Bureaux encombrés et poussiéreux avant nettoyage",
+                "afterAlt": "Bureaux ordonnés, désinfectés et impeccables"
+              },
+              {
+                "tag": "Cuisines & Espaces communs",
+                "title": "Dégraissage technique et désinfection de kitchenette",
+                "description": "Traitement dégraissant approfondi des crédences, plans de travail et surfaces inox pour une hygiène irréprochable.",
+                "beforeAlt": "Cuisine encrassée avant traitement",
+                "afterAlt": "Cuisine dégraissée, brillante et purifiée"
+              }
+            ],
+            "testimonials": [
+              {
+                "name": "Marc D.",
+                "role": "Gestionnaire de Régie",
+                "location": "Genève",
+                "text": "MAGIE assure l'entretien de trois de nos immeubles. La ponctualité et la qualité pour les états des lieux sont irréprochables.",
+                "rating": 5
+              },
+              {
+                "name": "Sophie M.",
+                "role": "Directrice des Opérations",
+                "location": "Zurich",
+                "text": "Ponctualité suisse et soin remarquable apporté à nos bureaux. L'équipe fait preuve d'une grande discrétion.",
+                "rating": 5
+              },
+              {
+                "name": "Christian B.",
+                "role": "Propriétaire",
+                "location": "Lausanne",
+                "text": "Nettoyage de terrasse haute pression et baies vitrées impeccables. Service courtois et résultat au-delà de mes attentes.",
+                "rating": 5
+              }
+            ]
+          }
+        ],
         "about": {
           "bannerTitle": null,
           "bannerSubtitle": null,
@@ -212,6 +821,209 @@
         "seoTitle": null,
         "seoDescription": null,
         "content": null,
+        "home": [
+          {
+            "headline": "Servizi completi di pulizia e manutenzione professionale in Svizzera.",
+            "intro": "Soluzioni di alta qualità per aziende, condomini e residenze private. Attrezzature specializzate, personale assicurato e rigoroso rispetto degli standard svizzeri.",
+            "purposeEyebrow": "La nostra identità",
+            "purposeTitle": "Un'azienda con una missione chiara",
+            "purposeIntro": "Consolidati in Svizzera come punto di riferimento per la pulizia tecnica e la manutenzione di aziende, stabili e residenze esclusive.",
+            "missionTitle": "La nostra missione",
+            "missionText": "Offrire servizi professionali di pulizia e manutenzione che contribuiscano al benessere, alla sicurezza e alla conservazione degli spazi dei nostri clienti, attraverso soluzioni efficienti, responsabili e sostenibili.",
+            "visionTitle": "La nostra visione",
+            "visionText": "Essere un’azienda riconosciuta per la qualità dei suoi servizi, la fiducia dei suoi clienti, l’innovazione e l’impegno nella cura degli immobili e nella tutela dell’ambiente.",
+            "compareEyebrow": "Risultati concreti",
+            "compareTitle": "Prima & Dopo",
+            "compareIntro": "Trascina il cursore centrale per osservare la trasformazione ottenuta su ogni superficie e installazione.",
+            "compareBeforeLabel": "Prima",
+            "compareAfterLabel": "Dopo",
+            "serviceTitle": "I Nostri Servizi",
+            "sectorsTitle": "Ambiti di intervento",
+            "sectorsIntro": "Adattiamo metodi e macchinari alle esigenze tecniche specifiche di ogni tipologia di immobile.",
+            "whyEyebrow": "Perché scegliere noi?",
+            "whyTitle": "Precisione e standard di qualità svizzeri.",
+            "whyText": "Ci distinguiamo per puntualità, meticolosità e attenzione a ogni minimo dettaglio.",
+            "projectText": "Alcuni dei lavori più recenti eseguiti dal nostro team specializzato.",
+            "testimonialsTitle": "Cosa dicono di noi",
+            "testimonialsIntro": "Aziende, amministrazioni condominiali e privati scelgono la nostra affidabilità.",
+            "processEyebrow": "Il nostro metodo",
+            "processTitle": "Come lavoriamo insieme.",
+            "coverageTitle": "Area di copertura in Svizzera",
+            "coverageIntro": "Operiamo nei principali cantoni svizzeri con squadre mobili attrezzate per ogni necessità.",
+            "guaranteeTitle": "Garanzia di Soddisfazione MAGIE",
+            "guaranteeText": "Se qualsiasi aspetto dell'intervento non rispecchia pienamente le tue aspettative, torniamo a ripassarlo senza costi aggiuntivi.",
+            "quoteEyebrow": "Mettiti in contatto",
+            "quoteTitle": "Richiedi un preventivo",
+            "quoteIntro": "Ricevi una proposta dettagliata e senza impegno entro 24 ore.",
+            "quoteBadge": "Preventivo senza impegno in 24h · Assistenza diretta in 4 lingue",
+            "quoteNameLabel": "Nome completo o Azienda",
+            "quoteNamePlaceholder": "Es. Marco Rossi / Gestione Immobiliare",
+            "quotePhoneLabel": "Telefono / WhatsApp",
+            "quotePhonePlaceholder": "+41 79 123 45 67",
+            "quoteCantonLabel": "Cantone o Città",
+            "quoteCantonPlaceholder": "Es. Zurigo, Ginevra, Lugano, Basilea...",
+            "quoteServiceLabel": "Servizio di interesse",
+            "quoteServicePlaceholder": "Seleziona il servizio richiesto",
+            "quoteMessageLabel": "Dettagli dello spazio o richiesta",
+            "quoteMessagePlaceholder": "Indicazioni sui metri quadri, frequenza o particolarità dell'immobile...",
+            "quoteSubmitButton": "Richiedi preventivo personalizzato",
+            "quoteDisclaimer": "I tuoi dati vengono trattati con la massima riservatezza secondo le leggi svizzere sulla protezione dei dati.",
+            "quoteWhatsAppPrompt": "Preferisci contattarci subito su WhatsApp?",
+            "pillars": [
+              {
+                "title": "Sicurezza & Norme SUVA",
+                "text": "Personale qualificato, assicurato contro ogni rischio (RC) e con dispositivi omologati per lavori in quota."
+              },
+              {
+                "title": "Tecnologia ad acqua pura",
+                "text": "Sistemi di osmosi per vetrate e facciate perfettamente trasparenti senza residui chimici né calcare."
+              },
+              {
+                "title": "Discrezione & Flessibilità",
+                "text": "Piani operativi adattati agli orari della tua attività o della tua residenza privata."
+              }
+            ],
+            "qualities": [
+              {
+                "title": "Personale Assicurato",
+                "text": "Copertura RC completa e pieno rispetto delle normative svizzere."
+              },
+              {
+                "title": "Prodotti Ecologici",
+                "text": "Utilizzo di detergenti biodegradabili e sicuri per l'ambiente."
+              },
+              {
+                "title": "Tecnologia Avanzata",
+                "text": "Macchinari professionali ad alte prestazioni per risultati impeccabili."
+              }
+            ],
+            "steps": [
+              {
+                "title": "1. Richiesta iniziale",
+                "text": "Contattaci tramite WhatsApp o telefono con le informazioni sullo spazio."
+              },
+              {
+                "title": "2. Preventivo in 24h",
+                "text": "Valutiamo le esigenze e prepariamo una proposta chiara e senza sorprese."
+              },
+              {
+                "title": "3. Esecuzione accurata",
+                "text": "La nostra squadra interviene puntualmente con tutta l'attrezzatura necessaria."
+              }
+            ],
+            "cantons": [
+              {
+                "label": "Zurigo"
+              },
+              {
+                "label": "Ginevra"
+              },
+              {
+                "label": "Vaud (Losanna, Montreux)"
+              },
+              {
+                "label": "Basilea"
+              },
+              {
+                "label": "Berna"
+              },
+              {
+                "label": "Cantoni limitrofi"
+              }
+            ],
+            "quoteServices": [
+              {
+                "label": "Pulizia uffici e spazi commerciali"
+              },
+              {
+                "label": "Manutenzione stabili e condomini (Régies)"
+              },
+              {
+                "label": "Pulizia vetri e facciate in quota"
+              },
+              {
+                "label": "Pulizia di fine locazione con garanzia di consegna"
+              },
+              {
+                "label": "Trattamento e lucidatura pavimenti"
+              },
+              {
+                "label": "Pulizia residenziale e chalet privati"
+              },
+              {
+                "label": "Altro servizio specializzato"
+              }
+            ],
+            "sectors": [
+              {
+                "tag": "Aziendale",
+                "title": "Aziende e Uffici",
+                "description": "Manutenzione periodica, sale riunioni e uffici con la massima discrezione."
+              },
+              {
+                "tag": "Immobiliare",
+                "title": "Condomini e Immobiliari",
+                "description": "Scale, vetrate condominiali, atrii e garage con frequenza programmata."
+              },
+              {
+                "tag": "Specializzato",
+                "title": "Fine Cantiere e Locazione",
+                "description": "Pulizia approfondita con garanzia di consegna chiavi (État des lieux)."
+              },
+              {
+                "tag": "Prestigio",
+                "title": "Residenze e Chalet",
+                "description": "Cura meticolosa di pavimenti pregiati, grandi vetrate, moquette e arredi."
+              }
+            ],
+            "compareItems": [
+              {
+                "tag": "Facciate e Vetrate",
+                "title": "Restauro e pulizia integrale di facciate e vetri aziendali",
+                "description": "Rimozione di smog, muffa e calcare su immobile commerciale con acqua pura demineralizzata.",
+                "beforeAlt": "Facciata sporca prima dell'intervento",
+                "afterAlt": "Facciata splendente e vetri limpidi"
+              },
+              {
+                "tag": "Uffici e Aziende",
+                "title": "Igienizzazione profonda di spazi e postazioni di lavoro",
+                "description": "Sanificazione completa delle scrivanie, lavaggio moquette a estrazione e pulizia vetrate perimetrali.",
+                "beforeAlt": "Ufficio sporco e disordinato prima dell'intervento",
+                "afterAlt": "Ufficio igienizzato, pulito e accogliente"
+              },
+              {
+                "tag": "Cucine e Zone Comuni",
+                "title": "Sgrassaggio tecnico e sanificazione cucina aziendale",
+                "description": "Trattamento sgrassante mirato su piastrelle, lavello in acciaio inox e piani di lavoro.",
+                "beforeAlt": "Cucina unta e sporca prima della pulizia",
+                "afterAlt": "Cucina sgrassata, brillante e sanificata"
+              }
+            ],
+            "testimonials": [
+              {
+                "name": "Marc D.",
+                "role": "Gestore Immobiliare",
+                "location": "Ginevra",
+                "text": "MAGIE cura la pulizia di tre dei nostri immobili a Ginevra. Puntualità e risultati perfetti anche per i cambi di inquilino.",
+                "rating": 5
+              },
+              {
+                "name": "Sophie M.",
+                "role": "Responsabile Operativa",
+                "location": "Zurigo",
+                "text": "Puntualità svizzera e grande cura nei nostri uffici. Il personale opera sempre con grande discrezione.",
+                "rating": 5
+              },
+              {
+                "name": "Christian B.",
+                "role": "Proprietario",
+                "location": "Losanna",
+                "text": "Idrolavaggio di terrazzi e vetrate in quota impeccabile. Servizio serio e risultato sorprendente.",
+                "rating": 5
+              }
+            ]
+          }
+        ],
         "about": {
           "bannerTitle": null,
           "bannerSubtitle": null,

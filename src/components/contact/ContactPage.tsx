@@ -11,7 +11,7 @@ import "./contact.css";
 import { notFound } from "next/navigation";
 import type { Page } from "@/payload-types";
 
-export const contactPageData = cache(async (locale: Locale) => {
+export const contactSectionData = cache(async (locale: Locale) => {
   const payload = await getPayload({ config });
   const [pages, company] = await Promise.all([
     payload.find({
@@ -39,26 +39,33 @@ export const contactPageData = cache(async (locale: Locale) => {
     }),
   ]);
   const page = pages.docs[0];
-  if (!page) notFound();
-  const settings: Partial<NonNullable<Page["contact"]>> = page.contact || {};
+  const settings: Partial<NonNullable<Page["contact"]>> = page?.contact || {};
   const defaults = contactMessages[locale];
   const copy = { ...defaults } as ContactCopy;
   for (const key of Object.keys(defaults) as (keyof ContactCopy)[]) {
     const value = settings[key as keyof typeof settings];
     if (typeof value === "string" && value.trim()) copy[key] = value;
   }
-  return { settings, company, copy, page };
-});
-
-export default async function ContactPage({ locale }: { locale: Locale }) {
-  const { settings, company, copy } = await contactPageData(locale);
-  const channel = settings.submissionChannel === "email" ? "email" : "whatsapp";
+  const channel: "whatsapp" | "email" =
+    settings.submissionChannel === "email" ? "email" : "whatsapp";
   const destination =
     channel === "email"
       ? company.email?.endsWith(".example")
         ? ""
         : company.email || ""
       : company.whatsapp || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "";
+  return { settings, company, copy, page, channel, destination };
+});
+
+export const contactPageData = cache(async (locale: Locale) => {
+  const data = await contactSectionData(locale);
+  if (!data.page) notFound();
+  return { ...data, page: data.page };
+});
+
+export default async function ContactPage({ locale }: { locale: Locale }) {
+  const { settings, company, copy, channel, destination } =
+    await contactPageData(locale);
   const name = company.tradeName || "MAGIE Facility Service C&D";
   const address = [
     company.address,
