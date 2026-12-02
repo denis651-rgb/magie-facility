@@ -240,7 +240,7 @@ export default function PublicHeader({
                     const href = alternatives?.[code];
                     const isCurrent = locale === code;
                     return href ? (
-                      <a
+                      <Link
                         key={code}
                         role="menuitem"
                         href={href}
@@ -248,6 +248,9 @@ export default function PublicHeader({
                         hrefLang={code}
                         aria-current={isCurrent ? "true" : undefined}
                         onClick={() => {
+                          try {
+                            window.sessionStorage.setItem("magie_skip_intro", "1");
+                          } catch {}
                           setLangOpen(false);
                           setOpen(false);
                         }}
@@ -255,7 +258,7 @@ export default function PublicHeader({
                         <LocaleFlag code={code} />
                         <span className="language-dropdown__label">{languageNames[code]}</span>
                         <span className="language-dropdown__badge">{code.toUpperCase()}</span>
-                      </a>
+                      </Link>
                     ) : (
                       <span
                         key={code}

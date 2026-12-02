@@ -12,9 +12,11 @@ import { aboutSegments, contactSegments, projectSegments, servicePath, whySegmen
 import { publicCatalogPath } from "@/lib/public-pages";
 import { serviceImage } from "@/lib/public-services";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import ContactForm from "@/components/contact/ContactForm";
+import { contactSectionData } from "@/components/contact/ContactPage";
+import "@/components/contact/contact.css";
 import { homeCopy } from "./copy";
 import BeforeAfterSlider from "./BeforeAfterSlider";
-import HomeQuoteForm from "./HomeQuoteForm";
 import Reveal from "./Reveal";
 import "./home.css";
 
@@ -24,7 +26,7 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
   const copy = homeCopy[locale];
   const scope = { locale, fallbackLocale: false, overrideAccess: true } as const;
   const published = { _status: { equals: "published" } };
-  const [navigation, company, services, projects, catalog] = await Promise.all([
+  const [navigation, company, services, projects, catalog, contactData, aboutPages] = await Promise.all([
     payload.findGlobal({ slug: "navigation", depth: 0 }),
     payload.findGlobal({ slug: "company-settings", depth: 1, ...scope }),
     payload.find({
@@ -46,6 +48,15 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
       sort: "-createdAt",
     }),
     publicCatalogPath(locale),
+    contactSectionData(locale),
+    payload.find({
+      collection: "pages",
+      ...scope,
+      draft: false,
+      depth: 0,
+      limit: 1,
+      where: { ...published, pageDesign: { equals: "about" } },
+    }),
   ]);
   const selected = navigation.homePage;
   const homeID = typeof selected === "object" ? selected?.id : selected;
@@ -78,14 +89,15 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
   const pageTitleIsDefault = !page?.title || /^(inicio|home|startseite|accueil)(?:\s*[|:–-].*)?$/i.test(page.title.trim());
   const heroHeadline = h?.headline || (pageTitleIsDefault ? copy.headline : page.title!);
   const heroIntro = h?.intro || copy.intro;
+  const aboutData = aboutPages.docs[0]?.about;
   const purpose = {
     eyebrow: h?.purposeEyebrow || copy.purpose.eyebrow,
     title: h?.purposeTitle || copy.purpose.title,
     intro: h?.purposeIntro || copy.purpose.intro,
-    missionTitle: h?.missionTitle || copy.purpose.missionTitle,
-    missionText: h?.missionText || copy.purpose.missionText,
-    visionTitle: h?.visionTitle || copy.purpose.visionTitle,
-    visionText: h?.visionText || copy.purpose.visionText,
+    missionTitle: aboutData?.missionTitle || h?.missionTitle || copy.purpose.missionTitle,
+    missionText: aboutData?.mission || h?.missionText || copy.purpose.missionText,
+    visionTitle: aboutData?.visionTitle || h?.visionTitle || copy.purpose.visionTitle,
+    visionText: aboutData?.vision || h?.visionText || copy.purpose.visionText,
     pillars: h?.pillars?.length ? h.pillars : copy.purpose.pillars,
   };
   const compare = {
@@ -132,26 +144,6 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
   const cantons = h?.cantons?.length ? h.cantons.map((c) => c.label) : copy.cantons;
   const guaranteeTitle = h?.guaranteeTitle || copy.guaranteeTitle;
   const guaranteeText = h?.guaranteeText || copy.guaranteeText;
-  const quoteForm = {
-    eyebrow: h?.quoteEyebrow || copy.quoteForm.eyebrow,
-    title: h?.quoteTitle || copy.quoteForm.title,
-    intro: h?.quoteIntro || copy.quoteForm.intro,
-    badge: h?.quoteBadge || copy.quoteForm.badge,
-    nameLabel: h?.quoteNameLabel || copy.quoteForm.nameLabel,
-    namePlaceholder: h?.quoteNamePlaceholder || copy.quoteForm.namePlaceholder,
-    phoneLabel: h?.quotePhoneLabel || copy.quoteForm.phoneLabel,
-    phonePlaceholder: h?.quotePhonePlaceholder || copy.quoteForm.phonePlaceholder,
-    cantonLabel: h?.quoteCantonLabel || copy.quoteForm.cantonLabel,
-    cantonPlaceholder: h?.quoteCantonPlaceholder || copy.quoteForm.cantonPlaceholder,
-    serviceLabel: h?.quoteServiceLabel || copy.quoteForm.serviceLabel,
-    servicePlaceholder: h?.quoteServicePlaceholder || copy.quoteForm.servicePlaceholder,
-    servicesList: h?.quoteServices?.length ? h.quoteServices.map((s) => s.label) : copy.quoteForm.servicesList,
-    messageLabel: h?.quoteMessageLabel || copy.quoteForm.messageLabel,
-    messagePlaceholder: h?.quoteMessagePlaceholder || copy.quoteForm.messagePlaceholder,
-    submitButton: h?.quoteSubmitButton || copy.quoteForm.submitButton,
-    disclaimer: h?.quoteDisclaimer || copy.quoteForm.disclaimer,
-    directWhatsAppPrompt: h?.quoteWhatsAppPrompt || copy.quoteForm.directWhatsAppPrompt,
-  };
   const headlineSplit = heroHeadline.lastIndexOf(". ");
   const headlineLead = headlineSplit > 0 ? heroHeadline.slice(0, headlineSplit + 1) : heroHeadline;
   const headlineAccent = headlineSplit > 0 ? heroHeadline.slice(headlineSplit + 2) : "";
@@ -161,7 +153,13 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
   const contactHref = `/${locale}/${contactSegments[locale]}`;
   const catalogHref = page?.showServices ? "#home-services" : catalog;
   const featuredServices = services.docs.filter((service) => service.title && service.slug).slice(0, 3);
-  const featuredProjects = projects.docs.filter((project) => project.title).slice(0, 6);
+  const featuredProjects = projects.docs.filter((project) => project.title).slice(0, 3);
+  const allProjectsLabel = {
+    es: "Ver todos los trabajos",
+    de: "Alle Referenzen ansehen",
+    fr: "Voir toutes les réalisations",
+    it: "Vedi tutti i lavori",
+  }[locale];
 
   function quoteButton() {
     return quote ? (
@@ -195,7 +193,7 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
           <span>MAGIE</span>
           <strong>{t.services}</strong>
         </div>
-        <a className="magie-home__scroll" href="#home-about-heading" aria-label={t.about}>
+        <a className="magie-home__scroll" href="#home-purpose-heading" aria-label={purpose.title}>
           <span aria-hidden="true">↓</span>
         </a>
       </section>
@@ -355,6 +353,11 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
               );
             })}
           </div>
+          <div className="magie-home__projects-more">
+            <Link className="magie-home__button magie-home__button--projects" href={`/${locale}/${projectSegments[locale]}`}>
+              {allProjectsLabel} <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </section></Reveal>
       )}
 
@@ -419,13 +422,13 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
         </div>
       </section></Reveal>
 
-      <Reveal><div data-reveal-item className="magie-home__section">
-        <HomeQuoteForm
-          locale={locale}
-          phone={phone}
-          copy={quoteForm}
+      <Reveal><section data-reveal-item className="magie-home__section magie-home__contact" aria-labelledby="contact-form-title">
+        <ContactForm
+          copy={contactData.copy}
+          channel={contactData.channel}
+          destination={contactData.destination}
         />
-      </div></Reveal>
+      </section></Reveal>
     </main>
   );
 }

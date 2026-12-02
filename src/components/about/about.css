@@ -339,22 +339,36 @@
 }
 @media (max-width: 767px) {
   .about-container {
-    width: calc(100% - 40px);
+    width: calc(100% - 28px);
   }
   .about-banner {
-    min-height: 310px;
+    min-height: 230px;
   }
   .about-banner__content {
-    padding-block: 48px;
+    padding-block: 36px;
+  }
+  .about-banner h1 {
+    font-size: clamp(1.7rem, 7vw, 2.35rem);
+    margin-bottom: 12px;
+  }
+  .about-banner__subtitle {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .about-page h2,
+  .about-values h2,
+  .about-purpose > .about-container > h2 {
+    font-size: clamp(1.35rem, 5.2vw, 1.75rem);
+    margin-bottom: 12px;
   }
   .about-intro {
     grid-template-columns: 1fr;
-    gap: 36px;
-    padding-block: 56px 64px;
+    gap: 22px;
+    padding-block: 28px;
   }
   .about-photos {
-    grid-template-columns: 1fr;
-    gap: 20px;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
     padding-bottom: 0;
   }
   .about-photo {
@@ -365,39 +379,60 @@
     margin-top: 0;
   }
   .about-values {
-    padding-block: 56px;
+    padding-block: 28px;
   }
   .about-values ul {
     grid-template-columns: repeat(2, 1fr);
-    gap: 32px 20px;
-    margin-top: 32px;
+    gap: 16px 12px;
+    margin-top: 16px;
   }
   .about-purpose {
-    padding-block: 56px;
+    padding-block: 28px 40px;
   }
   .about-purpose__grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    margin-top: 32px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
   }
   .about-purpose__grid > section {
-    padding-left: 20px;
+    padding-left: 12px;
+  }
+  .about-purpose__grid p {
+    font-size: 0.82rem;
+    line-height: 1.5;
   }
   .corporate-footer {
-    padding-block: 48px 96px;
+    padding-block: 34px 72px;
   }
   .corporate-footer__grid {
-    gap: 32px;
+    gap: 20px;
     grid-template-columns: 1fr 1fr;
+  }
+  .corporate-footer h2 {
+    margin: 4px 0 12px;
+    font-size: 0.95rem;
+  }
+  .corporate-footer__company p {
+    font-size: 13px;
+    margin: 12px 0;
+  }
+  .corporate-footer ul {
+    gap: 8px;
+    font-size: 13px;
+  }
+  .corporate-footer__bottom {
+    margin-top: 28px;
+    padding-top: 16px;
+    gap: 10px;
   }
   .corporate-footer__company {
     grid-column: 1 / -1;
   }
   .about-floating-whatsapp {
-    padding: 13px 17px;
+    padding: 9px 13px;
     right: 14px;
     bottom: 14px;
-    font-size: 13px;
+    font-size: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "./CleaningIntroReveal.css";
 
 interface Sparkle {
@@ -156,13 +156,44 @@ function createFoamCanvas(w: number, h: number): HTMLCanvasElement {
   return off;
 }
 
+function shouldSkipCleaningIntro(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    const skipOnce = window.sessionStorage.getItem("magie_skip_intro") === "1";
+    if (skipOnce) return true;
+    const navEntry = performance.getEntriesByType("navigation")[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    const navType = navEntry?.type;
+    if (navType === "reload") return false;
+    return window.sessionStorage.getItem("magie_intro_seen") === "1";
+  } catch {
+    return false;
+  }
+}
+
 export default function CleaningIntroReveal() {
   const [phase, setPhase] = useState<"cleaning" | "fading" | "idle">("cleaning");
+  const skippedRef = useRef(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const handRef = useRef<HTMLDivElement | null>(null);
 
+  useLayoutEffect(() => {
+    if (shouldSkipCleaningIntro()) {
+      skippedRef.current = true;
+      try {
+        window.sessionStorage.removeItem("magie_skip_intro");
+      } catch {}
+      setPhase("idle");
+    }
+  }, []);
+
   useEffect(() => {
+    if (skippedRef.current) return;
+    try {
+      window.sessionStorage.setItem("magie_intro_seen", "1");
+    } catch {}
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
