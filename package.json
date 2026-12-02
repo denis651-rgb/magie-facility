@@ -22,6 +22,8 @@
     "contact:import": "payload run scripts/contact-settings.ts import",
     "our:export": "npm run pages:export -- por-que-elegirnos contacto && npm run contact:export",
     "our:import": "npm run pages:import -- por-que-elegirnos contacto && npm run contact:import && npm run payload -- run scripts/link-imported-pages.ts",
+    "inicio-trabajos:export": "npm run pages:export -- inicio trabajos && npm run projects:export",
+    "inicio-trabajos:import": "npm run pages:import -- inicio trabajos && npm run projects:import && npm run payload -- run scripts/link-imported-pages.ts",
     "generate:types": "payload generate:types",
     "generate:importmap": "payload generate:importmap"
   },
