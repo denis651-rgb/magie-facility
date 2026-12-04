@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import type { ContactCopy } from "@/i18n/contact-messages";
+import ContactText, {type ContactVisualControls} from './ContactText';
 import {
   buildContactRequest,
   contactLimits,
@@ -15,10 +16,12 @@ export default function ContactForm({
   copy,
   channel,
   destination,
+  visualControls,
 }: {
   copy: ContactCopy;
   channel: "whatsapp" | "email";
   destination: string;
+  visualControls?: ContactVisualControls;
 }) {
   const [values, setValues] = useState<ContactValues>({
     firstName: "",
@@ -65,6 +68,7 @@ export default function ContactForm({
   ] as const;
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (visualControls) return;
     const nextErrors = validateContact(values);
     setErrors(nextErrors);
     const first = Object.keys(nextErrors)[0];
@@ -88,8 +92,8 @@ export default function ContactForm({
       >
         <div className="contact-form-heading">
           <p className="contact-kicker">MAGIE · CONTACT</p>
-          <h2 id="contact-form-title">{copy.formTitle}</h2>
-          <p>{copy.formDescription}</p>
+          <ContactText field="formTitle" value={copy.formTitle} label="Título del formulario" as="h2" id="contact-form-title" controls={visualControls} />
+          <ContactText field="formDescription" value={copy.formDescription} label="Descripción del formulario" as="p" controls={visualControls} />
         </div>
         <div className="contact-form-body">
           <div className="contact-fields">
@@ -123,8 +127,8 @@ export default function ContactForm({
                   key={name}
                   className={`contact-field${name === "firstName" || name === "lastName" ? "" : " contact-field-wide"}`}
                 >
-                  <label htmlFor={common.id}>
-                    {field.label}
+                  <label htmlFor={visualControls ? undefined : common.id}>
+                    <ContactText field={`${name}Label`} value={field.label} label={`Etiqueta: ${field.label}`} controls={visualControls} />
                     {name !== "message" ? (
                       <span aria-hidden="true"> *</span>
                     ) : (
@@ -134,10 +138,14 @@ export default function ContactForm({
                       </span>
                     )}
                   </label>
-                  {name === "message" ? (
-                    <textarea {...common} rows={5} />
+                  {visualControls?.editable ? (
+                    <div className={`contact-placeholder-edit${name === 'message' ? ' is-message' : ''}`}>
+                      <ContactText field={`${name}Placeholder`} value={field.placeholder} label={`Ayuda: ${field.label}`} as={name === 'message' ? 'p' : 'span'} controls={visualControls} />
+                    </div>
+                  ) : name === "message" ? (
+                    <textarea {...common} rows={5} readOnly={Boolean(visualControls)} />
                   ) : (
-                    <input {...common} type="text" />
+                    <input {...common} type="text" readOnly={Boolean(visualControls)} />
                   )}
                   {error && (
                     <span
@@ -157,11 +165,11 @@ export default function ContactForm({
           </div>
           <p className="contact-required">{copy.required}</p>
           <button
-            type="submit"
+            type={visualControls ? 'button' : 'submit'}
             className="contact-submit"
-            disabled={!available}
+            disabled={!available && !visualControls}
           >
-            {copy.buttonLabel}
+            <ContactText field="buttonLabel" value={copy.buttonLabel} label="Texto del botón de solicitud" controls={visualControls} />
             <span aria-hidden="true">↗</span>
           </button>
           <p

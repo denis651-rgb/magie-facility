@@ -8,6 +8,9 @@
 .why-visual-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .why-visual-tools button { border: 1px solid #ffffff66; background: transparent; color: white; padding: 10px 12px; border-radius: 6px; min-height: 40px; font: inherit; font-size: 12px; cursor: pointer; }
 .why-visual-tools button[aria-pressed='true'] { background: #dcebb6; color: #174c45; border-color: #dcebb6; }
+.why-visual-settings-link { display: inline-flex; align-items: center; min-height: 40px; padding: 10px 12px; border: 1px solid #ffffff66; border-radius: 6px; color: white; text-decoration: none; font-size: 12px; }
+.why-visual-settings-link:hover { background: #ffffff15; }
+.why-visual-settings-link:focus-visible { outline: 2px solid white; outline-offset: 3px; }
 .why-visual-tools button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .why-visual-help, .why-visual-footnote, .why-visual-loading { margin: 0; padding: 14px 20px; background: #fff; color: #435c5b; font-size: 12px; line-height: 1.7; border: 1px solid #dce5df; }
 .why-visual-footnote { border-radius: 0 0 10px 10px; }

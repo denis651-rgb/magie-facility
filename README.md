@@ -31,13 +31,15 @@ En el administrador, cambia el logotipo en **Configuración → Datos de la empr
 
 Las migraciones inicializan la página **Servicios** en las bases que aún no tienen esa página. Ábrela en `/es/paginas/servicios` y edita sus textos e imagen principal en **Admin → Contenido → Páginas → Servicios**. Ahí encontrarás las pestañas de portada, presentación, catálogo y presupuesto. Las categorías y fichas se gestionan desde **Catálogo**.
 
-## Editor visual de ¿Por qué elegirnos?
+## Editor visual de páginas
 
 En **Páginas → ¿Por qué elegirnos?**, el editor visual abre la página con su diseño público. Haz clic sobre los títulos y textos para escribir directamente; utiliza **Cambiar fotografía del banner** para elegir o subir una imagen. Los cambios se ven antes de guardarlos. **Guardar borrador** conserva el trabajo sin cambiar la versión pública; **Publicar cambios** aplica el contenido para los visitantes.
 
-El selector de idioma del administrador determina qué traducción editas. **Móvil** ajusta el ancho de la vista previa y **Ver sin marcas** permite revisar el diseño. **Ver formulario completo** mantiene disponibles las opciones de Google, los iconos y las acciones para añadir, ordenar o eliminar tarjetas. La cabecera, el pie y los datos compartidos se gestionan en sus ajustes habituales. Esta primera integración visual corresponde únicamente al diseño **¿Por qué elegirnos?**.
+En **Páginas → Contacto**, también puedes editar sobre el diseño público: títulos, descripciones, etiquetas, textos de ayuda de los campos y el texto del botón. Los campos de la vista previa editan esas ayudas; no sirven para rellenar ni enviar una solicitud. Los teléfonos, WhatsApp, correo, dirección del mapa y perfiles sociales siguen en **Datos de la empresa**, con un acceso directo desde el editor. Para cambiar el canal de solicitud, el saludo o mostrar u ocultar las redes, utiliza **Ver formulario completo**.
 
-La vista previa editable requiere una sesión de administrador activo y reutiliza los campos, permisos, validaciones y versiones existentes de Payload. No añade tablas ni requiere una migración de base de datos. La prueba de límites de campos se ejecuta con `npm.cmd run payload -- run tests/visual-editor.test.ts`.
+El selector de idioma del administrador determina qué traducción editas. **Móvil** ajusta el ancho de la vista previa y **Ver sin marcas** permite revisar el diseño. **Ver formulario completo** mantiene disponibles las opciones de Google, los iconos y las acciones para añadir, ordenar o eliminar tarjetas. La cabecera, el pie y los datos compartidos se gestionan en sus ajustes habituales. La edición visual está disponible para los diseños **¿Por qué elegirnos?** y **Contacto**; conserva la estructura existente de cada página.
+
+La vista previa editable requiere una sesión de administrador activo y reutiliza los campos, permisos, validaciones y versiones existentes de Payload. No añade tablas ni requiere una migración de base de datos. Las pruebas de límites de campos se ejecutan con `npm.cmd run payload -- run tests/visual-editor.test.ts` y `npm.cmd run payload -- run tests/contact-visual-editor.test.ts`. El formulario de visitantes se comprueba con `node --test tests/contact-form.test.mjs`.
 
 ## Compartir diseños y textos de páginas
 

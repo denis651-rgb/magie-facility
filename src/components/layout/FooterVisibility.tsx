@@ -10,6 +10,6 @@ export default function FooterVisibility({
 }) {
   const pathname = usePathname();
   // The authenticated visual preview already renders the page's own footer.
-  const whyPreview = /^\/(es|de|fr|it)\/editor\/why\/[1-9]\d*$/.test(pathname);
-  return whyPreview || excludedPaths.includes(pathname) ? null : children;
+  const visualPreview = /^\/(es|de|fr|it)\/editor\/(why|contact)\/[1-9]\d*$/.test(pathname);
+  return visualPreview || excludedPaths.includes(pathname) ? null : children;
 }

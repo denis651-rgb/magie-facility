@@ -4,6 +4,20 @@ import { createElement, useEffect, useRef } from 'react'
 
 export type VisualTextTag = 'h1' | 'h2' | 'h3' | 'p' | 'span'
 
+function editableText(node: HTMLElement | null): string {
+  if (!node) return ''
+  // innerText preserves browser line breaks, but also applies CSS uppercase.
+  // Read the typed case without changing the displayed styling or stored text.
+  const transform = node.style.getPropertyValue('text-transform')
+  const priority = node.style.getPropertyPriority('text-transform')
+  node.style.setProperty('text-transform', 'none', 'important')
+  try { return node.innerText.replace(/\u00a0/g, ' ') }
+  finally {
+    if (transform) node.style.setProperty('text-transform', transform, priority)
+    else node.style.removeProperty('text-transform')
+  }
+}
+
 export default function InlineVisualText({
   path, value: rawValue, label, as, className, id, editable, onChange,
 }: {
@@ -31,11 +45,11 @@ export default function InlineVisualText({
     'data-visual-field': editable ? path : undefined,
     'data-placeholder': `Escribe: ${label.toLowerCase()}`,
     spellCheck: editable,
-    onFocus: () => { beforeEdit.current = element.current?.innerText || '' },
-    onInput: () => onChange(path, (element.current?.innerText || '').replace(/\u00a0/g, ' ')),
+    onFocus: () => { beforeEdit.current = editableText(element.current) },
+    onInput: () => onChange(path, editableText(element.current)),
     onBlur: () => {
       const node = element.current
-      if (node) onChange(path, node.innerText.replace(/\u00a0/g, ' '))
+      if (node) onChange(path, editableText(node))
     },
     onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => {
       if (event.key === 'Enter' && as !== 'p') { event.preventDefault(); element.current?.blur() }

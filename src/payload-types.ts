@@ -368,7 +368,7 @@ export interface Page {
     reviewed?: boolean | null;
   };
   /**
-   * El logo, teléfono, correo y perfiles se editan en Datos de la empresa.
+   * El teléfono, WhatsApp, correo, dirección del mapa y perfiles se editan en Datos de la empresa.
    */
   contact?: {
     eyebrow?: string | null;
