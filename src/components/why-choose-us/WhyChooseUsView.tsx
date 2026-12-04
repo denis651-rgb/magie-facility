@@ -98,9 +98,12 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
   const commitments = (controls ? content?.commitments : content?.commitments?.filter(item => item.text)) || [];
   const imageID = typeof page.heroImage === "object" ? page.heroImage?.id : page.heroImage;
   const quoteLinkProps = whatsapp ? {target: "_blank", rel: "noopener noreferrer"} : {};
-  const text = (path: string, value: string, label: string, as: VisualTextTag, className?: string, id?: string) => controls
-    ? <InlineVisualText key={path} {...{path,value,label,as,className,id}} editable={controls.editable} onChange={controls.onChange} />
-    : createElement(as, {className, id}, value);
+  const text = (path: string, value: string, label: string, as: VisualTextTag, className?: string, id?: string) => {
+    const textClass = ['why-text', className].filter(Boolean).join(' ');
+    return controls
+      ? <InlineVisualText key={path} {...{path,value,label,as,id}} className={textClass} editable={controls.editable} onChange={controls.onChange} />
+      : createElement(as, {className: textClass, id}, value);
+  };
   return (
     <div className="why-page">
       <main>

@@ -11,6 +11,11 @@
 .why-page * {
   box-sizing: border-box;
 }
+/* Saved line breaks must look the same in the public page and visual editor. */
+.why-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .why-container {
   width: min(1280px, calc(100% - 96px));
   margin-inline: auto;
