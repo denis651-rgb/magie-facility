@@ -34,6 +34,7 @@ export default buildConfig({
       icons: { icon: { url: brandFaviconUrl, type: "image/png", sizes: "64x64" } },
     },
     components: {
+      beforeNavLinks: ["@/components/admin/AdminNavHeader"],
       views: {
         dashboard: { Component: "@/components/layout/AdminShortcuts" },
       },

@@ -26,6 +26,7 @@ import { PageHeroImageField as PageHeroImageField_bff79b4c5b93b9234f1ccf8ca8e8e7
 import { BannerImageField as BannerImageField_bff79b4c5b93b9234f1ccf8ca8e8e727 } from '@/components/admin/BannerImageField'
 import { AdminIcon as AdminIcon_66cdd4a9c3bf6b79287efde5c627e612 } from '@/components/layout/AdminBrand'
 import { AdminLogo as AdminLogo_66cdd4a9c3bf6b79287efde5c627e612 } from '@/components/layout/AdminBrand'
+import { default as default_b610d9f99b2be03ed1f8ad62aff793fd } from '@/components/admin/AdminNavHeader'
 import { default as default_946c859be44a15a64e53473166ff6352 } from '@/components/layout/AdminShortcuts'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
@@ -59,6 +60,7 @@ export const importMap = {
   "@/components/admin/BannerImageField#BannerImageField": BannerImageField_bff79b4c5b93b9234f1ccf8ca8e8e727,
   "@/components/layout/AdminBrand#AdminIcon": AdminIcon_66cdd4a9c3bf6b79287efde5c627e612,
   "@/components/layout/AdminBrand#AdminLogo": AdminLogo_66cdd4a9c3bf6b79287efde5c627e612,
+  "@/components/admin/AdminNavHeader#default": default_b610d9f99b2be03ed1f8ad62aff793fd,
   "@/components/layout/AdminShortcuts#default": default_946c859be44a15a64e53473166ff6352,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }
