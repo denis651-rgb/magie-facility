@@ -8,5 +8,8 @@ export default function FooterVisibility({
   excludedPaths: string[];
   children: ReactNode;
 }) {
-  return excludedPaths.includes(usePathname()) ? null : children;
+  const pathname = usePathname();
+  // The authenticated visual preview already renders the page's own footer.
+  const whyPreview = /^\/(es|de|fr|it)\/editor\/why\/[1-9]\d*$/.test(pathname);
+  return whyPreview || excludedPaths.includes(pathname) ? null : children;
 }

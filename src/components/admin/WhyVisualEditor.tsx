@@ -1,0 +1,103 @@
+'use client'
+
+import { useCallback, useEffect, useRef, useState } from 'react'
+import {
+  FieldPathContext, UploadField, useAllFormFields, useDocumentInfo, useForm, useFormModified,
+  useFormProcessing, useFormSubmitted, useLocale,
+} from '@payloadcms/ui'
+import type { UIFieldClientComponent } from 'payload'
+import type { Page } from '@/payload-types'
+import { isEditableWhyPath, visualChannel } from '@/lib/visual-editor'
+import './why-visual-editor.css'
+
+const WhyVisualEditor: UIFieldClientComponent = ({readOnly}) => {
+  const {id} = useDocumentInfo()
+  const currentLocale = useLocale()
+  const locale = currentLocale?.code || 'es'
+  const [fields] = useAllFormFields()
+  const {getData, getField, dispatchFields, setModified, disabled} = useForm()
+  readOnly = Boolean(readOnly || disabled)
+  const modified = useFormModified()
+  const processing = useFormProcessing()
+  const submitted = useFormSubmitted()
+  const [visual, setVisual] = useState(true)
+  const [editable, setEditable] = useState(true)
+  const [mobile, setMobile] = useState(false)
+  const [imageOpen, setImageOpen] = useState(false)
+  const [ready, setReady] = useState(false)
+  const iframe = useRef<HTMLIFrameElement>(null)
+  const closeImage = useRef<HTMLButtonElement>(null)
+  const invalidPaths = Object.entries(fields).filter(([,field]) => field.valid === false).map(([path]) => path).join('|')
+
+  const sendState = useCallback(() => {
+    const data = getData()
+    iframe.current?.contentWindow?.postMessage({
+      channel: visualChannel, type: 'state', editable: editable && !readOnly && !processing,
+      page: {id: Number(id), title: data.title, whyChooseUs: data.whyChooseUs, heroImage: data.heroImage},
+    }, window.location.origin)
+  }, [getData, id, editable, readOnly, processing])
+
+  useEffect(() => {
+    function receive(event: MessageEvent) {
+      if (event.origin !== window.location.origin || event.source !== iframe.current?.contentWindow || event.data?.channel !== visualChannel) return
+      const message = event.data
+      if (message.type === 'ready') { setReady(true); sendState(); return }
+      if (readOnly || processing || !editable) return
+      if (message.type === 'image') { setImageOpen(true); return }
+      if (message.type !== 'change' || typeof message.value !== 'string') return
+      const data = getData() as unknown as Page
+      if (!isEditableWhyPath(message.path, data)) return
+      const field = getField(message.path)
+      if (field?.value === message.value) return
+      dispatchFields({type: 'UPDATE', path: message.path, value: message.value, valid: true, errorMessage: undefined})
+      setModified(true)
+    }
+    window.addEventListener('message', receive)
+    return () => window.removeEventListener('message', receive)
+  }, [getData, getField, dispatchFields, setModified, readOnly, processing, editable, sendState])
+
+  useEffect(() => { if (ready) sendState() }, [fields, ready, sendState])
+  useEffect(() => { setReady(false) }, [id, locale])
+  useEffect(() => { if (imageOpen) closeImage.current?.focus() }, [imageOpen])
+  useEffect(() => {
+    if (submitted && invalidPaths) setVisual(false)
+  }, [submitted, invalidPaths])
+
+  if (fields.pageDesign?.value !== 'why-choose-us') return null
+  if (!id) return <p className="why-visual-new">Guarda primero la nueva página para abrir su editor visual.</p>
+
+  return <div className="why-visual-editor" data-active={visual}>
+    <div className="why-visual-toolbar">
+      <div><strong>Edición visual</strong><span>Idioma: {locale.toUpperCase()} · {modified ? 'Cambios sin guardar' : 'Sin cambios pendientes'}</span></div>
+      <div className="why-visual-tools" aria-label="Opciones del editor visual">
+        <button type="button" aria-pressed={visual} onClick={() => setVisual(!visual)}>{visual ? 'Ver formulario completo' : 'Volver a edición visual'}</button>
+        {visual && <>
+          <button type="button" aria-pressed={!mobile} onClick={() => setMobile(false)}>Escritorio</button>
+          <button type="button" aria-pressed={mobile} onClick={() => setMobile(true)}>Móvil</button>
+          <button type="button" aria-pressed={!editable} onClick={() => setEditable(!editable)}>{editable ? 'Ver sin marcas' : 'Activar edición'}</button>
+        </>}
+      </div>
+    </div>
+    {visual && <>
+      <p className="why-visual-help">Haz clic en un texto para escribir o en la fotografía para cambiarla. Utiliza <strong>Guardar borrador</strong> o <strong>Publicar cambios</strong> arriba. La cabecera, el pie y los datos compartidos se gestionan en sus ajustes.</p>
+      {imageOpen && <section className="why-visual-image-panel" aria-labelledby="why-image-panel-title">
+        <div><h3 id="why-image-panel-title">Fotografía del banner</h3><button ref={closeImage} type="button" onClick={() => setImageOpen(false)}>Cerrar selección</button></div>
+        <FieldPathContext value="heroImage"><UploadField path="heroImage" schemaPath="pages.heroImage" readOnly={readOnly || processing} field={{
+          name: 'heroImage', type: 'upload', relationTo: 'media', label: 'Elige o sube una fotografía',
+          admin: {sortOptions: '-updatedAt', description: 'La selección se guarda al guardar el borrador o publicar la página.'},
+        }} /></FieldPathContext>
+      </section>}
+      {!ready && <p className="why-visual-loading" role="status">Cargando la página para editar… Si no aparece, puedes utilizar el formulario completo.</p>}
+      <div className="why-visual-canvas" data-mobile={mobile}>
+        <iframe
+          key={`${id}-${locale}`} ref={iframe} title="Página ¿Por qué elegirnos? editable"
+          src={`/${locale}/editor/why/${id}`} onLoad={sendState}
+          referrerPolicy="same-origin"
+        />
+      </div>
+      <p className="why-visual-footnote">Los cambios se muestran aquí antes de publicarse. Para añadir, ordenar o eliminar tarjetas, cambiar iconos o editar las opciones de Google, abre «Ver formulario completo».</p>
+    </>}
+  </div>
+}
+
+export default WhyVisualEditor

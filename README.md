@@ -31,6 +31,14 @@ En el administrador, cambia el logotipo en **Configuración → Datos de la empr
 
 Las migraciones inicializan la página **Servicios** en las bases que aún no tienen esa página. Ábrela en `/es/paginas/servicios` y edita sus textos e imagen principal en **Admin → Contenido → Páginas → Servicios**. Ahí encontrarás las pestañas de portada, presentación, catálogo y presupuesto. Las categorías y fichas se gestionan desde **Catálogo**.
 
+## Editor visual de ¿Por qué elegirnos?
+
+En **Páginas → ¿Por qué elegirnos?**, el editor visual abre la página con su diseño público. Haz clic sobre los títulos y textos para escribir directamente; utiliza **Cambiar fotografía del banner** para elegir o subir una imagen. Los cambios se ven antes de guardarlos. **Guardar borrador** conserva el trabajo sin cambiar la versión pública; **Publicar cambios** aplica el contenido para los visitantes.
+
+El selector de idioma del administrador determina qué traducción editas. **Móvil** ajusta el ancho de la vista previa y **Ver sin marcas** permite revisar el diseño. **Ver formulario completo** mantiene disponibles las opciones de Google, los iconos y las acciones para añadir, ordenar o eliminar tarjetas. La cabecera, el pie y los datos compartidos se gestionan en sus ajustes habituales. Esta primera integración visual corresponde únicamente al diseño **¿Por qué elegirnos?**.
+
+La vista previa editable requiere una sesión de administrador activo y reutiliza los campos, permisos, validaciones y versiones existentes de Payload. No añade tablas ni requiere una migración de base de datos. La prueba de límites de campos se ejecuta con `npm.cmd run payload -- run tests/visual-editor.test.ts`.
+
 ## Compartir diseños y textos de páginas
 
 Cada desarrollador guarda sus páginas en Payload y exporta únicamente las que le corresponden. Usa el último segmento de la URL en español, incluso si ya editaste el título visible.

@@ -1,0 +1,30 @@
+.why-visual-editor { width: 100%; margin-block: 0 26px; }
+/* Keep the native fields mounted for validation, versioning and form submission. */
+.why-visual-editor[data-active='true'] ~ * { display: none; }
+.why-visual-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 20px; background: #174c45; border-radius: 10px 10px 0 0; color: white; }
+.why-visual-toolbar > div:first-child { display: grid; gap: 5px; }
+.why-visual-toolbar strong { font-size: 17px; }
+.why-visual-toolbar span { font-size: 12px; color: #e0ebdf; }
+.why-visual-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.why-visual-tools button { border: 1px solid #ffffff66; background: transparent; color: white; padding: 10px 12px; border-radius: 6px; min-height: 40px; font: inherit; font-size: 12px; cursor: pointer; }
+.why-visual-tools button[aria-pressed='true'] { background: #dcebb6; color: #174c45; border-color: #dcebb6; }
+.why-visual-tools button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.why-visual-help, .why-visual-footnote, .why-visual-loading { margin: 0; padding: 14px 20px; background: #fff; color: #435c5b; font-size: 12px; line-height: 1.7; border: 1px solid #dce5df; }
+.why-visual-footnote { border-radius: 0 0 10px 10px; }
+.why-visual-canvas { display: flex; justify-content: center; background: #e4eae5; padding: 12px; border-inline: 1px solid #dce5df; }
+.why-visual-canvas iframe { display: block; width: 100%; height: 76vh; min-height: 560px; border: 1px solid #cbd9cf; background: #f8faf7; }
+.why-visual-canvas[data-mobile='true'] iframe { max-width: 390px; }
+.why-visual-image-panel { background: #fff; padding: 20px; border: 2px solid #14615a; }
+.why-visual-image-panel > div:first-child { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.why-visual-image-panel h3 { margin: 0; }
+.why-visual-image-panel button { cursor: pointer; }
+.why-visual-new { padding: 18px; border: 1px solid #dce5df; border-radius: 8px; background: white; }
+@media (max-width: 1100px) {
+  .why-visual-toolbar { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 600px) {
+  .why-visual-toolbar { padding: 16px; }
+  .why-visual-tools button { min-height: 44px; }
+  .why-visual-canvas { padding: 0; }
+  .why-visual-help, .why-visual-footnote { padding: 12px; }
+}

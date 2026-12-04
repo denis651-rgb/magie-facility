@@ -1,0 +1,18 @@
+.why-visual-frame [data-visual-field] {
+  outline: 1px dashed #14615a55;
+  outline-offset: 5px;
+  cursor: text;
+  border-radius: 2px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 1ch;
+}
+.why-visual-frame [data-visual-field]:hover { outline-color: #14615a; }
+.why-visual-frame [data-visual-field]:focus { outline: 2px solid #14615a; background: #eff8ec66; }
+.why-visual-frame [data-visual-field]:empty::before { content: attr(data-placeholder); opacity: .65; font-size: 14px; font-weight: 400; }
+.why-visual-frame .why-cta [data-visual-field] { outline-color: #d7e8b999; }
+.why-visual-frame .why-cta [data-visual-field]:focus { outline-color: #d7e8b9; background: #ffffff12; }
+.why-edit-image { position: absolute; z-index: 2; inset: 16px 16px auto auto; padding: 12px 16px; border: 1px solid #b9cbbf; border-radius: 7px; background: #fff; color: #154b43; font: 600 13px 'Segoe UI', sans-serif; cursor: pointer; box-shadow: 0 3px 12px #16324725; }
+.why-edit-image:focus-visible { outline: 3px solid #14615a; outline-offset: 4px; }
+.why-visual-frame:not(.is-editing) .why-edit-image { display: none; }
+.why-visual-frame .why-button > [data-visual-field] { min-width: 80px; }

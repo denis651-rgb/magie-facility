@@ -41,6 +41,15 @@ export const Pages: CollectionConfig = {
   },
   fields: [
     {
+      name: "visualEditor",
+      type: "ui",
+      admin: {
+        condition: (data) => data.pageDesign === "why-choose-us",
+        disableListColumn: true,
+        components: { Field: "@/components/admin/WhyVisualEditor" },
+      },
+    },
+    {
       name: "title",
       label: "Título",
       type: "text",
