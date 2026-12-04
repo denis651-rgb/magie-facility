@@ -2,7 +2,7 @@
 
 import { createElement, useEffect, useRef } from 'react'
 
-export type VisualTextTag = 'h1' | 'h2' | 'h3' | 'p' | 'span'
+export type VisualTextTag = 'h1' | 'h2' | 'h3' | 'p' | 'span' | 'div'
 
 function editableText(node: HTMLElement | null): string {
   if (!node) return ''
@@ -19,15 +19,16 @@ function editableText(node: HTMLElement | null): string {
 }
 
 export default function InlineVisualText({
-  path, value: rawValue, label, as, className, id, editable, onChange,
+  path, value: rawValue, label, as, className, id, editable, multiline, onChange,
 }: {
   path: string; value: string; label: string; as: VisualTextTag; className?: string; id?: string;
-  editable: boolean; onChange: (path: string, value: string) => void;
+  editable: boolean; multiline?: boolean; onChange: (path: string, value: string) => void;
 }) {
   const value = typeof rawValue === 'string' ? rawValue : ''
   const element = useRef<HTMLElement | null>(null)
   const initial = useRef(value)
   const beforeEdit = useRef(value)
+  const allowNewlines = multiline ?? as === 'p'
   useEffect(() => {
     const node = element.current
     // Preserve the caret and composition while the parent form echoes each keystroke.
@@ -41,7 +42,7 @@ export default function InlineVisualText({
     suppressContentEditableWarning: true,
     role: editable ? 'textbox' : undefined,
     'aria-label': editable ? label : undefined,
-    'aria-multiline': editable ? as === 'p' : undefined,
+    'aria-multiline': editable ? allowNewlines : undefined,
     'data-visual-field': editable ? path : undefined,
     'data-placeholder': `Escribe: ${label.toLowerCase()}`,
     spellCheck: editable,
@@ -52,7 +53,7 @@ export default function InlineVisualText({
       if (node) onChange(path, editableText(node))
     },
     onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => {
-      if (event.key === 'Enter' && as !== 'p') { event.preventDefault(); element.current?.blur() }
+      if (event.key === 'Enter' && !allowNewlines) { event.preventDefault(); element.current?.blur() }
       if (event.key === 'Escape') {
         event.preventDefault()
         if (element.current) element.current.textContent = beforeEdit.current

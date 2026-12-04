@@ -44,7 +44,7 @@ export const Pages: CollectionConfig = {
       name: "visualEditor",
       type: "ui",
       admin: {
-        condition: (data) => ["why-choose-us", "contact"].includes(data.pageDesign),
+        condition: (data) => ["why-choose-us", "contact", "about"].includes(data.pageDesign),
         disableListColumn: true,
         components: { Field: "@/components/admin/PageVisualEditor" },
       },

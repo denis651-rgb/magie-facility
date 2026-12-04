@@ -9,6 +9,7 @@ import type { UIFieldClientComponent } from 'payload'
 import type { Page } from '@/payload-types'
 import { isEditableWhyPath, visualChannel } from '@/lib/visual-editor'
 import {isEditableContactPath} from '@/lib/contact-content'
+import {aboutImageLabels, isAboutImagePath, isEditableAboutPath} from '@/lib/about-visual-editor'
 import './why-visual-editor.css'
 
 const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
@@ -17,6 +18,8 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
   const locale = currentLocale?.code || 'es'
   const [fields] = useAllFormFields()
   const isContact = fields.pageDesign?.value === 'contact'
+  const isAbout = fields.pageDesign?.value === 'about'
+  const previewKind = isContact ? 'contact' : isAbout ? 'about' : 'why'
   const {getData, getField, dispatchFields, setModified, disabled} = useForm()
   readOnly = Boolean(readOnly || disabled)
   const modified = useFormModified()
@@ -26,6 +29,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
   const [editable, setEditable] = useState(true)
   const [mobile, setMobile] = useState(false)
   const [imageOpen, setImageOpen] = useState(false)
+  const [imagePath, setImagePath] = useState('heroImage')
   const [ready, setReady] = useState(false)
   const iframe = useRef<HTMLIFrameElement>(null)
   const closeImage = useRef<HTMLButtonElement>(null)
@@ -35,7 +39,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
     const data = getData()
     iframe.current?.contentWindow?.postMessage({
       channel: visualChannel, type: 'state', editable: editable && !readOnly && !processing,
-      page: {id: Number(id), title: data.title, whyChooseUs: data.whyChooseUs, heroImage: data.heroImage, contact: data.contact},
+      page: {id: Number(id), title: data.title, whyChooseUs: data.whyChooseUs, heroImage: data.heroImage, contact: data.contact, about: data.about},
     }, window.location.origin)
   }, [getData, id, editable, readOnly, processing])
 
@@ -50,10 +54,15 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
       const message = event.data
       if (message.type === 'ready') { setReady(true); sendState(); return }
       if (readOnly || processing || !editable) return
-      if (message.type === 'image' && !isContact) { setImageOpen(true); return }
+      if (message.type === 'image' && !isContact) {
+        if (isAbout && !isAboutImagePath(message.path)) return
+        setImagePath(isAbout ? message.path : 'heroImage')
+        setImageOpen(true)
+        return
+      }
       if (message.type !== 'change' || typeof message.value !== 'string') return
       const data = getData() as unknown as Page
-      if (!(isContact ? isEditableContactPath(message.path) : isEditableWhyPath(message.path, data))) return
+      if (!(isContact ? isEditableContactPath(message.path) : isAbout ? isEditableAboutPath(message.path, data) : isEditableWhyPath(message.path, data))) return
       const field = getField(message.path)
       if (field?.value === message.value) return
       dispatchFields({type: 'UPDATE', path: message.path, value: message.value, valid: true, errorMessage: undefined})
@@ -62,7 +71,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
     window.addEventListener('message', receive)
     connectFrame()
     return () => window.removeEventListener('message', receive)
-  }, [getData, getField, dispatchFields, setModified, readOnly, processing, editable, sendState, connectFrame, isContact])
+  }, [getData, getField, dispatchFields, setModified, readOnly, processing, editable, sendState, connectFrame, isContact, isAbout])
 
   useEffect(() => { if (ready) sendState() }, [fields, ready, sendState])
   useEffect(() => { if (imageOpen) closeImage.current?.focus() }, [imageOpen])
@@ -70,7 +79,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
     if (submitted && invalidPaths) setVisual(false)
   }, [submitted, invalidPaths])
 
-  if (!['why-choose-us','contact'].includes(String(fields.pageDesign?.value))) return null
+  if (!['why-choose-us','contact','about'].includes(String(fields.pageDesign?.value))) return null
   if (!id) return <p className="why-visual-new">Guarda primero la nueva página para abrir su editor visual.</p>
 
   return <div className="why-visual-editor" data-active={visual}>
@@ -89,21 +98,21 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
     {visual && <>
       <p className="why-visual-help">{isContact ? 'Haz clic en los textos, etiquetas o ayudas de los campos para editarlos. Los campos de esta vista no envían solicitudes.' : 'Haz clic en un texto para escribir o en la fotografía para cambiarla.'} Utiliza <strong>Guardar borrador</strong> o <strong>Publicar cambios</strong> arriba. La cabecera, el pie y los datos compartidos se gestionan en sus ajustes.</p>
       {imageOpen && !isContact && <section className="why-visual-image-panel" aria-labelledby="why-image-panel-title">
-        <div><h3 id="why-image-panel-title">Fotografía del banner</h3><button ref={closeImage} type="button" onClick={() => setImageOpen(false)}>Cerrar selección</button></div>
-        <FieldPathContext value="heroImage"><UploadField path="heroImage" schemaPath="pages.heroImage" readOnly={readOnly || processing} field={{
-          name: 'heroImage', type: 'upload', relationTo: 'media', label: 'Elige o sube una fotografía',
+        <div><h3 id="why-image-panel-title">{aboutImageLabels[imagePath]}</h3><button ref={closeImage} type="button" onClick={() => setImageOpen(false)}>Cerrar selección</button></div>
+        <FieldPathContext key={imagePath} value={imagePath}><UploadField path={imagePath} schemaPath={`pages.${imagePath}`} readOnly={readOnly || processing} field={{
+          name: imagePath.split('.').at(-1)!, type: 'upload', relationTo: 'media', label: 'Elige o sube una fotografía',
           admin: {sortOptions: '-updatedAt', description: 'La selección se guarda al guardar el borrador o publicar la página.'},
         }} /></FieldPathContext>
       </section>}
       {!ready && <p className="why-visual-loading" role="status">Cargando la página para editar… Si no aparece, puedes utilizar el formulario completo.</p>}
       <div className="why-visual-canvas" data-mobile={mobile}>
         <iframe
-          key={`${id}-${locale}-${isContact}`} ref={iframe} title={isContact ? "Página Contacto editable" : "Página ¿Por qué elegirnos? editable"}
-          src={`/${locale}/editor/${isContact ? 'contact' : 'why'}/${id}`} onLoad={() => { setReady(false); connectFrame() }}
+          key={`${id}-${locale}-${previewKind}`} ref={iframe} title={isContact ? "Página Contacto editable" : isAbout ? "Página Nuestra Empresa editable" : "Página ¿Por qué elegirnos? editable"}
+          src={`/${locale}/editor/${previewKind}/${id}`} onLoad={() => { setReady(false); connectFrame() }}
           referrerPolicy="same-origin"
         />
       </div>
-      <p className="why-visual-footnote">{isContact ? 'Los teléfonos, WhatsApp, correo, dirección del mapa y perfiles sociales se editan en Datos de la empresa. El canal de solicitud, el saludo y la visibilidad de redes están en Ver formulario completo.' : 'Los cambios se muestran aquí antes de publicarse. Para añadir, ordenar o eliminar tarjetas, cambiar iconos o editar las opciones de Google, abre «Ver formulario completo». '}</p>
+      <p className="why-visual-footnote">{isContact ? 'Los teléfonos, WhatsApp, correo, dirección del mapa y perfiles sociales se editan en Datos de la empresa. El canal de solicitud, el saludo y la visibilidad de redes están en Ver formulario completo.' : isAbout ? 'Puedes editar los textos y las tres fotografías. Para añadir, ordenar o eliminar valores y aprobar los textos corporativos, utiliza Ver formulario completo. La vista de edición no muestra animaciones.' : 'Los cambios se muestran aquí antes de publicarse. Para añadir, ordenar o eliminar tarjetas, cambiar iconos o editar las opciones de Google, abre «Ver formulario completo». '}</p>
     </>}
   </div>
 }

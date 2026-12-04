@@ -160,6 +160,13 @@ function createFoamCanvas(w: number, h: number): HTMLCanvasElement {
 }
 
 export default function CleaningIntroReveal() {
+  const pathname = usePathname();
+  // The admin embeds the public layout, but editing must never mount the intro.
+  if (/^\/(es|de|fr|it)\/editor(?:\/|$)/.test(pathname)) return null;
+  return <CleaningIntroAnimation />;
+}
+
+function CleaningIntroAnimation() {
   const [runId, setRunId] = useState(1);
   const [phase, setPhase] = useState<"cleaning" | "fading" | "idle">("cleaning");
   const pathname = usePathname();
