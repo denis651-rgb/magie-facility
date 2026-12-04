@@ -39,6 +39,11 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
     }, window.location.origin)
   }, [getData, id, editable, readOnly, processing])
 
+  const connectFrame = useCallback(() => {
+    iframe.current?.contentWindow?.postMessage({channel: visualChannel, type: 'connect'}, window.location.origin)
+    sendState()
+  }, [sendState])
+
   useEffect(() => {
     function receive(event: MessageEvent) {
       if (event.origin !== window.location.origin || event.source !== iframe.current?.contentWindow || event.data?.channel !== visualChannel) return
@@ -55,11 +60,11 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
       setModified(true)
     }
     window.addEventListener('message', receive)
+    connectFrame()
     return () => window.removeEventListener('message', receive)
-  }, [getData, getField, dispatchFields, setModified, readOnly, processing, editable, sendState, isContact])
+  }, [getData, getField, dispatchFields, setModified, readOnly, processing, editable, sendState, connectFrame, isContact])
 
   useEffect(() => { if (ready) sendState() }, [fields, ready, sendState])
-  useEffect(() => { setReady(false) }, [id, locale, isContact])
   useEffect(() => { if (imageOpen) closeImage.current?.focus() }, [imageOpen])
   useEffect(() => {
     if (submitted && invalidPaths) setVisual(false)
@@ -94,7 +99,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
       <div className="why-visual-canvas" data-mobile={mobile}>
         <iframe
           key={`${id}-${locale}-${isContact}`} ref={iframe} title={isContact ? "Página Contacto editable" : "Página ¿Por qué elegirnos? editable"}
-          src={`/${locale}/editor/${isContact ? 'contact' : 'why'}/${id}`} onLoad={sendState}
+          src={`/${locale}/editor/${isContact ? 'contact' : 'why'}/${id}`} onLoad={() => { setReady(false); connectFrame() }}
           referrerPolicy="same-origin"
         />
       </div>

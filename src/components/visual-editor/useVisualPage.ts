@@ -14,6 +14,7 @@ export function useVisualPage(initialPage: Page) {
   useEffect(() => {
     function receive(event: MessageEvent) {
       if (event.origin !== window.location.origin || event.source !== window.parent || event.data?.channel !== visualChannel) return
+      if (event.data.type === 'connect') { send({type:'ready'}); return }
       if (event.data.type === 'state' && event.data.page?.id === initialPage.id) {
         setPage(previous => ({...previous,...event.data.page} as Page))
         setEditable(event.data.editable === true)
