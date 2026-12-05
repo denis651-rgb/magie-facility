@@ -1,0 +1,15 @@
+.content-visual-frame .page-visual-image { position: relative; }
+.content-visual-frame .services-cover .page-visual-image { display:contents; }
+.content-visual-frame .magie-home__hero-media .page-visual-image > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.content-visual-frame .portfolio-heading .page-visual-image:has(>button):not(:has(img)) { min-height:80px; border:1px dashed #b7c9c0; }
+.content-visual-frame .has-motion, .content-visual-frame .has-motion * { opacity:1 !important; transform:none !important; transition:none !important; }
+.content-visual-frame .services-cover * { animation:none !important; }
+.content-visual-frame .services-cover__content [data-visual-field], .content-visual-frame .magie-home__hero [data-visual-field] { outline-color:#ffffff88; }
+.content-visual-frame .services-cover [data-visual-field]:focus, .content-visual-frame .magie-home__hero [data-visual-field]:focus { background:#ffffff15; outline-color:#dcebb6; }
+.content-visual-frame [data-reveal-item], .content-visual-frame .services-cover__content, .content-visual-frame .magie-home__hero-copy { animation:none !important; transition:none !important; opacity:1 !important; transform:none !important; }
+.page-visual-text { white-space:pre-wrap; overflow-wrap:anywhere; }
+.content-visual-frame .visual-field-placeholder { display:block; width:100%; padding:14px; min-height:48px; border:1px solid #b5c9c0; border-radius:8px; color:#60756d; background:#ffffff14; }
+.home-content-fields details { border:1px solid #dce5df; border-radius:8px; margin-block:14px; padding:16px; background:white; }
+.home-content-fields summary { cursor:pointer; font-weight:600; }
+.home-content-fields label { display:grid; gap:8px; margin-top:16px; }
+.home-content-fields textarea { width:100%; min-height:72px; resize:vertical; padding:12px; border:1px solid #b7c9c0; border-radius:6px; font:inherit; }

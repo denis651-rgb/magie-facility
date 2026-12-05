@@ -44,7 +44,7 @@ export const Pages: CollectionConfig = {
       name: "visualEditor",
       type: "ui",
       admin: {
-        condition: (data) => ["why-choose-us", "contact", "about"].includes(data.pageDesign),
+        condition: (data) => ["why-choose-us", "contact", "about", "home", "services", "projects"].includes(data.pageDesign),
         disableListColumn: true,
         components: { Field: "@/components/admin/PageVisualEditor" },
       },
@@ -76,6 +76,7 @@ export const Pages: CollectionConfig = {
       defaultValue: "standard",
       options: [
         { label: "Página de contenido", value: "standard" },
+        { label: "Inicio", value: "home" },
         { label: "Nosotros", value: "about" },
         { label: "¿Por qué elegirnos?", value: "why-choose-us" },
         { label: "Contacto", value: "contact" },
@@ -84,6 +85,16 @@ export const Pages: CollectionConfig = {
       ],
     },
     aboutFields,
+    {
+      name: 'homeContent',
+      label: 'Contenido de Inicio',
+      type: 'json',
+      localized: true,
+      admin: {
+        condition: data => data.pageDesign === 'home',
+        components: {Field:'@/components/admin/HomeContentField'},
+      },
+    },
     whyChooseUsFields,
     contactFields,
     servicesFields,

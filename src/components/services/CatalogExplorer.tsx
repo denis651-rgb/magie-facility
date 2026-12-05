@@ -1,5 +1,6 @@
 "use client";
 
+import PageText from "@/components/visual-editor/PageText";
 import PublicImage from "@/components/layout/PublicImage";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import ServiceTile from "./ServiceTile";
@@ -142,8 +143,8 @@ export default function CatalogExplorer({
   return (
     <section className="catalog-explorer" aria-labelledby={id + "-title"}>
       <header className="catalog-explorer__intro" ref={intro}>
-        <h2 id={id + "-title"}>{labels?.title || t.areas}</h2>
-        <p>{labels?.intro || t.intro}</p>
+        <PageText as="h2" id={id + "-title"} path="servicesContent.catalogTitle" label="Título del catálogo" value={labels?.title || t.areas} />
+        <PageText as="p" path="servicesContent.catalogIntro" label="Introducción del catálogo" value={labels?.intro || t.intro} multiline />
       </header>
       <div
         className="catalog-areas"
@@ -214,7 +215,7 @@ export default function CatalogExplorer({
             />
           ))}
         </div>
-        {!visible.length && <p>{labels?.empty || t.empty}</p>}
+        {!visible.length && <PageText as="p" path="servicesContent.emptyText" label="Mensaje sin servicios" value={labels?.empty || t.empty} multiline />}
       </div>
     </section>
   );

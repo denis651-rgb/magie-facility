@@ -1,3 +1,5 @@
+import PageText from "@/components/visual-editor/PageText";
+import PageHeroImage from "@/components/visual-editor/PageHeroImage";
 import config from "@payload-config";
 import { getPayload } from "payload";
 import Link from "next/link";
@@ -20,7 +22,7 @@ function safeExternalLink(value: string) {
   }
 }
 
-export default async function ProjectsPage({ locale, page }: { locale: Locale; page?: Page }) {
+export default async function ProjectsPage({ locale, page, visualEditor=false }: { locale: Locale; page?: Page; visualEditor?:boolean }) {
   const payload = await getPayload({ config });
   const t = portfolioCopy[locale];
   const content = page?.projectsContent;
@@ -55,15 +57,15 @@ export default async function ProjectsPage({ locale, page }: { locale: Locale; p
   return (
     <main className="portfolio-page">
       <header className="portfolio-heading">
-        <p className="portfolio-eyebrow">{eyebrow}</p>
-        <h1>{heading}</h1>
-        <p className="portfolio-intro">{intro}</p>
-        {projects.length > 0 && <p className="portfolio-project-count"><strong>{projects.length.toString().padStart(2, "0")}</strong><span>{countLabel}</span></p>}
-        {page && heroImage && (
-          <PublicImage
+        <PageText as="p" className="portfolio-eyebrow" path="projectsContent.eyebrow" label="Texto superior de Trabajos" value={eyebrow} />
+        <PageText as="h1" path="projectsContent.title" label="Título de Trabajos" value={heading} multiline />
+        <PageText as="p" className="portfolio-intro" path="projectsContent.intro" label="Introducción de Trabajos" value={intro} multiline />
+        {projects.length > 0 && <p className="portfolio-project-count"><strong>{projects.length.toString().padStart(2, "0")}</strong><PageText as="span" path="projectsContent.countLabel" label="Etiqueta del contador" value={countLabel} /></p>}
+        {page && (heroImage || visualEditor) && (
+          <PageHeroImage
             className="service-cover"
-            src={`/media/paginas/${page.id}?media=${typeof heroImage === "object" ? heroImage.id : heroImage}`}
-            alt={typeof heroImage === "object" ? heroImage.alt : ""}
+            src={heroImage ? `/media/paginas/${page.id}?media=${typeof heroImage === "object" ? heroImage.id : heroImage}` : undefined}
+            alt={heroImage && typeof heroImage === "object" ? heroImage.alt : ""}
             variant="hero"
             loading="eager"
             fetchPriority="high"
@@ -102,7 +104,7 @@ export default async function ProjectsPage({ locale, page }: { locale: Locale; p
                       {external.map((item) => <a key={item.id} href={item.href} target="_blank" rel="noopener noreferrer">{item.title} <span aria-hidden="true">↗</span></a>)}
                     </div>
                   )}
-                  <a className="portfolio-text-link" href={hasWhatsApp ? buildWhatsAppUrl(phone, `${projectQuoteMessage} «${project.title}».`) : contact} target={hasWhatsApp ? "_blank" : undefined} rel={hasWhatsApp ? "noopener noreferrer" : undefined}>{projectContactLabel} <span aria-hidden="true">↗</span></a>
+                  <a className="portfolio-text-link" href={hasWhatsApp ? buildWhatsAppUrl(phone, `${projectQuoteMessage} «${project.title}».`) : contact} target={hasWhatsApp ? "_blank" : undefined} rel={hasWhatsApp ? "noopener noreferrer" : undefined}><PageText path="projectsContent.projectContactLabel" label="Botón de cotización del trabajo" value={projectContactLabel}/> <span aria-hidden="true">↗</span></a>
                 </div>
               </article>
             );
@@ -111,12 +113,12 @@ export default async function ProjectsPage({ locale, page }: { locale: Locale; p
       ) : (
         <section className="portfolio-empty">
           <figure><img src="/images/magie-interior.webp" alt="" width={1200} height={900} /><figcaption>{t.illustrativeImage}</figcaption></figure>
-          <div><h2>{emptyTitle}</h2><p>{emptyText}</p><Link className="portfolio-text-link" href={contact}>{contactLabel} <span aria-hidden="true">↗</span></Link></div>
+          <div><PageText as="h2" path="projectsContent.emptyTitle" label="Título sin trabajos" value={emptyTitle} /><PageText as="p" path="projectsContent.emptyText" label="Mensaje sin trabajos" value={emptyText} multiline /><Link className="portfolio-text-link" href={contact}><PageText path="projectsContent.contactLabel" label="Botón de contacto" value={contactLabel}/> <span aria-hidden="true">↗</span></Link></div>
         </section>
       )}
       <section className="portfolio-cta">
-        <div><h2>{contactTitle}</h2><p>{contactText}</p></div>
-        <Link href={contact} className="portfolio-button">{contactLabel} <span aria-hidden="true">↗</span></Link>
+        <div><PageText as="h2" path="projectsContent.contactTitle" label="Título del contacto final" value={contactTitle} /><PageText as="p" path="projectsContent.contactText" label="Texto del contacto final" value={contactText} multiline /></div>
+        <Link href={contact} className="portfolio-button"><PageText path="projectsContent.contactLabel" label="Botón de contacto" value={contactLabel}/> <span aria-hidden="true">↗</span></Link>
       </section>
     </main>
   );

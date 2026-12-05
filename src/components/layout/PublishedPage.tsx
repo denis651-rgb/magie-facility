@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import type { Page } from "@/payload-types";
 import AboutPage from "@/components/about/AboutPage";
+import HomePage from "@/components/home/HomePage";
 import WhyChooseUsPage from "@/components/why-choose-us/WhyChooseUsPage";
 import { redirect } from "next/navigation";
 import { contactSegments } from "@/lib/menu-routes";
@@ -20,6 +21,7 @@ export default async function PublishedPage({
 }) {
   if (page.pageDesign === "contact")
     redirect(`/${locale}/${contactSegments[locale]}`);
+  if (page.pageDesign === 'home') return <HomePage locale={locale} pageOverride={page} />;
   if (page.pageDesign === "why-choose-us")
     return <WhyChooseUsPage page={page} locale={locale} />;
   if (page.pageDesign === "about")

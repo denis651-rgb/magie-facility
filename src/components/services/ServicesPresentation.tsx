@@ -1,4 +1,6 @@
 "use client";
+import PageText from "@/components/visual-editor/PageText";
+import {usePageVisual} from "@/components/visual-editor/PageVisualContext";
 import { useLayoutEffect, useRef } from "react";
 type Props = {
   introTitle?: string | null;
@@ -12,10 +14,11 @@ export default function ServicesPresentation({
   approachTitle,
   approachText,
 }: Props) {
+  const editor=usePageVisual();
   const root = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const element = root.current;
-    if (!element || !("IntersectionObserver" in window)) return;
+    if (!element || editor || !("IntersectionObserver" in window)) return;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (preference.matches) return;
     const targets = element.querySelectorAll<HTMLElement>(
@@ -46,19 +49,19 @@ export default function ServicesPresentation({
       element.classList.remove("has-motion");
       preference.removeEventListener("change", disable);
     };
-  }, []);
+  }, [Boolean(editor)]);
   return (
     <div className="service-copy services-presentation" ref={root}>
-      {(introTitle || introText) && (
+      {(introTitle || introText || editor) && (
         <div className="services-presentation__block services-presentation__block--left">
-          {introTitle && <h2>{introTitle}</h2>}
-          {introText && <p>{introText}</p>}
+          {(introTitle || editor) && <PageText as="h2" path="servicesContent.introTitle" label="Título de presentación" value={introTitle || ""} />}
+          {(introText || editor) && <PageText as="p" path="servicesContent.introText" label="Presentación de Servicios" value={introText || ""} multiline />}
         </div>
       )}
-      {(approachTitle || approachText) && (
+      {(approachTitle || approachText || editor) && (
         <div className="services-presentation__block services-presentation__block--right">
-          {approachTitle && <h2>{approachTitle}</h2>}
-          {approachText && <p>{approachText}</p>}
+          {(approachTitle || editor) && <PageText as="h2" path="servicesContent.approachTitle" label="Título de propuesta" value={approachTitle || ""} />}
+          {(approachText || editor) && <PageText as="p" path="servicesContent.approachText" label="Propuesta de Servicios" value={approachText || ""} multiline />}
         </div>
       )}
     </div>

@@ -10,6 +10,8 @@ import type { Page } from '@/payload-types'
 import { isEditableWhyPath, visualChannel } from '@/lib/visual-editor'
 import {isEditableContactPath} from '@/lib/contact-content'
 import {aboutImageLabels, isAboutImagePath, isEditableAboutPath} from '@/lib/about-visual-editor'
+import {isRemainingTextPath} from '@/lib/remaining-visual-editor'
+import {cleanHomeContent,isHomeTextPath} from '@/lib/home-content'
 import './why-visual-editor.css'
 
 const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
@@ -19,7 +21,9 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
   const [fields] = useAllFormFields()
   const isContact = fields.pageDesign?.value === 'contact'
   const isAbout = fields.pageDesign?.value === 'about'
-  const previewKind = isContact ? 'contact' : isAbout ? 'about' : 'why'
+  const design=String(fields.pageDesign?.value)
+  const previewKind = design==='why-choose-us' ? 'why' : design
+  const previewTitles:Record<string,string>={why:'¿Por qué elegirnos?',contact:'Contacto',about:'Nuestra Empresa',home:'Inicio',services:'Servicios',projects:'Trabajos realizados'}
   const {getData, getField, dispatchFields, setModified, disabled} = useForm()
   readOnly = Boolean(readOnly || disabled)
   const modified = useFormModified()
@@ -39,7 +43,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
     const data = getData()
     iframe.current?.contentWindow?.postMessage({
       channel: visualChannel, type: 'state', editable: editable && !readOnly && !processing,
-      page: {id: Number(id), title: data.title, whyChooseUs: data.whyChooseUs, heroImage: data.heroImage, contact: data.contact, about: data.about},
+      page: {id: Number(id), title: data.title, whyChooseUs: data.whyChooseUs, heroImage: data.heroImage, contact: data.contact, about: data.about, homeContent:data.homeContent, servicesContent:data.servicesContent, projectsContent:data.projectsContent},
     }, window.location.origin)
   }, [getData, id, editable, readOnly, processing])
 
@@ -56,13 +60,23 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
       if (readOnly || processing || !editable) return
       if (message.type === 'image' && !isContact) {
         if (isAbout && !isAboutImagePath(message.path)) return
+        if (['home','services','projects'].includes(design) && message.path!=='heroImage') return
         setImagePath(isAbout ? message.path : 'heroImage')
         setImageOpen(true)
         return
       }
       if (message.type !== 'change' || typeof message.value !== 'string') return
       const data = getData() as unknown as Page
-      if (!(isContact ? isEditableContactPath(message.path) : isAbout ? isEditableAboutPath(message.path, data) : isEditableWhyPath(message.path, data))) return
+      if (design==='home') {
+        if (!isHomeTextPath(message.path)) return
+        const current=cleanHomeContent(getField('homeContent')?.value)
+        const key=message.path.slice(12)
+        if (current[key]===message.value) return
+        dispatchFields({type:'UPDATE',path:'homeContent',value:{...current,[key]:message.value},valid:true,errorMessage:undefined})
+        setModified(true)
+        return
+      }
+      if (!(isContact ? isEditableContactPath(message.path) : isAbout ? isEditableAboutPath(message.path, data) : design==='why-choose-us' ? isEditableWhyPath(message.path, data) : isRemainingTextPath(design,message.path))) return
       const field = getField(message.path)
       if (field?.value === message.value) return
       dispatchFields({type: 'UPDATE', path: message.path, value: message.value, valid: true, errorMessage: undefined})
@@ -71,7 +85,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
     window.addEventListener('message', receive)
     connectFrame()
     return () => window.removeEventListener('message', receive)
-  }, [getData, getField, dispatchFields, setModified, readOnly, processing, editable, sendState, connectFrame, isContact, isAbout])
+  }, [getData, getField, dispatchFields, setModified, readOnly, processing, editable, sendState, connectFrame, isContact, isAbout, design])
 
   useEffect(() => { if (ready) sendState() }, [fields, ready, sendState])
   useEffect(() => { if (imageOpen) closeImage.current?.focus() }, [imageOpen])
@@ -79,7 +93,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
     if (submitted && invalidPaths) setVisual(false)
   }, [submitted, invalidPaths])
 
-  if (!['why-choose-us','contact','about'].includes(String(fields.pageDesign?.value))) return null
+  if (!['why-choose-us','contact','about','home','services','projects'].includes(design)) return null
   if (!id) return <p className="why-visual-new">Guarda primero la nueva página para abrir su editor visual.</p>
 
   return <div className="why-visual-editor" data-active={visual}>
@@ -87,6 +101,8 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
       <div><strong>Edición visual</strong><span>Idioma: {locale.toUpperCase()} · {modified ? 'Cambios sin guardar' : 'Sin cambios pendientes'}</span></div>
       <div className="why-visual-tools" aria-label="Opciones del editor visual">
         {isContact && <a className="why-visual-settings-link" href="/admin/globals/company-settings" target="_blank" rel="noopener noreferrer">Datos de la empresa ↗</a>}
+        {['home','services'].includes(design) && <a className="why-visual-settings-link" href="/admin/collections/services" target="_blank" rel="noopener noreferrer">Administrar servicios ↗</a>}
+        {['home','projects'].includes(design) && <a className="why-visual-settings-link" href="/admin/collections/projects" target="_blank" rel="noopener noreferrer">Administrar trabajos ↗</a>}
         <button type="button" aria-pressed={visual} onClick={() => setVisual(!visual)}>{visual ? 'Ver formulario completo' : 'Volver a edición visual'}</button>
         {visual && <>
           <button type="button" aria-pressed={!mobile} onClick={() => setMobile(false)}>Escritorio</button>
@@ -107,7 +123,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
       {!ready && <p className="why-visual-loading" role="status">Cargando la página para editar… Si no aparece, puedes utilizar el formulario completo.</p>}
       <div className="why-visual-canvas" data-mobile={mobile}>
         <iframe
-          key={`${id}-${locale}-${previewKind}`} ref={iframe} title={isContact ? "Página Contacto editable" : isAbout ? "Página Nuestra Empresa editable" : "Página ¿Por qué elegirnos? editable"}
+          key={`${id}-${locale}-${previewKind}`} ref={iframe} title={`Página ${previewTitles[previewKind]} editable`}
           src={`/${locale}/editor/${previewKind}/${id}`} onLoad={() => { setReady(false); connectFrame() }}
           referrerPolicy="same-origin"
         />

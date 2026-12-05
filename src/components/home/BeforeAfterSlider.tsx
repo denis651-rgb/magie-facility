@@ -1,5 +1,8 @@
 "use client";
 
+import PageText from "@/components/visual-editor/PageText";
+import {usePageVisual} from "@/components/visual-editor/PageVisualContext";
+import {getHomeCopy} from "@/lib/home-content";
 import { useState, useRef, useEffect, useCallback } from "react";
 import type { Locale } from "@/i18n/config";
 
@@ -26,6 +29,7 @@ type Props = {
 };
 
 export default function BeforeAfterSlider({
+  locale,
   eyebrow,
   title,
   intro,
@@ -33,6 +37,8 @@ export default function BeforeAfterSlider({
   afterLabel,
   items,
 }: Props) {
+  const editor=usePageVisual();
+  if (editor) items=getHomeCopy(locale,editor.page.homeContent).compare.items;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [position, setPosition] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
@@ -42,6 +48,7 @@ export default function BeforeAfterSlider({
 
   // Smooth intro animation on first load
   useEffect(() => {
+    if (editor) return;
     let current = 70;
     const interval = setInterval(() => {
       current -= 0.8;
@@ -52,7 +59,7 @@ export default function BeforeAfterSlider({
       setPosition(current);
     }, 16);
     return () => clearInterval(interval);
-  }, []);
+  }, [Boolean(editor)]);
 
   const updatePosition = useCallback((clientX: number) => {
     if (!containerRef.current) return;
@@ -60,9 +67,10 @@ export default function BeforeAfterSlider({
     const rawPct = ((clientX - rect.left) / rect.width) * 100;
     const clamped = Math.min(Math.max(rawPct, 3), 97);
     setPosition(clamped);
-  }, []);
+  }, [Boolean(editor)]);
 
   const handlePointerDown = (e: React.PointerEvent) => {
+    if (editor && (e.target as Element).closest("[data-visual-field]")) return;
     setIsDragging(true);
     e.currentTarget.setPointerCapture(e.pointerId);
     updatePosition(e.clientX);
@@ -83,6 +91,7 @@ export default function BeforeAfterSlider({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (editor && (e.target as Element).closest("[data-visual-field]")) return;
     if (e.key === "ArrowLeft") {
       setPosition((prev) => Math.max(prev - 5, 3));
     } else if (e.key === "ArrowRight") {
@@ -93,9 +102,9 @@ export default function BeforeAfterSlider({
   return (
     <section className="magie-compare" aria-labelledby="magie-compare-heading">
       <div className="magie-compare__header">
-        <p className="magie-home__eyebrow">{eyebrow}</p>
-        <h2 id="magie-compare-heading">{title}</h2>
-        <p className="magie-compare__intro">{intro}</p>
+        <PageText as="p" className="magie-home__eyebrow" path="homeContent.compare.eyebrow" value={eyebrow} label="Texto de antes y después" multiline/>
+        <PageText as="h2" id="magie-compare-heading" path="homeContent.compare.title" value={title} label="Texto de antes y después" multiline/>
+        <PageText as="p" className="magie-compare__intro" path="homeContent.compare.intro" value={intro} label="Texto de antes y después" multiline/>
       </div>
 
       <div
@@ -169,9 +178,9 @@ export default function BeforeAfterSlider({
 
       {/* Reseña del trabajo activo */}
       <div className="magie-compare__caption">
-        <span className="magie-compare__tag">{activeItem.tag}</span>
-        <h3>{activeItem.title}</h3>
-        <p>{activeItem.description}</p>
+        <PageText as="span" className="magie-compare__tag" path={`homeContent.compare.items.${currentIndex}.tag`} value={activeItem.tag} label="Caso de antes y después" multiline/>
+        <PageText as="h3" path={`homeContent.compare.items.${currentIndex}.title`} value={activeItem.title} label="Caso de antes y después" multiline/>
+        <PageText as="p" path={`homeContent.compare.items.${currentIndex}.description`} value={activeItem.description} label="Caso de antes y después" multiline/>
       </div>
 
       {/* Selector de casos (01, 02, 03, 04) */}

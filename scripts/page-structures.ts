@@ -20,6 +20,7 @@ import {
 } from "./portable-content";
 
 import { extraEditorial } from "./extra-page-editorial";
+import {cleanHomeContent} from '../src/lib/home-content';
 
 type Editorial = Pick<
   Page,
@@ -31,6 +32,7 @@ type Editorial = Pick<
   | "projectsContent"
   | "whyChooseUs"
   | "contact"
+  | "homeContent"
 >;
 type Translation = { slug: string; title: string; editorial?: Editorial };
 type Structure = {
@@ -42,6 +44,7 @@ type Structure = {
 const directory = path.resolve("page-structures");
 const validSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const designs = [
+  "home",
   "standard",
   "about",
   "services",
@@ -63,6 +66,7 @@ const selection = {
   projectsContent: true,
   whyChooseUs: true,
   contact: true,
+  homeContent: true,
 } as const;
 const aboutText = [
   "bannerTitle",
@@ -124,6 +128,7 @@ function textFields(source: Record<string, unknown>, keys: readonly string[]) {
 function readEditorial(value: unknown): Editorial {
   const data = asObject(value);
   const editorial: Editorial = textFields(data, ["seoTitle", "seoDescription"]);
+  if (data.homeContent !== undefined) editorial.homeContent=cleanHomeContent(data.homeContent);
   const content = portableRichText(data.content);
   if (content !== undefined) editorial.content = content;
 
@@ -185,6 +190,7 @@ function localizedEditorial(
     content: asObject(page?.content)[locale],
     seoTitle: asObject(page?.seoTitle)[locale],
     seoDescription: asObject(page?.seoDescription)[locale],
+    ...(page?.pageDesign==='home' ? {homeContent:asObject(page?.homeContent)[locale]} : {}),
     about: localizedGroup(page?.about),
     servicesContent: {
       ...localizedGroup(page?.servicesContent),

@@ -1,6 +1,7 @@
 "use client";
 
-import PublicImage from "@/components/layout/PublicImage";
+import PageHeroImage,{PageImageButton} from "@/components/visual-editor/PageHeroImage";
+import PageText from "@/components/visual-editor/PageText";
 import { useEffect, useRef, type CSSProperties } from "react";
 
 type Props = {
@@ -12,6 +13,7 @@ type Props = {
   focalY?: number | null;
   overlay: number;
   parallax: boolean;
+  visualEditor?:boolean;
 };
 
 export default function ServicesHero({
@@ -23,11 +25,12 @@ export default function ServicesHero({
   focalY,
   overlay,
   parallax,
+  visualEditor=false,
 }: Props) {
   const root = useRef<HTMLElement>(null);
   useEffect(() => {
     const element = root.current;
-    if (!element || !parallax || !image) return;
+    if (!element || visualEditor || !parallax || !image) return;
     const media = window.matchMedia(
       "(prefers-reduced-motion: no-preference) and (min-width: 801px)",
     );
@@ -69,7 +72,7 @@ export default function ServicesHero({
       media.removeEventListener("change", configure);
       element.style.removeProperty("--hero-scroll");
     };
-  }, [parallax, image]);
+  }, [parallax, image, visualEditor]);
 
   const style = { "--hero-overlay": overlay } as CSSProperties;
   return (
@@ -79,9 +82,10 @@ export default function ServicesHero({
       style={style}
       aria-labelledby="services-cover-title"
     >
-      {image && (
-        <div className="services-cover__background" aria-hidden="true">
-          <PublicImage
+      {(image || visualEditor) && (
+        <div className="services-cover__background" aria-hidden={!visualEditor}>
+          <PageHeroImage
+            editButton={false}
             className="services-cover__image"
             src={image}
             variant="hero"
@@ -94,10 +98,11 @@ export default function ServicesHero({
         </div>
       )}
       <div className="services-cover__shade" aria-hidden="true" />
+      <PageImageButton/>
       <div className="services-cover__content">
-        <p className="services-cover__eyebrow">{eyebrow}</p>
-        <h1 id="services-cover-title">{title}</h1>
-        {subtitle && <p className="services-cover__subtitle">{subtitle}</p>}
+        <PageText as="p" className="services-cover__eyebrow" path="servicesContent.heroEyebrow" label="Texto superior de Servicios" value={eyebrow} />
+        <PageText as="h1" id="services-cover-title" path="servicesContent.heroTitle" label="Título de Servicios" value={title} multiline />
+        {(subtitle || visualEditor) && <PageText as="p" className="services-cover__subtitle" path="servicesContent.heroSubtitle" label="Subtítulo de Servicios" value={subtitle || ""} multiline />}
       </div>
     </section>
   );

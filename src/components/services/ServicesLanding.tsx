@@ -1,3 +1,4 @@
+import PageText from "@/components/visual-editor/PageText";
 import type { Locale } from "@/i18n/config";
 import type { Page } from "@/payload-types";
 import { RichText } from "@payloadcms/richtext-lexical/react";
@@ -13,9 +14,11 @@ import "./services-hero.css";
 export default async function ServicesLanding({
   page,
   locale,
+  visualEditor=false,
 }: {
   page?: Page;
   locale: Locale;
+  visualEditor?:boolean;
 }) {
   const t = catalogMessages[locale];
   const ui = publicMessages[locale];
@@ -39,6 +42,7 @@ export default async function ServicesLanding({
     <main className="services-landing-shell">
       <ServicesHero
         key={(page?.id ?? "catalog") + "-" + locale}
+        visualEditor={visualEditor}
         eyebrow={content?.heroEyebrow || company.name}
         title={content?.heroTitle || page?.title || ui.servicesTitle}
         subtitle={content?.heroSubtitle}
@@ -77,15 +81,15 @@ export default async function ServicesLanding({
         </section>
         <ServiceCatalog locale={locale} interactive content={content} />
         <section className="services-contact quote-box">
-          <h2>{content?.quoteTitle || t.quoteTitle}</h2>
-          <p>{content?.quoteText || t.quoteText}</p>
+          <PageText as="h2" path="servicesContent.quoteTitle" label="Título del presupuesto" value={content?.quoteTitle || t.quoteTitle} />
+          <PageText as="p" path="servicesContent.quoteText" label="Texto del presupuesto" value={content?.quoteText || t.quoteText} multiline />
           <a
             className="quote-button"
             href={whatsapp || "/" + locale + "/" + contactSegments[locale]}
             target={whatsapp ? "_blank" : undefined}
             rel={whatsapp ? "noopener noreferrer" : undefined}
           >
-            {content?.quoteLabel || (whatsapp ? ui.quoteWhatsApp : t.contact)} ↗
+            <PageText path="servicesContent.quoteLabel" label="Botón del presupuesto" value={content?.quoteLabel || (whatsapp ? ui.quoteWhatsApp : t.contact)}/> ↗
           </a>
         </section>
       </div>

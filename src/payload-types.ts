@@ -299,7 +299,7 @@ export interface Page {
   title: string;
   heroImage?: (number | null) | Media;
   slug?: string | null;
-  pageDesign?: ('standard' | 'about' | 'why-choose-us' | 'contact' | 'services' | 'projects') | null;
+  pageDesign?: ('standard' | 'home' | 'about' | 'why-choose-us' | 'contact' | 'services' | 'projects') | null;
   about?: {
     bannerTitle?: string | null;
     bannerSubtitle?: string | null;
@@ -328,6 +328,15 @@ export interface Page {
      */
     approved?: boolean | null;
   };
+  homeContent?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   whyChooseUs?: {
     eyebrow?: string | null;
     headline?: string | null;
@@ -715,6 +724,7 @@ export interface PagesSelect<T extends boolean = true> {
         vision?: T;
         approved?: T;
       };
+  homeContent?: T;
   whyChooseUs?:
     | T
     | {
