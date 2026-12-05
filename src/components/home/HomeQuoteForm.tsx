@@ -145,7 +145,7 @@ export default function HomeQuoteForm({ locale, phone, copy:initialCopy }: Props
 
           <div className="magie-home-quote__actions">
             <button type={editor ? "button" : "submit"} className="magie-home__button magie-home__button--primary">
-              <PageText path="homeContent.quoteForm.submitButton" label="Etiqueta del formulario de Inicio" value={copy.submitButton}/> <span aria-hidden="true">↗</span>
+              <PageText path="homeContent.quoteForm.submitButton" label="Etiqueta del formulario de Inicio" value={copy.submitButton}/> <span className="magie-home__button-icon" aria-hidden="true">↗</span>
             </button>
             <PageText as="p" className="magie-home-quote__disclaimer" path="homeContent.quoteForm.disclaimer" label="Texto de presupuesto de Inicio" value={copy.disclaimer} multiline/>
           </div>

@@ -61,7 +61,20 @@
   align-items: start;
   padding-bottom: 65px;
 }
+.contact-form,
+.contact-form *,
+.contact-review,
+.contact-review * {
+  box-sizing: border-box;
+}
+.contact-form,
+.contact-review {
+  font-family: "Segoe UI", sans-serif;
+  line-height: 1.65;
+}
 .contact-form {
+  width: 100%;
+  min-width: 0;
   background: var(--ct-green);
   color: #fff;
   border-radius: 18px;
@@ -97,7 +110,7 @@
 }
 .contact-fields {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 19px 18px;
 }
 .contact-field {

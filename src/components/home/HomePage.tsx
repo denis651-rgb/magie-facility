@@ -167,11 +167,11 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
   function quoteButton() {
     return quote ? (
       <a className="magie-home__button magie-home__button--primary" href={quote} target="_blank" rel="noopener noreferrer">
-        <PageText path="homeContent.ui.quoteShort" value={t.quoteShort} label="Texto del enlace"/> <span aria-hidden="true">↗</span>
+        <PageText path="homeContent.ui.quoteShort" value={t.quoteShort} label="Texto del enlace"/> <span className="magie-home__button-icon" aria-hidden="true">↗</span>
       </a>
     ) : (
       <Link className="magie-home__button magie-home__button--primary" href={contactHref}>
-        <PageText path="homeContent.ui.quoteShort" value={t.quoteShort} label="Texto del enlace"/> <span aria-hidden="true">→</span>
+        <PageText path="homeContent.ui.quoteShort" value={t.quoteShort} label="Texto del enlace"/> <span className="magie-home__button-icon" aria-hidden="true">→</span>
       </Link>
     );
   }
@@ -423,7 +423,7 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
         </div>
       </section></Reveal>
 
-      <Reveal><section data-reveal-item className="magie-home__section magie-home__contact" aria-labelledby="contact-form-title">
+      <Reveal><section data-reveal-item className="magie-home__contact" aria-labelledby="contact-form-title">
         <ContactForm
           copy={contactData.copy}
           channel={contactData.channel}
