@@ -1,40 +1,29 @@
-import PageText from "@/components/visual-editor/PageText";
+import ProjectCardView from './ProjectCardView'
+import PageControl from '@/components/visual-editor/PageControl'
+import {projectCardLabels} from '@/lib/project-card'
+import PageTextBase from "@/components/visual-editor/PageText";
+import type {ComponentProps} from 'react';
 import PageHeroImage,{PageImageButton} from "@/components/visual-editor/PageHeroImage";
 import config from "@payload-config";
 import { getPayload } from "payload";
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Page } from "@/payload-types";
-import { contactSegments, servicePath } from "@/lib/menu-routes";
+import { contactSegments } from "@/lib/menu-routes";
 import { companyContact } from "@/lib/public-services";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import PublicImage from "@/components/layout/PublicImage";
-import ProjectGallery from "./ProjectGallery";
 import { portfolioCopy } from "./copy";
 import "./portfolio.css";
-
-function safeExternalLink(value: string) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" && !url.username && !url.password ? url.href : undefined;
-  } catch {
-    return undefined;
-  }
-}
 
 export default async function ProjectsPage({ locale, page, visualEditor=false }: { locale: Locale; page?: Page; visualEditor?:boolean }) {
   const payload = await getPayload({ config });
   const t = portfolioCopy[locale];
   const content = page?.projectsContent;
+  const defaults:Record<string,string>={eyebrow:t.projectsEyebrow,title:page?.title || t.projectsTitle,intro:t.projectsIntro,countLabel:t.projectCount,emptyTitle:t.emptyProjectsTitle,emptyText:t.emptyProjectsText,contactTitle:t.contactTitle,contactText:t.contactText,contactLabel:t.contact};
+  function PageText(props:ComponentProps<typeof PageTextBase>){return <PageTextBase {...props} fallback={defaults[props.path.slice('projectsContent.'.length)]}/>}
   const eyebrow = content?.eyebrow || t.projectsEyebrow;
   const heading = content?.title || page?.title || t.projectsTitle;
   const intro = content?.intro || t.projectsIntro;
   const countLabel = content?.countLabel || t.projectCount;
-  const servicesLabel = content?.servicesLabel || t.projectServices;
-  const projectContactLabel = content?.projectContactLabel || t.projectContact;
-  const projectQuoteMessage = content?.projectQuoteMessage || t.projectQuote;
-  const relatedMediaLabel = content?.relatedMediaLabel || t.relatedMedia;
-  const openPhotoLabel = content?.openPhotoLabel || t.openPhoto;
   const emptyTitle = content?.emptyTitle || t.emptyProjectsTitle;
   const emptyText = content?.emptyText || t.emptyProjectsText;
   const contactTitle = content?.contactTitle || t.contactTitle;
@@ -50,8 +39,6 @@ export default async function ProjectsPage({ locale, page, visualEditor=false }:
     companyContact(),
   ]);
   const projects = result.docs.filter((project) => project.title);
-  const phone = company.whatsapp.replace(/\D/g, "");
-  const hasWhatsApp = /^[1-9]\d{6,14}$/.test(phone);
   const contact = `/${locale}/${contactSegments[locale]}`;
 
   return (
@@ -90,42 +77,10 @@ export default async function ProjectsPage({ locale, page, visualEditor=false }:
         </div>
       </header>
       <div className="portfolio-page">
+      <PageControl path="projectsContent" label="Administrar textos, enlaces y mensajes del listado"/>
       {projects.length ? (
         <div className="portfolio-projects">
-          {projects.map((project) => {
-            const photos = (project.gallery || []).map((image) => ({
-              src: `/media/trabajos/${project.id}?media=${typeof image === "object" ? image.id : image}`,
-              alt: typeof image === "object" ? image.alt || "" : "",
-            }));
-            const services = (project.services || []).filter((service) => typeof service === "object" && service._status === "published" && service.title && service.slug);
-            const external = (project.externalMedia || []).flatMap((item) => {
-              if (typeof item !== "object") return [];
-              const href = safeExternalLink(item.url);
-              return href ? [{ id: item.id, title: item.title, href }] : [];
-            });
-            return (
-              <article key={project.id} className={`portfolio-project${photos.length ? "" : " portfolio-project--text"}`}>
-                {photos.length > 0 && <ProjectGallery photos={photos} title={project.title} locale={locale} openLabel={openPhotoLabel} />}
-                <div className="portfolio-project__copy">
-                  {services.length > 0 && (
-                    <ul className="portfolio-project__services" aria-label={servicesLabel}>
-                      {services.map((service) => typeof service === "object" && (
-                        <li key={service.id}><Link href={servicePath(locale, service.slug!)}>{service.title}</Link></li>
-                      ))}
-                    </ul>
-                  )}
-                  <h2>{project.title}</h2>
-                  {project.summary && <p className="portfolio-project__summary">{project.summary}</p>}
-                  {external.length > 0 && (
-                    <div className="portfolio-project__external" aria-label={relatedMediaLabel}>
-                      {external.map((item) => <a key={item.id} href={item.href} target="_blank" rel="noopener noreferrer">{item.title} <span aria-hidden="true">↗</span></a>)}
-                    </div>
-                  )}
-                  <a className="portfolio-text-link" href={hasWhatsApp ? buildWhatsAppUrl(phone, `${projectQuoteMessage} «${project.title}».`) : contact} target={hasWhatsApp ? "_blank" : undefined} rel={hasWhatsApp ? "noopener noreferrer" : undefined}><PageText path="projectsContent.projectContactLabel" label="Botón de cotización del trabajo" value={projectContactLabel}/> <span aria-hidden="true">↗</span></a>
-                </div>
-              </article>
-            );
-          })}
+          {projects.map(project=><ProjectCardView key={project.id} project={project} locale={locale} whatsapp={company.whatsapp} labels={projectCardLabels(locale,content)}/>)}
         </div>
       ) : (
         <section className="portfolio-empty">

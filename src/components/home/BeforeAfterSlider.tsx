@@ -1,9 +1,11 @@
 "use client";
 
 import PageText from "@/components/visual-editor/PageText";
+import PageControl from '@/components/visual-editor/PageControl';
 import {usePageVisual} from "@/components/visual-editor/PageVisualContext";
 import { useState, useRef, useEffect, useCallback } from "react";
 import type { Locale } from "@/i18n/config";
+import {homeCopy} from './copy';
 
 export type CompareItem = {
   id: string;
@@ -25,6 +27,7 @@ type Props = {
   beforeLabel: string;
   afterLabel: string;
   items: CompareItem[];
+  defaultItems?:CompareItem[];
 };
 
 export default function BeforeAfterSlider({
@@ -34,9 +37,28 @@ export default function BeforeAfterSlider({
   intro,
   beforeLabel,
   afterLabel,
-  items,
+  items:initialItems,
+  defaultItems,
 }: Props) {
   const editor=usePageVisual();
+  const [media,setMedia]=useState<Record<number,string>>({});
+  const rows=editor?.page.home?.[0]?.compareItems;
+  const mediaIDs=(rows || []).flatMap(row=>[row.beforeImage,row.afterImage]).map(image=>typeof image==='object'?image?.id:image).filter((id):id is number=>Number.isSafeInteger(id)&&Number(id)>0).join(',');
+  useEffect(()=>{
+    const abort=new AbortController();
+    async function load(){
+      const entries=await Promise.all([...new Set(mediaIDs.split(',').filter(Boolean))].map(async id=>{const response=await fetch(`/api/media/${id}?depth=0`,{signal:abort.signal});if(!response.ok)return;const doc=await response.json();if(typeof doc.url==='string'&&new URL(doc.url,window.location.origin).origin===window.location.origin)return [Number(id),doc.url] as const}));
+      if(!abort.signal.aborted)setMedia(Object.fromEntries(entries.filter(entry=>entry!==undefined)));
+    }
+    if(editor)void load().catch(()=>{});return()=>abort.abort();
+  },[mediaIDs,Boolean(editor)]);
+  const defaults=defaultItems || initialItems;
+  const items:CompareItem[]=editor && rows ? rows.length ? rows.map((row,index)=>{
+    const base=defaults[index] || defaults[0];
+    const beforeID=typeof row.beforeImage==='object'?row.beforeImage?.id:row.beforeImage;
+    const afterID=typeof row.afterImage==='object'?row.afterImage?.id:row.afterImage;
+    return {id:row.id || String(index),tag:row.tag,title:row.title,description:row.description,beforeSrc:beforeID?media[beforeID] || '':base.beforeSrc,afterSrc:afterID?media[afterID] || '':base.afterSrc,beforeAlt:row.beforeAlt || base.beforeAlt,afterAlt:row.afterAlt || base.afterAlt};
+  }):defaults:initialItems;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [position, setPosition] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
@@ -50,6 +72,7 @@ export default function BeforeAfterSlider({
 
   const activeItem = items[currentIndex] || items[0];
   const total = items.length;
+  useEffect(()=>{if(currentIndex>=total)setCurrentIndex(0)},[currentIndex,total]);
 
   const goTo = useCallback(
     (idx: number) => {
@@ -116,11 +139,12 @@ export default function BeforeAfterSlider({
   return (
     <section className="magie-compare" aria-labelledby="magie-compare-heading">
       <div className="magie-compare__header">
-        <PageText as="p" className="magie-home__eyebrow" path="home.0.compareEyebrow" value={eyebrow} label="Texto de antes y después" multiline/>
-        <PageText as="h2" id="magie-compare-heading" path="home.0.compareTitle" value={title} label="Texto de antes y después" multiline/>
-        <PageText as="p" className="magie-compare__intro" path="home.0.compareIntro" value={intro} label="Texto de antes y después" multiline/>
+        <PageText as="p" className="magie-home__eyebrow" path="home.0.compareEyebrow" value={eyebrow} fallback={homeCopy[locale].compare.eyebrow} label="Texto de antes y después" multiline/>
+        <PageText as="h2" id="magie-compare-heading" path="home.0.compareTitle" value={title} fallback={homeCopy[locale].compare.title} label="Texto de antes y después" multiline/>
+        <PageText as="p" className="magie-compare__intro" path="home.0.compareIntro" value={intro} fallback={homeCopy[locale].compare.intro} label="Texto de antes y después" multiline/>
       </div>
 
+      <PageControl path="home.0.compareItems" label="Administrar fotografías y casos de antes y después"/>
       <div
         ref={containerRef}
         className={`magie-compare__stage ${isDragging ? "is-dragging" : ""}`}
@@ -139,13 +163,13 @@ export default function BeforeAfterSlider({
         {/* Capa DESPUÉS (Base completa) */}
         <div key={`after-${activeItem.id}`} className="magie-compare__layer magie-compare__layer--after">
           <img
-            src={activeItem.afterSrc}
+            src={activeItem.afterSrc || undefined}
             alt={activeItem.afterAlt}
             loading="lazy"
             draggable={false}
           />
           <span className="magie-compare__badge magie-compare__badge--after">
-            {afterLabel}
+            <PageText path="home.0.compareAfterLabel" value={afterLabel} fallback={homeCopy[locale].compare.afterLabel} label="Etiqueta Después"/>
           </span>
         </div>
 
@@ -158,14 +182,14 @@ export default function BeforeAfterSlider({
           }}
         >
           <img
-            src={activeItem.beforeSrc}
+            src={activeItem.beforeSrc || undefined}
             alt={activeItem.beforeAlt}
             style={activeItem.beforeStyle}
             loading="lazy"
             draggable={false}
           />
           <span className="magie-compare__badge magie-compare__badge--before">
-            {beforeLabel}
+            <PageText path="home.0.compareBeforeLabel" value={beforeLabel} fallback={homeCopy[locale].compare.beforeLabel} label="Etiqueta Antes"/>
           </span>
         </div>
 

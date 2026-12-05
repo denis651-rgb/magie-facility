@@ -14,6 +14,8 @@ import {isRemainingTextPath} from '@/lib/remaining-visual-editor'
 import {cleanHomeContent,isHomeTextPath} from '@/lib/home-content'
 import {isNativeHomePath} from '@/lib/home-visual-editor'
 import './why-visual-editor.css'
+import {RecordVisualEditor} from './RecordVisualEditor'
+import VisualFieldPanel from './VisualFieldPanel'
 
 const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
   const {id} = useDocumentInfo()
@@ -41,6 +43,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
   const [imageOpen, setImageOpen] = useState(false)
   const [imagePath, setImagePath] = useState('heroImage')
   const [ready, setReady] = useState(false)
+  const [panel,setPanel]=useState<string>()
   const iframe = useRef<HTMLIFrameElement>(null)
   const closeImage = useRef<HTMLButtonElement>(null)
   const invalidPaths = Object.entries(fields).filter(([,field]) => field.valid === false).map(([path]) => path).join('|')
@@ -64,6 +67,8 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
       const message = event.data
       if (message.type === 'ready') { setReady(true); sendState(); return }
       if (readOnly || processing || !editable) return
+      if(message.type==='field' && design==='home' && /^home\.0\.(pillars|compareItems|sectors|qualities|testimonials|steps|cantons)$/.test(message.path)) {setPanel(message.path);return}
+      if(message.type==='field' && ((design==='projects' && message.path==='projectsContent') || (design==='services' && message.path==='servicesContent'))) {setPanel(message.path);return}
       if (message.type === 'image' && !isContact) {
         if (isAbout && !isAboutImagePath(message.path)) return
         if (['home','services','projects'].includes(design) && message.path!=='heroImage') return
@@ -71,7 +76,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
         setImageOpen(true)
         return
       }
-      if (message.type !== 'change' || typeof message.value !== 'string') return
+      if (message.type !== 'change' || typeof message.value !== 'string' || message.value.length>12000) return
       const data = getData() as unknown as Page
       if (design==='home' && typeof message.path==='string' && message.path.startsWith('homeContent.')) {
         if (!isHomeTextPath(message.path)) return
@@ -91,7 +96,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
     window.addEventListener('message', receive)
     connectFrame()
     return () => window.removeEventListener('message', receive)
-  }, [getData, getField, dispatchFields, setModified, readOnly, processing, editable, sendState, connectFrame, isContact, isAbout, design])
+  }, [getData, getField, dispatchFields, setModified, readOnly, processing, editable, sendState, connectFrame, isContact, isAbout, design,locale])
 
   useEffect(() => { if (ready) sendState() }, [fields, ready, sendState])
   useEffect(() => { if (imageOpen) closeImage.current?.focus() }, [imageOpen])
@@ -99,6 +104,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
     if (submitted && invalidPaths) setVisual(false)
   }, [submitted, invalidPaths])
 
+  if (design==='standard') return <RecordVisualEditor kind="standard" readOnly={readOnly}/>
   if (!['why-choose-us','contact','about','home','services','projects'].includes(design)) return null
   if (!id) return <p className="why-visual-new">Guarda primero la nueva página para abrir su editor visual.</p>
 
@@ -119,6 +125,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
     </div>
     {visual && <>
       <p className="why-visual-help">{isContact ? 'Haz clic en los textos, etiquetas o ayudas de los campos para editarlos. Los campos de esta vista no envían solicitudes.' : 'Haz clic en un texto para escribir o en la fotografía para cambiarla.'} Utiliza <strong>Guardar borrador</strong> o <strong>Publicar cambios</strong> arriba. La cabecera, el pie y los datos compartidos se gestionan en sus ajustes.</p>
+      {panel && <VisualFieldPanel collection="pages" path={panel} readOnly={readOnly || processing} onClose={()=>setPanel(undefined)}/>}
       {imageOpen && !isContact && <section className="why-visual-image-panel" aria-labelledby="why-image-panel-title">
         <div><h3 id="why-image-panel-title">{aboutImageLabels[imagePath]}</h3><button ref={closeImage} type="button" onClick={() => setImageOpen(false)}>Cerrar selección</button></div>
         <FieldPathContext key={imagePath} value={imagePath}><UploadField path={imagePath} schemaPath={`pages.${imagePath}`} readOnly={readOnly || processing} field={{

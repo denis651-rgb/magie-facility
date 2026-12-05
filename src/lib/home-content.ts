@@ -4,6 +4,7 @@ import type {Locale} from '@/i18n/config'
 
 const roots = new Set(['headline','intro','purpose','compare','quoteForm','sectorsTitle','sectorsIntro','sectors','serviceTitle','why','whyTitle','whyText','qualities','testimonialsTitle','testimonialsIntro','testimonials','coverageTitle','coverageIntro','cantons','guaranteeTitle','guaranteeText','process','processTitle','steps','projectText'])
 const uiKeys = ['quoteShort','services','about','allServices','serviceRead','projects','completedProjects','projectsTitle'] as const
+const allProjects:Record<Locale,string>={es:'Ver todos los trabajos',de:'Alle Referenzen ansehen',fr:'Voir toutes les réalisations',it:'Vedi tutti i lavori'}
 export function homeTextEntries(locale:Locale): [string,string][] {
   const result:[string,string][]=[]
   function visit(value:unknown,path:string) {
@@ -16,6 +17,7 @@ export function homeTextEntries(locale:Locale): [string,string][] {
   }
   for (const [key,value] of Object.entries(homeCopy[locale])) if (roots.has(key)) visit(value,key)
   for (const key of uiKeys) result.push([`ui.${key}`,publicMessages[locale][key]])
+  result.push(['ui.allProjects',allProjects[locale]])
   return result
 }
 const paths = new Set(homeTextEntries('es').map(([key])=>key))
@@ -39,8 +41,9 @@ export function getHomeCopy(locale:Locale,value:unknown):HomeCopy {
   return result
 }
 export function getHomeUI(locale:Locale,value:unknown) {
-  const result={...publicMessages[locale]}
+  const result={...publicMessages[locale],allProjects:allProjects[locale]}
   const overrides=cleanHomeContent(value)
   for (const key of uiKeys) if (Object.hasOwn(overrides,`ui.${key}`)) result[key]=overrides[`ui.${key}`]
+  if(Object.hasOwn(overrides,'ui.allProjects'))result.allProjects=overrides['ui.allProjects']
   return result
 }

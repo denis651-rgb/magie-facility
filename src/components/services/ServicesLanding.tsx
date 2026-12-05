@@ -44,7 +44,9 @@ export default async function ServicesLanding({
         key={(page?.id ?? "catalog") + "-" + locale}
         visualEditor={visualEditor}
         eyebrow={content?.heroEyebrow || company.name}
+        defaultEyebrow={company.name}
         title={content?.heroTitle || page?.title || ui.servicesTitle}
+        defaultTitle={page?.title || ui.servicesTitle}
         subtitle={content?.heroSubtitle}
         image={imageURL}
         focalX={heroImage?.focalX}
@@ -81,15 +83,15 @@ export default async function ServicesLanding({
         </section>
         <ServiceCatalog locale={locale} interactive content={content} />
         <section className="services-contact quote-box">
-          <PageText as="h2" path="servicesContent.quoteTitle" label="Título del presupuesto" value={content?.quoteTitle || t.quoteTitle} />
-          <PageText as="p" path="servicesContent.quoteText" label="Texto del presupuesto" value={content?.quoteText || t.quoteText} multiline />
+          <PageText as="h2" path="servicesContent.quoteTitle" label="Título del presupuesto" value={content?.quoteTitle || t.quoteTitle} fallback={t.quoteTitle}/>
+          <PageText as="p" path="servicesContent.quoteText" label="Texto del presupuesto" value={content?.quoteText || t.quoteText} fallback={t.quoteText} multiline />
           <a
             className="quote-button"
             href={whatsapp || "/" + locale + "/" + contactSegments[locale]}
             target={whatsapp ? "_blank" : undefined}
             rel={whatsapp ? "noopener noreferrer" : undefined}
           >
-            <PageText path="servicesContent.quoteLabel" label="Botón del presupuesto" value={content?.quoteLabel || (whatsapp ? ui.quoteWhatsApp : t.contact)}/> ↗
+            <PageText path="servicesContent.quoteLabel" label="Botón del presupuesto" value={content?.quoteLabel || (whatsapp ? ui.quoteWhatsApp : t.contact)} fallback={whatsapp ? ui.quoteWhatsApp : t.contact}/> ↗
           </a>
         </section>
       </div>

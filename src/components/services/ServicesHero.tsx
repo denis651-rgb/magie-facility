@@ -7,6 +7,8 @@ import { useEffect, useRef, type CSSProperties } from "react";
 type Props = {
   eyebrow: string;
   title: string;
+  defaultTitle?:string;
+  defaultEyebrow?:string;
   subtitle?: string | null;
   image?: string;
   focalX?: number | null;
@@ -19,6 +21,8 @@ type Props = {
 export default function ServicesHero({
   eyebrow,
   title,
+  defaultTitle,
+  defaultEyebrow,
   subtitle,
   image,
   focalX,
@@ -100,8 +104,8 @@ export default function ServicesHero({
       <div className="services-cover__shade" aria-hidden="true" />
       <PageImageButton/>
       <div className="services-cover__content">
-        <PageText as="p" className="services-cover__eyebrow" path="servicesContent.heroEyebrow" label="Texto superior de Servicios" value={eyebrow} />
-        <PageText as="h1" id="services-cover-title" path="servicesContent.heroTitle" label="Título de Servicios" value={title} multiline />
+        <PageText as="p" className="services-cover__eyebrow" path="servicesContent.heroEyebrow" label="Texto superior de Servicios" value={eyebrow} fallback={defaultEyebrow}/>
+        <PageText as="h1" id="services-cover-title" path="servicesContent.heroTitle" label="Título de Servicios" value={title} fallback={defaultTitle} multiline />
         {(subtitle || visualEditor) && <PageText as="p" className="services-cover__subtitle" path="servicesContent.heroSubtitle" label="Subtítulo de Servicios" value={subtitle || ""} multiline />}
       </div>
     </section>

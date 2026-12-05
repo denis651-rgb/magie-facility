@@ -1,0 +1,4 @@
+.record-text { white-space:pre-wrap; overflow-wrap:anywhere; }
+.record-edit-control { display:inline-flex; align-items:center; min-height:42px; margin:8px 8px 8px 0; padding:10px 14px; border:1px solid #14615a; border-radius:7px; background:#fff; color:#174c45; font:600 13px 'Segoe UI',sans-serif; cursor:pointer; }
+.record-edit-control:hover, .record-edit-control:focus-visible { outline:2px solid #14615a; outline-offset:2px; background:#edf5ef; }
+a.record-edit-control { text-decoration:none; }

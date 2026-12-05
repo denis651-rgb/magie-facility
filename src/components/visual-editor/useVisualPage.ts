@@ -3,6 +3,7 @@
 import {useCallback,useEffect,useState} from 'react'
 import type {Page} from '@/payload-types'
 import {visualChannel} from '@/lib/visual-editor'
+import {isRecordAdminHref} from '@/lib/record-visual-editor'
 
 export function useVisualPage(initialPage: Page) {
   const [page,setPage] = useState(initialPage)
@@ -21,7 +22,9 @@ export function useVisualPage(initialPage: Page) {
       }
     }
     function preventNavigation(event: MouseEvent) {
-      if ((event.target as Element | null)?.closest('a')) event.preventDefault()
+      const link=(event.target as Element | null)?.closest('a')
+      if(link?.hasAttribute('data-visual-admin-link') && isRecordAdminHref(link.getAttribute('href')))return
+      if (link) event.preventDefault()
     }
     function preventSubmission(event: Event) { event.preventDefault() }
     window.addEventListener('message',receive)

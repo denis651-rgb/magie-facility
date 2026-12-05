@@ -72,10 +72,7 @@ export const servicesFields: Field = {
           fields: [
             text("catalogTitle", "Título del catálogo"),
             text("catalogIntro", "Instrucciones para el visitante", true),
-            {
-              ...text("allLabel", "Texto del filtro para ver todos"),
-              admin: { hidden: true },
-            },
+            text("allLabel", "Texto del filtro para ver todos"),
             text("readLabel", "Texto para abrir una ficha"),
             text("emptyText", "Mensaje cuando no hay servicios", true),
           ],

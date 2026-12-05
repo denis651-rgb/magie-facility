@@ -260,7 +260,7 @@ export interface Service {
    */
   externalMedia?: (number | ExternalMedia)[] | null;
   /**
-   * Marca esta opción si quieres que el servicio pueda aparecer entre los destacados.
+   * Permite mostrar este servicio entre los destacados de Inicio. Si Inicio muestra el catálogo completo, aparecen todos los servicios publicados.
    */
   featured?: boolean | null;
   sortOrder?: number | null;

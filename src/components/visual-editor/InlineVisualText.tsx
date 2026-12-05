@@ -19,10 +19,11 @@ function editableText(node: HTMLElement | null): string {
 }
 
 export default function InlineVisualText({
-  path, value: rawValue, label, as, className, id, editable, multiline, onChange,
+  path, value: rawValue, label, as, className, id, editable, multiline, emptyFallback, onChange,
 }: {
   path: string; value: string; label: string; as: VisualTextTag; className?: string; id?: string;
   editable: boolean; multiline?: boolean; onChange: (path: string, value: string) => void;
+  emptyFallback?:string;
 }) {
   const value = typeof rawValue === 'string' ? rawValue : ''
   const element = useRef<HTMLElement | null>(null)
@@ -51,6 +52,7 @@ export default function InlineVisualText({
     onBlur: () => {
       const node = element.current
       if (node) onChange(path, editableText(node))
+      if(node && !editableText(node) && emptyFallback) node.textContent=emptyFallback
     },
     onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => {
       if (event.key === 'Enter' && !allowNewlines) { event.preventDefault(); element.current?.blur() }

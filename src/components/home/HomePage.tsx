@@ -1,7 +1,8 @@
-import PageText from '@/components/visual-editor/PageText'
+import PageTextBase from '@/components/visual-editor/PageText'
+import type {ComponentProps} from 'react'
+import PageControl from '@/components/visual-editor/PageControl'
 import PageHeroImage,{PageImageButton} from '@/components/visual-editor/PageHeroImage'
 import {getHomeUI} from '@/lib/home-content'
-import { RichText } from "@payloadcms/richtext-lexical/react";
 import config from "@payload-config";
 import Link from "next/link";
 import { getPayload } from "payload";
@@ -10,7 +11,6 @@ import ServiceCatalog from "@/components/services/ServiceCatalog";
 import HeroVideo from "./HeroVideo";
 import type { Locale } from "@/i18n/config";
 import type { Media, Page } from "@/payload-types";
-import { publicMessages } from "@/i18n/public-messages";
 import { aboutSegments, contactSegments, projectSegments, servicePath, whySegments } from "@/lib/menu-routes";
 import { publicCatalogPath } from "@/lib/public-pages";
 import { serviceImage } from "@/lib/public-services";
@@ -92,6 +92,8 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
   const pageTitleIsDefault = !page?.title || /^(inicio|home|startseite|accueil)(?:\s*[|:–-].*)?$/i.test(page.title.trim());
   const heroHeadline = h?.headline || (pageTitleIsDefault ? copy.headline : page.title!);
   const heroIntro = h?.intro || copy.intro;
+  const defaults:Record<string,string>={headline:pageTitleIsDefault?copy.headline:page!.title,intro:copy.intro,purposeEyebrow:copy.purpose.eyebrow,purposeTitle:copy.purpose.title,purposeIntro:copy.purpose.intro,missionTitle:copy.purpose.missionTitle,missionText:copy.purpose.missionText,visionTitle:copy.purpose.visionTitle,visionText:copy.purpose.visionText,serviceTitle:copy.serviceTitle,sectorsTitle:copy.sectorsTitle,sectorsIntro:copy.sectorsIntro,whyEyebrow:copy.why,whyTitle:copy.whyTitle,whyText:copy.whyText,projectText:copy.projectText,testimonialsTitle:copy.testimonialsTitle,testimonialsIntro:copy.testimonialsIntro,processEyebrow:copy.process,processTitle:copy.processTitle,coverageTitle:copy.coverageTitle,coverageIntro:copy.coverageIntro,guaranteeTitle:copy.guaranteeTitle,guaranteeText:copy.guaranteeText};
+  function PageText(props:ComponentProps<typeof PageTextBase>){return <PageTextBase {...props} fallback={props.path.startsWith('home.0.')?defaults[props.path.slice(7)]:undefined}/>}
   const aboutData = aboutPages.docs[0]?.about;
   const purpose = {
     eyebrow: h?.purposeEyebrow || copy.purpose.eyebrow,
@@ -147,22 +149,13 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
   const cantons = h?.cantons?.length ? h.cantons.map((c) => c.label) : copy.cantons;
   const guaranteeTitle = h?.guaranteeTitle || copy.guaranteeTitle;
   const guaranteeText = h?.guaranteeText || copy.guaranteeText;
-  const headlineSplit = heroHeadline.lastIndexOf(". ");
-  const headlineLead = headlineSplit > 0 ? heroHeadline.slice(0, headlineSplit + 1) : heroHeadline;
-  const headlineAccent = headlineSplit > 0 ? heroHeadline.slice(headlineSplit + 2) : "";
   const companyName = company.tradeName || "MAGIE Facility Service C&D";
   const phone = (company.whatsapp || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "");
   const quote = /^[1-9]\d{6,14}$/.test(phone) ? buildWhatsAppUrl(phone, t.quoteMessage) : undefined;
   const contactHref = `/${locale}/${contactSegments[locale]}`;
   const catalogHref = page?.showServices ? "#home-services" : catalog;
-  const featuredServices = services.docs.filter((service) => service.title && service.slug).slice(0, 3);
+  const featuredServices = services.docs.filter((service) => service.featured && service.title && service.slug).slice(0, 3);
   const featuredProjects = projects.docs.filter((project) => project.title).slice(0, 3);
-  const allProjectsLabel = {
-    es: "Ver todos los trabajos",
-    de: "Alle Referenzen ansehen",
-    fr: "Voir toutes les réalisations",
-    it: "Vedi tutti i lavori",
-  }[locale];
 
   function quoteButton() {
     return quote ? (
@@ -219,6 +212,7 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
             <PageText as="p" path={aboutData?.vision ? "" : "home.0.visionText"} value={purpose.visionText} label="Texto de Inicio" multiline/>
           </div>
         </div>
+        {aboutPages.docs[0] && <PageControl collection="pages" id={aboutPages.docs[0].id} label="Editar misión y visión en Nuestra Empresa"/>}
 
         <div className="magie-purpose__pillars">
           {purpose.pillars.map((pillar, index) => (
@@ -231,6 +225,7 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
             </div>
           ))}
         </div>
+        <PageControl path="home.0.pillars" label="Administrar los pilares"/>
       </section></Reveal>
 
       <Reveal><div data-reveal-item className="magie-home__section">
@@ -242,6 +237,7 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
           beforeLabel={compare.beforeLabel}
           afterLabel={compare.afterLabel}
           items={compare.items}
+          defaultItems={copy.compare.items}
         />
       </div></Reveal>
 
@@ -268,8 +264,9 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
                     loading="lazy"
                   />
                   <div>
-                    <h3><Link href={servicePath(locale, service.slug || "")}>{service.title}</Link></h3>
-                    {service.summary && <p>{service.summary}</p>}
+                    <h3 className="record-text"><Link href={servicePath(locale, service.slug || "")}>{service.title}</Link></h3>
+                    {service.summary && <p className="record-text">{service.summary}</p>}
+                    <PageControl collection="services" id={service.id} label="Editar este servicio"/>
                     <Link className="magie-home__section-link" href={servicePath(locale, service.slug || "")}>
                       <PageText path="homeContent.ui.serviceRead" value={t.serviceRead} label="Texto del enlace"/> <span aria-hidden="true">→</span>
                     </Link>
@@ -298,6 +295,7 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
             </article>
           ))}
         </div>
+        <PageControl path="home.0.sectors" label="Administrar sectores"/>
       </section></Reveal>
 
       <Reveal><section data-reveal-item className="magie-home__why magie-home__section" aria-labelledby="home-why-heading">
@@ -315,6 +313,7 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
             </article>
           ))}
         </div>
+        <PageControl path="home.0.qualities" label="Administrar ventajas"/>
       </section></Reveal>
 
       {featuredProjects.length > 0 && (
@@ -342,10 +341,11 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
                     </div>
                   )}
                   <div className="magie-home__project-blob-copy">
-                    <h3>
+                    <h3 className="record-text">
                       <Link href={`/${locale}/${projectSegments[locale]}`}>{project.title}</Link>
                     </h3>
-                    {project.summary && <p>{project.summary}</p>}
+                    {project.summary && <p className="record-text">{project.summary}</p>}
+                    <PageControl collection="projects" id={project.id} label="Editar este trabajo"/>
                     <Link className="magie-home__section-link" href={`/${locale}/${projectSegments[locale]}`}>
                       <PageText path="homeContent.ui.projectsTitle" value={t.projectsTitle} label="Texto del enlace"/> <span aria-hidden="true">→</span>
                     </Link>
@@ -356,7 +356,7 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
           </div>
           <div className="magie-home__projects-more">
             <Link className="magie-home__button magie-home__button--projects" href={`/${locale}/${projectSegments[locale]}`}>
-              {allProjectsLabel} <span aria-hidden="true">→</span>
+              <PageText path="homeContent.ui.allProjects" value={t.allProjects} label="Enlace para ver todos los trabajos"/> <span aria-hidden="true">→</span>
             </Link>
           </div>
         </section></Reveal>
@@ -388,6 +388,7 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
             </article>
           ))}
         </div>
+        <PageControl path="home.0.testimonials" label="Administrar testimonios y valoraciones"/>
       </section></Reveal>
 
       <Reveal><section data-reveal-item className="magie-home__process magie-home__section" aria-labelledby="home-process-heading">
@@ -398,6 +399,7 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
             <li data-reveal-item key={step.title}><PageText as="h3" path={`home.0.steps.${index}.title`} value={step.title} label="Texto de tarjeta de Inicio" multiline/><PageText as="p" path={`home.0.steps.${index}.text`} value={step.text} label="Texto de tarjeta de Inicio" multiline/></li>
           ))}
         </ol>
+        <PageControl path="home.0.steps" label="Administrar pasos del servicio"/>
       </section></Reveal>
 
       <Reveal><section data-reveal-item className="magie-home__coverage-guarantee magie-home__section" aria-labelledby="home-coverage-heading">
@@ -413,6 +415,7 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
                 </span>
               ))}
             </div>
+            <PageControl path="home.0.cantons" label="Administrar zonas atendidas"/>
           </div>
           <div className="magie-home__guarantee-card">
             <div className="magie-home__guarantee-badge" aria-hidden="true">✓</div>
@@ -424,6 +427,7 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
       </section></Reveal>
 
       <Reveal><section data-reveal-item className="magie-home__contact" aria-labelledby="contact-form-title">
+        {contactData.page && <PageControl collection="pages" id={contactData.page.id} label="Editar este formulario en Contacto"/>}
         <ContactForm
           copy={contactData.copy}
           channel={contactData.channel}
