@@ -11,6 +11,7 @@ import { automaticSlugField, deriveSlugFrom } from "../hooks/automaticSlug";
 import { whyChooseUsFields } from "../blocks/WhyChooseUsFields";
 import { contactFields } from "../blocks/ContactFields";
 import { aboutFields } from "../blocks/AboutFields";
+import { homeFields } from "../blocks/HomeFields";
 import { projectsFields } from "../blocks/ProjectsFields";
 import { servicesFields } from "../blocks/ServicesFields";
 
@@ -75,8 +76,8 @@ export const Pages: CollectionConfig = {
       type: "select",
       defaultValue: "standard",
       options: [
-        { label: "Página de contenido", value: "standard" },
         { label: "Inicio", value: "home" },
+        { label: "Página de contenido", value: "standard" },
         { label: "Nosotros", value: "about" },
         { label: "¿Por qué elegirnos?", value: "why-choose-us" },
         { label: "Contacto", value: "contact" },
@@ -84,10 +85,11 @@ export const Pages: CollectionConfig = {
         { label: "Trabajos realizados", value: "projects" },
       ],
     },
+    homeFields,
     aboutFields,
     {
       name: 'homeContent',
-      label: 'Contenido de Inicio',
+      label: 'Enlaces y botones de Inicio',
       type: 'json',
       localized: true,
       admin: {
@@ -117,7 +119,7 @@ export const Pages: CollectionConfig = {
       type: "row",
       admin: {
         condition: (data) =>
-          !["about", "services", "projects", "contact"].includes(
+          !["home", "about", "services", "projects", "contact"].includes(
             data.pageDesign,
           ),
       },

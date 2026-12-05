@@ -9,12 +9,12 @@ const HomeContentField:JSONFieldClientComponent=({path,readOnly})=> {
   const {value,setValue,disabled}=useField<unknown>({path})
   const locale=(useLocale()?.code || 'es') as Locale
   const overrides=cleanHomeContent(value)
-  const entries=homeTextEntries(locale)
+  const entries=homeTextEntries(locale).filter(([key])=>key.startsWith('ui.'))
   const groups=new Map<string,[string,string][]>()
   for (const entry of entries) {
     const group=entry[0].split('.')[0].replace(/(?:Title|Intro|Text)$/,'')
     groups.set(group,[...(groups.get(group)||[]),entry])
   }
-  return <section className="home-content-fields"><h3>Textos de Inicio</h3><p>Estos textos también se editan directamente en la vista visual. Cada idioma se guarda por separado. Las fotos de servicios y trabajos se administran en sus fichas.</p>{Array.from(groups,([group,items])=><details key={group}><summary>{sectionNames[group] || items[0][1]}</summary>{items.map(([key,fallback])=><label key={key}>{fallback}<textarea aria-label={`Inicio: ${key}`} readOnly={readOnly || disabled} value={overrides[key] ?? fallback} onChange={event=>setValue({...overrides,[key]:event.target.value})}/></label>)}</details>)}</section>
+  return <section className="home-content-fields"><h3>Enlaces y botones de Inicio</h3><p>Edita aquí las etiquetas de los enlaces. Los títulos, párrafos y tarjetas se gestionan en Contenido de Inicio. Cada idioma se guarda por separado.</p>{Array.from(groups,([group,items])=><details key={group}><summary>{sectionNames[group] || items[0][1]}</summary>{items.map(([key,fallback])=><label key={key}>{fallback}<textarea aria-label={`Inicio: ${key}`} readOnly={readOnly || disabled} value={overrides[key] ?? fallback} onChange={event=>setValue({...overrides,[key]:event.target.value})}/></label>)}</details>)}</section>
 }
 export default HomeContentField

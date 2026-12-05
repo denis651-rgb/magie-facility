@@ -2,10 +2,10 @@ import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
 
 export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   await db.execute(sql`
-   ALTER TYPE "public"."enum_pages_page_design" ADD VALUE 'home' BEFORE 'about';
-  ALTER TYPE "public"."enum__pages_v_version_page_design" ADD VALUE 'home' BEFORE 'about';
-  ALTER TABLE "pages_locales" ADD COLUMN "home_content" jsonb;
-  ALTER TABLE "_pages_v_locales" ADD COLUMN "version_home_content" jsonb;`)
+   ALTER TYPE "public"."enum_pages_page_design" ADD VALUE IF NOT EXISTS 'home' BEFORE 'about';
+  ALTER TYPE "public"."enum__pages_v_version_page_design" ADD VALUE IF NOT EXISTS 'home' BEFORE 'about';
+  ALTER TABLE "pages_locales" ADD COLUMN IF NOT EXISTS "home_content" jsonb;
+  ALTER TABLE "_pages_v_locales" ADD COLUMN IF NOT EXISTS "version_home_content" jsonb;`)
 }
 
 export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {

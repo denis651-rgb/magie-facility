@@ -8,7 +8,7 @@ import type { Page } from "@/payload-types";
 import ContactPageView, {publicContactCompany} from "./ContactPageView";
 import ContactVisualFrame from "@/components/visual-editor/ContactVisualFrame";
 
-export const contactPageData = cache(async (locale: Locale) => {
+export const contactSectionData = cache(async (locale: Locale) => {
   const payload = await getPayload({ config });
   const [pages, company] = await Promise.all([
     payload.find({
@@ -36,10 +36,17 @@ export const contactPageData = cache(async (locale: Locale) => {
     }),
   ]);
   const page = pages.docs[0];
-  if (!page) notFound();
-  const settings: Partial<NonNullable<Page['contact']>> = page.contact || {};
+  const settings: Partial<NonNullable<Page['contact']>> = page?.contact || {};
   const copy = getContactCopy(settings, locale);
-  return {settings,company,copy,page};
+  const channel:'email'|'whatsapp' = settings.submissionChannel === 'email' ? 'email' : 'whatsapp';
+  const destination = channel === 'email' ? (company.email?.endsWith('.example') ? '' : company.email || '') : company.whatsapp || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '';
+  return {settings,company,copy,page,channel,destination};
+});
+
+export const contactPageData = cache(async (locale:Locale) => {
+  const data=await contactSectionData(locale);
+  if (!data.page) notFound();
+  return {...data,page:data.page};
 });
 
 export default async function ContactPage({locale}: {locale: Locale}) {

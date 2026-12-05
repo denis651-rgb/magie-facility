@@ -19,9 +19,10 @@ export default async function PublishedPage({
   page: Page;
   locale: Locale;
 }) {
+  if (page.pageDesign === "home")
+    return <HomePage locale={locale} page={page} />;
   if (page.pageDesign === "contact")
     redirect(`/${locale}/${contactSegments[locale]}`);
-  if (page.pageDesign === 'home') return <HomePage locale={locale} pageOverride={page} />;
   if (page.pageDesign === "why-choose-us")
     return <WhyChooseUsPage page={page} locale={locale} />;
   if (page.pageDesign === "about")

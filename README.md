@@ -39,9 +39,11 @@ En **Páginas → Contacto**, también puedes editar sobre el diseño público: 
 
 En **Páginas → Nuestra Empresa** (diseño **Nosotros**), puedes editar el banner, la presentación, los valores existentes, misión, visión y el botón de cotización. Los párrafos, el subtítulo y el título destacado de misión y visión conservan sus saltos de línea en el editor y en la web. Cambia las fotos con **Cambiar fotografía del banner**, **Añadir/Cambiar primera fotografía** y **Añadir/Cambiar segunda fotografía**. Los espacios pendientes solo son controles del editor; **Ver sin marcas** muestra la disposición pública. Para añadir, ordenar o eliminar valores y aprobar los textos corporativos, abre **Ver formulario completo**. La animación de limpieza y las entradas al desplazarse no se ejecutan en esta vista de edición; la web pública conserva sus animaciones.
 
-El selector de idioma del administrador determina qué traducción editas. **Móvil** ajusta el ancho de la vista previa y **Ver sin marcas** permite revisar el diseño. **Ver formulario completo** mantiene disponibles las opciones de Google, los iconos y las acciones para añadir, ordenar o eliminar tarjetas. La cabecera, el pie y los datos compartidos se gestionan en sus ajustes habituales. La edición visual está disponible para los diseños **¿Por qué elegirnos?**, **Contacto** y **Nosotros**; conserva la estructura existente de cada página. Las rutas de edición no ejecutan la animación de limpieza.
+En **Inicio**, **Servicios** y **Trabajos realizados**, puedes editar los textos de la página sobre su diseño y seleccionar la imagen de portada. Los títulos y párrafos conservan sus saltos de línea. Los servicios y trabajos individuales se administran desde sus fichas, con accesos desde la barra del editor. En Inicio, misión y visión usan los textos compartidos de Nuestra Empresa; el formulario usa la configuración de Contacto. Para añadir, ordenar o eliminar tarjetas de Inicio, guarda el formulario completo y vuelve a abrir la vista visual.
 
-La vista previa editable requiere una sesión de administrador activo y reutiliza los campos, permisos, validaciones y versiones existentes de Payload. No añade tablas ni requiere una migración de base de datos. Las pruebas de límites de campos se ejecutan con `npm.cmd run payload -- run tests/visual-editor.test.ts`, `npm.cmd run payload -- run tests/contact-visual-editor.test.ts` y `npm.cmd run payload -- run tests/about-visual-editor.test.ts`. El formulario de visitantes se comprueba con `node --test tests/contact-form.test.mjs`.
+El selector de idioma del administrador determina qué traducción editas. **Móvil** ajusta el ancho de la vista previa y **Ver sin marcas** permite revisar el diseño. **Ver formulario completo** mantiene disponibles las opciones de Google, los iconos y las acciones para añadir, ordenar o eliminar tarjetas. La cabecera, el pie y los datos compartidos se gestionan en sus ajustes habituales. La edición visual está disponible para los seis diseños anteriores y conserva la estructura existente de cada página. Las rutas de edición no ejecutan la animación de limpieza.
+
+La vista previa editable requiere una sesión de administrador activo y reutiliza los permisos, validaciones y versiones de Payload. Aplica las migraciones al integrar cambios: Inicio incorpora campos propios y etiquetas de enlaces localizadas. Las pruebas de límites de campos se ejecutan con `npm.cmd run payload -- run tests/visual-editor.test.ts`, `npm.cmd run payload -- run tests/contact-visual-editor.test.ts`, `npm.cmd run payload -- run tests/about-visual-editor.test.ts` y `npm.cmd run payload -- run tests/home-native-visual.test.ts`. El formulario de visitantes se comprueba con `node --test tests/contact-form.test.mjs`.
 
 ## Compartir diseños y textos de páginas
 
@@ -67,6 +69,14 @@ Los archivos incluyen el diseño, la opción de catálogo, los títulos e identi
 ## Compartir Contacto y ¿Por qué elegirnos?
 
 Para recibir o exportar específicamente **Contacto y ¿Por qué elegirnos?**, consulta [la guía de nuestro avance](docs/compartir-nuestro-avance.md). Después de integrar el código y ejecutar las migraciones, `npm.cmd run our:import` carga sus textos en cuatro idiomas y completa los datos públicos de contacto que estén vacíos, sin imágenes ni videos. Para volver a exportar estas dos páginas desde el administrador local, ejecuta `npm.cmd run our:export`.
+
+## Compartir Inicio y Trabajos realizados
+
+Después de integrar el código y aplicar `npm.cmd run payload -- migrate`, ejecuta `npm.cmd run inicio-trabajos:import`. Importa los textos de ambas páginas, las fichas de trabajos y enlaza Inicio y el menú conservando las opciones existentes. `npm.cmd run inicio-trabajos:export` prepara los archivos para compartirlos. Revisa el JSON antes de importar: los campos presentes actualizan los textos del destino; no sincroniza automáticamente las bases al descargar Git.
+
+Los textos y tarjetas de Inicio se guardan en `home[0]`; las etiquetas adicionales de enlaces se guardan en `homeContent`. La exportación de páginas omite los IDs y las imágenes. Al importar Inicio se conservan las fotos de comparación y los IDs locales de las filas según su posición: si se cambia el orden de los casos, revisa sus fotografías. Las galerías de trabajos usan el mecanismo separado `projects.json` + `projects-media/`.
+
+Las ramas de Inicio y del editor visual tienen migraciones independientes. La migración combinada del 5 de diciembre registra su esquema conjunto sin recrear tablas. La copia histórica de Contacto prepara primero los campos necesarios para que Payload también pueda ejecutarla al instalar desde una base vacía.
 
 ## Compartir categorías y fichas de servicios
 

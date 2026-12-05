@@ -10,6 +10,36 @@ export function asObject(value: unknown): Record<string, unknown> {
   return value as Record<string, unknown>;
 }
 
+// Portable files omit database IDs and uploads. Keep the receiving site's
+// row identities and comparison photos in their existing positions.
+export function keepLocalHome(incoming: Page["home"], current: unknown): Page["home"] {
+  if (!Array.isArray(incoming)) return incoming;
+  const previous = Array.isArray(current) ? current : [];
+  const arrays = ["pillars", "compareItems", "sectors", "qualities", "testimonials", "steps", "cantons", "quoteServices"];
+  return incoming.map((entry, index) => {
+    const local = asObject(previous[index]);
+    const merged: Record<string, unknown> = { ...local, ...entry };
+    if (typeof local.id === "string") merged.id = local.id;
+    for (const key of arrays) {
+      const rows = asObject(entry)[key];
+      const localRows = Array.isArray(local[key]) ? local[key] as unknown[] : [];
+      if (!Array.isArray(rows)) continue;
+      merged[key] = rows.map((row, rowIndex) => {
+        const localRow = asObject(localRows[rowIndex]);
+        const result = { ...localRow, ...asObject(row) };
+        if (typeof localRow.id === "string") result.id = localRow.id;
+        if (key === "compareItems") {
+          for (const field of ["beforeImage", "afterImage"]) {
+            if (field in localRow) result[field] = localRow[field];
+          }
+        }
+        return result;
+      });
+    }
+    return merged as NonNullable<Page["home"]>[number];
+  });
+}
+
 function richTextNodes(children: unknown[]): Record<string, unknown>[] {
   return children.flatMap((child) => {
     const node = asObject(child);

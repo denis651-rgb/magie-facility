@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import type { ContactCopy } from "@/i18n/contact-messages";
 import ContactText, {type ContactVisualControls} from './ContactText';
+import {usePageVisual} from '@/components/visual-editor/PageVisualContext';
 import {
   buildContactRequest,
   contactLimits,
@@ -23,6 +24,8 @@ export default function ContactForm({
   destination: string;
   visualControls?: ContactVisualControls;
 }) {
+  const pageEditor=usePageVisual();
+  if (!visualControls && pageEditor) visualControls={editable:false,onChange:()=>{}};
   const [values, setValues] = useState<ContactValues>({
     firstName: "",
     lastName: "",

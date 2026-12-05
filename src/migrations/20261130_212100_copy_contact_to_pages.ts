@@ -1,4 +1,6 @@
 import { up as ensureProjectsSchema } from "./20261201_191623_projects_page_design";
+import { up as ensureHomeSchema } from "./20261201_214140_home_page_design";
+import { up as ensureHomeVisualSchema } from "./20261204_172620_home_visual_content";
 import type { MigrateUpArgs, MigrateDownArgs } from "@payloadcms/db-postgres";
 import type { Page } from "../payload-types";
 
@@ -7,6 +9,8 @@ export async function up(args: MigrateUpArgs): Promise<void> {
   const { payload, req } = args;
   // Later idempotent DDL is required by the current Payload config used below.
   await ensureProjectsSchema(args);
+  await ensureHomeSchema(args);
+  await ensureHomeVisualSchema(args);
   const existing = await payload.find({
     collection: "pages",
     where: { pageDesign: { equals: "contact" } },

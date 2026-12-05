@@ -12,6 +12,7 @@ import {isEditableContactPath} from '@/lib/contact-content'
 import {aboutImageLabels, isAboutImagePath, isEditableAboutPath} from '@/lib/about-visual-editor'
 import {isRemainingTextPath} from '@/lib/remaining-visual-editor'
 import {cleanHomeContent,isHomeTextPath} from '@/lib/home-content'
+import {isNativeHomePath} from '@/lib/home-visual-editor'
 import './why-visual-editor.css'
 
 const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
@@ -24,6 +25,11 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
   const design=String(fields.pageDesign?.value)
   const previewKind = design==='why-choose-us' ? 'why' : design
   const previewTitles:Record<string,string>={why:'¿Por qué elegirnos?',contact:'Contacto',about:'Nuestra Empresa',home:'Inicio',services:'Servicios',projects:'Trabajos realizados'}
+  const contentHelp:Record<string,string>={
+    home:'Los textos de misión y visión se comparten con Nuestra Empresa; el formulario se comparte con Contacto. Los servicios y trabajos se editan en sus fichas. Para añadir, ordenar o eliminar tarjetas de Inicio, guarda el formulario completo y vuelve a abrir la vista visual.',
+    services:'Edita aquí la presentación, el catálogo y los textos del presupuesto. Cada servicio y sus fotografías se gestionan en Administrar servicios. Las opciones de Google y de la portada están en Ver formulario completo.',
+    projects:'Edita aquí la portada y los textos comunes. El título, la descripción y las fotos de cada trabajo se gestionan en Administrar trabajos. Las opciones de Google están en Ver formulario completo.',
+  }
   const {getData, getField, dispatchFields, setModified, disabled} = useForm()
   readOnly = Boolean(readOnly || disabled)
   const modified = useFormModified()
@@ -43,7 +49,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
     const data = getData()
     iframe.current?.contentWindow?.postMessage({
       channel: visualChannel, type: 'state', editable: editable && !readOnly && !processing,
-      page: {id: Number(id), title: data.title, whyChooseUs: data.whyChooseUs, heroImage: data.heroImage, contact: data.contact, about: data.about, homeContent:data.homeContent, servicesContent:data.servicesContent, projectsContent:data.projectsContent},
+      page: {id: Number(id), title: data.title, whyChooseUs: data.whyChooseUs, heroImage: data.heroImage, contact: data.contact, about: data.about, home:data.home, homeContent:data.homeContent, servicesContent:data.servicesContent, projectsContent:data.projectsContent},
     }, window.location.origin)
   }, [getData, id, editable, readOnly, processing])
 
@@ -67,7 +73,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
       }
       if (message.type !== 'change' || typeof message.value !== 'string') return
       const data = getData() as unknown as Page
-      if (design==='home') {
+      if (design==='home' && typeof message.path==='string' && message.path.startsWith('homeContent.')) {
         if (!isHomeTextPath(message.path)) return
         const current=cleanHomeContent(getField('homeContent')?.value)
         const key=message.path.slice(12)
@@ -76,7 +82,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
         setModified(true)
         return
       }
-      if (!(isContact ? isEditableContactPath(message.path) : isAbout ? isEditableAboutPath(message.path, data) : design==='why-choose-us' ? isEditableWhyPath(message.path, data) : isRemainingTextPath(design,message.path))) return
+      if (!(isContact ? isEditableContactPath(message.path) : isAbout ? isEditableAboutPath(message.path, data) : design==='home' ? isNativeHomePath(message.path,data) : design==='why-choose-us' ? isEditableWhyPath(message.path, data) : isRemainingTextPath(design,message.path))) return
       const field = getField(message.path)
       if (field?.value === message.value) return
       dispatchFields({type: 'UPDATE', path: message.path, value: message.value, valid: true, errorMessage: undefined})
@@ -128,7 +134,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
           referrerPolicy="same-origin"
         />
       </div>
-      <p className="why-visual-footnote">{isContact ? 'Los teléfonos, WhatsApp, correo, dirección del mapa y perfiles sociales se editan en Datos de la empresa. El canal de solicitud, el saludo y la visibilidad de redes están en Ver formulario completo.' : isAbout ? 'Puedes editar los textos y las tres fotografías. Para añadir, ordenar o eliminar valores y aprobar los textos corporativos, utiliza Ver formulario completo. La vista de edición no muestra animaciones.' : 'Los cambios se muestran aquí antes de publicarse. Para añadir, ordenar o eliminar tarjetas, cambiar iconos o editar las opciones de Google, abre «Ver formulario completo». '}</p>
+      <p className="why-visual-footnote">{contentHelp[design] || (isContact ? 'Los teléfonos, WhatsApp, correo, dirección del mapa y perfiles sociales se editan en Datos de la empresa. El canal de solicitud, el saludo y la visibilidad de redes están en Ver formulario completo.' : isAbout ? 'Puedes editar los textos y las tres fotografías. Para añadir, ordenar o eliminar valores y aprobar los textos corporativos, utiliza Ver formulario completo. La vista de edición no muestra animaciones.' : 'Los cambios se muestran aquí antes de publicarse. Para añadir, ordenar o eliminar tarjetas, cambiar iconos o editar las opciones de Google, abre «Ver formulario completo». ')}</p>
     </>}
   </div>
 }

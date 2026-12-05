@@ -1,5 +1,5 @@
 import PageText from "@/components/visual-editor/PageText";
-import PageHeroImage from "@/components/visual-editor/PageHeroImage";
+import PageHeroImage,{PageImageButton} from "@/components/visual-editor/PageHeroImage";
 import config from "@payload-config";
 import { getPayload } from "payload";
 import Link from "next/link";
@@ -55,24 +55,41 @@ export default async function ProjectsPage({ locale, page, visualEditor=false }:
   const contact = `/${locale}/${contactSegments[locale]}`;
 
   return (
-    <main className="portfolio-page">
-      <header className="portfolio-heading">
-        <PageText as="p" className="portfolio-eyebrow" path="projectsContent.eyebrow" label="Texto superior de Trabajos" value={eyebrow} />
-        <PageText as="h1" path="projectsContent.title" label="Título de Trabajos" value={heading} multiline />
-        <PageText as="p" className="portfolio-intro" path="projectsContent.intro" label="Introducción de Trabajos" value={intro} multiline />
-        {projects.length > 0 && <p className="portfolio-project-count"><strong>{projects.length.toString().padStart(2, "0")}</strong><PageText as="span" path="projectsContent.countLabel" label="Etiqueta del contador" value={countLabel} /></p>}
-        {page && (heroImage || visualEditor) && (
+    <main className="portfolio-shell">
+      <header className="portfolio-hero">
+        {page && (heroImage || visualEditor) ? (
           <PageHeroImage
-            className="service-cover"
-            src={heroImage ? `/media/paginas/${page.id}?media=${typeof heroImage === "object" ? heroImage.id : heroImage}` : undefined}
+            editButton={false}
+            className="portfolio-hero__image"
+            src={heroImage ? `/media/paginas/${page.id}?media=${typeof heroImage === "object" ? heroImage.id : heroImage}` : '/images/magie-interior.webp'}
             alt={heroImage && typeof heroImage === "object" ? heroImage.alt : ""}
             variant="hero"
             loading="eager"
             fetchPriority="high"
-            sizes="(max-width: 900px) 94vw, 1200px"
+            sizes="100vw"
+          />
+        ) : (
+          <img
+            className="portfolio-hero__image"
+            src="/images/magie-interior.webp"
+            alt=""
           />
         )}
+        <div className="portfolio-hero__shade" />
+        <PageImageButton/>
+        <div className="portfolio-hero__content">
+          <PageText as="p" className="portfolio-hero__eyebrow" path="projectsContent.eyebrow" label="Texto superior de Trabajos" value={eyebrow} />
+          <PageText as="h1" path="projectsContent.title" label="Título de Trabajos" value={heading} multiline />
+          <PageText as="p" className="portfolio-hero__intro" path="projectsContent.intro" label="Introducción de Trabajos" value={intro} multiline />
+          {projects.length > 0 && (
+            <p className="portfolio-project-count">
+              <strong>{projects.length.toString().padStart(2, "0")}</strong>
+              <PageText as="span" path="projectsContent.countLabel" label="Etiqueta del contador" value={countLabel} />
+            </p>
+          )}
+        </div>
       </header>
+      <div className="portfolio-page">
       {projects.length ? (
         <div className="portfolio-projects">
           {projects.map((project) => {
@@ -120,6 +137,7 @@ export default async function ProjectsPage({ locale, page, visualEditor=false }:
         <div><PageText as="h2" path="projectsContent.contactTitle" label="Título del contacto final" value={contactTitle} /><PageText as="p" path="projectsContent.contactText" label="Texto del contacto final" value={contactText} multiline /></div>
         <Link href={contact} className="portfolio-button"><PageText path="projectsContent.contactLabel" label="Botón de contacto" value={contactLabel}/> <span aria-hidden="true">↗</span></Link>
       </section>
+      </div>
     </main>
   );
 }

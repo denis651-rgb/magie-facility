@@ -16,6 +16,7 @@ import type { Page } from "../src/payload-types";
 import {
   asObject,
   keepLocalUploads,
+  keepLocalHome,
   portableRichText,
 } from "./portable-content";
 
@@ -27,12 +28,13 @@ type Editorial = Pick<
   | "content"
   | "seoTitle"
   | "seoDescription"
+  | "home"
+  | "homeContent"
   | "about"
   | "servicesContent"
   | "projectsContent"
   | "whyChooseUs"
   | "contact"
-  | "homeContent"
 >;
 type Translation = { slug: string; title: string; editorial?: Editorial };
 type Structure = {
@@ -61,13 +63,27 @@ const selection = {
   content: true,
   seoTitle: true,
   seoDescription: true,
+  home: true,
+  homeContent: true,
   about: true,
   servicesContent: true,
   projectsContent: true,
   whyChooseUs: true,
   contact: true,
-  homeContent: true,
 } as const;
+const homeText = [
+  "headline", "intro", "purposeEyebrow", "purposeTitle", "purposeIntro",
+  "missionTitle", "missionText", "visionTitle", "visionText",
+  "compareEyebrow", "compareTitle", "compareIntro", "compareBeforeLabel", "compareAfterLabel",
+  "serviceTitle", "sectorsTitle", "sectorsIntro",
+  "whyEyebrow", "whyTitle", "whyText", "projectText",
+  "testimonialsTitle", "testimonialsIntro", "processEyebrow", "processTitle",
+  "coverageTitle", "coverageIntro", "guaranteeTitle", "guaranteeText",
+  "quoteEyebrow", "quoteTitle", "quoteIntro", "quoteBadge",
+  "quoteNameLabel", "quoteNamePlaceholder", "quotePhoneLabel", "quotePhonePlaceholder",
+  "quoteCantonLabel", "quoteCantonPlaceholder", "quoteServiceLabel", "quoteServicePlaceholder",
+  "quoteMessageLabel", "quoteMessagePlaceholder", "quoteSubmitButton", "quoteDisclaimer", "quoteWhatsAppPrompt",
+] as const;
 const aboutText = [
   "bannerTitle",
   "bannerSubtitle",
@@ -125,12 +141,86 @@ function textFields(source: Record<string, unknown>, keys: readonly string[]) {
   );
 }
 
+function arrayItems<T>(
+  value: unknown,
+  mapItem: (item: Record<string, unknown>) => T | undefined,
+): T[] | null | undefined {
+  if (value === null) return null;
+  if (!Array.isArray(value)) return undefined;
+  return value.flatMap((entry) => {
+    const mapped = mapItem(asObject(entry));
+    return mapped ? [mapped] : [];
+  });
+}
+
 function readEditorial(value: unknown): Editorial {
   const data = asObject(value);
   const editorial: Editorial = textFields(data, ["seoTitle", "seoDescription"]);
   if (data.homeContent !== undefined) editorial.homeContent=cleanHomeContent(data.homeContent);
   const content = portableRichText(data.content);
   if (content !== undefined) editorial.content = content;
+
+  const homeRaw = Array.isArray(data.home) ? asObject(data.home[0]) : asObject(data.home);
+  const homeFields: NonNullable<Page["home"]>[number] = textFields(homeRaw, homeText);
+  const str = (v: unknown) => (typeof v === "string" && v.trim() ? v : undefined);
+  const pairArray = (raw: unknown) =>
+    arrayItems(raw, (item) => {
+      const t = str(item.title);
+      const x = str(item.text);
+      return t && x ? { title: t, text: x } : undefined;
+    });
+  const labelArray = (raw: unknown) =>
+    arrayItems(raw, (item) => {
+      const label = str(item.label);
+      return label ? { label } : undefined;
+    });
+  const pillars = pairArray(homeRaw.pillars);
+  if (pillars !== undefined) homeFields.pillars = pillars;
+  const qualities = pairArray(homeRaw.qualities);
+  if (qualities !== undefined) homeFields.qualities = qualities;
+  const steps = pairArray(homeRaw.steps);
+  if (steps !== undefined) homeFields.steps = steps;
+  const cantons = labelArray(homeRaw.cantons);
+  if (cantons !== undefined) homeFields.cantons = cantons;
+  const quoteServices = labelArray(homeRaw.quoteServices);
+  if (quoteServices !== undefined) homeFields.quoteServices = quoteServices;
+  const sectors = arrayItems(homeRaw.sectors, (item) => {
+    const tag = str(item.tag);
+    const t = str(item.title);
+    const description = str(item.description);
+    return tag && t && description ? { tag, title: t, description } : undefined;
+  });
+  if (sectors !== undefined) homeFields.sectors = sectors;
+  const compareItems = arrayItems(homeRaw.compareItems, (item) => {
+    const tag = str(item.tag);
+    const t = str(item.title);
+    const description = str(item.description);
+    if (!tag || !t || !description) return undefined;
+    return {
+      tag,
+      title: t,
+      description,
+      ...(typeof item.beforeAlt === "string" || item.beforeAlt === null ? { beforeAlt: item.beforeAlt } : {}),
+      ...(typeof item.afterAlt === "string" || item.afterAlt === null ? { afterAlt: item.afterAlt } : {}),
+    };
+  });
+  if (compareItems !== undefined) homeFields.compareItems = compareItems;
+  const testimonials = arrayItems(homeRaw.testimonials, (item) => {
+    const name = str(item.name);
+    const role = str(item.role);
+    const location = str(item.location);
+    const text = str(item.text);
+    if (!name || !role || !location || !text) return undefined;
+    return {
+      name,
+      role,
+      location,
+      text,
+      rating: typeof item.rating === "number" ? item.rating : 5,
+    };
+  });
+  if (testimonials !== undefined) homeFields.testimonials = testimonials;
+  if (Object.keys(homeFields).length) editorial.home = [homeFields];
 
   const about = asObject(data.about);
   const aboutFields: NonNullable<Page["about"]> = textFields(about, aboutText);
@@ -190,7 +280,8 @@ function localizedEditorial(
     content: asObject(page?.content)[locale],
     seoTitle: asObject(page?.seoTitle)[locale],
     seoDescription: asObject(page?.seoDescription)[locale],
-    ...(page?.pageDesign==='home' ? {homeContent:asObject(page?.homeContent)[locale]} : {}),
+    home: page?.pageDesign === "home" ? asObject(page?.home)[locale] : undefined,
+    homeContent: page?.pageDesign === 'home' ? asObject(page?.homeContent)[locale] : undefined,
     about: localizedGroup(page?.about),
     servicesContent: {
       ...localizedGroup(page?.servicesContent),
@@ -437,6 +528,13 @@ async function importStructure(
               : null;
           if (!isDeepStrictEqual(merged, previous ?? null))
             editorialChanges.content = merged;
+        }
+        if ("home" in editorial && !isDeepStrictEqual(editorial.home, current.home)) {
+          editorialChanges.home = keepLocalHome(editorial.home, asObject(latest?.home)[locale]);
+        }
+        if ("homeContent" in editorial) {
+          const changes = Object.entries(cleanHomeContent(editorial.homeContent)).filter(([key, value]) => value !== asObject(current.homeContent)[key]);
+          if (changes.length) editorialChanges.homeContent = { ...asObject(current.homeContent), ...Object.fromEntries(changes) };
         }
         for (const group of [
           "about",

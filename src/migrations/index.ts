@@ -19,8 +19,10 @@ import * as migration_20261130_211952_contact_in_pages from './20261130_211952_c
 import * as migration_20261130_212100_copy_contact_to_pages from './20261130_212100_copy_contact_to_pages';
 import * as migration_20261201_191623_projects_page_design from './20261201_191623_projects_page_design';
 import * as migration_20261201_195732_merged_schema_snapshot from './20261201_195732_merged_schema_snapshot';
+import * as migration_20261201_214140_home_page_design from './20261201_214140_home_page_design';
 import * as migration_20261204_172620_home_visual_content from './20261204_172620_home_visual_content';
 import * as migration_20261204_172621_classify_home_page from './20261204_172621_classify_home_page';
+import * as migration_20261205_171341_merged_home_visual_schema from './20261205_171341_merged_home_visual_schema';
 
 export const migrations = [
   {
@@ -129,13 +131,23 @@ export const migrations = [
     name: '20261201_195732_merged_schema_snapshot',
   },
   {
+    up: migration_20261201_214140_home_page_design.up,
+    down: migration_20261201_214140_home_page_design.down,
+    name: '20261201_214140_home_page_design',
+  },
+  {
     up: migration_20261204_172620_home_visual_content.up,
     down: migration_20261204_172620_home_visual_content.down,
-    name: '20261204_172620_home_visual_content'
+    name: '20261204_172620_home_visual_content',
   },
   {
     up: migration_20261204_172621_classify_home_page.up,
     down: migration_20261204_172621_classify_home_page.down,
     name: '20261204_172621_classify_home_page',
+  },
+  {
+    up: migration_20261205_171341_merged_home_visual_schema.up,
+    down: migration_20261205_171341_merged_home_visual_schema.down,
+    name: '20261205_171341_merged_home_visual_schema'
   },
 ];

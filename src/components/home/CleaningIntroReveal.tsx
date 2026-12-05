@@ -1,10 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import {usePathname} from 'next/navigation';
 import "./CleaningIntroReveal.css";
-
-const homePathRegex = /^\/(?:es|de|fr|it)?\/?$/;
 
 interface Sparkle {
   x: number;
@@ -159,71 +157,50 @@ function createFoamCanvas(w: number, h: number): HTMLCanvasElement {
   return off;
 }
 
+function shouldSkipCleaningIntro(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    const skipOnce = window.sessionStorage.getItem("magie_skip_intro") === "1";
+    if (skipOnce) return true;
+    const navEntry = performance.getEntriesByType("navigation")[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    const navType = navEntry?.type;
+    if (navType === "reload") return false;
+    return window.sessionStorage.getItem("magie_intro_seen") === "1";
+  } catch {
+    return false;
+  }
+}
+
 export default function CleaningIntroReveal() {
-  const pathname = usePathname();
-  // The admin embeds the public layout, but editing must never mount the intro.
+  const pathname=usePathname();
   if (/^\/(es|de|fr|it)\/editor(?:\/|$)/.test(pathname)) return null;
-  return <CleaningIntroAnimation />;
+  return <CleaningIntroAnimation/>;
 }
 
 function CleaningIntroAnimation() {
-  const [runId, setRunId] = useState(1);
   const [phase, setPhase] = useState<"cleaning" | "fading" | "idle">("cleaning");
-  const pathname = usePathname();
-  const prevPathnameRef = useRef(pathname);
-  const lastTriggerRef = useRef<number>(Date.now());
+  const skippedRef = useRef(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const handRef = useRef<HTMLDivElement | null>(null);
 
-  const triggerAnimation = useCallback(() => {
-    const now = Date.now();
-    if (now - lastTriggerRef.current < 250) return;
-    lastTriggerRef.current = now;
-    setRunId((id) => id + 1);
-    setPhase("cleaning");
+  useLayoutEffect(() => {
+    if (shouldSkipCleaningIntro()) {
+      skippedRef.current = true;
+      try {
+        window.sessionStorage.removeItem("magie_skip_intro");
+      } catch {}
+      setPhase("idle");
+    }
   }, []);
 
   useEffect(() => {
-    const prev = prevPathnameRef.current;
-    prevPathnameRef.current = pathname;
-    if (prev !== pathname && homePathRegex.test(pathname)) {
-      triggerAnimation();
-    }
-  }, [pathname, triggerAnimation]);
-
-  useEffect(() => {
-    const handleCustomTrigger = () => triggerAnimation();
-
-    const handleDocumentClick = (e: MouseEvent) => {
-      const target = (e.target as HTMLElement | null)?.closest("a");
-      if (!target) return;
-      if (target.classList.contains("public-brand")) {
-        triggerAnimation();
-        return;
-      }
-      const rawHref = target.getAttribute("href");
-      if (!rawHref) return;
-      try {
-        const parsed = new URL(rawHref, window.location.origin);
-        if (parsed.origin === window.location.origin && homePathRegex.test(parsed.pathname)) {
-          triggerAnimation();
-        }
-      } catch {
-        if (homePathRegex.test(rawHref)) triggerAnimation();
-      }
-    };
-
-    window.addEventListener("magie:clean-intro", handleCustomTrigger);
-    document.addEventListener("click", handleDocumentClick, true);
-    return () => {
-      window.removeEventListener("magie:clean-intro", handleCustomTrigger);
-      document.removeEventListener("click", handleDocumentClick, true);
-    };
-  }, [triggerAnimation]);
-
-  useEffect(() => {
-    if (phase === "idle") return;
+    if (skippedRef.current) return;
+    try {
+      window.sessionStorage.setItem("magie_intro_seen", "1");
+    } catch {}
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -383,13 +360,12 @@ function CleaningIntroAnimation() {
       cancelAnimationFrame(rafId);
       if (fadeTimerId) clearTimeout(fadeTimerId);
     };
-  }, [runId, phase === "idle"]);
+  }, []);
 
   if (phase === "idle") return null;
 
   return (
     <div
-      key={runId}
       ref={containerRef}
       className={`magie-clean-intro ${phase === "fading" ? "is-fading" : ""}`}
       aria-hidden="true"
