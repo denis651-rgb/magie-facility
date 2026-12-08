@@ -1,10 +1,32 @@
 {
   "version": 1,
+  "heroImage": {
+    "filename": "c33b1142fad5927a9b1497aa411d22a8c30c21e4cc5127ec84cbbeef6df0f431.png",
+    "alt": {
+      "es": "Nuestros servicios",
+      "de": "Unsere Dienstleistungen",
+      "fr": "Nos services",
+      "it": "I nostri servizi"
+    },
+    "focalX": 50,
+    "focalY": 50
+  },
   "categories": [
     {
       "active": true,
       "sortOrder": 0,
       "parent": null,
+      "image": {
+        "filename": "3dc59d241ff4203301bcd5c2cfca9797c6eafc7b71a35eed75e65bcd53ca7920.png",
+        "alt": {
+          "es": "Limpieza de espacios",
+          "de": "Reinigung von Räumen",
+          "fr": "Nettoyage de locaux",
+          "it": "Pulizia di ambienti"
+        },
+        "focalX": 50,
+        "focalY": 50
+      },
       "translations": {
         "es": {
           "slug": "limpieza-de-espacios",
@@ -32,6 +54,17 @@
       "active": true,
       "sortOrder": 0,
       "parent": null,
+      "image": {
+        "filename": "4ff8352f925da700f4b7b34c0a080269ace21c7dfb9db55d18c47b36bb6d027c.png",
+        "alt": {
+          "es": "Limpiezas puntuales y especializadas",
+          "de": "Einmalige und spezialisierte Reinigungen",
+          "fr": "Nettoyages ponctuels et spécialisés",
+          "it": "Pulizie occasionali e specializzate"
+        },
+        "focalX": 50,
+        "focalY": 50
+      },
       "translations": {
         "es": {
           "slug": "limpiezas-puntuales-y-especializadas",
@@ -59,6 +92,17 @@
       "active": true,
       "sortOrder": 0,
       "parent": null,
+      "image": {
+        "filename": "cc791d55ec49f44799fa66f69d1d9bb310250f2cf2bc4c95aadb30ca4b17938c.png",
+        "alt": {
+          "es": "Mantenimiento y conserjería",
+          "de": "Unterhalt und Hauswartung",
+          "fr": "Entretien et conciergerie",
+          "it": "Manutenzione e portineria"
+        },
+        "focalX": 50,
+        "focalY": 50
+      },
       "translations": {
         "es": {
           "slug": "mantenimiento-y-conserjeria",
@@ -88,6 +132,17 @@
       "category": "limpieza-de-espacios",
       "featured": false,
       "sortOrder": 0,
+      "coverImage": {
+        "filename": "7cb70aa38e336db32cf2278b26cc9d253a858fb025a1bfe3a7d5dae657cf331a.png",
+        "alt": {
+          "es": "Limpieza básica",
+          "de": "Regelmäßige Reinigung",
+          "fr": "Nettoyage courant",
+          "it": "Pulizia ordinaria"
+        },
+        "focalX": 50,
+        "focalY": 50
+      },
       "translations": {
         "es": {
           "slug": "limpieza-basica",
@@ -127,6 +182,17 @@
       "category": "limpiezas-puntuales-y-especializadas",
       "featured": false,
       "sortOrder": 8,
+      "coverImage": {
+        "filename": "9987bf8e5495a3d890c0b20249d346e35eb20cd1caae2015563d62849e1b8a49.png",
+        "alt": {
+          "es": "Limpieza de alfombras",
+          "de": "Teppichreinigung",
+          "fr": "Nettoyage de tapis",
+          "it": "Pulizia di tappeti"
+        },
+        "focalX": 50,
+        "focalY": 50
+      },
       "translations": {
         "es": {
           "slug": "limpieza-de-alfombras",
@@ -166,6 +232,17 @@
       "category": "limpieza-de-espacios",
       "featured": false,
       "sortOrder": 1,
+      "coverImage": {
+        "filename": "8e27e975e3a81e8469d12c29654eca764f8591ec5a455317ac82f932b0e465e9.png",
+        "alt": {
+          "es": "Limpieza de edificios",
+          "de": "Gebäudereinigung",
+          "fr": "Nettoyage d’immeubles",
+          "it": "Pulizia di edifici"
+        },
+        "focalX": 50,
+        "focalY": 50
+      },
       "translations": {
         "es": {
           "slug": "limpieza-de-edificios",
@@ -205,6 +282,17 @@
       "category": "limpiezas-puntuales-y-especializadas",
       "featured": false,
       "sortOrder": 10,
+      "coverImage": {
+        "filename": "e1f4c40e4819d7132103ed8f648ae43bdaf9f8561e2a39bc4096c4c096942238.png",
+        "alt": {
+          "es": "Limpieza de escaleras mecánicas",
+          "de": "Rolltreppenreinigung",
+          "fr": "Nettoyage d’escaliers mécaniques",
+          "it": "Pulizia di scale mobili"
+        },
+        "focalX": 50,
+        "focalY": 50
+      },
       "translations": {
         "es": {
           "slug": "limpieza-de-escaleras-mecanicas",
@@ -244,6 +332,17 @@
       "category": "limpieza-de-espacios",
       "featured": false,
       "sortOrder": 4,
+      "coverImage": {
+        "filename": "80022086ec5241e0e6ede844ef57bd6c757a3b2bd1e063f9aaf98b425e237196.png",
+        "alt": {
+          "es": "Limpieza de garajes y estacionamientos",
+          "de": "Reinigung von Garagen und Parkflächen",
+          "fr": "Nettoyage de garages et parkings",
+          "it": "Pulizia di garage e parcheggi"
+        },
+        "focalX": 50,
+        "focalY": 50
+      },
       "translations": {
         "es": {
           "slug": "limpieza-de-garajes-y-estacionamientos",
@@ -283,6 +382,17 @@
       "category": "limpieza-de-espacios",
       "featured": false,
       "sortOrder": 3,
+      "coverImage": {
+        "filename": "7e4ac28a2bb401c7f0bac0b04f540c1137a5f58082d3f1b88f7b5e2690e64e14.png",
+        "alt": {
+          "es": "Limpieza de locales comerciales",
+          "de": "Reinigung von Geschäftsräumen",
+          "fr": "Nettoyage de locaux commerciaux",
+          "it": "Pulizia di locali commerciali"
+        },
+        "focalX": 50,
+        "focalY": 50
+      },
       "translations": {
         "es": {
           "slug": "limpieza-de-locales-comerciales",
@@ -322,6 +432,17 @@
       "category": "mantenimiento-y-conserjeria",
       "featured": false,
       "sortOrder": 11,
+      "coverImage": {
+        "filename": "c551ed071b899e65862a7d742b6def6bba2f9f735ee5b01942ad4a633ae7a4a1.png",
+        "alt": {
+          "es": "Limpieza de mantenimiento periódico",
+          "de": "Unterhaltsreinigung",
+          "fr": "Nettoyage d’entretien périodique",
+          "it": "Pulizia periodica di manutenzione"
+        },
+        "focalX": 50,
+        "focalY": 50
+      },
       "translations": {
         "es": {
           "slug": "limpieza-de-mantenimiento-periodico",
@@ -361,6 +482,17 @@
       "category": "limpieza-de-espacios",
       "featured": false,
       "sortOrder": 0,
+      "coverImage": {
+        "filename": "57f4242deaf11d8d1cc1ba65fa77a779d3694b43a46cb6ed686d87ef683bd1d4.png",
+        "alt": {
+          "es": "Limpieza de oficinas",
+          "de": "Büroreinigung",
+          "fr": "Nettoyage de bureaux",
+          "it": "Pulizia degli uffici"
+        },
+        "focalX": 50,
+        "focalY": 50
+      },
       "translations": {
         "es": {
           "slug": "limpieza-de-oficinas",
@@ -400,6 +532,17 @@
       "category": "limpiezas-puntuales-y-especializadas",
       "featured": false,
       "sortOrder": 7,
+      "coverImage": {
+        "filename": "0bae2392d0bc98ddde670bb01adad4d9661aa2116e91ccd09c55bf6985981bde.png",
+        "alt": {
+          "es": "Limpieza de ventanas, cristales y fachadas",
+          "de": "Fenster-, Glas- und Fassadenreinigung",
+          "fr": "Nettoyage de fenêtres, vitrages et façades",
+          "it": "Pulizia di finestre, vetrate e facciate"
+        },
+        "focalX": 50,
+        "focalY": 50
+      },
       "translations": {
         "es": {
           "slug": "limpieza-de-ventanas-cristales-y-fachadas",
@@ -439,6 +582,17 @@
       "category": "limpieza-de-espacios",
       "featured": false,
       "sortOrder": 2,
+      "coverImage": {
+        "filename": "854740c8b3f25781cd3b99f248d655e545070de2317d0050d7fffdad3dadc088.png",
+        "alt": {
+          "es": "Limpieza de viviendas",
+          "de": "Wohnungsreinigung",
+          "fr": "Nettoyage de logements",
+          "it": "Pulizia di abitazioni"
+        },
+        "focalX": 50,
+        "focalY": 50
+      },
       "translations": {
         "es": {
           "slug": "limpieza-de-viviendas",
@@ -478,6 +632,17 @@
       "category": "limpiezas-puntuales-y-especializadas",
       "featured": false,
       "sortOrder": 5,
+      "coverImage": {
+        "filename": "fb206f7ee2b2c6a0ae120a4adf56a130771aaeae9487fd280c8a93685a0477de.png",
+        "alt": {
+          "es": "Limpieza final de obra",
+          "de": "Bauendreinigung",
+          "fr": "Nettoyage de fin de chantier",
+          "it": "Pulizia di fine cantiere"
+        },
+        "focalX": 50,
+        "focalY": 50
+      },
       "translations": {
         "es": {
           "slug": "limpieza-final-de-obra",
@@ -517,6 +682,17 @@
       "category": "limpiezas-puntuales-y-especializadas",
       "featured": false,
       "sortOrder": 6,
+      "coverImage": {
+        "filename": "a10307390372ea3558c5d1ae6355015614b1a5bfdb4b5e5762530a5248fee916.jpg",
+        "alt": {
+          "es": "Tratamiento y abrillantado de suelos en vestíbulo corporativo",
+          "de": "Bodenbehandlung und Glanzpolitur im Firmenfoyer",
+          "fr": "Traitement et lustrage de sol dans le hall d'entreprise",
+          "it": "Trattamento e lucidatura di pavimenti in atrio aziendale"
+        },
+        "focalX": 50,
+        "focalY": 50
+      },
       "translations": {
         "es": {
           "slug": "limpieza-industrial",
@@ -556,6 +732,17 @@
       "category": "limpiezas-puntuales-y-especializadas",
       "featured": false,
       "sortOrder": 9,
+      "coverImage": {
+        "filename": "c1139ca7eefcfd7cab10009f28299669af102b50a08c4026d2c90458edcd0334.png",
+        "alt": {
+          "es": "Limpieza profunda",
+          "de": "Grundreinigung",
+          "fr": "Nettoyage en profondeur",
+          "it": "Pulizia approfondita"
+        },
+        "focalX": 50,
+        "focalY": 50
+      },
       "translations": {
         "es": {
           "slug": "limpieza-profunda",
@@ -595,6 +782,17 @@
       "category": "mantenimiento-y-conserjeria",
       "featured": false,
       "sortOrder": 12,
+      "coverImage": {
+        "filename": "bb74224a68f59af5a800fbafa41037348de20706688a143ef73a720254045fb7.png",
+        "alt": {
+          "es": "Servicio de conserjería",
+          "de": "Hauswartdienst",
+          "fr": "Service de conciergerie",
+          "it": "Servizio di portineria"
+        },
+        "focalX": 50,
+        "focalY": 50
+      },
       "translations": {
         "es": {
           "slug": "servicio-de-conserjeria",

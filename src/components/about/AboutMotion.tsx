@@ -6,42 +6,46 @@ export default function AboutMotion({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const banner = rootRef.current?.querySelector<HTMLElement>(".about-banner");
-    if (!banner || !("IntersectionObserver" in window)) return;
+    const root = rootRef.current;
+    const stage = root?.querySelector<HTMLElement>(".about-banner-stage");
+    const banner = stage?.querySelector<HTMLElement>(".about-banner");
+    if (!root || !stage || !banner) return;
 
-    const desktopMotion = window.matchMedia(
-      "(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
-    );
-    let visible = false;
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     let frame = 0;
+    let lastProgress = -1;
+
     const update = () => {
       frame = 0;
-      const offset = Math.min(48, Math.max(0, -banner.getBoundingClientRect().top * 0.12));
-      banner.style.setProperty("--about-video-offset", `${offset}px`);
+      const distance = Math.max(1, stage.offsetHeight - banner.offsetHeight);
+      const progress = Math.max(0, Math.min(1, -stage.getBoundingClientRect().top / distance));
+      if (progress === lastProgress) return;
+      lastProgress = progress;
+      banner.style.setProperty("--about-turn-progress", String(progress));
     };
     const schedule = () => {
-      if (visible && desktopMotion.matches && !frame) frame = requestAnimationFrame(update);
+      if (motion.matches && !frame) frame = requestAnimationFrame(update);
     };
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      schedule();
-    });
     const configure = () => {
       cancelAnimationFrame(frame);
       frame = 0;
-      if (desktopMotion.matches) schedule();
-      else banner.style.removeProperty("--about-video-offset");
+      lastProgress = -1;
+      root.classList.toggle("about-turn-enabled", motion.matches);
+      if (motion.matches) update();
+      else banner.style.removeProperty("--about-turn-progress");
     };
 
-    observer.observe(banner);
+    configure();
     window.addEventListener("scroll", schedule, { passive: true });
-    desktopMotion.addEventListener("change", configure);
+    window.addEventListener("resize", schedule);
+    motion.addEventListener("change", configure);
     return () => {
-      observer.disconnect();
       window.removeEventListener("scroll", schedule);
-      desktopMotion.removeEventListener("change", configure);
+      window.removeEventListener("resize", schedule);
+      motion.removeEventListener("change", configure);
       cancelAnimationFrame(frame);
-      banner.style.removeProperty("--about-video-offset");
+      root.classList.remove("about-turn-enabled");
+      banner.style.removeProperty("--about-turn-progress");
     };
   }, []);
 
