@@ -6,7 +6,7 @@ La base técnica utiliza Next.js, Payload CMS y PostgreSQL. El panel en español
 
 ## Arranque local en Windows
 
-Requisitos: Docker Desktop, Git, npm y Node.js compatible con `package.json` (22.23.4 o posterior de la rama 22, o 24.22.1 o posterior). Inicia Docker Desktop antes de ejecutar los comandos.
+Requisitos: Docker Desktop, Git, npm y Node.js compatible con `package.json` (22.23.5 o posterior de la rama 22, 24.22.3 o posterior de la rama 24, o 26.13.1 en adelante). Inicia Docker Desktop antes de ejecutar los comandos.
 
 1. Copia `.env.example` a `.env.local`. Pon la misma contraseña alfanumérica en `POSTGRES_PASSWORD` y dentro de `DATABASE_URL`. Genera un valor independiente para `PAYLOAD_SECRET`. Puedes generar cada valor con `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`.
 2. Desde la raíz del proyecto, ejecuta:
