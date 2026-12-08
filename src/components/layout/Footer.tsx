@@ -5,11 +5,11 @@ import {
 } from "@fortawesome/free-brands-svg-icons";
 import type { Locale } from "@/i18n/config";
 import { publicMessages } from "@/i18n/public-messages";
-import { menuLabel, servicePath } from "@/lib/menu-routes";
+import { menuLabel } from "@/lib/menu-routes";
 import Link from "next/link";
 import type { CompanySetting } from "@/payload-types";
 import type { MenuEntry } from "@/lib/menu-routes";
-import { publicFooterServices, publicServiceCategories } from "@/lib/public-services";
+import { publicServiceGroups } from "@/lib/public-services";
 import { publicFooterContent } from "@/lib/public-pages";
 import FooterServices from "./FooterServices";
 
@@ -52,30 +52,10 @@ export async function Footer({
   quoteHref,
 }: Props) {
   const t = publicMessages[locale];
-  const [categories, services, { legalLinks, text }] = await Promise.all([
-    publicServiceCategories(locale),
-    publicFooterServices(locale),
+  const [categoryGroups, { legalLinks, text }] = await Promise.all([
+    publicServiceGroups(locale),
     publicFooterContent(locale),
   ]);
-  const categoryGroups = categories.map((category) => ({
-    id: category.id,
-    name: category.name!,
-    services: services
-      .filter(
-        (service) =>
-          service._status === "published" &&
-          service.title &&
-          service.slug &&
-          (typeof service.category === "object"
-            ? service.category?.id
-            : service.category) === category.id,
-      )
-      .map((service) => ({
-        id: service.id,
-        title: service.title!,
-        href: servicePath(locale, service.slug!),
-      })),
-  }));
   const name = company.tradeName || "MAGIE Facility Service C&D";
   const social = (company.socialLinks || []).flatMap((item) => {
     try {

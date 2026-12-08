@@ -1,4 +1,39 @@
-import type { Field } from "payload";
+import type { Field, SelectField, TextField } from "payload";
+import { youtubeVideoId } from "@/lib/youtube-video";
+
+export const aboutBannerMediaField = {
+  name: "bannerMedia",
+  label: "Tipo de portada",
+  type: "select",
+  defaultValue: "video",
+  options: [
+    { label: "Video", value: "video" },
+    { label: "Imagen", value: "image" },
+  ],
+  admin: {
+    description: "Para la opción Imagen se usa la imagen principal de la página.",
+    isClearable: false,
+    isSortable: false,
+    placeholder: "Elige el tipo de portada",
+  },
+} satisfies SelectField;
+
+export const aboutBannerVideoField = {
+  name: "bannerVideoUrl",
+  label: "Enlace de YouTube del video de portada",
+  type: "text",
+  maxLength: 2048,
+  admin: {
+    description: "Pega el enlace de un video que permita reproducirse en otros sitios. Si vacías el campo, se usa el video local.",
+  },
+  validate: (value: unknown) => {
+    if (value == null) return true;
+    if (typeof value === "string" && (!value.trim() || (value.length <= 2048 && youtubeVideoId(value)))) {
+      return true;
+    }
+    return "Ingresa un enlace HTTPS válido de YouTube.";
+  },
+} satisfies TextField;
 
 export const aboutFields: Field = {
   name: "about",
@@ -12,6 +47,8 @@ export const aboutFields: Field = {
         {
           label: "Banner y presentación",
           fields: [
+            aboutBannerMediaField,
+            aboutBannerVideoField,
             {
               name: "bannerTitle",
               label: "Título del banner",
@@ -58,6 +95,25 @@ export const aboutFields: Field = {
               type: "text",
               localized: true,
             },
+          ],
+        },
+        {
+          label: "Trayectoria y cobertura",
+          fields: [
+            { name: "statsEnabled", label: "Mostrar la sección", type: "checkbox", defaultValue: true },
+            { name: "statsTitle", label: "Título de la sección", type: "text", localized: true },
+            {
+              name: "experienceValue", label: "Años de experiencia", type: "text", localized: true,
+              admin: { description: "Puedes escribir una cifra como +5." },
+            },
+            { name: "experienceLabel", label: "Texto de experiencia", type: "text", localized: true },
+            {
+              name: "citiesValue", label: "Número de ciudades atendidas", type: "text", localized: true,
+              admin: { description: "La tarjeta de ciudades se muestra cuando este campo tiene un valor." },
+            },
+            { name: "citiesLabel", label: "Texto de cobertura", type: "text", localized: true },
+            { name: "trainedStaffValue", label: "Porcentaje de personal capacitado", type: "text", localized: true },
+            { name: "trainedStaffLabel", label: "Texto de personal capacitado", type: "text", localized: true },
           ],
         },
         {

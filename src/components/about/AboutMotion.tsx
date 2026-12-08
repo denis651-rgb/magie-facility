@@ -1,53 +1,9 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 
 export default function AboutMotion({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    const stage = root?.querySelector<HTMLElement>(".about-banner-stage");
-    const banner = stage?.querySelector<HTMLElement>(".about-banner");
-    if (!root || !stage || !banner) return;
-
-    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
-    let frame = 0;
-    let lastProgress = -1;
-
-    const update = () => {
-      frame = 0;
-      const distance = Math.max(1, stage.offsetHeight - banner.offsetHeight);
-      const progress = Math.max(0, Math.min(1, -stage.getBoundingClientRect().top / distance));
-      if (progress === lastProgress) return;
-      lastProgress = progress;
-      banner.style.setProperty("--about-turn-progress", String(progress));
-    };
-    const schedule = () => {
-      if (motion.matches && !frame) frame = requestAnimationFrame(update);
-    };
-    const configure = () => {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      lastProgress = -1;
-      root.classList.toggle("about-turn-enabled", motion.matches);
-      if (motion.matches) update();
-      else banner.style.removeProperty("--about-turn-progress");
-    };
-
-    configure();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    motion.addEventListener("change", configure);
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      motion.removeEventListener("change", configure);
-      cancelAnimationFrame(frame);
-      root.classList.remove("about-turn-enabled");
-      banner.style.removeProperty("--about-turn-progress");
-    };
-  }, []);
 
   useLayoutEffect(() => {
     const root = rootRef.current;

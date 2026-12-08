@@ -31,8 +31,8 @@ import { BannerImageField as BannerImageField_bff79b4c5b93b9234f1ccf8ca8e8e727 }
 import { AdminIcon as AdminIcon_66cdd4a9c3bf6b79287efde5c627e612 } from '@/components/layout/AdminBrand'
 import { AdminLogo as AdminLogo_66cdd4a9c3bf6b79287efde5c627e612 } from '@/components/layout/AdminBrand'
 import { default as default_2c1a9ba6591e66293bcc2a729cddbdb1 } from '@/components/admin/AdminLoginHeading'
-import { default as default_4ffc89759688bd174b2c7285c8161d12 } from '@/components/admin/AdminLoginBubbles'
 import { default as default_b610d9f99b2be03ed1f8ad62aff793fd } from '@/components/admin/AdminNavHeader'
+import { default as default_4ffc89759688bd174b2c7285c8161d12 } from '@/components/admin/AdminLoginBubbles'
 import { default as default_946c859be44a15a64e53473166ff6352 } from '@/components/layout/AdminShortcuts'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
@@ -71,8 +71,8 @@ export const importMap = {
   "@/components/layout/AdminBrand#AdminIcon": AdminIcon_66cdd4a9c3bf6b79287efde5c627e612,
   "@/components/layout/AdminBrand#AdminLogo": AdminLogo_66cdd4a9c3bf6b79287efde5c627e612,
   "@/components/admin/AdminLoginHeading#default": default_2c1a9ba6591e66293bcc2a729cddbdb1,
-  "@/components/admin/AdminLoginBubbles#default": default_4ffc89759688bd174b2c7285c8161d12,
   "@/components/admin/AdminNavHeader#default": default_b610d9f99b2be03ed1f8ad62aff793fd,
+  "@/components/admin/AdminLoginBubbles#default": default_4ffc89759688bd174b2c7285c8161d12,
   "@/components/layout/AdminShortcuts#default": default_946c859be44a15a64e53473166ff6352,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

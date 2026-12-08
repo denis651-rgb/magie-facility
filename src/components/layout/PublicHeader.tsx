@@ -15,6 +15,8 @@ import {
 import { isLocale, locales, type Locale } from "@/i18n/config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { publicMessages } from "@/i18n/public-messages";
+import type { PublicServiceGroup } from "@/lib/public-services";
+import HeaderServices from "./HeaderServices";
 
 const languageNames: Record<Locale, string> = {
   es: "Español",
@@ -77,12 +79,14 @@ export default function PublicHeader({
   phone,
   menu,
   languageRoutes,
+  serviceGroups,
 }: {
   name: string;
   logoSrc: string;
   phone?: string;
   menu: MenuEntry[];
   languageRoutes: LanguagePaths[];
+  serviceGroups: PublicServiceGroup[];
 }) {
   const pathname = usePathname();
   const segment = pathname.split("/")[1];
@@ -187,6 +191,19 @@ export default function PublicHeader({
               .filter((route) => route[locale])
               .map((route) => {
                 const href = route[locale]!;
+                if (route.section === "services" && serviceGroups.length) {
+                  return (
+                    <HeaderServices
+                      key={`${route.key}:${pathname}:${open}`}
+                      categories={serviceGroups}
+                      label={menuLabel(route, locale)}
+                      allLabel={t.allServices}
+                      href={href}
+                      current={current === route}
+                      onNavigate={() => setOpen(false)}
+                    />
+                  );
+                }
                 return (
                   <Link
                     key={route.key}

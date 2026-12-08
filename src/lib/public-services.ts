@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/config";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import type { Media, Service } from "@/payload-types";
+import { servicePath } from "@/lib/menu-routes";
 
 export async function publicServiceCategories(
   locale: Locale,
@@ -39,7 +40,7 @@ export async function publicServices(locale: Locale = "es") {
   return result.docs;
 }
 
-export async function publicFooterServices(locale: Locale) {
+async function publicServiceLinks(locale: Locale) {
   const payload = await getPayload({ config });
   const result = await payload.find({
     collection: "services",
@@ -55,6 +56,24 @@ export async function publicFooterServices(locale: Locale) {
   });
   return result.docs;
 }
+
+export const publicServiceGroups = cache(async (locale: Locale) => {
+  const [categories, services] = await Promise.all([
+    publicServiceCategories(locale),
+    publicServiceLinks(locale),
+  ]);
+  const linksByCategory = new Map<number, { id: number; title: string; href: string }[]>();
+  for (const service of services) {
+    const categoryId = typeof service.category === "object" ? service.category?.id : service.category;
+    if (categoryId == null || service._status !== "published" || !service.title || !service.slug) continue;
+    const links = linksByCategory.get(categoryId) ?? [];
+    links.push({ id: service.id, title: service.title, href: servicePath(locale, service.slug) });
+    linksByCategory.set(categoryId, links);
+  }
+  return categories.map(({ id, name }) => ({ id, name, services: linksByCategory.get(id) ?? [] }));
+});
+
+export type PublicServiceGroup = Awaited<ReturnType<typeof publicServiceGroups>>[number];
 
 export const publicService = cache(async (slug: string, locale: Locale = "es") => {
   const payload = await getPayload({ config });
