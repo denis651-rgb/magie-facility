@@ -134,7 +134,7 @@ export async function publicMenu(): Promise<MenuEntry[]> {
       {
         ...paths,
         key: item.id || String(index),
-        section: item.destination || undefined,
+        section: page?.pageDesign === "services" ? "services" : item.destination || undefined,
         labelES: label("es"),
         labelDE: label("de"),
         labelFR: label("fr"),
