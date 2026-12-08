@@ -55,7 +55,7 @@ export default function HeroHeadline({ lead, accent }: { lead: string; accent: s
   ) : text;
 
   return (
-    <h1>
+    <h1 style={{whiteSpace: "pre-line"}}>
       <span>{renderLine(lead)}</span>
       {accent && <em>{renderLine(accent)}</em>}
     </h1>

@@ -1,4 +1,6 @@
 "use client";
+import PageText from "@/components/visual-editor/PageText";
+import {usePageVisual} from "@/components/visual-editor/PageVisualContext";
 import { useLayoutEffect, useRef } from "react";
 import PublicImage from "@/components/layout/PublicImage";
 type Props = {
@@ -15,10 +17,11 @@ export default function ServicesPresentation({
   approachText,
   photo,
 }: Props) {
+  const editor=usePageVisual();
   const root = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const element = root.current;
-    if (!element || !("IntersectionObserver" in window)) return;
+    if (!element || editor || !("IntersectionObserver" in window)) return;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (preference.matches) return;
     const targets = element.querySelectorAll<HTMLElement>(
@@ -49,31 +52,23 @@ export default function ServicesPresentation({
       element.classList.remove("has-motion");
       preference.removeEventListener("change", disable);
     };
-  }, []);
+  }, [Boolean(editor)]);
   return (
     <div className={`service-copy services-presentation${photo ? " services-presentation--with-photo" : ""}`} ref={root}>
-      {photo && (
-        <PublicImage
-          className="services-presentation__photo"
-          src={photo.src}
-          alt={photo.alt}
-          sizes="auto, (max-width: 720px) 90vw, 40vw"
-          style={{ objectPosition: `${photo.focalX ?? 50}% ${photo.focalY ?? 50}%` }}
-        />
-      )}
+      {photo && <PublicImage className="services-presentation__photo" src={photo.src} alt={photo.alt} sizes="auto, (max-width: 720px) 90vw, 40vw" style={{objectPosition: `${photo.focalX ?? 50}% ${photo.focalY ?? 50}%`}}/>}
       <div className="services-presentation__copy">
-        {(introTitle || introText) && (
-          <div className="services-presentation__block">
-            {introTitle && <h2>{introTitle}</h2>}
-            {introText && <p>{introText}</p>}
-          </div>
-        )}
-        {(approachTitle || approachText) && (
-          <div className="services-presentation__block">
-            {approachTitle && <h2>{approachTitle}</h2>}
-            {approachText && <p>{approachText}</p>}
-          </div>
-        )}
+      {(introTitle || introText || editor) && (
+        <div className="services-presentation__block">
+          {(introTitle || editor) && <PageText as="h2" path="servicesContent.introTitle" label="Título de presentación" value={introTitle || ""} />}
+          {(introText || editor) && <PageText as="p" path="servicesContent.introText" label="Presentación de Servicios" value={introText || ""} multiline />}
+        </div>
+      )}
+      {(approachTitle || approachText || editor) && (
+        <div className="services-presentation__block">
+          {(approachTitle || editor) && <PageText as="h2" path="servicesContent.approachTitle" label="Título de propuesta" value={approachTitle || ""} />}
+          {(approachText || editor) && <PageText as="p" path="servicesContent.approachText" label="Propuesta de Servicios" value={approachText || ""} multiline />}
+        </div>
+      )}
       </div>
     </div>
   );

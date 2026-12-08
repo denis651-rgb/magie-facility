@@ -1,0 +1,8 @@
+.record-visual-frame, .record-visual-frame * { box-sizing:border-box; }
+.record-visual-frame * { animation:none !important; transition:none !important; }
+.record-visual-frame .service-info__body, .record-visual-frame .service-info__photo { opacity:1; transform:none; }
+.record-photo-pending { display:grid; min-height:200px; place-items:center; border:1px dashed #9ab7ac; border-radius:12px; color:#46645b; background:#edf3ee; }
+.record-visual-frame .service-info__hero--text .service-info__body { min-width:0; }
+.record-visual-frame .service-info__hero--text .service-info__photo { order:1; }
+.record-visual-frame .portfolio-project { margin:0; }
+.record-text:empty { min-height:1.6em; }

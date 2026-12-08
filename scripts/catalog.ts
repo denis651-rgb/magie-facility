@@ -147,7 +147,17 @@ async function exportCatalog(payload: Payload) {
 }
 
 function matchExisting<T extends Service | ServiceCategory>(docs: T[], source: Category | Entry) {
-  const matches = docs.filter((doc) => asObject(doc.slug)[defaultLocale] === primary(source));
+  // Recognize the two category spellings used before the team's catalogue update.
+  // Reuse their records so local photos and existing relationships survive the rename.
+  const aliases: Record<string, string> = {
+    "limpiezas-puntuales-y-especializadas": "limpiezas-puntuales-y-especializados",
+    "mantenimiento-y-conserjeria": "mantenimiento-y-consergeria",
+  };
+  const key = primary(source);
+  const matches = docs.filter((doc) => asObject(doc.slug)[defaultLocale] === key);
+  if (!matches.length && "active" in source && aliases[key]) {
+    matches.push(...docs.filter((doc) => asObject(doc.slug)[defaultLocale] === aliases[key]));
+  }
   if (matches.length > 1) throw new Error(`Hay más de un registro local con el identificador ${primary(source)}.`);
   const match = matches[0];
   for (const locale of locales) {

@@ -1,5 +1,9 @@
 import SiteIcon from "@/components/ui/SiteIcon";
-import { RichText } from "@payloadcms/richtext-lexical/react";
+import PageTextBase from '@/components/visual-editor/PageText'
+import type {ComponentProps} from 'react'
+import PageControl from '@/components/visual-editor/PageControl'
+import PageHeroImage,{PageImageButton} from '@/components/visual-editor/PageHeroImage'
+import {getHomeUI} from '@/lib/home-content'
 import config from "@payload-config";
 import Link from "next/link";
 import { getPayload } from "payload";
@@ -10,7 +14,6 @@ import HeroHeadline from "./HeroHeadline";
 import LightRays from "./react-bits/LightRays";
 import type { Locale } from "@/i18n/config";
 import type { Media, Page } from "@/payload-types";
-import { publicMessages } from "@/i18n/public-messages";
 import { aboutSegments, contactSegments, projectSegments, servicePath, whySegments } from "@/lib/menu-routes";
 import { publicCatalogPath } from "@/lib/public-pages";
 import { serviceImage } from "@/lib/public-services";
@@ -23,9 +26,8 @@ import BeforeAfterSlider from "./BeforeAfterSlider";
 import Reveal from "./Reveal";
 import "./home.css";
 
-export default async function HomePage({ locale, page: passedPage }: { locale: Locale; page?: Page }) {
+export default async function HomePage({ locale, page: passedPage, pageOverride, visualEditor=false }: { locale: Locale; page?: Page; pageOverride?:Page; visualEditor?:boolean }) {
   const payload = await getPayload({ config });
-  const t = publicMessages[locale];
   const copy = homeCopy[locale];
   const scope = { locale, fallbackLocale: false, overrideAccess: true } as const;
   const published = { _status: { equals: "published" } };
@@ -63,7 +65,7 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
   ]);
   const selected = navigation.homePage;
   const homeID = typeof selected === "object" ? selected?.id : selected;
-  const pages = !passedPage && homeID
+  const pages = !passedPage && !pageOverride && homeID
     ? await payload.find({
         collection: "pages",
         ...scope,
@@ -73,16 +75,22 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
         where: { ...published, id: { equals: homeID } },
       })
     : undefined;
-  const selectedPage = passedPage ?? pages?.docs[0];
+  const selectedPage = pageOverride ?? passedPage ?? pages?.docs[0];
   const page = selectedPage?.title ? selectedPage : undefined;
   const h = page?.home?.[0];
+  const t=getHomeUI(locale,page?.homeContent);
   const pageMediaSrc = (media: number | Media | null | undefined, fallback: string) => {
     const mediaID = typeof media === "object" ? media?.id : media;
     return mediaID && page ? `/media/paginas/${page.id}?media=${mediaID}` : fallback;
   };
   const pageTitleIsDefault = !page?.title || /^(inicio|home|startseite|accueil)(?:\s*[|:–-].*)?$/i.test(page.title.trim());
   const heroHeadline = h?.headline || (pageTitleIsDefault ? copy.headline : page.title!);
+  const headlineSplit=heroHeadline.lastIndexOf(". ");
+  const headlineLead=headlineSplit >= 0 ? heroHeadline.slice(0,headlineSplit+1) : heroHeadline;
+  const headlineAccent=headlineSplit >= 0 ? heroHeadline.slice(headlineSplit+2) : "";
   const heroIntro = h?.intro || copy.intro;
+  const defaults:Record<string,string>={headline:pageTitleIsDefault?copy.headline:page!.title,intro:copy.intro,purposeEyebrow:copy.purpose.eyebrow,purposeTitle:copy.purpose.title,purposeIntro:copy.purpose.intro,missionTitle:copy.purpose.missionTitle,missionText:copy.purpose.missionText,visionTitle:copy.purpose.visionTitle,visionText:copy.purpose.visionText,serviceTitle:copy.serviceTitle,sectorsTitle:copy.sectorsTitle,sectorsIntro:copy.sectorsIntro,whyEyebrow:copy.why,whyTitle:copy.whyTitle,whyText:copy.whyText,projectText:copy.projectText,testimonialsTitle:copy.testimonialsTitle,testimonialsIntro:copy.testimonialsIntro,processEyebrow:copy.process,processTitle:copy.processTitle,coverageTitle:copy.coverageTitle,coverageIntro:copy.coverageIntro,guaranteeTitle:copy.guaranteeTitle,guaranteeText:copy.guaranteeText};
+  function PageText(props:ComponentProps<typeof PageTextBase>){return <PageTextBase {...props} fallback={props.path.startsWith('home.0.')?defaults[props.path.slice(7)]:undefined}/>}
   const aboutData = aboutPages.docs[0]?.about;
   const purpose = {
     eyebrow: h?.purposeEyebrow || copy.purpose.eyebrow,
@@ -128,7 +136,7 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
   const testimonialsTitle = h?.testimonialsTitle || copy.testimonialsTitle;
   const testimonialsIntro = h?.testimonialsIntro || copy.testimonialsIntro;
   const testimonials = h?.testimonials?.length
-    ? h.testimonials.map((item) => ({ ...item, rating: Math.min(5, Math.max(1, item.rating ?? 5)) }))
+    ? h.testimonials.map((item, index) => ({ ...item, rating: Math.min(5, Math.max(1, item.rating ?? 5)) }))
     : copy.testimonials;
   const processEyebrow = h?.processEyebrow || copy.process;
   const processTitle = h?.processTitle || copy.processTitle;
@@ -138,31 +146,22 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
   const cantons = h?.cantons?.length ? h.cantons.map((c) => c.label) : copy.cantons;
   const guaranteeTitle = h?.guaranteeTitle || copy.guaranteeTitle;
   const guaranteeText = h?.guaranteeText || copy.guaranteeText;
-  const headlineSplit = heroHeadline.lastIndexOf(". ");
-  const headlineLead = headlineSplit > 0 ? heroHeadline.slice(0, headlineSplit + 1) : heroHeadline;
-  const headlineAccent = headlineSplit > 0 ? heroHeadline.slice(headlineSplit + 2) : "";
   const companyName = company.tradeName || "MAGIE Facility Service C&D";
   const phone = (company.whatsapp || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "");
   const quote = /^[1-9]\d{6,14}$/.test(phone) ? buildWhatsAppUrl(phone, t.quoteMessage) : undefined;
   const contactHref = `/${locale}/${contactSegments[locale]}`;
   const catalogHref = page?.showServices ? "#home-services" : catalog;
-  const featuredServices = services.docs.filter((service) => service.title && service.slug).slice(0, 3);
+  const featuredServices = services.docs.filter((service) => service.featured && service.title && service.slug).slice(0, 3);
   const featuredProjects = projects.docs.filter((project) => project.title).slice(0, 3);
-  const allProjectsLabel = {
-    es: "Ver todos los trabajos",
-    de: "Alle Referenzen ansehen",
-    fr: "Voir toutes les réalisations",
-    it: "Vedi tutti i lavori",
-  }[locale];
 
   function quoteButton() {
     return quote ? (
       <a className="magie-home__button magie-home__button--primary" href={quote} target="_blank" rel="noopener noreferrer">
-        {t.quoteShort} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
+        <PageText path="homeContent.ui.quoteShort" value={t.quoteShort} label="Texto del enlace"/> <span className="magie-home__button-icon" aria-hidden="true"><SiteIcon name="arrow-up-right"/></span>
       </a>
     ) : (
       <Link className="magie-home__button magie-home__button--primary" href={contactHref}>
-        {t.quoteShort} <span aria-hidden="true"><SiteIcon name="arrow-right" /></span>
+        <PageText path="homeContent.ui.quoteShort" value={t.quoteShort} label="Texto del enlace"/> <span className="magie-home__button-icon" aria-hidden="true"><SiteIcon name="arrow-right"/></span>
       </Link>
     );
   }
@@ -170,34 +169,20 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
   return (
     <main className="magie-home">
       <section className="magie-home__hero">
-        <HeroVideo />
-        <div className="magie-home__hero-light" aria-hidden="true">
-          <LightRays
-            raysOrigin="top-right"
-            raysColor="#a8d98b"
-            raysSpeed={0.32}
-            rayLength={1.3}
-            lightSpread={0.85}
-            raySharpness={0.12}
-            intensity={0.75}
-            maxDevicePixelRatio={0.75}
-            followMouse={false}
-            clickPulse={false}
-            intro={false}
-          />
-        </div>
+        <HeroVideo/>
+        {!visualEditor && <div className="magie-home__hero-light" aria-hidden="true"><LightRays raysOrigin="top-right" raysColor="#a8d98b" raysSpeed={0.32} rayLength={1.3} lightSpread={0.85} raySharpness={0.12} intensity={0.75} maxDevicePixelRatio={0.75} followMouse={false} clickPulse={false} intro={false}/></div>}
         <div className="magie-home__hero-copy">
           <p className="magie-home__brand">{companyName}</p>
-          <HeroHeadline key={heroHeadline} lead={headlineLead} accent={headlineAccent} />
-          <p>{heroIntro}</p>
+          {visualEditor ? <PageText as="h1" path="home.0.headline" value={heroHeadline} label="Título de Inicio" headline multiline/> : <HeroHeadline lead={headlineLead} accent={headlineAccent}/>}
+          <PageText as="p" path="home.0.intro" value={heroIntro} label="Texto de Inicio" multiline/>
           <div className="magie-home__actions">
             {quoteButton()}
-            <Link className="magie-home__button" href={catalogHref}>{t.services}</Link>
+            <Link className="magie-home__button" href={catalogHref}><PageText path="homeContent.ui.services" value={t.services} label="Texto del enlace"/></Link>
           </div>
         </div>
         <div className="magie-home__hero-seal" aria-hidden="true">
           <span>MAGIE</span>
-          <strong>{t.services}</strong>
+          <strong><PageText path="homeContent.ui.services" value={t.services} label="Texto del enlace"/></strong>
         </div>
         <a className="magie-home__scroll" href="#home-purpose-heading" aria-label={purpose.title}>
           <span aria-hidden="true"><SiteIcon name="arrow-down" /></span>
@@ -207,35 +192,37 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
       <Reveal><section data-reveal-item className="magie-purpose magie-home__section" aria-labelledby="home-purpose-heading">
         <div className="magie-home__section-heading">
           <div>
-            <p className="magie-home__eyebrow">{purpose.eyebrow}</p>
-            <h2 id="home-purpose-heading">{purpose.title}</h2>
-            <p className="magie-purpose__intro">{purpose.intro}</p>
+            <PageText as="p" className="magie-home__eyebrow" path="home.0.purposeEyebrow" value={purpose.eyebrow} label="Texto de Inicio" multiline/>
+            <PageText as="h2" id="home-purpose-heading" path="home.0.purposeTitle" value={purpose.title} label="Texto de Inicio" multiline/>
+            <PageText as="p" className="magie-purpose__intro" path="home.0.purposeIntro" value={purpose.intro} label="Texto de Inicio" multiline/>
           </div>
-          <Link className="magie-home__section-link" href={`/${locale}/${aboutSegments[locale]}`}>{t.about} <span aria-hidden="true"><SiteIcon name="arrow-right" /></span></Link>
+          <Link className="magie-home__section-link" href={`/${locale}/${aboutSegments[locale]}`}><PageText path="homeContent.ui.about" value={t.about} label="Texto del enlace"/> <span aria-hidden="true"><SiteIcon name="arrow-right"/></span></Link>
         </div>
 
         <div className="magie-purpose__grid">
           <div className="magie-purpose__card magie-purpose__card--mission">
-            <span className="magie-purpose__card-tag">{purpose.missionTitle}</span>
-            <p>{purpose.missionText}</p>
+            <PageText as="span" className="magie-purpose__card-tag" path={aboutData?.missionTitle ? "" : "home.0.missionTitle"} value={purpose.missionTitle} label="Texto de Inicio" multiline/>
+            <PageText as="p" path={aboutData?.mission ? "" : "home.0.missionText"} value={purpose.missionText} label="Texto de Inicio" multiline/>
           </div>
           <div className="magie-purpose__card magie-purpose__card--vision">
-            <span className="magie-purpose__card-tag">{purpose.visionTitle}</span>
-            <p>{purpose.visionText}</p>
+            <PageText as="span" className="magie-purpose__card-tag" path={aboutData?.visionTitle ? "" : "home.0.visionTitle"} value={purpose.visionTitle} label="Texto de Inicio" multiline/>
+            <PageText as="p" path={aboutData?.vision ? "" : "home.0.visionText"} value={purpose.visionText} label="Texto de Inicio" multiline/>
           </div>
         </div>
+        {aboutPages.docs[0] && <PageControl collection="pages" id={aboutPages.docs[0].id} label="Editar misión y visión en Nuestra Empresa"/>}
 
         <div className="magie-purpose__pillars">
-          {purpose.pillars.map((pillar) => (
+          {purpose.pillars.map((pillar, index) => (
             <div key={pillar.title} className="magie-purpose__pillar">
               <span className="magie-purpose__pillar-check" aria-hidden="true"><SiteIcon name="check" /></span>
               <div>
-                <strong>{pillar.title}</strong>
-                <p>{pillar.text}</p>
+                <strong><PageText path={`home.0.pillars.${index}.title`} value={pillar.title} label="Texto de tarjeta de Inicio" multiline/></strong>
+                <PageText as="p" path={`home.0.pillars.${index}.text`} value={pillar.text} label="Texto de tarjeta de Inicio" multiline/>
               </div>
             </div>
           ))}
         </div>
+        <PageControl path="home.0.pillars" label="Administrar los pilares"/>
       </section></Reveal>
 
       <Reveal><div data-reveal-item className="magie-home__section">
@@ -247,6 +234,7 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
           beforeLabel={compare.beforeLabel}
           afterLabel={compare.afterLabel}
           items={compare.items}
+          defaultItems={copy.compare.items}
         />
       </div></Reveal>
 
@@ -258,10 +246,10 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
         <Reveal><section data-reveal-item id="home-services" className="magie-home__section" aria-labelledby="home-services-heading">
           <div className="magie-home__section-heading">
             <div>
-              <p className="magie-home__eyebrow">{t.services}</p>
-              <h2 id="home-services-heading">{serviceTitle}</h2>
+              <p className="magie-home__eyebrow"><PageText path="homeContent.ui.services" value={t.services} label="Texto del enlace"/></p>
+              <PageText as="h2" id="home-services-heading" path="home.0.serviceTitle" value={serviceTitle} label="Texto de Inicio" multiline/>
             </div>
-            <Link className="magie-home__section-link" href={catalog}>{t.allServices} <span aria-hidden="true"><SiteIcon name="arrow-right" /></span></Link>
+            <Link className="magie-home__section-link" href={catalog}><PageText path="homeContent.ui.allServices" value={t.allServices} label="Texto del enlace"/> <span aria-hidden="true"><SiteIcon name="arrow-right"/></span></Link>
           </div>
           {featuredServices.length > 0 ? (
             <div className="magie-home__grid">
@@ -273,10 +261,11 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
                     loading="lazy"
                   />
                   <div>
-                    <h3><Link href={servicePath(locale, service.slug || "")}>{service.title}</Link></h3>
-                    {service.summary && <p>{service.summary}</p>}
+                    <h3 className="record-text"><Link href={servicePath(locale, service.slug || "")}>{service.title}</Link></h3>
+                    {service.summary && <p className="record-text">{service.summary}</p>}
+                    <PageControl collection="services" id={service.id} label="Editar este servicio"/>
                     <Link className="magie-home__section-link" href={servicePath(locale, service.slug || "")}>
-                      {t.serviceRead} <span aria-hidden="true"><SiteIcon name="arrow-right" /></span>
+                      <PageText path="homeContent.ui.serviceRead" value={t.serviceRead} label="Texto del enlace"/> <span aria-hidden="true"><SiteIcon name="arrow-right"/></span>
                     </Link>
                   </div>
                 </article>
@@ -289,48 +278,50 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
       <Reveal><section data-reveal-item className="magie-home__sectors magie-home__section" aria-labelledby="home-sectors-heading">
         <div className="magie-home__section-heading">
           <div>
-            <p className="magie-home__eyebrow">{t.services}</p>
-            <h2 id="home-sectors-heading">{sectorsTitle}</h2>
-            <p>{sectorsIntro}</p>
+            <p className="magie-home__eyebrow"><PageText path="homeContent.ui.services" value={t.services} label="Texto del enlace"/></p>
+            <PageText as="h2" id="home-sectors-heading" path="home.0.sectorsTitle" value={sectorsTitle} label="Texto de Inicio" multiline/>
+            <PageText as="p" path="home.0.sectorsIntro" value={sectorsIntro} label="Texto de Inicio" multiline/>
           </div>
         </div>
         <div className="magie-home__sectors-grid">
-          {sectors.map((sector) => (
+          {sectors.map((sector, index) => (
             <article data-reveal-item key={sector.title} className="magie-home__sector-card">
-              <span className="magie-home__sector-tag">{sector.tag}</span>
-              <h3>{sector.title}</h3>
-              <p>{sector.description}</p>
+              <PageText as="span" className="magie-home__sector-tag" path={`home.0.sectors.${index}.tag`} value={sector.tag} label="Texto de tarjeta de Inicio" multiline/>
+              <PageText as="h3" path={`home.0.sectors.${index}.title`} value={sector.title} label="Texto de tarjeta de Inicio" multiline/>
+              <PageText as="p" path={`home.0.sectors.${index}.description`} value={sector.description} label="Texto de tarjeta de Inicio" multiline/>
             </article>
           ))}
         </div>
+        <PageControl path="home.0.sectors" label="Administrar sectores"/>
       </section></Reveal>
 
       <Reveal><section data-reveal-item className="magie-home__why magie-home__section" aria-labelledby="home-why-heading">
         <div className="magie-home__why-intro">
-          <p className="magie-home__eyebrow">{whyEyebrow}</p>
-          <h2 id="home-why-heading">{whyTitle}</h2>
-          <p>{whyText}</p>
-          <Link href={`/${locale}/${whySegments[locale]}`}>{whyEyebrow} <span aria-hidden="true"><SiteIcon name="arrow-right" /></span></Link>
+          <PageText as="p" className="magie-home__eyebrow" path="home.0.whyEyebrow" value={whyEyebrow} label="Texto de Inicio" multiline/>
+          <PageText as="h2" id="home-why-heading" path="home.0.whyTitle" value={whyTitle} label="Texto de Inicio" multiline/>
+          <PageText as="p" path="home.0.whyText" value={whyText} label="Texto de Inicio" multiline/>
+          <Link href={`/${locale}/${whySegments[locale]}`}><PageText path="home.0.whyEyebrow" value={whyEyebrow} label="Enlace ¿Por qué elegirnos?"/> <span aria-hidden="true"><SiteIcon name="arrow-right"/></span></Link>
         </div>
         <div className="magie-home__qualities">
-          {qualities.map((quality) => (
+          {qualities.map((quality, index) => (
             <article data-reveal-item key={quality.title}>
-              <span aria-hidden="true"><SiteIcon name="check" /></span>
-              <div><h3>{quality.title}</h3><p>{quality.text}</p></div>
+              <span aria-hidden="true"><SiteIcon name="check"/></span>
+              <div><PageText as="h3" path={`home.0.qualities.${index}.title`} value={quality.title} label="Texto de tarjeta de Inicio" multiline/><PageText as="p" path={`home.0.qualities.${index}.text`} value={quality.text} label="Texto de tarjeta de Inicio" multiline/></div>
             </article>
           ))}
         </div>
+        <PageControl path="home.0.qualities" label="Administrar ventajas"/>
       </section></Reveal>
 
       {featuredProjects.length > 0 && (
         <Reveal><section data-reveal-item className="magie-home__section" aria-labelledby="home-projects-heading">
           <div className="magie-home__section-heading">
             <div>
-              <p className="magie-home__eyebrow">{t.projects}</p>
-              <h2 id="home-projects-heading">{t.completedProjects}</h2>
-              <p>{projectText}</p>
+              <p className="magie-home__eyebrow"><PageText path="homeContent.ui.projects" value={t.projects} label="Texto del enlace"/></p>
+              <h2 id="home-projects-heading"><PageText path="homeContent.ui.completedProjects" value={t.completedProjects} label="Texto del enlace"/></h2>
+              <PageText as="p" path="home.0.projectText" value={projectText} label="Texto de Inicio" multiline/>
             </div>
-            <Link className="magie-home__section-link" href={`/${locale}/${projectSegments[locale]}`}>{t.projectsTitle} <span aria-hidden="true"><SiteIcon name="arrow-right" /></span></Link>
+            <Link className="magie-home__section-link" href={`/${locale}/${projectSegments[locale]}`}><PageText path="homeContent.ui.projectsTitle" value={t.projectsTitle} label="Texto del enlace"/> <span aria-hidden="true"><SiteIcon name="arrow-right"/></span></Link>
           </div>
           <div className="magie-home__projects-showcase">
             {featuredProjects.map((project) => {
@@ -347,12 +338,13 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
                     </div>
                   )}
                   <div className="magie-home__project-blob-copy">
-                    <h3>
+                    <h3 className="record-text">
                       <Link href={`/${locale}/${projectSegments[locale]}`}>{project.title}</Link>
                     </h3>
-                    {project.summary && <p>{project.summary}</p>}
+                    {project.summary && <p className="record-text">{project.summary}</p>}
+                    <PageControl collection="projects" id={project.id} label="Editar este trabajo"/>
                     <Link className="magie-home__section-link" href={`/${locale}/${projectSegments[locale]}`}>
-                      {t.projectsTitle} <span aria-hidden="true"><SiteIcon name="arrow-right" /></span>
+                      <PageText path="homeContent.ui.projectsTitle" value={t.projectsTitle} label="Texto del enlace"/> <span aria-hidden="true"><SiteIcon name="arrow-right"/></span>
                     </Link>
                   </div>
                 </article>
@@ -361,7 +353,7 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
           </div>
           <div className="magie-home__projects-more">
             <Link className="magie-home__button magie-home__button--projects" href={`/${locale}/${projectSegments[locale]}`}>
-              {allProjectsLabel} <span aria-hidden="true"><SiteIcon name="arrow-right" /></span>
+              <PageText path="homeContent.ui.allProjects" value={t.allProjects} label="Enlace para ver todos los trabajos"/> <span aria-hidden="true"><SiteIcon name="arrow-right"/></span>
             </Link>
           </div>
         </section></Reveal>
@@ -370,13 +362,13 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
       <Reveal><section data-reveal-item className="magie-home__testimonials magie-home__section" aria-labelledby="home-testimonials-heading">
         <div className="magie-home__section-heading">
           <div>
-            <p className="magie-home__eyebrow">{t.about}</p>
-            <h2 id="home-testimonials-heading">{testimonialsTitle}</h2>
-            <p>{testimonialsIntro}</p>
+            <p className="magie-home__eyebrow"><PageText path="homeContent.ui.about" value={t.about} label="Texto del enlace"/></p>
+            <PageText as="h2" id="home-testimonials-heading" path="home.0.testimonialsTitle" value={testimonialsTitle} label="Texto de Inicio" multiline/>
+            <PageText as="p" path="home.0.testimonialsIntro" value={testimonialsIntro} label="Texto de Inicio" multiline/>
           </div>
         </div>
         <div className="magie-home__testimonials-grid">
-          {testimonials.map((item) => (
+          {testimonials.map((item, index) => (
             <article data-reveal-item key={item.name} className="magie-home__testimonial-card">
               <div className="magie-home__testimonial-stars" aria-label={`${item.rating} / 5`}>
                 {Array.from({ length: item.rating }).map((_, i) => (
@@ -384,51 +376,55 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
                 ))}
               </div>
               <blockquote className="magie-home__testimonial-quote">
-                &ldquo;{item.text}&rdquo;
+                &ldquo;<PageText path={`home.0.testimonials.${index}.text`} value={item.text} label="Testimonio" multiline/>&rdquo;
               </blockquote>
               <div className="magie-home__testimonial-author">
-                <strong>{item.name}</strong>
-                <span>{item.role} &bull; {item.location}</span>
+                <strong><PageText path={`home.0.testimonials.${index}.name`} value={item.name} label="Texto de tarjeta de Inicio" multiline/></strong>
+                <span><PageText path={`home.0.testimonials.${index}.role`} value={item.role} label="Cargo del testimonio"/> &bull; <PageText path={`home.0.testimonials.${index}.location`} value={item.location} label="Lugar del testimonio"/></span>
               </div>
             </article>
           ))}
         </div>
+        <PageControl path="home.0.testimonials" label="Administrar testimonios y valoraciones"/>
       </section></Reveal>
 
       <Reveal><section data-reveal-item className="magie-home__process magie-home__section" aria-labelledby="home-process-heading">
-        <p className="magie-home__eyebrow">{processEyebrow}</p>
-        <h2 id="home-process-heading">{processTitle}</h2>
+        <PageText as="p" className="magie-home__eyebrow" path="home.0.processEyebrow" value={processEyebrow} label="Texto de Inicio" multiline/>
+        <PageText as="h2" id="home-process-heading" path="home.0.processTitle" value={processTitle} label="Texto de Inicio" multiline/>
         <ol>
-          {steps.map((step) => (
-            <li data-reveal-item key={step.title}><h3>{step.title}</h3><p>{step.text}</p></li>
+          {steps.map((step, index) => (
+            <li data-reveal-item key={step.title}><PageText as="h3" path={`home.0.steps.${index}.title`} value={step.title} label="Texto de tarjeta de Inicio" multiline/><PageText as="p" path={`home.0.steps.${index}.text`} value={step.text} label="Texto de tarjeta de Inicio" multiline/></li>
           ))}
         </ol>
+        <PageControl path="home.0.steps" label="Administrar pasos del servicio"/>
       </section></Reveal>
 
       <Reveal><section data-reveal-item className="magie-home__coverage-guarantee magie-home__section" aria-labelledby="home-coverage-heading">
         <div className="magie-home__coverage-guarantee-grid">
           <div className="magie-home__coverage-block">
-            <p className="magie-home__eyebrow">{coverageTitle}</p>
-            <h2 id="home-coverage-heading">{coverageTitle}</h2>
-            <p className="magie-home__coverage-intro">{coverageIntro}</p>
+            <PageText as="p" className="magie-home__eyebrow" path="home.0.coverageTitle" value={coverageTitle} label="Texto de Inicio" multiline/>
+            <PageText as="h2" id="home-coverage-heading" path="home.0.coverageTitle" value={coverageTitle} label="Texto de Inicio" multiline/>
+            <PageText as="p" className="magie-home__coverage-intro" path="home.0.coverageIntro" value={coverageIntro} label="Texto de Inicio" multiline/>
             <div className="magie-home__cantons-list">
-              {cantons.map((canton) => (
+              {cantons.map((canton,index) => (
                 <span key={canton} className="magie-home__canton-pill">
-                  {canton}
+                  <PageText path={`home.0.cantons.${index}.label`} value={canton} label="Zona atendida"/>
                 </span>
               ))}
             </div>
+            <PageControl path="home.0.cantons" label="Administrar zonas atendidas"/>
           </div>
           <div className="magie-home__guarantee-card">
-            <div className="magie-home__guarantee-badge" aria-hidden="true"><SiteIcon name="check" /></div>
-            <h3>{guaranteeTitle}</h3>
-            <p>{guaranteeText}</p>
+            <div className="magie-home__guarantee-badge" aria-hidden="true"><SiteIcon name="check"/></div>
+            <PageText as="h3" path="home.0.guaranteeTitle" value={guaranteeTitle} label="Texto de Inicio" multiline/>
+            <PageText as="p" path="home.0.guaranteeText" value={guaranteeText} label="Texto de Inicio" multiline/>
             {quoteButton()}
           </div>
         </div>
       </section></Reveal>
 
-      <Reveal><section data-reveal-item className="magie-home__section magie-home__contact" aria-labelledby="contact-form-title">
+      <Reveal><section data-reveal-item className="magie-home__contact" aria-labelledby="contact-form-title">
+        {contactData.page && <PageControl collection="pages" id={contactData.page.id} label="Editar este formulario en Contacto"/>}
         <ContactForm
           copy={contactData.copy}
           channel={contactData.channel}

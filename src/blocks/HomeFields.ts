@@ -6,8 +6,8 @@ const text = (
   multiline = false,
 ): TextField | TextareaField =>
   multiline
-    ? { name, label, type: "textarea" }
-    : { name, label, type: "text" };
+    ? { name, label, type: "textarea", admin:{hidden:name.startsWith('quote')} }
+    : { name, label, type: "text", admin:{hidden:name.startsWith('quote')} };
 
 export const homeFields: Field = {
   name: "home",
@@ -147,6 +147,7 @@ export const homeFields: Field = {
         },
         {
           label: "Cobertura, garantía y cotización",
+          description: "El formulario de presupuesto se comparte con Contacto. Sus textos, campos y canal de envío se editan en Páginas → Contacto.",
           fields: [
             text("coverageTitle", "Título de cobertura"),
             text("coverageIntro", "Introducción de cobertura", true),
@@ -174,6 +175,7 @@ export const homeFields: Field = {
             text("quoteServicePlaceholder", "Opción inicial de servicio"),
             {
               name: "quoteServices",
+              admin:{hidden:true},
               label: "Servicios del selector de cotización",
               type: "array",
               fields: [

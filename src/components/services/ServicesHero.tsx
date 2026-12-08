@@ -1,8 +1,9 @@
 "use client";
 
 import SiteIcon from "@/components/ui/SiteIcon";
-import PublicImage from "@/components/layout/PublicImage";
-import { useEffect, useRef, type CSSProperties, type PointerEvent } from "react";
+import PageHeroImage,{PageImageButton} from "@/components/visual-editor/PageHeroImage";
+import PageText from "@/components/visual-editor/PageText";
+import { useEffect, useRef, type PointerEvent, type CSSProperties } from "react";
 
 function moveExploreButton(event: PointerEvent<HTMLAnchorElement>) {
   if (
@@ -26,36 +27,36 @@ function resetExploreButton(event: PointerEvent<HTMLAnchorElement>) {
 type Props = {
   eyebrow: string;
   title: string;
+  defaultTitle?:string;
+  defaultEyebrow?:string;
   subtitle?: string | null;
   image?: string;
   focalX?: number | null;
   focalY?: number | null;
   overlay: number;
   parallax: boolean;
-  exploreLabel: string;
-  quoteLabel: string;
-  quoteHref: string;
-  externalQuote: boolean;
+  visualEditor?:boolean;
+  exploreLabel: string; quoteLabel: string; quoteHref: string; externalQuote: boolean;
 };
 
 export default function ServicesHero({
   eyebrow,
   title,
+  defaultTitle,
+  defaultEyebrow,
   subtitle,
   image,
   focalX,
   focalY,
   overlay,
   parallax,
-  exploreLabel,
-  quoteLabel,
-  quoteHref,
-  externalQuote,
+  visualEditor=false,
+  exploreLabel, quoteLabel, quoteHref, externalQuote,
 }: Props) {
   const root = useRef<HTMLElement>(null);
   useEffect(() => {
     const element = root.current;
-    if (!element || !parallax || !image) return;
+    if (!element || visualEditor || !parallax || !image) return;
     const media = window.matchMedia(
       "(prefers-reduced-motion: no-preference) and (min-width: 801px)",
     );
@@ -97,7 +98,7 @@ export default function ServicesHero({
       media.removeEventListener("change", configure);
       element.style.removeProperty("--hero-scroll");
     };
-  }, [parallax, image]);
+  }, [parallax, image, visualEditor]);
 
   const style = { "--hero-overlay": overlay } as CSSProperties;
   return (
@@ -107,9 +108,10 @@ export default function ServicesHero({
       style={style}
       aria-labelledby="services-cover-title"
     >
-      {image && (
-        <div className="services-cover__background" aria-hidden="true">
-          <PublicImage
+      {(image || visualEditor) && (
+        <div className="services-cover__background" aria-hidden={!visualEditor}>
+          <PageHeroImage
+            editButton={false}
             className="services-cover__image"
             src={image}
             variant="hero"
@@ -122,15 +124,16 @@ export default function ServicesHero({
         </div>
       )}
       <div className="services-cover__shade" aria-hidden="true" />
+      <PageImageButton/>
       <div className="services-cover__content">
-        <p className="services-cover__eyebrow">{eyebrow}</p>
-        <h1 id="services-cover-title">{title}</h1>
-        {subtitle && <p className="services-cover__subtitle">{subtitle}</p>}
+        <PageText as="p" className="services-cover__eyebrow" path="servicesContent.heroEyebrow" label="Texto superior de Servicios" value={eyebrow} fallback={defaultEyebrow}/>
+        <PageText as="h1" id="services-cover-title" path="servicesContent.heroTitle" label="Título de Servicios" value={title} fallback={defaultTitle} multiline />
+        {(subtitle || visualEditor) && <PageText as="p" className="services-cover__subtitle" path="servicesContent.heroSubtitle" label="Subtítulo de Servicios" value={subtitle || ""} multiline />}
         <div className="services-cover__actions">
           <a
             className="services-cover__explore"
             href="#servicios-catalogo"
-            onPointerMove={moveExploreButton}
+            onPointerMove={visualEditor ? undefined : moveExploreButton}
             onPointerLeave={resetExploreButton}
             onPointerCancel={resetExploreButton}
           >

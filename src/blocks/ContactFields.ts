@@ -25,7 +25,7 @@ export const contactFields: Field = {
   admin: {
     condition: (data) => data.pageDesign === "contact",
     description:
-      "El logo, teléfono, correo y perfiles se editan en Datos de la empresa.",
+      "El teléfono, WhatsApp, correo, dirección del mapa y perfiles se editan en Datos de la empresa.",
   },
   fields: [
     {
@@ -37,8 +37,8 @@ export const contactFields: Field = {
             text("eyebrow", "Texto sobre el título"),
             text("title", "Título principal"),
             text("intro", "Introducción", true),
-            text("sideTitle", "Frase junto al logotipo"),
-            text("sideDescription", "Descripción junto al logotipo", true),
+            text("sideTitle", "Título junto al mapa"),
+            text("sideDescription", "Descripción junto al mapa", true),
           ],
         },
         {
