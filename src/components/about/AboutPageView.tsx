@@ -46,17 +46,15 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
   }
   const content = (
       <main className="about-page" lang={locale}>
-        <div className="about-banner-stage">
-          <section className="about-banner" aria-labelledby="about-title">
-            <HeroVideo src="/videos/video-de-entrada.mp4" className="about-banner__video"/>
-            <div className="about-banner__shade" />
-            <div className="about-container about-banner__content">
-              <p>{name}</p>
-              {text('bannerTitle', about?.bannerTitle || t.about, 'Título del banner', 'h1', undefined, 'about-title')}
-              {(about?.bannerSubtitle || controls) && text('bannerSubtitle', about?.bannerSubtitle || '', 'Subtítulo del banner', 'div', 'about-banner__subtitle')}
-            </div>
-          </section>
-        </div>
+        <section className="about-banner" aria-labelledby="about-title">
+          <HeroVideo src="/videos/video-de-entrada.mp4" className="about-banner__video"/>
+          <div className="about-banner__shade" />
+          <div className="about-container about-banner__content">
+            <p>{name}</p>
+            {text('bannerTitle', about?.bannerTitle || t.about, 'Título del banner', 'h1', undefined, 'about-title')}
+            {(about?.bannerSubtitle || controls) && text('bannerSubtitle', about?.bannerSubtitle || '', 'Subtítulo del banner', 'div', 'about-banner__subtitle')}
+          </div>
+        </section>
 
         <section
           className="about-container about-intro"
@@ -96,6 +94,7 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
             <div className="about-container">
               <p className="about-eyebrow">{name}</p>
               {text('valuesTitle', about.valuesTitle || t.values, 'Título de valores', 'h2', undefined, 'about-values-title')}
+            </div>
               <div className="about-values__strip" data-marquee><div className="about-values__track">{(controls ? [false] : [false,true]).map(duplicate => <ul className="about-values__list" key={String(duplicate)} aria-hidden={duplicate || undefined} role="list">
                 {(about.values || []).map((value, index) => (
                   <li key={value.id || value.label} data-reveal="right">
@@ -106,7 +105,6 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
                   </li>
                 ))}
               </ul>)}</div></div>
-            </div>
           </section>
         )}
 
