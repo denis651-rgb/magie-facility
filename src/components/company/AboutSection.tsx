@@ -1,3 +1,4 @@
+import SiteIcon from "@/components/ui/SiteIcon";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import config from "@payload-config";
 import Link from "next/link";
@@ -43,7 +44,7 @@ export default async function AboutSection({ locale, page: suppliedPage }: { loc
           <h1>{about?.bannerTitle || c.aboutTitle}</h1>
           <p className="mf-company-lead">{about?.bannerSubtitle || c.aboutIntro}</p>
           <Link className="mf-button" href={`/${locale}/${contactSegments[locale]}`}>
-            {about?.buttonLabel || t.quoteShort}<span aria-hidden="true">↗</span>
+            {about?.buttonLabel || t.quoteShort}<span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
           </Link>
         </div>
         <figure className="mf-company-hero__photo">
@@ -77,7 +78,7 @@ export default async function AboutSection({ locale, page: suppliedPage }: { loc
           <div className="mf-company-value-grid">
             {values.map((value) => (
               <article key={value.title}>
-                <span className="mf-company-mark" aria-hidden="true">✦</span>
+                <span className="mf-company-mark" aria-hidden="true"><SiteIcon name="sparkles" /></span>
                 <h3>{value.title}</h3>
                 {value.text && <p>{value.text}</p>}
               </article>

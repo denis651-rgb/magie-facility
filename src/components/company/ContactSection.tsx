@@ -1,3 +1,4 @@
+import SiteIcon from "@/components/ui/SiteIcon";
 import config from "@payload-config";
 import { getPayload } from "payload";
 import type { Locale } from "@/i18n/config";
@@ -50,12 +51,12 @@ export default async function ContactSection({ locale }: { locale: Locale }) {
             <h2>{c.contactDetails}</h2>
             <p>{company.tradeName || "MAGIE Facility Service C&D"}</p>
             <dl>
-              {whatsapp && <div><dt>WhatsApp</dt><dd><a href={buildWhatsAppUrl(whatsapp, t.quoteMessage)} target="_blank" rel="noopener noreferrer">+{whatsapp} <span aria-hidden="true">↗</span></a></dd></div>}
+              {whatsapp && <div><dt>WhatsApp</dt><dd><a href={buildWhatsAppUrl(whatsapp, t.quoteMessage)} target="_blank" rel="noopener noreferrer">+{whatsapp} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span></a></dd></div>}
               {telephone && <div><dt>{t.phone}</dt><dd><a href={`tel:${telephone}`}>{company.phone}</a></dd></div>}
               {email && <div><dt>{t.email}</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>}
               {location && <div><dt>{c.locationLabel}</dt><dd>{location}</dd></div>}
             </dl>
-            {socials.length > 0 && <div className="mf-contact-social"><p>{c.social}</p>{socials.map((item) => <a key={item.id || item.href} href={item.href} target="_blank" rel="noopener noreferrer">{item.platform} <span aria-hidden="true">↗</span></a>)}</div>}
+            {socials.length > 0 && <div className="mf-contact-social"><p>{c.social}</p>{socials.map((item) => <a key={item.id || item.href} href={item.href} target="_blank" rel="noopener noreferrer">{item.platform} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span></a>)}</div>}
           </div>
           <img src="/images/magie-interior.webp" alt="" width={650} height={420} loading="lazy" />
         </aside>

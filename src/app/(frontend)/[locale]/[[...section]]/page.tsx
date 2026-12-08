@@ -1,3 +1,4 @@
+import SiteIcon from "@/components/ui/SiteIcon";
 import ServicesLanding from "@/components/services/ServicesLanding";
 import { isLocale } from "@/i18n/config";
 import { publicMessages } from "@/i18n/public-messages";
@@ -323,7 +324,7 @@ export default async function SectionPage({
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {item.title} ↗
+                      {item.title} <SiteIcon name="arrow-up-right" />
                     </a>
                   ) : null,
                 )}
@@ -333,7 +334,6 @@ export default async function SectionPage({
         </section>
       )}
 
-      <footer>{companyName}</footer>
     </main>
   );
 }

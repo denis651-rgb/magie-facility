@@ -1,4 +1,6 @@
 "use client";
+
+import SiteIcon from "@/components/ui/SiteIcon";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -26,7 +28,7 @@ export default function CatalogBackLink({
       }
       scroll={!token}
     >
-      ← {label}
+      <SiteIcon name="arrow-left" /> {label}
     </Link>
   );
 }

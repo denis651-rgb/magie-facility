@@ -1,3 +1,4 @@
+import SiteIcon from "@/components/ui/SiteIcon";
 import type { Locale } from "@/i18n/config";
 
 export default function ContactMap({
@@ -30,7 +31,7 @@ export default function ContactMap({
       >
         <strong>{title}</strong>
         <span>{address}</span>
-        <small>{openLabel} ↗</small>
+        <small>{openLabel} <SiteIcon name="arrow-up-right" /></small>
       </a>
     </div>
   );

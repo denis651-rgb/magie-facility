@@ -1,5 +1,6 @@
 "use client";
 
+import SiteIcon from "@/components/ui/SiteIcon";
 import { useState, useRef, useEffect, useCallback } from "react";
 import type { Locale } from "@/i18n/config";
 
@@ -184,9 +185,7 @@ export default function BeforeAfterSlider({
                 goTo(currentIndex - 1);
               }}
             >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-              </svg>
+              <SiteIcon name="arrow-left" />
             </button>
             <button
               type="button"
@@ -199,9 +198,7 @@ export default function BeforeAfterSlider({
                 goTo(currentIndex + 1);
               }}
             >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 5l7 7-7 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-              </svg>
+              <SiteIcon name="arrow-right" />
             </button>
           </>
         )}
@@ -214,16 +211,7 @@ export default function BeforeAfterSlider({
         >
           <div className="magie-compare__handle-line" />
           <div className="magie-compare__handle-circle">
-            <svg viewBox="0 0 20 20" className="magie-compare__handle-arrows" aria-hidden="true">
-              <path
-                d="M7 4l-4 6 4 6M13 4l4 6-4 6"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                fill="none"
-              />
-            </svg>
+            <SiteIcon name="compare" />
           </div>
         </div>
       </div>

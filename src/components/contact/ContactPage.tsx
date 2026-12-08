@@ -1,3 +1,4 @@
+import SiteIcon from "@/components/ui/SiteIcon";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import { cache } from "react";
@@ -66,7 +67,6 @@ export const contactPageData = cache(async (locale: Locale) => {
 export default async function ContactPage({ locale }: { locale: Locale }) {
   const { settings, company, copy, channel, destination } =
     await contactPageData(locale);
-  const name = company.tradeName || "MAGIE Facility Service C&D";
   const address = [
     company.address,
     company.postalCode,
@@ -191,7 +191,7 @@ export default async function ContactPage({ locale }: { locale: Locale }) {
                       <strong>{item.platform}</strong>
                       {item.handle && <span>{item.handle}</span>}
                       <span className="contact-social-arrow" aria-hidden="true">
-                        ↗
+                        <SiteIcon name="arrow-up-right" />
                       </span>
                     </a>
                   ))
@@ -210,12 +210,6 @@ export default async function ContactPage({ locale }: { locale: Locale }) {
           </section>
         )}
       </main>
-      <footer className="contact-footer contact-container">
-        <span>
-          © {new Date().getFullYear()} {name}
-        </span>
-        <span>{copy.footer}</span>
-      </footer>
     </div>
   );
 }

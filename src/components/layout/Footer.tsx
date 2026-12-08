@@ -1,21 +1,47 @@
+import SiteIcon from "@/components/ui/SiteIcon";
+import {
+  faFacebookF, faInstagram, faLinkedinIn, faPinterestP, faSnapchat,
+  faTelegram, faThreads, faTiktok, faWhatsapp, faXTwitter, faYoutube,
+} from "@fortawesome/free-brands-svg-icons";
 import type { Locale } from "@/i18n/config";
 import { publicMessages } from "@/i18n/public-messages";
 import { menuLabel, servicePath } from "@/lib/menu-routes";
 import Link from "next/link";
-import type { CompanySetting, Service } from "@/payload-types";
+import type { CompanySetting } from "@/payload-types";
 import type { MenuEntry } from "@/lib/menu-routes";
-import { publicServiceCategories } from "@/lib/public-services";
+import { publicFooterServices, publicServiceCategories } from "@/lib/public-services";
+import { publicFooterContent } from "@/lib/public-pages";
 import FooterServices from "./FooterServices";
+
+const socialBrands = [
+  { icon: faFacebookF, domains: ["facebook.com", "fb.com", "fb.me"], names: ["facebook", "fb"] },
+  { icon: faInstagram, domains: ["instagram.com"], names: ["instagram", "ig"] },
+  { icon: faLinkedinIn, domains: ["linkedin.com", "lnkd.in"], names: ["linkedin"] },
+  { icon: faPinterestP, domains: ["pinterest.com", "pin.it"], names: ["pinterest"] },
+  { icon: faSnapchat, domains: ["snapchat.com"], names: ["snapchat"] },
+  { icon: faTelegram, domains: ["telegram.org", "t.me"], names: ["telegram"] },
+  { icon: faThreads, domains: ["threads.net", "threads.com"], names: ["threads"] },
+  { icon: faTiktok, domains: ["tiktok.com"], names: ["tiktok"] },
+  { icon: faWhatsapp, domains: ["whatsapp.com", "wa.me"], names: ["whatsapp"] },
+  { icon: faXTwitter, domains: ["x.com", "twitter.com", "t.co"], names: ["x", "twitter", "xtwitter", "twitterx"] },
+  { icon: faYoutube, domains: ["youtube.com", "youtu.be"], names: ["youtube"] },
+];
+
+function socialBrand(platform: string, hostname: string) {
+  const name = platform.toLowerCase().replace(/[^a-z]/g, "");
+  return (
+    socialBrands.find(({ domains }) =>
+      domains.some((domain) => hostname === domain || hostname.endsWith(`.${domain}`)),
+    ) ?? socialBrands.find(({ names }) => names.includes(name))
+  )?.icon;
+}
 
 type Props = {
   locale: Locale;
   company: CompanySetting;
   logoSrc: string;
   menu: MenuEntry[];
-  services: Service[];
   quoteHref: string;
-  legalLinks: { title: string; href: string }[];
-  text: string;
 };
 
 export async function Footer({
@@ -23,13 +49,14 @@ export async function Footer({
   company,
   logoSrc,
   menu,
-  services,
   quoteHref,
-  legalLinks,
-  text,
 }: Props) {
   const t = publicMessages[locale];
-  const categories = await publicServiceCategories(locale);
+  const [categories, services, { legalLinks, text }] = await Promise.all([
+    publicServiceCategories(locale),
+    publicFooterServices(locale),
+    publicFooterContent(locale),
+  ]);
   const categoryGroups = categories.map((category) => ({
     id: category.id,
     name: category.name!,
@@ -50,17 +77,18 @@ export async function Footer({
       })),
   }));
   const name = company.tradeName || "MAGIE Facility Service C&D";
-  const social = (company.socialLinks || []).filter((item) => {
+  const social = (company.socialLinks || []).flatMap((item) => {
     try {
       const url = new URL(item.url);
-      return url.protocol === "https:" && !url.username && !url.password;
+      if (url.protocol !== "https:" || url.username || url.password) return [];
+      return [{ ...item, icon: socialBrand(item.platform, url.hostname) }];
     } catch {
-      return false;
+      return [];
     }
   });
   return (
     <footer className="corporate-footer">
-      <div className="about-container corporate-footer__grid">
+      <div className="about-container corporate-footer__intro">
         <section className="corporate-footer__company">
           <Link href={"/" + locale} aria-label={name}>
             <img
@@ -71,6 +99,27 @@ export async function Footer({
             />
           </Link>
           <p>{company.about || name}</p>
+        </section>
+      </div>
+      <div className="about-container corporate-footer__grid">
+        <section>
+          <h2>{t.footerCompany}</h2>
+          <ul>
+            {menu
+              .filter((item) => item[locale])
+              .map((item) => (
+                <li key={item.key}>
+                  <Link href={item[locale]!}>{menuLabel(item, locale)}</Link>
+                </li>
+              ))}
+          </ul>
+        </section>
+        <section>
+          <h2>{t.services}</h2>
+          <FooterServices categories={categoryGroups} />
+        </section>
+        <section>
+          <h2>{t.contact}</h2>
           <address>
             {company.email && (
               <a href={"mailto:" + company.email}>{company.email}</a>
@@ -88,33 +137,29 @@ export async function Footer({
               </span>
             )}
           </address>
-        </section>
-        <section>
-          <h2>{t.footerCompany}</h2>
-          <ul>
-            {menu
-              .filter((item) => item[locale])
-              .map((item) => (
-                <li key={item.key}>
-                  <Link href={item[locale]!}>{menuLabel(item, locale)}</Link>
-                </li>
-              ))}
-            <li>
-              <a href={quoteHref}>{t.quoteShort}</a>
-            </li>
-          </ul>
-        </section>
-        <section>
-          <h2>{t.services}</h2>
-          <FooterServices categories={categoryGroups} />
+          <a className="corporate-footer__quote" href={quoteHref}>
+            {t.quoteShort} <SiteIcon name="arrow-up-right" />
+          </a>
         </section>
         <section>
           <h2>{t.socialNetworks}</h2>
-          <ul>
+          <ul className="corporate-footer__social">
             {social.map((item) => (
-              <li key={item.id}>
-                <a href={item.url} target="_blank" rel="noopener noreferrer">
-                  {item.platform} <span aria-hidden="true">↗</span>
+              <li key={item.id ?? item.url}>
+                <a href={item.url} target="_blank" rel="noopener noreferrer" aria-label={item.platform} title={item.platform}>
+                  {item.icon ? (
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox={`0 0 ${item.icon.icon[0]} ${item.icon.icon[1]}`}
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                      data-social-icon={item.icon.iconName}
+                    >
+                      {[item.icon.icon[4]].flat().map((path, index) => <path key={index} d={path} />)}
+                    </svg>
+                  ) : <SiteIcon name="link" />}
                 </a>
               </li>
             ))}
@@ -122,9 +167,8 @@ export async function Footer({
         </section>
       </div>
       <div className="about-container corporate-footer__bottom">
-        <p>
-          {text || `© ${new Date().getFullYear()} ${name}`}
-        </p>
+        <p>{/©|copyright/i.test(text) ? text : `© ${new Date().getFullYear()} ${name}`}</p>
+        {!!text && !/©|copyright/i.test(text) && <p>{text}</p>}
         {!!legalLinks.length && (
           <nav aria-label={t.legal}>
             {legalLinks.map((item) => (

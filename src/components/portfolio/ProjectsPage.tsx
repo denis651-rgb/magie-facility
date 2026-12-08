@@ -1,3 +1,4 @@
+import SiteIcon from "@/components/ui/SiteIcon";
 import config from "@payload-config";
 import { getPayload } from "payload";
 import Link from "next/link";
@@ -114,10 +115,10 @@ export default async function ProjectsPage({ locale, page }: { locale: Locale; p
                   {project.summary && <p className="portfolio-project__summary">{project.summary}</p>}
                   {external.length > 0 && (
                     <div className="portfolio-project__external" aria-label={relatedMediaLabel}>
-                      {external.map((item) => <a key={item.id} href={item.href} target="_blank" rel="noopener noreferrer">{item.title} <span aria-hidden="true">↗</span></a>)}
+                      {external.map((item) => <a key={item.id} href={item.href} target="_blank" rel="noopener noreferrer">{item.title} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span></a>)}
                     </div>
                   )}
-                  <a className="portfolio-text-link" href={hasWhatsApp ? buildWhatsAppUrl(phone, `${projectQuoteMessage} «${project.title}».`) : contact} target={hasWhatsApp ? "_blank" : undefined} rel={hasWhatsApp ? "noopener noreferrer" : undefined}>{projectContactLabel} <span aria-hidden="true">↗</span></a>
+                  <a className="portfolio-text-link" href={hasWhatsApp ? buildWhatsAppUrl(phone, `${projectQuoteMessage} «${project.title}».`) : contact} target={hasWhatsApp ? "_blank" : undefined} rel={hasWhatsApp ? "noopener noreferrer" : undefined}>{projectContactLabel} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span></a>
                 </div>
               </article>
             );
@@ -126,12 +127,12 @@ export default async function ProjectsPage({ locale, page }: { locale: Locale; p
       ) : (
         <section className="portfolio-empty">
           <figure><img src="/images/magie-interior.webp" alt="" width={1200} height={900} /><figcaption>{t.illustrativeImage}</figcaption></figure>
-          <div><h2>{emptyTitle}</h2><p>{emptyText}</p><Link className="portfolio-text-link" href={contact}>{contactLabel} <span aria-hidden="true">↗</span></Link></div>
+          <div><h2>{emptyTitle}</h2><p>{emptyText}</p><Link className="portfolio-text-link" href={contact}>{contactLabel} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span></Link></div>
         </section>
       )}
       <section className="portfolio-cta">
         <div><h2>{contactTitle}</h2><p>{contactText}</p></div>
-        <Link href={contact} className="portfolio-button">{contactLabel} <span aria-hidden="true">↗</span></Link>
+        <Link href={contact} className="portfolio-button">{contactLabel} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span></Link>
       </section>
       </div>
     </main>

@@ -1,16 +1,19 @@
 "use client";
 import { useLayoutEffect, useRef } from "react";
+import PublicImage from "@/components/layout/PublicImage";
 type Props = {
   introTitle?: string | null;
   introText?: string | null;
   approachTitle?: string | null;
   approachText?: string | null;
+  photo?: { src: string; alt: string; focalX?: number | null; focalY?: number | null };
 };
 export default function ServicesPresentation({
   introTitle,
   introText,
   approachTitle,
   approachText,
+  photo,
 }: Props) {
   const root = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
@@ -48,19 +51,30 @@ export default function ServicesPresentation({
     };
   }, []);
   return (
-    <div className="service-copy services-presentation" ref={root}>
-      {(introTitle || introText) && (
-        <div className="services-presentation__block services-presentation__block--left">
-          {introTitle && <h2>{introTitle}</h2>}
-          {introText && <p>{introText}</p>}
-        </div>
+    <div className={`service-copy services-presentation${photo ? " services-presentation--with-photo" : ""}`} ref={root}>
+      {photo && (
+        <PublicImage
+          className="services-presentation__photo"
+          src={photo.src}
+          alt={photo.alt}
+          sizes="auto, (max-width: 720px) 90vw, 40vw"
+          style={{ objectPosition: `${photo.focalX ?? 50}% ${photo.focalY ?? 50}%` }}
+        />
       )}
-      {(approachTitle || approachText) && (
-        <div className="services-presentation__block services-presentation__block--right">
-          {approachTitle && <h2>{approachTitle}</h2>}
-          {approachText && <p>{approachText}</p>}
-        </div>
-      )}
+      <div className="services-presentation__copy">
+        {(introTitle || introText) && (
+          <div className="services-presentation__block">
+            {introTitle && <h2>{introTitle}</h2>}
+            {introText && <p>{introText}</p>}
+          </div>
+        )}
+        {(approachTitle || approachText) && (
+          <div className="services-presentation__block">
+            {approachTitle && <h2>{approachTitle}</h2>}
+            {approachText && <p>{approachText}</p>}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

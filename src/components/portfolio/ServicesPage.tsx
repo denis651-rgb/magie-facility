@@ -1,3 +1,4 @@
+import SiteIcon from "@/components/ui/SiteIcon";
 import type { Locale } from "@/i18n/config";
 import { contactSegments } from "@/lib/menu-routes";
 import ServiceCatalog from "@/components/services/ServiceCatalog";
@@ -14,7 +15,7 @@ export default async function ServicesPage({ locale }: { locale: Locale }) {
           <p className="portfolio-eyebrow">{t.servicesEyebrow}</p>
           <h1>{t.servicesTitle}</h1>
           <p className="portfolio-intro">{t.servicesIntro}</p>
-          <a className="portfolio-button" href="#service-catalog">{t.catalogTitle} <span aria-hidden="true">↓</span></a>
+          <a className="portfolio-button" href="#service-catalog">{t.catalogTitle} <span aria-hidden="true"><SiteIcon name="arrow-down" /></span></a>
         </div>
         <div className="portfolio-hero__image">
           <img src="/images/magie-cleaning.webp" alt="" width={1200} height={900} fetchPriority="high" />
@@ -25,7 +26,7 @@ export default async function ServicesPage({ locale }: { locale: Locale }) {
       </div>
       <section className="portfolio-cta">
         <div><h2>{t.contactTitle}</h2><p>{t.contactText}</p></div>
-        <Link href={`/${locale}/${contactSegments[locale]}`} className="portfolio-button">{t.contact} <span aria-hidden="true">↗</span></Link>
+        <Link href={`/${locale}/${contactSegments[locale]}`} className="portfolio-button">{t.contact} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span></Link>
       </section>
     </main>
   );

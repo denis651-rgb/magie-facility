@@ -1,3 +1,4 @@
+import SiteIcon from "@/components/ui/SiteIcon";
 import Link from "next/link";
 import config from "@payload-config";
 import { getPayload } from "payload";
@@ -43,7 +44,7 @@ export default async function PublicFooter({ locale, menu }: { locale: Locale; m
             <span>{[company.address, company.postalCode, company.city, company.country].filter(Boolean).join(", ")}</span>
           </address>
           {social.length > 0 && <div className="mf-footer__social">{social.map((item) => (
-            <a key={item.id} href={item.url} target="_blank" rel="noopener noreferrer">{item.platform} ↗</a>
+            <a key={item.id} href={item.url} target="_blank" rel="noopener noreferrer">{item.platform} <SiteIcon name="arrow-up-right" /></a>
           ))}</div>}
         </div>
       </div>
