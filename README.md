@@ -58,9 +58,9 @@ Para recibir o exportar específicamente **Contacto y ¿Por qué elegirnos?**, c
 
 ## Compartir categorías y fichas de servicios
 
-Ejecuta `npm.cmd run catalog:export` en la base que tiene el catálogo y sube `catalog.json` a Git. El archivo guarda las categorías y las fichas publicadas, sus textos por idioma, el orden y la categoría de cada ficha.
+Ejecuta `npm.cmd run catalog:export` en la base que tiene el catálogo y sube `catalog.json` junto con `catalog-media/` a Git. La exportación incluye los textos, el orden y las relaciones del catálogo, las imágenes de categorías, las portadas y galerías de las fichas publicadas, y la imagen principal de la página Servicios.
 
-Después de descargar los cambios y aplicar las migraciones, ejecuta `npm.cmd run catalog:import` para completar el catálogo de Servicios. El comando actualiza los registros con el mismo identificador en español y conserva las imágenes y los enlaces multimedia locales. Si una ficha ya tiene un borrador, aplica los cambios a ese borrador. En caso de identificadores en conflicto, la importación se revierte.
+Después de descargar los cambios, aplicar las migraciones e importar las páginas, ejecuta `npm.cmd run catalog:import`. El comando busca los registros por su identificador en español y restaura las imágenes exportadas en campos vacíos o con archivos faltantes. Conserva las imágenes locales disponibles y los enlaces multimedia. Si hay un borrador de la ficha o de la página, aplica los cambios correspondientes al borrador. Los catálogos anteriores siguen siendo compatibles. Para respaldar todos los datos de Payload, guarda también PostgreSQL y el directorio `media/` juntos.
 
 ## Compartir fichas de trabajos realizados
 

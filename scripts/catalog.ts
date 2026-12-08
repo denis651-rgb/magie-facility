@@ -5,6 +5,7 @@ import { defaultLocale, locales, type Locale } from "../src/i18n/config";
 import config from "../src/payload.config";
 import type { Service, ServiceCategory } from "../src/payload-types";
 import { asObject, keepLocalUploads, portableRichText } from "./portable-content";
+import { catalogMediaImporter, exportCatalogImage, readCatalogImage, type CatalogImage } from "./catalog-media";
 
 const file = "catalog.json";
 const validSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -12,9 +13,10 @@ const query = { locale: "all", fallbackLocale: false, depth: 0 } as const;
 type Translations<T> = Partial<Record<Locale, T>>;
 type CategoryText = { slug: string; name: string; description?: string | null };
 type ServiceText = Pick<Service, "summary" | "description" | "benefits" | "seoTitle" | "seoDescription"> & { slug: string; title: string };
-type Category = { active: boolean; sortOrder: number; parent: string | null; translations: Translations<CategoryText> };
-type Entry = { category: string; featured: boolean; sortOrder: number; translations: Translations<ServiceText> };
-type Catalog = { version: 1; categories: Category[]; services: Entry[] };
+type Category = { active: boolean; sortOrder: number; parent: string | null; translations: Translations<CategoryText>; image?: CatalogImage };
+type Entry = { category: string; featured: boolean; sortOrder: number; translations: Translations<ServiceText>; coverImage?: CatalogImage; gallery?: CatalogImage[] };
+type Catalog = { version: 1; categories: Category[]; services: Entry[]; heroImage?: CatalogImage };
+const servicesPage = { collection: "pages", locale: defaultLocale, depth: 0, limit: 1, where: { slug: { equals: "servicios" }, _status: { equals: "published" } } } as const;
 
 function slug(value: unknown): string {
   if (typeof value !== "string" || !validSlug.test(value)) throw new Error("Identificador de catálogo no válido.");
@@ -102,12 +104,14 @@ function readCatalog(value: unknown): Catalog {
   }
   return validateCatalog({
     version: 1,
+    heroImage: input.heroImage == null ? undefined : readCatalogImage(input.heroImage),
     categories: input.categories.map((entry) => {
       const data = asObject(entry);
       return {
         active: data.active !== false,
         sortOrder: typeof data.sortOrder === "number" ? data.sortOrder : 0,
         parent: data.parent == null ? null : slug(data.parent),
+        image: data.image == null ? undefined : readCatalogImage(data.image),
         translations: translationsOf(data.translations, categoryText),
       };
     }),
@@ -117,6 +121,8 @@ function readCatalog(value: unknown): Catalog {
         category: slug(data.category),
         featured: data.featured === true,
         sortOrder: typeof data.sortOrder === "number" ? data.sortOrder : 0,
+        coverImage: data.coverImage == null ? undefined : readCatalogImage(data.coverImage),
+        gallery: Array.isArray(data.gallery) ? data.gallery.map(readCatalogImage) : undefined,
         translations: translationsOf(data.translations, serviceText),
       };
     }),
@@ -124,23 +130,43 @@ function readCatalog(value: unknown): Catalog {
 }
 
 async function exportCatalog(payload: Payload) {
-  const [categories, services] = await Promise.all([
+  const [categories, services, pages, media] = await Promise.all([
     payload.find({ ...query, collection: "service-categories", pagination: false }),
     payload.find({ ...query, collection: "services", pagination: false, where: { _status: { equals: "published" } } }),
+    payload.find(servicesPage),
+    payload.find({ ...query, collection: "media", pagination: false }),
   ]);
+  const assets = new Map(media.docs.map((doc) => [doc.id, doc]));
+  const exported = new Map<number, Promise<CatalogImage>>();
+  function image(id: number): Promise<CatalogImage> {
+    const existing = exported.get(id);
+    if (existing) return existing;
+    const asset = assets.get(id);
+    if (!asset) throw new Error(`No existe la imagen de catálogo ${id}.`);
+    const pending = exportCatalogImage(asset);
+    exported.set(id, pending);
+    return pending;
+  }
+  function optionalImage(id: number | null | undefined) {
+    return id == null ? undefined : image(id);
+  }
   const names = new Map(categories.docs.map((doc) => [doc.id, slug(asObject(doc.slug)[defaultLocale])]));
   const categoryKey = (id: number | undefined | null) => slug(id == null ? undefined : names.get(id));
   const catalog = validateCatalog({
     version: 1,
-    categories: categories.docs.map((doc) => ({
+    heroImage: await optionalImage(idOf(pages.docs[0]?.heroImage)),
+    categories: (await Promise.all(categories.docs.map(async (doc) => ({
       active: doc.active !== false, sortOrder: doc.sortOrder ?? 0,
       parent: doc.parent ? categoryKey(idOf(doc.parent)) : null,
+      image: await optionalImage(idOf(doc.image)),
       translations: exportTranslations(doc, "name", categoryText),
-    })).sort((a, b) => primary(a).localeCompare(primary(b))),
-    services: services.docs.map((doc) => ({
+    })))).sort((a, b) => primary(a).localeCompare(primary(b))),
+    services: (await Promise.all(services.docs.map(async (doc) => ({
       category: categoryKey(idOf(doc.category)), featured: doc.featured === true, sortOrder: doc.sortOrder ?? 0,
+      coverImage: await optionalImage(idOf(doc.coverImage)),
+      gallery: doc.gallery?.length ? await Promise.all(doc.gallery.map((asset) => image(idOf(asset)!))) : undefined,
       translations: exportTranslations(doc, "title", serviceText),
-    })).sort((a, b) => primary(a).localeCompare(primary(b))),
+    })))).sort((a, b) => primary(a).localeCompare(primary(b))),
   });
   await writeFile(file, JSON.stringify(catalog, null, 2) + "\n");
   console.log(`Exportado: ${file} (${catalog.categories.length} categorías, ${catalog.services.length} fichas publicadas).`);
@@ -169,6 +195,11 @@ async function importCatalog(payload: Payload, catalog: Catalog) {
   const req = await createLocalReq({}, payload);
   await initTransaction(req);
   try {
+    const images = await catalogMediaImporter(payload, req, [
+      ...catalog.categories.flatMap(({ image }) => image ?? []),
+      ...catalog.services.flatMap(({ coverImage, gallery }) => [...(coverImage ? [coverImage] : []), ...(gallery ?? [])]),
+      ...(catalog.heroImage ? [catalog.heroImage] : []),
+    ]);
     const categories = await payload.find({ ...query, collection: "service-categories", pagination: false, req });
     const services = await payload.find({ ...query, collection: "services", pagination: false, req });
     const ids = new Map<string, number>();
@@ -176,7 +207,10 @@ async function importCatalog(payload: Payload, catalog: Catalog) {
     for (const entry of catalog.categories) {
       const current = matchExisting(categories.docs, entry);
       const base = entry.translations[defaultLocale]!;
-      const settings = { active: entry.active, sortOrder: entry.sortOrder };
+      const settings = {
+        active: entry.active, sortOrder: entry.sortOrder,
+        image: entry.image && !images.has(idOf(current?.image)) ? await images.import(entry.image) : undefined,
+      };
       const doc = current ?? await payload.create({
         collection: "service-categories", locale: defaultLocale, req, data: { ...base, ...settings },
       });
@@ -211,7 +245,16 @@ async function importCatalog(payload: Payload, catalog: Catalog) {
       })).docs[0]?.version ?? current : undefined;
       const draft = latest?._status === "draft";
       const base = entry.translations[defaultLocale]!;
-      const settings = { category: ids.get(entry.category)!, featured: entry.featured, sortOrder: entry.sortOrder };
+      let gallery: number[] | undefined;
+      if (entry.gallery?.length && !latest?.gallery?.some((asset) => images.has(idOf(asset)))) {
+        gallery = [];
+        for (const asset of entry.gallery) gallery.push(await images.import(asset));
+      }
+      const settings = {
+        category: ids.get(entry.category)!, featured: entry.featured, sortOrder: entry.sortOrder,
+        coverImage: entry.coverImage && !images.has(idOf(latest?.coverImage)) ? await images.import(entry.coverImage) : undefined,
+        gallery,
+      };
       const doc = current ?? await payload.create({
         collection: "services", locale: defaultLocale, req, data: { ...base, ...settings, _status: "published" },
       });
@@ -238,6 +281,22 @@ async function importCatalog(payload: Payload, catalog: Catalog) {
         }
         if (!Object.keys(data).length) continue;
         await payload.update({ collection: "services", id: doc.id, locale, req, draft, fallbackLocale: false, data });
+        changed++;
+      }
+    }
+    if (catalog.heroImage) {
+      const { docs: [page] } = await payload.find({ ...servicesPage, req });
+      if (!page) throw new Error("Falta la página Servicios. Aplica las migraciones e importa las páginas primero.");
+      const { docs: [latest] } = await payload.findVersions({
+        collection: "pages", depth: 0, limit: 1, req,
+        where: { latest: { equals: true }, parent: { equals: page.id } },
+      });
+      const current = latest?.version ?? page;
+      if (!images.has(idOf(current.heroImage))) {
+        await payload.update({
+          collection: "pages", id: page.id, locale: defaultLocale, req, draft: current._status === "draft",
+          data: { heroImage: await images.import(catalog.heroImage) },
+        });
         changed++;
       }
     }
