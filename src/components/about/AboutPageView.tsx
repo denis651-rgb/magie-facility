@@ -46,15 +46,17 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
   }
   const content = (
       <main className="about-page" lang={locale}>
-        <section className="about-banner" aria-labelledby="about-title">
-          <HeroVideo src="/videos/video-de-entrada.mp4" className="about-banner__video"/>
-          <div className="about-banner__shade" />
-          <div className="about-container about-banner__content">
-            <p>{name}</p>
-            {text('bannerTitle', about?.bannerTitle || t.about, 'Título del banner', 'h1', undefined, 'about-title')}
-            {(about?.bannerSubtitle || controls) && text('bannerSubtitle', about?.bannerSubtitle || '', 'Subtítulo del banner', 'div', 'about-banner__subtitle')}
-          </div>
-        </section>
+        <div className="about-banner-stage">
+          <section className="about-banner" aria-labelledby="about-title">
+            <HeroVideo src="/videos/video-de-entrada.mp4" className="about-banner__video"/>
+            <div className="about-banner__shade" />
+            <div className="about-container about-banner__content">
+              <p>{name}</p>
+              {text('bannerTitle', about?.bannerTitle || t.about, 'Título del banner', 'h1', undefined, 'about-title')}
+              {(about?.bannerSubtitle || controls) && text('bannerSubtitle', about?.bannerSubtitle || '', 'Subtítulo del banner', 'div', 'about-banner__subtitle')}
+            </div>
+          </section>
+        </div>
 
         <section
           className="about-container about-intro"

@@ -23,12 +23,35 @@
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 540px;
+  min-height: 100vh;
+  min-height: 100svh;
   isolation: isolate;
   overflow: hidden;
   background: #163247;
   color: #fff;
   text-align: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .about-turn-enabled .about-banner-stage {
+    position: relative;
+    z-index: 1;
+    min-height: 200svh;
+    pointer-events: none;
+  }
+  .about-turn-enabled .about-banner {
+    --about-turn-progress: 0;
+    position: sticky;
+    top: 0;
+    transform-origin: center top;
+    transform: scaleY(calc(1 - var(--about-turn-progress)));
+  }
+  .about-turn-enabled .about-banner-stage + .about-intro {
+    position: relative;
+    margin-block-start: -100svh;
+  }
+  .about-turn-enabled .about-intro:focus-within {
+    z-index: 2;
+  }
 }
 .about-banner__video,
 .about-banner__video video {
@@ -48,13 +71,6 @@
 }
 .about-banner__video video.is-playing {
   opacity: 1;
-}
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .about-banner__video {
-    top: -48px;
-    height: calc(100% + 48px);
-    transform: translateY(var(--about-video-offset, 0px));
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .about-banner__video video {
@@ -438,9 +454,6 @@
 @media (max-width: 767px) {
   .about-container {
     width: calc(100% - 28px);
-  }
-  .about-banner {
-    min-height: clamp(340px, 56svh, 470px);
   }
   .about-banner__content {
     padding-block: 36px;
