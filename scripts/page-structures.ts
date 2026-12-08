@@ -627,10 +627,11 @@ async function importStructures(payload: Payload, slugs: string[]) {
 }
 
 const [action, ...args] = process.argv.slice(2);
-const slugs = [...new Set(args)];
+const allPages = action === "export" && args.length === 1 && args[0] === "--all";
+const slugs = allPages ? [] : [...new Set(args)];
 if (
   slugs.some((slug) => !validSlug.test(slug)) ||
-  (action === "export" && !slugs.length)
+  (action === "export" && !allPages && !slugs.length)
 ) {
   throw new Error(
     "Indica los identificadores en español, por ejemplo: servicios sobre-nosotros.",
@@ -638,7 +639,14 @@ if (
 }
 const payload = await getPayload({ config });
 try {
-  if (action === "export") await exportStructures(payload, slugs);
+  if (action === "export") {
+    if (allPages) {
+      const pages = await payload.find({collection:"pages",locale:defaultLocale,fallbackLocale:false,depth:0,pagination:false,sort:"slug"});
+      for (const page of pages.docs) if (typeof page.slug === "string" && validSlug.test(page.slug)) slugs.push(page.slug);
+      if (!slugs.length) throw new Error("No hay páginas con identificador en español para exportar.");
+    }
+    await exportStructures(payload, slugs);
+  }
   else if (action === "import") await importStructures(payload, slugs);
   else throw new Error("Usa pages:export o pages:import.");
 } finally {

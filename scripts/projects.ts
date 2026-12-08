@@ -16,7 +16,12 @@ import config from "../src/payload.config";
 import type { Media, Project } from "../src/payload-types";
 import { asObject } from "./portable-content";
 
-const file = "projects.json";
+const [action, ...flags] = process.argv.slice(2);
+if (!["export", "import"].includes(action) || flags.some((flag) => flag !== "--text-only")) {
+  throw new Error("Usa projects:export o projects:import [--text-only].");
+}
+const textOnly = flags.includes("--text-only");
+const file = textOnly ? "projects-text.json" : "projects.json";
 const mediaDir = path.resolve("projects-media");
 const validSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const query = { locale: "all", fallbackLocale: false, depth: 0 } as const;
@@ -108,7 +113,7 @@ function validateExport(data: PortfolioExport): PortfolioExport {
 function readPortfolio(value: unknown): PortfolioExport {
   const input = asObject(value);
   if (input.version !== 1 || !Array.isArray(input.projects)) {
-    throw new Error("El archivo projects.json no tiene el formato esperado.");
+    throw new Error(`El archivo ${file} no tiene el formato esperado.`);
   }
   return validateExport({
     version: 1,
@@ -162,7 +167,7 @@ async function exportProjects(payload: Payload) {
       pagination: false,
       where: { _status: { equals: "published" } },
     }),
-    payload.find({ ...query, collection: "media", pagination: false }),
+    textOnly ? Promise.resolve({ docs: [] as Media[] }) : payload.find({ ...query, collection: "media", pagination: false }),
   ]);
 
   const serviceSlugs = new Map(
@@ -172,7 +177,7 @@ async function exportProjects(payload: Payload) {
     ]),
   );
   const mediaMap = new Map(media.docs.map((doc) => [doc.id, doc]));
-  await mkdir(mediaDir, { recursive: true });
+  if (!textOnly) await mkdir(mediaDir, { recursive: true });
 
   const entries: Entry[] = [];
   for (const doc of projects.docs) {
@@ -192,7 +197,7 @@ async function exportProjects(payload: Payload) {
     });
 
     const gallery: GalleryPhoto[] = [];
-    for (const item of doc.gallery ?? []) {
+    for (const item of textOnly ? [] : doc.gallery ?? []) {
       const id = idOf(item);
       const asset = id != null ? mediaMap.get(id) : undefined;
       if (!asset?.filename) continue;
@@ -230,7 +235,7 @@ async function exportProjects(payload: Payload) {
   });
   await writeFile(file, JSON.stringify(data, null, 2) + "\n");
   console.log(
-    `Exportado: ${file} (${data.projects.length} trabajos publicados).`,
+    `Exportado: ${file} (${data.projects.length} trabajos publicados${textOnly ? "; solo textos y relaciones de servicios, sin archivos" : ""}).`,
   );
 }
 
@@ -378,7 +383,7 @@ async function importProjects(payload: Payload, data: PortfolioExport) {
       });
       const gallery = existingGallery.length
         ? existingGallery
-        : await ensureGalleryIds(payload, entry.gallery, mediaByName, req);
+        : textOnly ? [] : await ensureGalleryIds(payload, entry.gallery, mediaByName, req);
 
       const resolvedServices = entry.services.flatMap((key) => {
         const id = serviceIdsBySlug.get(key);
@@ -448,10 +453,6 @@ async function importProjects(payload: Payload, data: PortfolioExport) {
   }
 }
 
-const action = process.argv[2];
-if (action !== "export" && action !== "import") {
-  throw new Error("Usa projects:export o projects:import.");
-}
 const payload = await getPayload({ config });
 try {
   if (action === "export") await exportProjects(payload);

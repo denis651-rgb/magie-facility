@@ -4,10 +4,11 @@
   "translations": {
     "es": {
       "slug": "inicio",
-      "title": "Inicio",
+      "title": "INICIO",
       "editorial": {
         "seoTitle": null,
         "seoDescription": null,
+        "homeContent": {},
         "content": {
           "root": {
             "type": "root",
@@ -300,6 +301,7 @@
       "editorial": {
         "seoTitle": null,
         "seoDescription": null,
+        "homeContent": {},
         "content": null,
         "home": [
           {
@@ -560,6 +562,7 @@
       "editorial": {
         "seoTitle": null,
         "seoDescription": null,
+        "homeContent": {},
         "content": null,
         "home": [
           {
@@ -820,6 +823,7 @@
       "editorial": {
         "seoTitle": null,
         "seoDescription": null,
+        "homeContent": {},
         "content": null,
         "home": [
           {

@@ -53,6 +53,8 @@ La vista previa editable requiere una sesión de administrador activo y reutiliz
 
 ## Compartir diseños y textos de páginas
 
+Para recibir todo el avance de la rama **mejoras-necesarias**, consulta [la guía del paquete completo](docs/compartir-mejoras-necesarias.md). Después de integrar el código, instalar dependencias y levantar PostgreSQL, `npm.cmd run team:import` aplica las migraciones y carga páginas, catálogo, trabajos de texto y configuración pública. `npm.cmd run team:export` vuelve a exportar el contenido local para compartirlo. Este paquete utiliza `projects-text.json` y conserva las fotografías locales; la importación tradicional de `projects.json` con imágenes sigue disponible por separado.
+
 Cada desarrollador guarda sus páginas en Payload y exporta únicamente las que le corresponden. Usa el último segmento de la URL en español, incluso si ya editaste el título visible.
 
 ```powershell
