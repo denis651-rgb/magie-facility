@@ -1,8 +1,28 @@
 "use client";
 
+import SiteIcon from "@/components/ui/SiteIcon";
 import PageHeroImage,{PageImageButton} from "@/components/visual-editor/PageHeroImage";
 import PageText from "@/components/visual-editor/PageText";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, type PointerEvent, type CSSProperties } from "react";
+
+function moveExploreButton(event: PointerEvent<HTMLAnchorElement>) {
+  if (
+    event.pointerType !== "mouse" ||
+    !window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches
+  ) return;
+
+  const link = event.currentTarget;
+  const bounds = link.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+  link.style.setProperty("--explore-x", `${x * 14}px`);
+  link.style.setProperty("--explore-y", `${y * 10}px`);
+}
+
+function resetExploreButton(event: PointerEvent<HTMLAnchorElement>) {
+  event.currentTarget.style.removeProperty("--explore-x");
+  event.currentTarget.style.removeProperty("--explore-y");
+}
 
 type Props = {
   eyebrow: string;
@@ -16,6 +36,7 @@ type Props = {
   overlay: number;
   parallax: boolean;
   visualEditor?:boolean;
+  exploreLabel: string; quoteLabel: string; quoteHref: string; externalQuote: boolean;
 };
 
 export default function ServicesHero({
@@ -30,6 +51,7 @@ export default function ServicesHero({
   overlay,
   parallax,
   visualEditor=false,
+  exploreLabel, quoteLabel, quoteHref, externalQuote,
 }: Props) {
   const root = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -107,6 +129,27 @@ export default function ServicesHero({
         <PageText as="p" className="services-cover__eyebrow" path="servicesContent.heroEyebrow" label="Texto superior de Servicios" value={eyebrow} fallback={defaultEyebrow}/>
         <PageText as="h1" id="services-cover-title" path="servicesContent.heroTitle" label="Título de Servicios" value={title} fallback={defaultTitle} multiline />
         {(subtitle || visualEditor) && <PageText as="p" className="services-cover__subtitle" path="servicesContent.heroSubtitle" label="Subtítulo de Servicios" value={subtitle || ""} multiline />}
+        <div className="services-cover__actions">
+          <a
+            className="services-cover__explore"
+            href="#servicios-catalogo"
+            onPointerMove={visualEditor ? undefined : moveExploreButton}
+            onPointerLeave={resetExploreButton}
+            onPointerCancel={resetExploreButton}
+          >
+            <span className="services-action services-action--primary">
+              {exploreLabel} <span aria-hidden="true"><SiteIcon name="arrow-down" /></span>
+            </span>
+          </a>
+          <a
+            className="services-action services-action--outline"
+            href={quoteHref}
+            target={externalQuote ? "_blank" : undefined}
+            rel={externalQuote ? "noopener noreferrer" : undefined}
+          >
+            {quoteLabel} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
+          </a>
+        </div>
       </div>
     </section>
   );

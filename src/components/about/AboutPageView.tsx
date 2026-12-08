@@ -1,3 +1,5 @@
+import HeroVideo from "@/components/home/HeroVideo";
+import SiteIcon from "@/components/ui/SiteIcon";
 import {createElement, type ReactNode} from 'react'
 import type {Locale} from '@/i18n/config'
 import type {Media, Page, CompanySetting} from '@/payload-types'
@@ -45,20 +47,8 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
   const content = (
       <main className="about-page" lang={locale}>
         <section className="about-banner" aria-labelledby="about-title">
-          {page.heroImage && (
-            <PublicImage
-              src={controls ? controls.images.heroImage?.url || undefined : imageSrc(page.heroImage)}
-              alt=""
-              variant="hero"
-              loading="eager"
-              fetchPriority="high"
-              sizes="100vw"
-              className="about-banner__image"
-              style={{ objectPosition: position(controls?.images.heroImage || page.heroImage, 42) }}
-            />
-          )}
+          <HeroVideo src="/videos/video-de-entrada.mp4" className="about-banner__video"/>
           <div className="about-banner__shade" />
-          {controls?.editable && <button type="button" className="why-edit-image" onClick={() => controls.onImage('heroImage')}>Cambiar fotografía del banner</button>}
           <div className="about-container about-banner__content">
             <p>{name}</p>
             {text('bannerTitle', about?.bannerTitle || t.about, 'Título del banner', 'h1', undefined, 'about-title')}
@@ -81,7 +71,7 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
               rel={validPhone ? "noopener noreferrer" : undefined}
             >
               {text('buttonLabel', button, 'Texto del botón de cotización', 'span')}
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true"><SiteIcon name="arrow-up-right"/></span>
             </a>
           </div>
           {(first || second || controls?.editable) && (
@@ -104,8 +94,8 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
             <div className="about-container">
               <p className="about-eyebrow">{name}</p>
               {text('valuesTitle', about.valuesTitle || t.values, 'Título de valores', 'h2', undefined, 'about-values-title')}
-              <ul>
-                {about.values.map((value, index) => (
+              <div className="about-values__strip" data-marquee><div className="about-values__track">{(controls ? [false] : [false,true]).map(duplicate => <ul className="about-values__list" key={String(duplicate)} aria-hidden={duplicate || undefined} role="list">
+                {(about.values || []).map((value, index) => (
                   <li key={value.id || value.label} data-reveal="right">
                     <span className="about-value-mark" aria-hidden="true">
                       <ValueIcon label={value.label} />
@@ -113,7 +103,7 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
                     {text(`values.${index}.label`, value.label, `Valor corporativo ${index + 1}`, 'h3')}
                   </li>
                 ))}
-              </ul>
+              </ul>)}</div></div>
             </div>
           </section>
         )}

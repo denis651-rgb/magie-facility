@@ -1,5 +1,6 @@
 "use client";
 
+import SiteIcon from "@/components/ui/SiteIcon";
 import { useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { portfolioCopy } from "./copy";
@@ -33,7 +34,7 @@ export default function ProjectGallery({
     <div className="project-gallery">
       <button type="button" className="project-gallery__open" onClick={() => dialog.current?.showModal()} aria-label={`${openText} · ${title}`}>
         <img src={photo.src} alt={photo.alt} loading="lazy" width={900} height={650} />
-        <span className="project-gallery__enlarge" aria-hidden="true">{openText} ↗</span>
+        <span className="project-gallery__enlarge" aria-hidden="true">{openText} <SiteIcon name="arrow-up-right" /></span>
       </button>
       {photos.length > 1 && (
         <div className="project-gallery__thumbnails" role="group" aria-label={t.gallery}>
@@ -49,7 +50,7 @@ export default function ProjectGallery({
         if (event.key === "ArrowRight") { event.preventDefault(); move(1); }
       }}>
         <div className="project-gallery__modal">
-          <button type="button" className="project-gallery__close" onClick={() => dialog.current?.close()} aria-label={t.close}>×</button>
+          <button type="button" className="project-gallery__close" onClick={() => dialog.current?.close()} aria-label={t.close}><SiteIcon name="close" /></button>
           <img src={photo.src} alt={photo.alt} width={1200} height={900} />
           <div className="project-gallery__controls">
             <button type="button" disabled={photos.length < 2} aria-label={t.previous} onClick={() => move(-1)}>←</button>

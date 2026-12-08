@@ -137,6 +137,14 @@ try {
       locale: "es",
       data: { email: "equipo-local@example.test" },
     });
+    for (const [canonical, legacy] of [
+      ["limpiezas-puntuales-y-especializadas", "limpiezas-puntuales-y-especializados"],
+      ["mantenimiento-y-conserjeria", "mantenimiento-y-consergeria"],
+    ]) {
+      const category = categories.docs.find((doc) => doc.slug === canonical);
+      assert.ok(category);
+      await payload.update({collection: "service-categories", id: category.id, locale: "es", data: {slug: legacy, image: image.id}});
+    }
     console.log(
       "PASS: preparadas fotografías, configuración propia y un borrador en la base aislada",
     );
@@ -214,6 +222,9 @@ try {
     );
     if (mode === "verify-preservation") {
       const image = media.docs[0];
+      for (const slug of ["limpiezas-puntuales-y-especializadas", "mantenimiento-y-conserjeria"]) {
+        assert.equal(categories.docs.find((doc) => doc.slug === slug)?.image, image.id, "Se renombra la categoría antigua sin duplicarla ni perder su foto");
+      }
       assert.equal(service.coverImage, image.id);
       assert.deepEqual(service.gallery, [image.id]);
       assert.deepEqual(project.gallery, [image.id]);

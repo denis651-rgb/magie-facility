@@ -1,3 +1,4 @@
+import SiteIcon from "@/components/ui/SiteIcon";
 import type { Locale } from '@/i18n/config'
 import type { Project } from '@/payload-types'
 import { servicePath, contactSegments } from '@/lib/menu-routes'
@@ -147,7 +148,7 @@ export default function ProjectCardView({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {item.title} <span aria-hidden="true">↗</span>
+                {item.title} <span aria-hidden="true"><SiteIcon name="arrow-up-right"/></span>
               </a>
             ))}
           </div>
@@ -175,7 +176,7 @@ export default function ProjectCardView({
               fallback={portfolioCopy[locale].projectContact}
             />
           )}{' '}
-          <span aria-hidden="true">↗</span>
+          <span aria-hidden="true"><SiteIcon name="arrow-up-right"/></span>
         </a>
       </div>
     </article>

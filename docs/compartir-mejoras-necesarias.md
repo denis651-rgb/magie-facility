@@ -45,7 +45,7 @@ Abre la web en http://127.0.0.1:3000/es y el panel en http://127.0.0.1:3000/admi
 | page-structures/por-que-elegirnos.json | Presentación, beneficios, proceso y compromisos |
 | page-structures/contacto.json | Presentación, textos y ayudas del formulario, redes y opciones de envío |
 | page-structures/contact-settings.json | Contactos públicos, dirección, redes, textos compartidos y pie |
-| catalog.json | Tres categorías, dos servicios y sus traducciones existentes |
+| catalog.json | Tres categorías, catorce servicios y sus traducciones existentes |
 | projects-text.json | Cinco trabajos publicados y sus traducciones existentes |
 
 El código y las migraciones viajan en los commits de Git; los JSON cargan el contenido en PostgreSQL. Descargar la rama por sí solo no importa los textos.

@@ -168,12 +168,6 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
           </section>
         )}
       </main>
-      <footer className="contact-footer contact-container">
-        <span>
-          © {new Date().getFullYear()} {name}
-        </span>
-        <span>{copy.footer}</span>
-      </footer>
     </div>
   );
 }
