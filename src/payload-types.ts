@@ -260,7 +260,7 @@ export interface Service {
    */
   externalMedia?: (number | ExternalMedia)[] | null;
   /**
-   * Marca esta opción si quieres que el servicio pueda aparecer entre los destacados.
+   * Permite mostrar este servicio entre los destacados de Inicio. Si Inicio muestra el catálogo completo, aparecen todos los servicios publicados.
    */
   featured?: boolean | null;
   sortOrder?: number | null;
@@ -442,6 +442,15 @@ export interface Page {
      */
     approved?: boolean | null;
   };
+  homeContent?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   whyChooseUs?: {
     eyebrow?: string | null;
     headline?: string | null;
@@ -482,7 +491,7 @@ export interface Page {
     reviewed?: boolean | null;
   };
   /**
-   * El logo, teléfono, correo y perfiles se editan en Datos de la empresa.
+   * El teléfono, WhatsApp, correo, dirección del mapa y perfiles se editan en Datos de la empresa.
    */
   contact?: {
     eyebrow?: string | null;
@@ -943,6 +952,7 @@ export interface PagesSelect<T extends boolean = true> {
         vision?: T;
         approved?: T;
       };
+  homeContent?: T;
   whyChooseUs?:
     | T
     | {

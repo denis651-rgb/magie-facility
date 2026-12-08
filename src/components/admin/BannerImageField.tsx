@@ -1,6 +1,6 @@
 "use client";
 
-import { UploadField, useFormFields } from "@payloadcms/ui";
+import { FieldPathContext, UploadField, useFormFields } from "@payloadcms/ui";
 import type {
   UIFieldClientComponent,
   UploadFieldClientComponent,
@@ -9,7 +9,7 @@ import type {
 // El dato sigue siendo pages.heroImage: solo cambia su ubicación en el formulario.
 export const BannerImageField: UIFieldClientComponent = ({ readOnly }) => {
   return (
-    <UploadField
+    <FieldPathContext value="heroImage"><UploadField
       path="heroImage"
       schemaPath="pages.heroImage"
       readOnly={readOnly}
@@ -24,7 +24,7 @@ export const BannerImageField: UIFieldClientComponent = ({ readOnly }) => {
             "Esta imagen se muestra únicamente en el banner de presentación. Si la quitas, se muestra el espacio Imagen pendiente.",
         },
       }}
-    />
+    /></FieldPathContext>
   );
 };
 

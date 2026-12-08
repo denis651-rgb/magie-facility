@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "featured": true,
+      "services": [],
+      "gallery": [],
+      "translations": {
+        "es": {
+          "slug": "desinfeccion-limpieza-lucernarios-cubierta",
+          "title": "Desinfección y limpieza de lucernarios acristalados en cubierta histórica",
+          "summary": "Trabajo de máxima precisión sobre la cubierta vidriada de un edificio histórico en Lausana. Personal asegurado con arnés integral anticaídas sobre línea de vida, pértiga de cepillo suave y microfiltración para optimizar la luminosidad interior."
+        },
+        "de": {
+          "slug": "reinigung-glasdaecher-oberlichter-gebaeude",
+          "title": "Reinigung von Glasdächern und Oberlichtern auf historischem Gebäude",
+          "summary": "Präzisionsreinigung eines denkmalgeschützten Glasdachs in Lausanne. Ausführung mit zertifiziertem Auffanggurt und Sanftbürsten zur Maximierung des Tageslichts."
+        },
+        "fr": {
+          "slug": "nettoyage-verrieres-puits-lumiere-toiture",
+          "title": "Nettoyage de verrières et puits de lumière sur toiture historique",
+          "summary": "Intervention délicate sur verrière à Lausanne. Technicien sécurisé avec harnais antichute pour préserver l'intégrité des vitrages et restaurer la luminosité naturelle."
+        },
+        "it": {
+          "slug": "pulizia-lucernari-coperture-vetro-tetto",
+          "title": "Pulizia di lucernari e coperture in vetro su edificio storico",
+          "summary": "Pulizia specializzata di coperture trasparenti a Losanna con imbracatura di sicurezza certificata e attrezzatura a pelo morbido."
+        }
+      }
+    },
+    {
+      "featured": true,
+      "services": [],
+      "gallery": [],
+      "translations": {
+        "es": {
+          "slug": "hidrolavado-presion-persianas-tarima",
+          "title": "Hidrolavado a alta presión de persianas exteriores y tarima de madera",
+          "summary": "Tratamiento intensivo exterior en residencia de Ginebra. Limpieza profunda a presión controlada en persianas enrollables de garaje y tarima de madera noble, retirando musgo y suciedad atmosférica sin deteriorar juntas ni materiales."
+        },
+        "de": {
+          "slug": "hochdruckreinigung-rolllaeden-holzdeck",
+          "title": "Hochdruckreinigung von Außenrollläden und Holzdeck-Terrassen",
+          "summary": "Intensive Außenreinigung bei einem Wohnhaus in Genf. Schonende Hochdruckreinigung von Garagenrollläden und Holzterrassen zur Entfernung von Moos und Umweltschmutz."
+        },
+        "fr": {
+          "slug": "nettoyage-haute-pression-volets-terrasse",
+          "title": "Nettoyage haute pression de volets extérieurs et terrasse en bois",
+          "summary": "Traitement extérieur complet dans une propriété à Genève. Nettoyage à pression régulée des volets roulants et du platelage bois sans agresser les matériaux."
+        },
+        "it": {
+          "slug": "lavaggio-alta-pressione-tapparelle-legno",
+          "title": "Lavaggio ad alta pressione di tapparelle esterne e pavimentazione in legno",
+          "summary": "Trattamento accurato di spazi esterni a Ginevra. Idrolavaggio a pressione controllata di tapparelle e pavimentazioni in legno con risultati duraturi."
+        }
+      }
+    },
+    {
+      "featured": true,
+      "services": [],
+      "gallery": [],
+      "translations": {
+        "es": {
+          "slug": "limpieza-profunda-alfombras-textiles-residencia",
+          "title": "Limpieza profunda de alfombras y textiles en residencia de lujo",
+          "summary": "Acondicionamiento textil en salón de chalet residencial en Montreux. Aspirado de alta potencia con filtración HEPA H13 y cepillado rotativo para alfombra de pelo largo, eliminando ácaros y alérgenos con total cuidado de fibras y parqué."
+        },
+        "de": {
+          "slug": "tiefenreinigung-teppiche-textilien-residenz",
+          "title": "Tiefenreinigung von Teppichen und Textilien in Luxusresidenz",
+          "summary": "Tiefenhygiene in einem Chalet in Montreux. Leistungsstarkes Saugen mit HEPA-H13-Filtration und rotierender Bürstung zur gründlichen Allergenentfernung auf Langflorteppichen."
+        },
+        "fr": {
+          "slug": "nettoyage-profondeur-tapis-textiles-residence",
+          "title": "Nettoyage en profondeur de tapis et textiles en résidence haut de gamme",
+          "summary": "Remise en état textile dans un chalet à Montreux. Aspiration haute performance avec filtration HEPA H13 pour éliminer acariens et allergènes en préservant le bois noble."
+        },
+        "it": {
+          "slug": "pulizia-profonda-tappeti-tessuti-residenza",
+          "title": "Pulizia profonda di tappeti e tessuti in residenza di lusso",
+          "summary": "Igienizzazione profonda di tappeti pregiati a pelo lungo in uno chalet a Montreux con tecnologia di aspirazione HEPA H13."
+        }
+      }
+    },
+    {
+      "featured": true,
+      "services": [],
+      "gallery": [],
+      "translations": {
+        "es": {
+          "slug": "limpieza-tecnica-vidrios-fachadas-altura",
+          "title": "Limpieza técnica de vidrios y fachadas en altura con plataforma elevadora",
+          "summary": "Intervención en edificio corporativo de oficinas en Zúrich. Despliegue de camión grúa articulado con cesta de seguridad y pértiga telescópica de agua desmineralizada. Eliminamos la polución y residuos de cal en ventanales de gran altura, garantizando transparencia absoluta bajo normativas suizas SUVA."
+        },
+        "de": {
+          "slug": "technische-glas-fassadenreinigung-hoehe",
+          "title": "Technische Glas- und Fassadenreinigung in der Höhe mit Hebebühne",
+          "summary": "Einsatz an einem Bürogebäude in Zürich. Einsatz eines Gelenkkranwagens mit Sicherheitskorb und Teleskopstange mit entmineralisiertem Wasser zur streifenfreien Reinigung nach SUVA-Sicherheitsstandards."
+        },
+        "fr": {
+          "slug": "nettoyage-technique-vitres-facades-hauteur",
+          "title": "Nettoyage technique des vitres et façades en hauteur avec nacelle élévatrice",
+          "summary": "Intervention sur un immeuble de bureaux à Zurich. Déploiement d'un camion-nacelle avec perche télescopique à eau pure pour un résultat impeccable dans le respect des normes SUVA."
+        },
+        "it": {
+          "slug": "pulizia-tecnica-vetri-facciate-altezza",
+          "title": "Pulizia tecnica di vetri e facciate in altezza con piattaforma aerea",
+          "summary": "Intervento presso un edificio direzionale a Zurigo. Piattaforma aerea e asta telescopica ad acqua pura per la rimozione dello sporco atmosferico in piena sicurezza."
+        }
+      }
+    },
+    {
+      "featured": true,
+      "services": [],
+      "gallery": [],
+      "translations": {
+        "es": {
+          "slug": "mantenimiento-abrillantado-pavimentos-corporativo",
+          "title": "Mantenimiento y abrillantado de pavimentos en vestíbulo corporativo",
+          "summary": "Servicio de mantenimiento técnico y abrillantado en el lobby principal de un complejo empresarial en Basilea. Aplicación de productos biodegradables de alta gama para suelos de gres y piedra natural con acabado espejo y propiedades antideslizantes."
+        },
+        "de": {
+          "slug": "bodenpflege-polieren-firmenfoyer",
+          "title": "Bodenpflege und Polieren im Firmenfoyer",
+          "summary": "Professionelle Pflege und Glanzpolitur im Hauptfoyer eines Basler Bürokomplexes. Verwendung biologisch abbaubarer Spezialmittel für rutschhemmenden Hochglanz."
+        },
+        "fr": {
+          "slug": "entretien-polissage-sols-hall-entreprise",
+          "title": "Entretien et polissage des sols dans le hall d'accueil d'entreprise",
+          "summary": "Service d'entretien et de lustrage dans le hall d'un complexe d'affaires à Bâle. Produits écologiques haut de gamme pour une brillance miroir et une sécurité antidérapante."
+        },
+        "it": {
+          "slug": "manutenzione-lucidatura-pavimenti-atrio",
+          "title": "Manutenzione e lucidatura di pavimenti in atrio aziendale",
+          "summary": "Lucidatura e trattamento di pavimenti nell'atrio principale di una sede aziendale a Basilea con formulazioni a basso impatto ambientale."
+        }
+      }
+    }
+  ]
+}

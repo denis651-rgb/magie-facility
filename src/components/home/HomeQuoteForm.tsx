@@ -1,6 +1,8 @@
 "use client";
 
-import SiteIcon from "@/components/ui/SiteIcon";
+import PageText from "@/components/visual-editor/PageText";
+import {usePageVisual} from "@/components/visual-editor/PageVisualContext";
+import {getHomeCopy} from "@/lib/home-content";
 import { useState, type FormEvent } from "react";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import type { Locale } from "@/i18n/config";
@@ -32,7 +34,9 @@ type Props = {
   copy: HomeQuoteCopy;
 };
 
-export default function HomeQuoteForm({ locale, phone, copy }: Props) {
+export default function HomeQuoteForm({ locale, phone, copy:initialCopy }: Props) {
+  const editor=usePageVisual();
+  const copy=editor ? getHomeCopy(locale,editor.page.homeContent).quoteForm : initialCopy;
   const [name, setName] = useState("");
   const [contactPhone, setContactPhone] = useState("");
   const [canton, setCanton] = useState("");
@@ -41,6 +45,7 @@ export default function HomeQuoteForm({ locale, phone, copy }: Props) {
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (editor) return;
 
     const lines = [
       `*Solicitud de Cotización — MAGIE Facility Service*`,
@@ -63,56 +68,56 @@ export default function HomeQuoteForm({ locale, phone, copy }: Props) {
     <section className="magie-home-quote" id="cotizacion" aria-labelledby="magie-quote-heading">
       <div className="magie-home-quote__inner">
         <div className="magie-home-quote__header">
-          <p className="magie-home__eyebrow">{copy.eyebrow}</p>
-          <h2 id="magie-quote-heading">{copy.title}</h2>
-          <p className="magie-home-quote__intro">{copy.intro}</p>
+          <PageText as="p" className="magie-home__eyebrow" path="homeContent.quoteForm.eyebrow" label="Texto de presupuesto de Inicio" value={copy.eyebrow} multiline/>
+          <PageText as="h2" id="magie-quote-heading" path="homeContent.quoteForm.title" label="Texto de presupuesto de Inicio" value={copy.title} multiline/>
+          <PageText as="p" className="magie-home-quote__intro" path="homeContent.quoteForm.intro" label="Texto de presupuesto de Inicio" value={copy.intro} multiline/>
           <div className="magie-home-quote__guarantee-note">
-            <span className="magie-home-quote__badge-icon" aria-hidden="true"><SiteIcon name="check" /></span>
-            <span>{copy.badge}</span>
+            <span className="magie-home-quote__badge-icon" aria-hidden="true">✓</span>
+            <PageText as="span" path="homeContent.quoteForm.badge" label="Texto de presupuesto de Inicio" value={copy.badge} multiline/>
           </div>
         </div>
 
         <form className="magie-home-quote__form" onSubmit={handleSubmit}>
           <div className="magie-home-quote__grid">
             <div className="magie-home-quote__field">
-              <label htmlFor="quote-name">{copy.nameLabel}</label>
-              <input
-                id="quote-name"
+              <label htmlFor="quote-name"><PageText path="homeContent.quoteForm.nameLabel" label="Etiqueta del formulario de Inicio" value={copy.nameLabel}/></label>
+              {editor?.editable ? <div className="visual-field-placeholder"><PageText path="homeContent.quoteForm.namePlaceholder" label="Ayuda del formulario de Inicio" value={copy.namePlaceholder} multiline/></div> : (<input
+                id="quote-name" readOnly={Boolean(editor)}
                 type="text"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={copy.namePlaceholder}
-              />
+              />)}
             </div>
 
             <div className="magie-home-quote__field">
-              <label htmlFor="quote-phone">{copy.phoneLabel}</label>
-              <input
-                id="quote-phone"
+              <label htmlFor="quote-phone"><PageText path="homeContent.quoteForm.phoneLabel" label="Etiqueta del formulario de Inicio" value={copy.phoneLabel}/></label>
+              {editor?.editable ? <div className="visual-field-placeholder"><PageText path="homeContent.quoteForm.phonePlaceholder" label="Ayuda del formulario de Inicio" value={copy.phonePlaceholder} multiline/></div> : (<input
+                id="quote-phone" readOnly={Boolean(editor)}
                 type="tel"
                 required
                 value={contactPhone}
                 onChange={(e) => setContactPhone(e.target.value)}
                 placeholder={copy.phonePlaceholder}
-              />
+              />)}
             </div>
 
             <div className="magie-home-quote__field">
-              <label htmlFor="quote-canton">{copy.cantonLabel}</label>
-              <input
-                id="quote-canton"
+              <label htmlFor="quote-canton"><PageText path="homeContent.quoteForm.cantonLabel" label="Etiqueta del formulario de Inicio" value={copy.cantonLabel}/></label>
+              {editor?.editable ? <div className="visual-field-placeholder"><PageText path="homeContent.quoteForm.cantonPlaceholder" label="Ayuda del formulario de Inicio" value={copy.cantonPlaceholder} multiline/></div> : (<input
+                id="quote-canton" readOnly={Boolean(editor)}
                 type="text"
                 value={canton}
                 onChange={(e) => setCanton(e.target.value)}
                 placeholder={copy.cantonPlaceholder}
-              />
+              />)}
             </div>
 
             <div className="magie-home-quote__field">
-              <label htmlFor="quote-service">{copy.serviceLabel}</label>
+              <label htmlFor="quote-service"><PageText path="homeContent.quoteForm.serviceLabel" label="Etiqueta del formulario de Inicio" value={copy.serviceLabel}/></label>
               <select
-                id="quote-service"
+                id="quote-service" disabled={Boolean(editor)}
                 value={service}
                 onChange={(e) => setService(e.target.value)}
                 required
@@ -128,21 +133,21 @@ export default function HomeQuoteForm({ locale, phone, copy }: Props) {
           </div>
 
           <div className="magie-home-quote__field magie-home-quote__field--full">
-            <label htmlFor="quote-message">{copy.messageLabel}</label>
-            <textarea
-              id="quote-message"
+            <label htmlFor="quote-message"><PageText path="homeContent.quoteForm.messageLabel" label="Etiqueta del formulario de Inicio" value={copy.messageLabel}/></label>
+            {editor?.editable ? <div className="visual-field-placeholder"><PageText path="homeContent.quoteForm.messagePlaceholder" label="Ayuda del formulario de Inicio" value={copy.messagePlaceholder} multiline/></div> : (<textarea
+              id="quote-message" readOnly={Boolean(editor)}
               rows={3}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder={copy.messagePlaceholder}
-            />
+            />)}
           </div>
 
           <div className="magie-home-quote__actions">
-            <button type="submit" className="magie-home__button magie-home__button--primary">
-              {copy.submitButton} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
+            <button type={editor ? "button" : "submit"} className="magie-home__button magie-home__button--primary">
+              <PageText path="homeContent.quoteForm.submitButton" label="Etiqueta del formulario de Inicio" value={copy.submitButton}/> <span className="magie-home__button-icon" aria-hidden="true">↗</span>
             </button>
-            <p className="magie-home-quote__disclaimer">{copy.disclaimer}</p>
+            <PageText as="p" className="magie-home-quote__disclaimer" path="homeContent.quoteForm.disclaimer" label="Texto de presupuesto de Inicio" value={copy.disclaimer} multiline/>
           </div>
         </form>
       </div>

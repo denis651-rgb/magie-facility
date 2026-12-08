@@ -9,8 +9,9 @@ import ProjectsPage from "@/components/portfolio/ProjectsPage";
 import ServiceCatalog from "@/components/services/ServiceCatalog";
 import ServicesLanding from "@/components/services/ServicesLanding";
 import { publicCatalogPage } from "@/lib/public-pages";
-import { RichText } from "@payloadcms/richtext-lexical/react";
-import PublicImage from "./PublicImage";
+
+
+import StandardPageView from './StandardPageView';
 
 export default async function PublishedPage({
   page,
@@ -35,29 +36,5 @@ export default async function PublishedPage({
   )
     return <ServicesLanding page={page} locale={locale} />;
 
-  const image = page.heroImage;
-  return (
-    <main className="services-site">
-      <article className="service-detail">
-        <h1>{page.title}</h1>
-        {image && (
-          <PublicImage
-            className="service-cover"
-            src={`/media/paginas/${page.id}?media=${typeof image === "object" ? image.id : image}`}
-            alt={typeof image === "object" ? image.alt : ""}
-            variant="hero"
-            loading="eager"
-            fetchPriority="high"
-            sizes="(max-width: 900px) 94vw, 1200px"
-          />
-        )}
-        {page.content && (
-          <div className="service-copy">
-            <RichText data={page.content} />
-          </div>
-        )}
-      </article>
-      {page.showServices && <ServiceCatalog locale={locale} />}
-    </main>
-  );
+  return <StandardPageView page={page} locale={locale} catalog={page.showServices?<ServiceCatalog locale={locale}/>:undefined}/>;
 }

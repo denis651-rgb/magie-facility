@@ -1,0 +1,4 @@
+.about-visual-frame .about-banner [data-visual-field] { outline-color: #d7ede699; }
+.about-visual-frame .about-banner [data-visual-field]:focus { outline-color: #d7ede6; background: #ffffff12; }
+.about-visual-frame .about-edit-photo { position: relative; min-width: 0; }
+.about-visual-frame .about-photo-pending { display: grid; place-items: center; border: 1px dashed #9fb4ac; background: #f0f5f2; color: #526565; }

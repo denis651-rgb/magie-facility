@@ -11,6 +11,10 @@
 .contact-page * {
   box-sizing: border-box;
 }
+.contact-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .contact-container {
   width: min(1240px, calc(100% - 96px));
   margin-inline: auto;
@@ -30,7 +34,7 @@
   font-weight: 700;
   margin: 0 0 16px;
 }
-.contact-eyebrow > span {
+.contact-eyebrow > span:first-child {
   display: inline-block;
   width: 28px;
   height: 2px;
@@ -57,7 +61,20 @@
   align-items: start;
   padding-bottom: 65px;
 }
+.contact-form,
+.contact-form *,
+.contact-review,
+.contact-review * {
+  box-sizing: border-box;
+}
+.contact-form,
+.contact-review {
+  font-family: "Segoe UI", sans-serif;
+  line-height: 1.65;
+}
 .contact-form {
+  width: 100%;
+  min-width: 0;
   background: var(--ct-green);
   color: #fff;
   border-radius: 18px;
@@ -92,7 +109,7 @@
 }
 .contact-fields {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 19px 18px;
 }
 .contact-field {
@@ -189,7 +206,7 @@
 .contact-submit:hover:not(:disabled) {
   background: #e7f3cc;
 }
-.contact-submit > span {
+.contact-submit > span:last-child {
   font-size: 20px;
 }
 .contact-submit:disabled {

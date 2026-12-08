@@ -14,6 +14,7 @@ export const Projects: CollectionConfig = {
     beforeValidate: [deriveSlugFrom('title')],
   },
   fields: [
+    {name:'visualEditor',type:'ui',admin:{disableListColumn:true,components:{Field:'@/components/admin/RecordVisualEditor#ProjectVisualEditor'}}},
     {
       type: 'tabs',
       tabs: [

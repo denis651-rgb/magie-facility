@@ -1,6 +1,8 @@
 "use client";
-
 import SiteIcon from "@/components/ui/SiteIcon";
+
+import PageText from "@/components/visual-editor/PageText";
+import PageControl from '@/components/visual-editor/PageControl';
 import PublicImage from "@/components/layout/PublicImage";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import ServiceTile from "./ServiceTile";
@@ -118,24 +120,17 @@ export default function CatalogExplorer({
   };
   return (
     <section id="servicios-catalogo" className="catalog-explorer" aria-labelledby={id + "-title"}>
-      <header className="catalog-explorer__intro" data-reveal-item>
-        <h2 id={id + "-title"}>{labels?.title || t.areas}</h2>
-        <p>{labels?.intro || t.intro}</p>
+      <header className="catalog-explorer__intro">
+        <PageControl path="servicesContent" label="Administrar textos del catálogo y presupuesto"/>
+        <PageText as="h2" id={id + "-title"} path="servicesContent.catalogTitle" label="Título del catálogo" value={labels?.title || t.areas} fallback={t.areas}/>
+        <PageText as="p" path="servicesContent.catalogIntro" label="Introducción del catálogo" value={labels?.intro || t.intro} fallback={t.intro} multiline />
       </header>
       <div
         className="catalog-areas"
         role="group"
         aria-label={publicMessages[locale].services}
       >
-        <button
-          className="catalog-all"
-          type="button"
-          aria-pressed={selected === null}
-          aria-controls={id + "-results"}
-          onClick={() => select(null)}
-        >
-          {labels?.all || t.all}
-        </button>
+        <button className="catalog-all" type="button" aria-pressed={selected===null} aria-controls={id+'-results'} onClick={()=>{scrollRequested.current=true;setSelected(null)}}><PageText path="servicesContent.allLabel" value={labels?.all || t.all} fallback={t.all} label="Botón de todos los servicios"/></button>
         <div className="catalog-areas__grid">
           {categories.map((category) => (
             <button
@@ -172,6 +167,7 @@ export default function CatalogExplorer({
           ))}
         </div>
       </div>
+      {categories.map(category=><PageControl key={category.id} collection="service-categories" id={category.id} label={`Editar categoría: ${category.name}`}/>)}
       <div id={id + "-results"} className="catalog-results" ref={results}>
         <h2 id="catalog-results-start" aria-live="polite">
           {selected === null
@@ -183,12 +179,13 @@ export default function CatalogExplorer({
             <ServiceTile
               key={service.id}
               service={service}
-              readLabel={labels?.read || t.read}
+              locale={locale}
+              readLabel={labels?.read || publicMessages[locale].serviceRead}
               onOpen={() => saveCatalogVisit(pathname, selected, service.href)}
             />
           ))}
         </div>
-        {!visible.length && <p>{labels?.empty || t.empty}</p>}
+        {!visible.length && <PageText as="p" path="servicesContent.emptyText" label="Mensaje sin servicios" value={labels?.empty || t.empty} fallback={t.empty} multiline />}
       </div>
     </section>
   );

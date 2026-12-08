@@ -27,6 +27,7 @@
 
 .magie-home__hero {
   position: relative;
+  box-sizing: border-box;
   display: grid;
   min-height: min(820px, 100svh);
   place-items: center start;
@@ -96,6 +97,8 @@
 
 .magie-home__hero-copy {
   position: relative;
+  box-sizing: border-box;
+  min-width: 0;
   z-index: 2;
   align-self: center;
   width: min(720px, 100%);
@@ -225,6 +228,10 @@
 
 .magie-home .magie-home__button {
   display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  flex: 0 1 auto;
   min-height: 46px;
   box-sizing: border-box;
   align-items: center;
@@ -235,8 +242,15 @@
   border-radius: 999px;
   color: white;
   font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
   text-decoration: none;
   transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+
+.magie-home .magie-home__button > .page-visual-text {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .magie-home .magie-home__button:hover {
@@ -258,8 +272,9 @@
   background: #0b8a4a;
 }
 
-.magie-home .magie-home__button--primary span {
+.magie-home .magie-home__button--primary > .magie-home__button-icon {
   display: grid;
+  flex: none;
   width: 32px;
   height: 32px;
   place-items: center;
@@ -716,8 +731,7 @@
   padding: 0;
 }
 
-.magie-home__section h2,
-.magie-home__contact h2 {
+.magie-home__section h2 {
   margin: 0 0 18px;
   font-size: clamp(1.85rem, 3.5vw, 3.25rem);
   line-height: 1.12;
@@ -1246,8 +1260,12 @@
   --ct-green: #164f45;
   --ct-muted: #617477;
   --ct-line: #dce5df;
-  max-width: 880px;
+  box-sizing: border-box;
+  width: calc(100% - clamp(28px, 10vw, 144px));
+  max-width: 720px;
   margin-inline: auto;
+  margin-block: clamp(42px, 7vw, 92px);
+  scroll-margin-top: 100px;
 }
 
 .magie-home-quote {
@@ -1438,14 +1456,14 @@
 
   .magie-home__actions .magie-home__button {
     width: auto;
-    flex: 1 1 140px;
-    max-width: 210px;
+    flex: 0 1 auto;
+    max-width: 100%;
     min-height: 40px;
     padding-inline: 12px;
     font-size: 0.84rem;
   }
 
-  .magie-home .magie-home__button--primary span {
+  .magie-home .magie-home__button--primary > .magie-home__button-icon {
     width: 24px;
     height: 24px;
   }

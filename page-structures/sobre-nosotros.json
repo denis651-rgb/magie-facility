@@ -82,6 +82,22 @@
           "quoteMessage": null,
           "heroOverlay": 0.6,
           "heroParallax": true
+        },
+        "projectsContent": {
+          "eyebrow": null,
+          "title": null,
+          "intro": null,
+          "countLabel": null,
+          "servicesLabel": null,
+          "projectContactLabel": null,
+          "projectQuoteMessage": null,
+          "relatedMediaLabel": null,
+          "openPhotoLabel": null,
+          "emptyTitle": null,
+          "emptyText": null,
+          "contactTitle": null,
+          "contactText": null,
+          "contactLabel": null
         }
       }
     },
@@ -143,6 +159,22 @@
           "quoteText": null,
           "quoteLabel": null,
           "quoteMessage": null
+        },
+        "projectsContent": {
+          "eyebrow": null,
+          "title": null,
+          "intro": null,
+          "countLabel": null,
+          "servicesLabel": null,
+          "projectContactLabel": null,
+          "projectQuoteMessage": null,
+          "relatedMediaLabel": null,
+          "openPhotoLabel": null,
+          "emptyTitle": null,
+          "emptyText": null,
+          "contactTitle": null,
+          "contactText": null,
+          "contactLabel": null
         }
       }
     },
@@ -204,6 +236,22 @@
           "quoteText": null,
           "quoteLabel": null,
           "quoteMessage": null
+        },
+        "projectsContent": {
+          "eyebrow": null,
+          "title": null,
+          "intro": null,
+          "countLabel": null,
+          "servicesLabel": null,
+          "projectContactLabel": null,
+          "projectQuoteMessage": null,
+          "relatedMediaLabel": null,
+          "openPhotoLabel": null,
+          "emptyTitle": null,
+          "emptyText": null,
+          "contactTitle": null,
+          "contactText": null,
+          "contactLabel": null
         }
       }
     },
@@ -265,6 +313,22 @@
           "quoteText": null,
           "quoteLabel": null,
           "quoteMessage": null
+        },
+        "projectsContent": {
+          "eyebrow": null,
+          "title": null,
+          "intro": null,
+          "countLabel": null,
+          "servicesLabel": null,
+          "projectContactLabel": null,
+          "projectQuoteMessage": null,
+          "relatedMediaLabel": null,
+          "openPhotoLabel": null,
+          "emptyTitle": null,
+          "emptyText": null,
+          "contactTitle": null,
+          "contactText": null,
+          "contactLabel": null
         }
       }
     }

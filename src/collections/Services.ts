@@ -14,6 +14,7 @@ export const Services: CollectionConfig = {
     beforeValidate: [deriveSlugFrom('title')],
   },
   fields: [
+    {name:'visualEditor',type:'ui',admin:{disableListColumn:true,components:{Field:'@/components/admin/RecordVisualEditor#ServiceVisualEditor'}}},
     {
       type: 'tabs',
       tabs: [
@@ -38,7 +39,7 @@ export const Services: CollectionConfig = {
             { name: 'coverImage', label: 'Imagen de portada', type: 'upload', relationTo: 'media' },
             { name: 'gallery', label: 'Galería', type: 'relationship', relationTo: 'media', hasMany: true },
             { name: 'externalMedia', label: 'Enlaces multimedia', type: 'relationship', relationTo: 'external-media', hasMany: true, admin: { description: 'Selecciona los enlaces que quieras asociar a esta ficha.' } },
-            { name: 'featured', label: 'Destacar en el sitio', type: 'checkbox', defaultValue: false, admin: { description: 'Marca esta opción si quieres que el servicio pueda aparecer entre los destacados.' } },
+            { name: 'featured', label: 'Destacar en el sitio', type: 'checkbox', defaultValue: false, admin: { description: 'Permite mostrar este servicio entre los destacados de Inicio. Si Inicio muestra el catálogo completo, aparecen todos los servicios publicados.' } },
             { name: 'sortOrder', label: 'Orden', type: 'number', defaultValue: 0, admin: { hidden: true, disableBulkEdit: true, disableListColumn: true, disableListFilter: true } },
           ],
         },

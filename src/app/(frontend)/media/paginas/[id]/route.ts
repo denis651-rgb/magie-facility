@@ -36,6 +36,9 @@ export async function GET(
       ...(service.pageDesign === "about"
         ? [service.about?.firstImage, service.about?.secondImage]
         : []),
+      ...(service.pageDesign === 'home'
+        ? (service.home?.[0]?.compareItems || []).flatMap(item => [item.beforeImage,item.afterImage])
+        : []),
     ].includes(mediaID)
   )
     return new Response(null, { status: 404 });

@@ -16,10 +16,12 @@ import type { Page } from "../src/payload-types";
 import {
   asObject,
   keepLocalUploads,
+  keepLocalHome,
   portableRichText,
 } from "./portable-content";
 
 import { extraEditorial } from "./extra-page-editorial";
+import {cleanHomeContent} from '../src/lib/home-content';
 
 type Editorial = Pick<
   Page,
@@ -27,6 +29,7 @@ type Editorial = Pick<
   | "seoTitle"
   | "seoDescription"
   | "home"
+  | "homeContent"
   | "about"
   | "servicesContent"
   | "projectsContent"
@@ -61,6 +64,7 @@ const selection = {
   seoTitle: true,
   seoDescription: true,
   home: true,
+  homeContent: true,
   about: true,
   servicesContent: true,
   projectsContent: true,
@@ -152,6 +156,7 @@ function arrayItems<T>(
 function readEditorial(value: unknown): Editorial {
   const data = asObject(value);
   const editorial: Editorial = textFields(data, ["seoTitle", "seoDescription"]);
+  if (data.homeContent !== undefined) editorial.homeContent=cleanHomeContent(data.homeContent);
   const content = portableRichText(data.content);
   if (content !== undefined) editorial.content = content;
 
@@ -276,6 +281,7 @@ function localizedEditorial(
     seoTitle: asObject(page?.seoTitle)[locale],
     seoDescription: asObject(page?.seoDescription)[locale],
     home: page?.pageDesign === "home" ? asObject(page?.home)[locale] : undefined,
+    homeContent: page?.pageDesign === 'home' ? asObject(page?.homeContent)[locale] : undefined,
     about: localizedGroup(page?.about),
     servicesContent: {
       ...localizedGroup(page?.servicesContent),
@@ -524,7 +530,11 @@ async function importStructure(
             editorialChanges.content = merged;
         }
         if ("home" in editorial && !isDeepStrictEqual(editorial.home, current.home)) {
-          editorialChanges.home = editorial.home;
+          editorialChanges.home = keepLocalHome(editorial.home, asObject(latest?.home)[locale]);
+        }
+        if ("homeContent" in editorial) {
+          const changes = Object.entries(cleanHomeContent(editorial.homeContent)).filter(([key, value]) => value !== asObject(current.homeContent)[key]);
+          if (changes.length) editorialChanges.homeContent = { ...asObject(current.homeContent), ...Object.fromEntries(changes) };
         }
         for (const group of [
           "about",
@@ -617,10 +627,11 @@ async function importStructures(payload: Payload, slugs: string[]) {
 }
 
 const [action, ...args] = process.argv.slice(2);
-const slugs = [...new Set(args)];
+const allPages = action === "export" && args.length === 1 && args[0] === "--all";
+const slugs = allPages ? [] : [...new Set(args)];
 if (
   slugs.some((slug) => !validSlug.test(slug)) ||
-  (action === "export" && !slugs.length)
+  (action === "export" && !allPages && !slugs.length)
 ) {
   throw new Error(
     "Indica los identificadores en español, por ejemplo: servicios sobre-nosotros.",
@@ -628,7 +639,14 @@ if (
 }
 const payload = await getPayload({ config });
 try {
-  if (action === "export") await exportStructures(payload, slugs);
+  if (action === "export") {
+    if (allPages) {
+      const pages = await payload.find({collection:"pages",locale:defaultLocale,fallbackLocale:false,depth:0,pagination:false,sort:"slug"});
+      for (const page of pages.docs) if (typeof page.slug === "string" && validSlug.test(page.slug)) slugs.push(page.slug);
+      if (!slugs.length) throw new Error("No hay páginas con identificador en español para exportar.");
+    }
+    await exportStructures(payload, slugs);
+  }
   else if (action === "import") await importStructures(payload, slugs);
   else throw new Error("Usa pages:export o pages:import.");
 } finally {

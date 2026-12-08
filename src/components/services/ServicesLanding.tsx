@@ -1,4 +1,4 @@
-import SiteIcon from "@/components/ui/SiteIcon";
+import PageText from "@/components/visual-editor/PageText";
 import type { Locale } from "@/i18n/config";
 import type { Page } from "@/payload-types";
 import { RichText } from "@payloadcms/richtext-lexical/react";
@@ -40,9 +40,11 @@ async function teamPhoto(locale: Locale) {
 export default async function ServicesLanding({
   page,
   locale,
+  visualEditor=false,
 }: {
   page?: Page;
   locale: Locale;
+  visualEditor?:boolean;
 }) {
   const t = catalogMessages[locale];
   const ui = publicMessages[locale];
@@ -71,9 +73,12 @@ export default async function ServicesLanding({
     <main className="services-landing-shell">
       <ServicesHero
         key={(page?.id ?? "catalog") + "-" + locale}
+        visualEditor={visualEditor}
         eyebrow={content?.heroEyebrow || company.name}
+        defaultEyebrow={company.name}
         title={content?.heroTitle || page?.title || ui.servicesTitle}
-        subtitle={content?.heroSubtitle || t.subtitle}
+        defaultTitle={page?.title || ui.servicesTitle}
+        subtitle={content?.heroSubtitle}
         image={imageURL}
         focalX={heroImage?.focalX}
         focalY={heroImage?.focalY}
@@ -113,24 +118,17 @@ export default async function ServicesLanding({
           </div>
         </section>
         <ServiceCatalog locale={locale} interactive content={content} />
-        <section className="services-contact" aria-labelledby="services-contact-title" data-reveal-item>
-          <h2 id="services-contact-title">{content?.quoteTitle || t.quoteTitle}</h2>
-          <p>{content?.quoteText || t.quoteText}</p>
-          <div className="services-contact__actions">
-            <a
-              className="services-action services-action--primary"
-              href={quoteHref}
-              target={whatsapp ? "_blank" : undefined}
-              rel={whatsapp ? "noopener noreferrer" : undefined}
-            >
-              {content?.quoteLabel || ui.quote} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
-            </a>
-            {/^\+?\d{7,15}$/.test(callNumber) && (
-              <a className="services-action services-action--outline" href={`tel:${callNumber}`}>
-                {t.call}
-              </a>
-            )}
-          </div>
+        <section className="services-contact quote-box">
+          <PageText as="h2" path="servicesContent.quoteTitle" label="Título del presupuesto" value={content?.quoteTitle || t.quoteTitle} fallback={t.quoteTitle}/>
+          <PageText as="p" path="servicesContent.quoteText" label="Texto del presupuesto" value={content?.quoteText || t.quoteText} fallback={t.quoteText} multiline />
+          <a
+            className="quote-button"
+            href={whatsapp || "/" + locale + "/" + contactSegments[locale]}
+            target={whatsapp ? "_blank" : undefined}
+            rel={whatsapp ? "noopener noreferrer" : undefined}
+          >
+            <PageText path="servicesContent.quoteLabel" label="Botón del presupuesto" value={content?.quoteLabel || (whatsapp ? ui.quoteWhatsApp : t.contact)} fallback={whatsapp ? ui.quoteWhatsApp : t.contact}/> ↗
+          </a>
         </section>
       </Reveal>
     </main>

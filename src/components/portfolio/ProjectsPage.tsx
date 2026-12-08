@@ -1,39 +1,29 @@
-import SiteIcon from "@/components/ui/SiteIcon";
+import ProjectCardView from './ProjectCardView'
+import PageControl from '@/components/visual-editor/PageControl'
+import {projectCardLabels} from '@/lib/project-card'
+import PageTextBase from "@/components/visual-editor/PageText";
+import type {ComponentProps} from 'react';
+import PageHeroImage,{PageImageButton} from "@/components/visual-editor/PageHeroImage";
 import config from "@payload-config";
 import { getPayload } from "payload";
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Page } from "@/payload-types";
-import { contactSegments, servicePath } from "@/lib/menu-routes";
+import { contactSegments } from "@/lib/menu-routes";
 import { companyContact } from "@/lib/public-services";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import PublicImage from "@/components/layout/PublicImage";
-import ProjectGallery from "./ProjectGallery";
 import { portfolioCopy } from "./copy";
 import "./portfolio.css";
 
-function safeExternalLink(value: string) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" && !url.username && !url.password ? url.href : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-export default async function ProjectsPage({ locale, page }: { locale: Locale; page?: Page }) {
+export default async function ProjectsPage({ locale, page, visualEditor=false }: { locale: Locale; page?: Page; visualEditor?:boolean }) {
   const payload = await getPayload({ config });
   const t = portfolioCopy[locale];
   const content = page?.projectsContent;
+  const defaults:Record<string,string>={eyebrow:t.projectsEyebrow,title:page?.title || t.projectsTitle,intro:t.projectsIntro,countLabel:t.projectCount,emptyTitle:t.emptyProjectsTitle,emptyText:t.emptyProjectsText,contactTitle:t.contactTitle,contactText:t.contactText,contactLabel:t.contact};
+  function PageText(props:ComponentProps<typeof PageTextBase>){return <PageTextBase {...props} fallback={defaults[props.path.slice('projectsContent.'.length)]}/>}
   const eyebrow = content?.eyebrow || t.projectsEyebrow;
   const heading = content?.title || page?.title || t.projectsTitle;
   const intro = content?.intro || t.projectsIntro;
   const countLabel = content?.countLabel || t.projectCount;
-  const servicesLabel = content?.servicesLabel || t.projectServices;
-  const projectContactLabel = content?.projectContactLabel || t.projectContact;
-  const projectQuoteMessage = content?.projectQuoteMessage || t.projectQuote;
-  const relatedMediaLabel = content?.relatedMediaLabel || t.relatedMedia;
-  const openPhotoLabel = content?.openPhotoLabel || t.openPhoto;
   const emptyTitle = content?.emptyTitle || t.emptyProjectsTitle;
   const emptyText = content?.emptyText || t.emptyProjectsText;
   const contactTitle = content?.contactTitle || t.contactTitle;
@@ -49,18 +39,17 @@ export default async function ProjectsPage({ locale, page }: { locale: Locale; p
     companyContact(),
   ]);
   const projects = result.docs.filter((project) => project.title);
-  const phone = company.whatsapp.replace(/\D/g, "");
-  const hasWhatsApp = /^[1-9]\d{6,14}$/.test(phone);
   const contact = `/${locale}/${contactSegments[locale]}`;
 
   return (
     <main className="portfolio-shell">
       <header className="portfolio-hero">
-        {page && heroImage ? (
-          <PublicImage
+        {page && (heroImage || visualEditor) ? (
+          <PageHeroImage
+            editButton={false}
             className="portfolio-hero__image"
-            src={`/media/paginas/${page.id}?media=${typeof heroImage === "object" ? heroImage.id : heroImage}`}
-            alt={typeof heroImage === "object" ? heroImage.alt : ""}
+            src={heroImage ? `/media/paginas/${page.id}?media=${typeof heroImage === "object" ? heroImage.id : heroImage}` : '/images/magie-interior.webp'}
+            alt={heroImage && typeof heroImage === "object" ? heroImage.alt : ""}
             variant="hero"
             loading="eager"
             fetchPriority="high"
@@ -74,65 +63,34 @@ export default async function ProjectsPage({ locale, page }: { locale: Locale; p
           />
         )}
         <div className="portfolio-hero__shade" />
+        <PageImageButton/>
         <div className="portfolio-hero__content">
-          <p className="portfolio-hero__eyebrow">{eyebrow}</p>
-          <h1>{heading}</h1>
-          <p className="portfolio-hero__intro">{intro}</p>
+          <PageText as="p" className="portfolio-hero__eyebrow" path="projectsContent.eyebrow" label="Texto superior de Trabajos" value={eyebrow} />
+          <PageText as="h1" path="projectsContent.title" label="Título de Trabajos" value={heading} multiline />
+          <PageText as="p" className="portfolio-hero__intro" path="projectsContent.intro" label="Introducción de Trabajos" value={intro} multiline />
           {projects.length > 0 && (
             <p className="portfolio-project-count">
               <strong>{projects.length.toString().padStart(2, "0")}</strong>
-              <span>{countLabel}</span>
+              <PageText as="span" path="projectsContent.countLabel" label="Etiqueta del contador" value={countLabel} />
             </p>
           )}
         </div>
       </header>
       <div className="portfolio-page">
+      <PageControl path="projectsContent" label="Administrar textos, enlaces y mensajes del listado"/>
       {projects.length ? (
         <div className="portfolio-projects">
-          {projects.map((project) => {
-            const photos = (project.gallery || []).map((image) => ({
-              src: `/media/trabajos/${project.id}?media=${typeof image === "object" ? image.id : image}`,
-              alt: typeof image === "object" ? image.alt || "" : "",
-            }));
-            const services = (project.services || []).filter((service) => typeof service === "object" && service._status === "published" && service.title && service.slug);
-            const external = (project.externalMedia || []).flatMap((item) => {
-              if (typeof item !== "object") return [];
-              const href = safeExternalLink(item.url);
-              return href ? [{ id: item.id, title: item.title, href }] : [];
-            });
-            return (
-              <article key={project.id} className={`portfolio-project${photos.length ? "" : " portfolio-project--text"}`}>
-                {photos.length > 0 && <ProjectGallery photos={photos} title={project.title} locale={locale} openLabel={openPhotoLabel} />}
-                <div className="portfolio-project__copy">
-                  {services.length > 0 && (
-                    <ul className="portfolio-project__services" aria-label={servicesLabel}>
-                      {services.map((service) => typeof service === "object" && (
-                        <li key={service.id}><Link href={servicePath(locale, service.slug!)}>{service.title}</Link></li>
-                      ))}
-                    </ul>
-                  )}
-                  <h2>{project.title}</h2>
-                  {project.summary && <p className="portfolio-project__summary">{project.summary}</p>}
-                  {external.length > 0 && (
-                    <div className="portfolio-project__external" aria-label={relatedMediaLabel}>
-                      {external.map((item) => <a key={item.id} href={item.href} target="_blank" rel="noopener noreferrer">{item.title} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span></a>)}
-                    </div>
-                  )}
-                  <a className="portfolio-text-link" href={hasWhatsApp ? buildWhatsAppUrl(phone, `${projectQuoteMessage} «${project.title}».`) : contact} target={hasWhatsApp ? "_blank" : undefined} rel={hasWhatsApp ? "noopener noreferrer" : undefined}>{projectContactLabel} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span></a>
-                </div>
-              </article>
-            );
-          })}
+          {projects.map(project=><ProjectCardView key={project.id} project={project} locale={locale} whatsapp={company.whatsapp} labels={projectCardLabels(locale,content)}/>)}
         </div>
       ) : (
         <section className="portfolio-empty">
           <figure><img src="/images/magie-interior.webp" alt="" width={1200} height={900} /><figcaption>{t.illustrativeImage}</figcaption></figure>
-          <div><h2>{emptyTitle}</h2><p>{emptyText}</p><Link className="portfolio-text-link" href={contact}>{contactLabel} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span></Link></div>
+          <div><PageText as="h2" path="projectsContent.emptyTitle" label="Título sin trabajos" value={emptyTitle} /><PageText as="p" path="projectsContent.emptyText" label="Mensaje sin trabajos" value={emptyText} multiline /><Link className="portfolio-text-link" href={contact}><PageText path="projectsContent.contactLabel" label="Botón de contacto" value={contactLabel}/> <span aria-hidden="true">↗</span></Link></div>
         </section>
       )}
       <section className="portfolio-cta">
-        <div><h2>{contactTitle}</h2><p>{contactText}</p></div>
-        <Link href={contact} className="portfolio-button">{contactLabel} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span></Link>
+        <div><PageText as="h2" path="projectsContent.contactTitle" label="Título del contacto final" value={contactTitle} /><PageText as="p" path="projectsContent.contactText" label="Texto del contacto final" value={contactText} multiline /></div>
+        <Link href={contact} className="portfolio-button"><PageText path="projectsContent.contactLabel" label="Botón de contacto" value={contactLabel}/> <span aria-hidden="true">↗</span></Link>
       </section>
       </div>
     </main>

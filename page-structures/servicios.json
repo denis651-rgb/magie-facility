@@ -163,11 +163,27 @@
           "quoteMessage": "Hola, quisiera solicitar un presupuesto.",
           "heroOverlay": 0.6,
           "heroParallax": true
+        },
+        "projectsContent": {
+          "eyebrow": null,
+          "title": null,
+          "intro": null,
+          "countLabel": null,
+          "servicesLabel": null,
+          "projectContactLabel": null,
+          "projectQuoteMessage": null,
+          "relatedMediaLabel": null,
+          "openPhotoLabel": null,
+          "emptyTitle": null,
+          "emptyText": null,
+          "contactTitle": null,
+          "contactText": null,
+          "contactLabel": null
         }
       }
     },
     "de": {
-      "slug": "leistungen",
+      "slug": "dienstleistungen",
       "title": "Leistungen",
       "editorial": {
         "seoTitle": "Reinigung und Gebäudebetreuung | MAGIE",
@@ -325,6 +341,22 @@
           "quoteText": "Beschreiben Sie uns die zu betreuenden Räume, deren Standort und die gewünschte Häufigkeit. Mit diesen Angaben können wir ein auf Ihre Anfrage abgestimmtes Angebot vorbereiten.",
           "quoteLabel": "Offerte per WhatsApp anfragen",
           "quoteMessage": "Guten Tag, ich möchte eine Offerte anfragen."
+        },
+        "projectsContent": {
+          "eyebrow": null,
+          "title": null,
+          "intro": null,
+          "countLabel": null,
+          "servicesLabel": null,
+          "projectContactLabel": null,
+          "projectQuoteMessage": null,
+          "relatedMediaLabel": null,
+          "openPhotoLabel": null,
+          "emptyTitle": null,
+          "emptyText": null,
+          "contactTitle": null,
+          "contactText": null,
+          "contactLabel": null
         }
       }
     },
@@ -487,6 +519,22 @@
           "quoteText": "Précisez les espaces à entretenir, leur emplacement et la fréquence souhaitée. Ces informations nous permettront de préparer une proposition adaptée à votre demande.",
           "quoteLabel": "Demander un devis sur WhatsApp",
           "quoteMessage": "Bonjour, je souhaite demander un devis."
+        },
+        "projectsContent": {
+          "eyebrow": null,
+          "title": null,
+          "intro": null,
+          "countLabel": null,
+          "servicesLabel": null,
+          "projectContactLabel": null,
+          "projectQuoteMessage": null,
+          "relatedMediaLabel": null,
+          "openPhotoLabel": null,
+          "emptyTitle": null,
+          "emptyText": null,
+          "contactTitle": null,
+          "contactText": null,
+          "contactLabel": null
         }
       }
     },
@@ -649,6 +697,22 @@
           "quoteText": "Descrivi gli spazi da trattare, dove si trovano e la frequenza desiderata. Queste informazioni ci permetteranno di preparare una proposta adatta alla tua richiesta.",
           "quoteLabel": "Richiedi un preventivo su WhatsApp",
           "quoteMessage": "Buongiorno, vorrei richiedere un preventivo."
+        },
+        "projectsContent": {
+          "eyebrow": null,
+          "title": null,
+          "intro": null,
+          "countLabel": null,
+          "servicesLabel": null,
+          "projectContactLabel": null,
+          "projectQuoteMessage": null,
+          "relatedMediaLabel": null,
+          "openPhotoLabel": null,
+          "emptyTitle": null,
+          "emptyText": null,
+          "contactTitle": null,
+          "contactText": null,
+          "contactLabel": null
         }
       }
     }

@@ -22,11 +22,12 @@ export default function ProjectGallery({
   const dialog = useRef<HTMLDialogElement>(null);
   const t = portfolioCopy[locale];
   const openText = openLabel || t.openPhoto;
-  const photo = photos[selected];
+  const index=Math.min(selected,Math.max(0,photos.length-1));
+  const photo = photos[index];
   if (!photo) return null;
 
   function move(direction: number) {
-    setSelected((current) => (current + direction + photos.length) % photos.length);
+    setSelected((current) => (Math.min(current,photos.length-1) + direction + photos.length) % photos.length);
   }
 
   return (
@@ -37,8 +38,8 @@ export default function ProjectGallery({
       </button>
       {photos.length > 1 && (
         <div className="project-gallery__thumbnails" role="group" aria-label={t.gallery}>
-          {photos.map((image, index) => (
-            <button key={image.src} type="button" aria-label={`${t.choosePhoto} ${index + 1}`} aria-pressed={selected === index} onClick={() => setSelected(index)}>
+          {photos.map((image, photoIndex) => (
+            <button key={image.src} type="button" aria-label={`${t.choosePhoto} ${photoIndex + 1}`} aria-pressed={index === photoIndex} onClick={() => setSelected(photoIndex)}>
               <img src={image.src} alt="" loading="lazy" width={88} height={66} />
             </button>
           ))}
@@ -52,9 +53,9 @@ export default function ProjectGallery({
           <button type="button" className="project-gallery__close" onClick={() => dialog.current?.close()} aria-label={t.close}><SiteIcon name="close" /></button>
           <img src={photo.src} alt={photo.alt} width={1200} height={900} />
           <div className="project-gallery__controls">
-            <button type="button" disabled={photos.length < 2} aria-label={t.previous} onClick={() => move(-1)}><SiteIcon name="arrow-left" /></button>
-            <p aria-live="polite">{selected + 1} / {photos.length}{photo.alt && <span>{photo.alt}</span>}</p>
-            <button type="button" disabled={photos.length < 2} aria-label={t.next} onClick={() => move(1)}><SiteIcon name="arrow-right" /></button>
+            <button type="button" disabled={photos.length < 2} aria-label={t.previous} onClick={() => move(-1)}>←</button>
+            <p aria-live="polite">{index + 1} / {photos.length}{photo.alt && <span>{photo.alt}</span>}</p>
+            <button type="button" disabled={photos.length < 2} aria-label={t.next} onClick={() => move(1)}>→</button>
           </div>
         </div>
       </dialog>

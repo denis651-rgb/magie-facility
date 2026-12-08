@@ -1,0 +1,19 @@
+.contact-visual-frame .contact-form [data-visual-field] { outline-color: #e0edba88; }
+.contact-visual-frame .contact-form [data-visual-field]:focus { outline-color: #e0edba; background: #ffffff12; }
+.contact-visual-frame .contact-placeholder-edit {
+  display: block;
+  width: 100%;
+  min-height: 47px;
+  border: 1px solid #ffffff38;
+  border-radius: 7px;
+  background: #ffffff0c;
+  color: #b9cec3;
+  font: inherit;
+  font-size: 14px;
+  padding: 12px 14px;
+}
+.contact-visual-frame .contact-placeholder-edit.is-message { min-height: 125px; line-height: 1.6; }
+.contact-visual-frame .contact-placeholder-edit > .contact-text { display: block; margin: 0; font: inherit; }
+.contact-visual-frame .contact-placeholder-edit [data-visual-field]:empty::before { font-size: inherit; }
+.contact-visual-frame .contact-submit [data-visual-field] { min-width: 100px; }
+.contact-visual-frame .contact-map-card a { cursor: default; }

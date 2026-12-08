@@ -11,6 +11,11 @@
 .why-page * {
   box-sizing: border-box;
 }
+/* Saved line breaks must look the same in the public page and visual editor. */
+.why-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .why-container {
   width: min(1280px, calc(100% - 96px));
   margin-inline: auto;
@@ -48,7 +53,7 @@
   color: var(--why-teal);
   margin-bottom: 20px;
 }
-.why-eyebrow > span {
+.why-eyebrow > span:first-child {
   display: inline-block;
   width: 28px;
   height: 2px;
@@ -98,7 +103,7 @@
   background: #0b4943;
   transform: translateY(-2px);
 }
-.why-button > span {
+.why-button > span:last-child {
   font-size: 20px;
   line-height: 1;
 }
@@ -316,7 +321,7 @@
   font-size: 14px;
   font-weight: 600;
 }
-.why-commitment-panel li > span {
+.why-commitment-panel li > span:first-child {
   color: var(--why-teal);
 }
 .why-editorial {

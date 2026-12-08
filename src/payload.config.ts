@@ -36,6 +36,7 @@ export default buildConfig({
     components: {
       beforeLogin: ["@/components/admin/AdminLoginHeading"],
       providers: ["@/components/admin/AdminLoginBubbles"],
+      beforeNavLinks: ["@/components/admin/AdminNavHeader"],
       views: {
         dashboard: { Component: "@/components/layout/AdminShortcuts" },
       },

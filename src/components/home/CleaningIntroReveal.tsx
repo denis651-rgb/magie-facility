@@ -1,4 +1,5 @@
 "use client";
+import { usePathname } from "next/navigation";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "./CleaningIntroReveal.css";
@@ -169,6 +170,11 @@ function shouldSkipCleaningIntro(): boolean {
 }
 
 export default function CleaningIntroReveal() {
+ const pathname=usePathname();
+ if (/^\/(es|de|fr|it)\/editor(?:\/|$)/.test(pathname)) return null;
+ return <CleaningIntroAnimation/>;
+}
+function CleaningIntroAnimation() {
   const [phase, setPhase] = useState<"cleaning" | "fading" | "idle">("idle");
   const checkedRef = useRef(false);
   const active = phase !== "idle";
