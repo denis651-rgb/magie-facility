@@ -1,5 +1,6 @@
 "use client";
 
+import SiteIcon from "@/components/ui/SiteIcon";
 import { useId, useState } from "react";
 import Link from "next/link";
 
@@ -26,17 +27,7 @@ function CategoryItem({ category }: { category: Category }) {
         onClick={() => setOpen(!open)}
       >
         <span>{category.name}</span>
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          aria-hidden="true"
-        >
-          <path d="m6 9 6 6 6-6" />
-        </svg>
+        <SiteIcon name="chevron-down" />
       </button>
       <div
         id={panelID}

@@ -1,5 +1,6 @@
 "use client";
 
+import SiteIcon from "@/components/ui/SiteIcon";
 import { useState, type FormEvent } from "react";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import type { Locale } from "@/i18n/config";
@@ -66,7 +67,7 @@ export default function HomeQuoteForm({ locale, phone, copy }: Props) {
           <h2 id="magie-quote-heading">{copy.title}</h2>
           <p className="magie-home-quote__intro">{copy.intro}</p>
           <div className="magie-home-quote__guarantee-note">
-            <span className="magie-home-quote__badge-icon" aria-hidden="true">✓</span>
+            <span className="magie-home-quote__badge-icon" aria-hidden="true"><SiteIcon name="check" /></span>
             <span>{copy.badge}</span>
           </div>
         </div>
@@ -139,7 +140,7 @@ export default function HomeQuoteForm({ locale, phone, copy }: Props) {
 
           <div className="magie-home-quote__actions">
             <button type="submit" className="magie-home__button magie-home__button--primary">
-              {copy.submitButton} <span aria-hidden="true">↗</span>
+              {copy.submitButton} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
             </button>
             <p className="magie-home-quote__disclaimer">{copy.disclaimer}</p>
           </div>

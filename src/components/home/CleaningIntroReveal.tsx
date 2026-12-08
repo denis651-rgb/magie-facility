@@ -158,14 +158,10 @@ function createFoamCanvas(w: number, h: number): HTMLCanvasElement {
 
 function shouldSkipCleaningIntro(): boolean {
   if (typeof window === "undefined") return false;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
   try {
     const skipOnce = window.sessionStorage.getItem("magie_skip_intro") === "1";
     if (skipOnce) return true;
-    const navEntry = performance.getEntriesByType("navigation")[0] as
-      | PerformanceNavigationTiming
-      | undefined;
-    const navType = navEntry?.type;
-    if (navType === "reload") return false;
     return window.sessionStorage.getItem("magie_intro_seen") === "1";
   } catch {
     return false;
@@ -173,31 +169,33 @@ function shouldSkipCleaningIntro(): boolean {
 }
 
 export default function CleaningIntroReveal() {
-  const [phase, setPhase] = useState<"cleaning" | "fading" | "idle">("cleaning");
-  const skippedRef = useRef(false);
+  const [phase, setPhase] = useState<"cleaning" | "fading" | "idle">("idle");
+  const checkedRef = useRef(false);
+  const active = phase !== "idle";
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const handRef = useRef<HTMLDivElement | null>(null);
 
   useLayoutEffect(() => {
+    if (checkedRef.current) return;
+    checkedRef.current = true;
     if (shouldSkipCleaningIntro()) {
-      skippedRef.current = true;
       try {
         window.sessionStorage.removeItem("magie_skip_intro");
       } catch {}
-      setPhase("idle");
+      return;
     }
+    setPhase("cleaning");
   }, []);
 
   useEffect(() => {
-    if (skippedRef.current) return;
-    try {
-      window.sessionStorage.setItem("magie_intro_seen", "1");
-    } catch {}
+    if (!active) return;
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) {
+      setPhase("idle");
+      return;
+    }
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = window.innerWidth;
@@ -209,7 +207,13 @@ export default function CleaningIntroReveal() {
     // Offscreen mask: empieza lleno de espuma y lo borramos con destination-out
     const maskCanvas = createFoamCanvas(w, h);
     const maskCtx = maskCanvas.getContext("2d");
-    if (!maskCtx) return;
+    if (!maskCtx) {
+      setPhase("idle");
+      return;
+    }
+    try {
+      window.sessionStorage.setItem("magie_intro_seen", "1");
+    } catch {}
 
     const brushRadius = Math.max(135, Math.min(w, h) * 0.24);
     const duration = 2900; // 2.9 segundos de recorrido suave
@@ -353,7 +357,7 @@ export default function CleaningIntroReveal() {
       cancelAnimationFrame(rafId);
       if (fadeTimerId) clearTimeout(fadeTimerId);
     };
-  }, []);
+  }, [active]);
 
   if (phase === "idle") return null;
 

@@ -295,10 +295,6 @@
   background: #e9efdf;
   color: var(--ct-green);
 }
-.contact-detail-icon svg {
-  width: 22px;
-  height: 22px;
-}
 .contact-detail-row > span:nth-child(2) {
   min-width: 0;
 }
@@ -369,8 +365,6 @@
   overflow-wrap: anywhere;
 }
 .contact-social-grid svg {
-  width: 35px;
-  height: 35px;
   margin-bottom: 8px;
 }
 .contact-social-grid strong {
@@ -392,15 +386,6 @@
 }
 .contact-social-soon {
   opacity: 0.65;
-}
-.contact-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  border-top: 1px solid var(--ct-line);
-  padding: 22px 0;
-  font-size: 10px;
-  color: var(--ct-muted);
 }
 .contact-review {
   --ct-ink: #173747;
@@ -578,15 +563,6 @@
     min-width: 0;
     flex: 1 1 130px;
     padding: 10px 8px;
-  }
-  .contact-social-grid svg {
-    width: 26px;
-    height: 26px;
-    margin-bottom: 4px;
-  }
-  .contact-footer {
-    flex-direction: column;
-    gap: 6px;
   }
   .contact-review {
     padding: 24px 18px;

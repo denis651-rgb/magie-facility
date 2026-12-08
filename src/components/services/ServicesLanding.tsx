@@ -1,3 +1,4 @@
+import SiteIcon from "@/components/ui/SiteIcon";
 import type { Locale } from "@/i18n/config";
 import type { Page } from "@/payload-types";
 import { RichText } from "@payloadcms/richtext-lexical/react";
@@ -5,6 +6,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import ServiceCatalog from "./ServiceCatalog";
 import { catalogMessages } from "@/i18n/catalog-messages";
+import Reveal from "@/components/home/Reveal";
 import { publicMessages } from "@/i18n/public-messages";
 import { companyContact } from "@/lib/public-services";
 import { contactSegments } from "@/lib/menu-routes";
@@ -82,7 +84,7 @@ export default async function ServicesLanding({
         quoteHref={quoteHref}
         externalQuote={Boolean(whatsapp)}
       />
-      <div className="services-site services-landing">
+      <Reveal className="services-site services-landing">
         <section className="services-hero">
           <div className="services-hero__copy">
             {page?.pageDesign === "services" || content?.introText ? (
@@ -111,7 +113,7 @@ export default async function ServicesLanding({
           </div>
         </section>
         <ServiceCatalog locale={locale} interactive content={content} />
-        <section className="services-contact" aria-labelledby="services-contact-title">
+        <section className="services-contact" aria-labelledby="services-contact-title" data-reveal-item>
           <h2 id="services-contact-title">{content?.quoteTitle || t.quoteTitle}</h2>
           <p>{content?.quoteText || t.quoteText}</p>
           <div className="services-contact__actions">
@@ -121,7 +123,7 @@ export default async function ServicesLanding({
               target={whatsapp ? "_blank" : undefined}
               rel={whatsapp ? "noopener noreferrer" : undefined}
             >
-              {content?.quoteLabel || ui.quote} <span aria-hidden="true">↗</span>
+              {content?.quoteLabel || ui.quote} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
             </a>
             {/^\+?\d{7,15}$/.test(callNumber) && (
               <a className="services-action services-action--outline" href={`tel:${callNumber}`}>
@@ -130,7 +132,7 @@ export default async function ServicesLanding({
             )}
           </div>
         </section>
-      </div>
+      </Reveal>
     </main>
   );
 }

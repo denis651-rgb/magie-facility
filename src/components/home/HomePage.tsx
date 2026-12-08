@@ -1,3 +1,4 @@
+import SiteIcon from "@/components/ui/SiteIcon";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import config from "@payload-config";
 import Link from "next/link";
@@ -5,6 +6,8 @@ import { getPayload } from "payload";
 
 import ServiceCatalog from "@/components/services/ServiceCatalog";
 import HeroVideo from "./HeroVideo";
+import HeroHeadline from "./HeroHeadline";
+import LightRays from "./react-bits/LightRays";
 import type { Locale } from "@/i18n/config";
 import type { Media, Page } from "@/payload-types";
 import { publicMessages } from "@/i18n/public-messages";
@@ -77,15 +80,6 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
     const mediaID = typeof media === "object" ? media?.id : media;
     return mediaID && page ? `/media/paginas/${page.id}?media=${mediaID}` : fallback;
   };
-  const selectedImage = page?.heroImage;
-  const image = selectedImage && typeof selectedImage === "object" &&
-    typeof company.logo === "object" && company.logo?.id === selectedImage.id
-    ? undefined
-    : selectedImage;
-  const imageID = typeof image === "object" ? image?.id : image;
-  const heroSrc = imageID && page
-    ? `/media/paginas/${page.id}?media=${imageID}`
-    : "/images/magie-cleaning.webp";
   const pageTitleIsDefault = !page?.title || /^(inicio|home|startseite|accueil)(?:\s*[|:–-].*)?$/i.test(page.title.trim());
   const heroHeadline = h?.headline || (pageTitleIsDefault ? copy.headline : page.title!);
   const heroIntro = h?.intro || copy.intro;
@@ -164,11 +158,11 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
   function quoteButton() {
     return quote ? (
       <a className="magie-home__button magie-home__button--primary" href={quote} target="_blank" rel="noopener noreferrer">
-        {t.quoteShort} <span aria-hidden="true">↗</span>
+        {t.quoteShort} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
       </a>
     ) : (
       <Link className="magie-home__button magie-home__button--primary" href={contactHref}>
-        {t.quoteShort} <span aria-hidden="true">→</span>
+        {t.quoteShort} <span aria-hidden="true"><SiteIcon name="arrow-right" /></span>
       </Link>
     );
   }
@@ -176,13 +170,25 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
   return (
     <main className="magie-home">
       <section className="magie-home__hero">
-        <HeroVideo poster={heroSrc} />
+        <HeroVideo />
+        <div className="magie-home__hero-light" aria-hidden="true">
+          <LightRays
+            raysOrigin="top-right"
+            raysColor="#a8d98b"
+            raysSpeed={0.32}
+            rayLength={1.3}
+            lightSpread={0.85}
+            raySharpness={0.12}
+            intensity={0.75}
+            maxDevicePixelRatio={0.75}
+            followMouse={false}
+            clickPulse={false}
+            intro={false}
+          />
+        </div>
         <div className="magie-home__hero-copy">
           <p className="magie-home__brand">{companyName}</p>
-          <h1>
-            <span>{headlineLead}</span>
-            {headlineAccent && <em>{headlineAccent}</em>}
-          </h1>
+          <HeroHeadline key={heroHeadline} lead={headlineLead} accent={headlineAccent} />
           <p>{heroIntro}</p>
           <div className="magie-home__actions">
             {quoteButton()}
@@ -194,7 +200,7 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
           <strong>{t.services}</strong>
         </div>
         <a className="magie-home__scroll" href="#home-purpose-heading" aria-label={purpose.title}>
-          <span aria-hidden="true">↓</span>
+          <span aria-hidden="true"><SiteIcon name="arrow-down" /></span>
         </a>
       </section>
 
@@ -205,7 +211,7 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
             <h2 id="home-purpose-heading">{purpose.title}</h2>
             <p className="magie-purpose__intro">{purpose.intro}</p>
           </div>
-          <Link className="magie-home__section-link" href={`/${locale}/${aboutSegments[locale]}`}>{t.about} <span aria-hidden="true">→</span></Link>
+          <Link className="magie-home__section-link" href={`/${locale}/${aboutSegments[locale]}`}>{t.about} <span aria-hidden="true"><SiteIcon name="arrow-right" /></span></Link>
         </div>
 
         <div className="magie-purpose__grid">
@@ -222,7 +228,7 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
         <div className="magie-purpose__pillars">
           {purpose.pillars.map((pillar) => (
             <div key={pillar.title} className="magie-purpose__pillar">
-              <span className="magie-purpose__pillar-check" aria-hidden="true">✓</span>
+              <span className="magie-purpose__pillar-check" aria-hidden="true"><SiteIcon name="check" /></span>
               <div>
                 <strong>{pillar.title}</strong>
                 <p>{pillar.text}</p>
@@ -255,7 +261,7 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
               <p className="magie-home__eyebrow">{t.services}</p>
               <h2 id="home-services-heading">{serviceTitle}</h2>
             </div>
-            <Link className="magie-home__section-link" href={catalog}>{t.allServices} <span aria-hidden="true">→</span></Link>
+            <Link className="magie-home__section-link" href={catalog}>{t.allServices} <span aria-hidden="true"><SiteIcon name="arrow-right" /></span></Link>
           </div>
           {featuredServices.length > 0 ? (
             <div className="magie-home__grid">
@@ -270,7 +276,7 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
                     <h3><Link href={servicePath(locale, service.slug || "")}>{service.title}</Link></h3>
                     {service.summary && <p>{service.summary}</p>}
                     <Link className="magie-home__section-link" href={servicePath(locale, service.slug || "")}>
-                      {t.serviceRead} <span aria-hidden="true">→</span>
+                      {t.serviceRead} <span aria-hidden="true"><SiteIcon name="arrow-right" /></span>
                     </Link>
                   </div>
                 </article>
@@ -304,12 +310,12 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
           <p className="magie-home__eyebrow">{whyEyebrow}</p>
           <h2 id="home-why-heading">{whyTitle}</h2>
           <p>{whyText}</p>
-          <Link href={`/${locale}/${whySegments[locale]}`}>{whyEyebrow} <span aria-hidden="true">→</span></Link>
+          <Link href={`/${locale}/${whySegments[locale]}`}>{whyEyebrow} <span aria-hidden="true"><SiteIcon name="arrow-right" /></span></Link>
         </div>
         <div className="magie-home__qualities">
           {qualities.map((quality) => (
             <article data-reveal-item key={quality.title}>
-              <span aria-hidden="true">✓</span>
+              <span aria-hidden="true"><SiteIcon name="check" /></span>
               <div><h3>{quality.title}</h3><p>{quality.text}</p></div>
             </article>
           ))}
@@ -324,7 +330,7 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
               <h2 id="home-projects-heading">{t.completedProjects}</h2>
               <p>{projectText}</p>
             </div>
-            <Link className="magie-home__section-link" href={`/${locale}/${projectSegments[locale]}`}>{t.projectsTitle} <span aria-hidden="true">→</span></Link>
+            <Link className="magie-home__section-link" href={`/${locale}/${projectSegments[locale]}`}>{t.projectsTitle} <span aria-hidden="true"><SiteIcon name="arrow-right" /></span></Link>
           </div>
           <div className="magie-home__projects-showcase">
             {featuredProjects.map((project) => {
@@ -346,7 +352,7 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
                     </h3>
                     {project.summary && <p>{project.summary}</p>}
                     <Link className="magie-home__section-link" href={`/${locale}/${projectSegments[locale]}`}>
-                      {t.projectsTitle} <span aria-hidden="true">→</span>
+                      {t.projectsTitle} <span aria-hidden="true"><SiteIcon name="arrow-right" /></span>
                     </Link>
                   </div>
                 </article>
@@ -355,7 +361,7 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
           </div>
           <div className="magie-home__projects-more">
             <Link className="magie-home__button magie-home__button--projects" href={`/${locale}/${projectSegments[locale]}`}>
-              {allProjectsLabel} <span aria-hidden="true">→</span>
+              {allProjectsLabel} <span aria-hidden="true"><SiteIcon name="arrow-right" /></span>
             </Link>
           </div>
         </section></Reveal>
@@ -374,7 +380,7 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
             <article data-reveal-item key={item.name} className="magie-home__testimonial-card">
               <div className="magie-home__testimonial-stars" aria-label={`${item.rating} / 5`}>
                 {Array.from({ length: item.rating }).map((_, i) => (
-                  <span key={i} className="magie-home__testimonial-star" aria-hidden="true">★</span>
+                  <span key={i} className="magie-home__testimonial-star" aria-hidden="true"><SiteIcon name="star" /></span>
                 ))}
               </div>
               <blockquote className="magie-home__testimonial-quote">
@@ -414,7 +420,7 @@ export default async function HomePage({ locale, page: passedPage }: { locale: L
             </div>
           </div>
           <div className="magie-home__guarantee-card">
-            <div className="magie-home__guarantee-badge" aria-hidden="true">✓</div>
+            <div className="magie-home__guarantee-badge" aria-hidden="true"><SiteIcon name="check" /></div>
             <h3>{guaranteeTitle}</h3>
             <p>{guaranteeText}</p>
             {quoteButton()}

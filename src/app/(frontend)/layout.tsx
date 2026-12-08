@@ -1,16 +1,13 @@
 import { headers } from "next/headers";
 import { isLocale, type Locale } from "@/i18n/config";
 import {
-  publicFooterContent,
   publicMenu,
   publicLanguageRoutes,
 } from "@/lib/public-pages";
 import CleaningIntroReveal from "@/components/home/CleaningIntroReveal";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
-import FooterVisibility from "@/components/layout/FooterVisibility";
 import PublicHeader from "@/components/layout/PublicHeader";
 import { Footer } from "@/components/layout/Footer";
-import { publicServices } from "@/lib/public-services";
 import { contactSegments } from "@/lib/menu-routes";
 import { publicMessages } from "@/i18n/public-messages";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -57,7 +54,7 @@ async function PublicLayout({
   locale: Locale;
 }) {
   const payload = await getPayload({ config });
-  const [company, menu, languageRoutes, services, footer, ownFooterPages] =
+  const [company, menu, languageRoutes] =
     await Promise.all([
       payload.findGlobal({
         slug: "company-settings",
@@ -67,18 +64,6 @@ async function PublicLayout({
       }),
       publicMenu(),
       publicLanguageRoutes(),
-      publicServices(locale),
-      publicFooterContent(locale),
-      payload.find({
-        collection: "pages",
-        locale,
-        fallbackLocale: false,
-        depth: 0,
-        draft: false,
-        overrideAccess: true,
-        pagination: false,
-        where: { pageDesign: { equals: "why-choose-us" } },
-      }),
     ]);
   const digits = (
     company.whatsapp ||
@@ -106,35 +91,15 @@ async function PublicLayout({
           company.whatsapp || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ""
         }
       />
-      <FooterVisibility
-        excludedPaths={[
-          ...Object.entries(contactSegments).map(
-            ([code, segment]) => `/${code}/${segment}`,
-          ),
-          ...ownFooterPages.docs.flatMap((page) => {
-            const path = `/${locale}/paginas/${page.slug}`;
-            const translations = languageRoutes.find(
-              (group) => group[locale] === path,
-            );
-            return translations
-              ? Object.values(translations).filter(
-                  (value): value is string => typeof value === "string",
-                )
-              : [path];
-          }),
-        ]}
-      >
+      <Suspense fallback={null}>
         <Footer
           locale={locale}
           company={company}
           logoSrc={logoSrc}
           menu={menu}
-          services={services}
           quoteHref={quoteHref}
-          legalLinks={footer.legalLinks}
-          text={footer.text}
         />
-      </FooterVisibility>
+      </Suspense>
     </>
   );
 }

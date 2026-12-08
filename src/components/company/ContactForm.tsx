@@ -1,5 +1,6 @@
 "use client";
 
+import SiteIcon from "@/components/ui/SiteIcon";
 import { useState, type FormEvent } from "react";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import type { CompanyCopy } from "./copy";
@@ -58,7 +59,7 @@ export default function ContactForm({ phone, email, services, copy: c }: Props) 
       </label>
       <label htmlFor="contact-message">{c.message}<textarea id="contact-message" name="message" rows={5} required maxLength={1800} placeholder={c.messagePlaceholder} aria-describedby={error ? "contact-error" : undefined} /></label>
       {error && <p className="mf-contact-form__error" role="alert" id="contact-error">{error}</p>}
-      <button type="submit" className="mf-button">{phone ? c.sendWhatsApp : c.sendEmail}<span aria-hidden="true">↗</span></button>
+      <button type="submit" className="mf-button">{phone ? c.sendWhatsApp : c.sendEmail}<span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span></button>
       <p className="mf-contact-form__note">{phone ? c.whatsappHint : c.emailHint}</p>
     </form>
   );

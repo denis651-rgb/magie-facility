@@ -1,5 +1,6 @@
 "use client";
 
+import SiteIcon from "@/components/ui/SiteIcon";
 import PublicImage from "@/components/layout/PublicImage";
 import { useEffect, useRef, type CSSProperties, type PointerEvent } from "react";
 
@@ -134,7 +135,7 @@ export default function ServicesHero({
             onPointerCancel={resetExploreButton}
           >
             <span className="services-action services-action--primary">
-              {exploreLabel} <span aria-hidden="true">↓</span>
+              {exploreLabel} <span aria-hidden="true"><SiteIcon name="arrow-down" /></span>
             </span>
           </a>
           <a
@@ -143,7 +144,7 @@ export default function ServicesHero({
             target={externalQuote ? "_blank" : undefined}
             rel={externalQuote ? "noopener noreferrer" : undefined}
           >
-            {quoteLabel} <span aria-hidden="true">↗</span>
+            {quoteLabel} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
           </a>
         </div>
       </div>

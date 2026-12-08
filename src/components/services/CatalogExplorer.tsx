@@ -1,5 +1,6 @@
 "use client";
 
+import SiteIcon from "@/components/ui/SiteIcon";
 import PublicImage from "@/components/layout/PublicImage";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import ServiceTile from "./ServiceTile";
@@ -117,7 +118,7 @@ export default function CatalogExplorer({
   };
   return (
     <section id="servicios-catalogo" className="catalog-explorer" aria-labelledby={id + "-title"}>
-      <header className="catalog-explorer__intro">
+      <header className="catalog-explorer__intro" data-reveal-item>
         <h2 id={id + "-title"}>{labels?.title || t.areas}</h2>
         <p>{labels?.intro || t.intro}</p>
       </header>
@@ -155,7 +156,7 @@ export default function CatalogExplorer({
                       objectPosition: `${category.focalX ?? 50}% ${category.focalY ?? 50}%`,
                     }}
                   />
-                ) : <span className="catalog-area__placeholder" aria-hidden="true">↗</span>}
+                ) : <span className="catalog-area__placeholder" aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>}
               </span>
               <span className="catalog-area__body">
                 <strong>{category.name}</strong>
@@ -164,7 +165,7 @@ export default function CatalogExplorer({
                     <span>{category.description}</span>
                   )}
                 <small className="catalog-area__action">
-                  {t.filter} <span aria-hidden="true">↗</span>
+                  {t.filter} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
                 </small>
               </span>
             </button>

@@ -40,10 +40,6 @@ body ::selection {
   color: #123f39;
 }
 
-.public-header--home .language-switch a[aria-current="true"] {
-  color: #123f39;
-}
-
 .services-site a {
   color: inherit;
 }
@@ -197,35 +193,36 @@ body ::selection {
 }
 
 .public-header {
+  --header-accent: #14615a;
   position: sticky;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 50;
-  background: linear-gradient(180deg, rgba(4, 25, 29, 0.94) 0%, rgba(4, 25, 29, 0.86) 100%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  font-family: "Segoe UI", sans-serif;
-  color: #fff;
-  transition: background-color .25s ease, box-shadow .25s ease, border-color .25s ease;
+  background-color: rgb(4 25 29 / 32%);
+  border-bottom: 1px solid transparent;
+  font-family: var(--public-font);
+  color: #123f39;
+  transition: background-color .25s ease, color .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
-.public-header--home {
+body:has(:is(.magie-home__hero, .about-banner, .services-cover, .portfolio-shell .portfolio-hero)) .public-header {
   position: fixed;
-  background: linear-gradient(180deg, rgba(4, 25, 29, 0.88) 0%, rgba(4, 25, 29, 0.64) 100%);
 }
-.public-header.public-header--scrolled {
-  background: rgba(4, 25, 29, 0.96);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+.public-header--scrolled,
+body:has(:is(.magie-home__hero, .about-banner, .services-cover, .portfolio-shell .portfolio-hero)) .public-header {
+  --header-accent: #d7ed35;
+  color: #fff;
+}
+.public-header--scrolled {
+  background-color: #04191d;
   border-bottom-color: rgba(215, 237, 53, 0.22);
   box-shadow: 0 10px 30px rgba(4, 25, 29, 0.28);
 }
-.public-header__inner {
-  transition: padding .25s ease;
+body :is(.about-banner__content, .services-cover__content, .portfolio-shell .portfolio-hero__content) {
+  padding-block-start: max(96px, 7vw);
 }
-.public-header.public-header--scrolled .public-header__inner {
-  padding-block: 10px;
+@media (prefers-reduced-motion: reduce) {
+  .public-header { transition: none; }
 }
 .public-header__inner {
   max-width: 1360px;
@@ -240,17 +237,15 @@ body ::selection {
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: #fff;
+  color: inherit;
   flex-shrink: 0;
 }
 .public-brand img {
   width: 46px;
   height: 46px;
-  padding: 3px;
-  border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
-  object-fit: contain;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
 }
 .public-brand strong {
   display: block;
@@ -285,10 +280,10 @@ body ::selection {
 }
 .public-navigation > nav a:hover,
 .public-navigation > nav a[aria-current="page"] {
-  color: #d7ed35;
+  color: var(--header-accent);
 }
 .public-navigation > nav a[aria-current="page"] {
-  box-shadow: inset 0 -2px #d7ed35;
+  box-shadow: inset 0 -2px var(--header-accent);
 }
 .header-actions {
   display: flex;
@@ -304,9 +299,9 @@ body ::selection {
   gap: 7px;
   padding: 7px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
   font: inherit;
   font-size: 12px;
   font-weight: 700;
@@ -317,10 +312,6 @@ body ::selection {
 .language-dropdown__trigger:hover {
   background: rgba(255, 255, 255, 0.18);
   border-color: rgba(215, 237, 53, 0.55);
-}
-.language-globe {
-  opacity: 0.85;
-  flex-shrink: 0;
 }
 .language-flag {
   display: block;
@@ -408,7 +399,7 @@ body ::selection {
 .public-header a:focus-visible,
 .public-header button:focus-visible,
 .menu-toggle:focus-visible {
-  outline: 3px solid #d7ed35;
+  outline: 3px solid var(--header-accent);
   outline-offset: 4px;
 }
 @media (max-width: 1280px) {
@@ -432,10 +423,10 @@ body ::selection {
     flex-shrink: 0;
     gap: 12px;
     padding: 10px 14px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.37);
+    background: transparent;
+    border: 1px solid currentColor;
     border-radius: 7px;
-    color: #ffffff;
+    color: inherit;
     font: inherit;
     cursor: pointer;
   }
@@ -446,6 +437,8 @@ body ::selection {
     padding-block: 12px;
   }
   .public-navigation.is-open {
+    --header-accent: #d7ed35;
+    color: #fff;
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -482,12 +475,9 @@ body ::selection {
   .public-brand {
     gap: 8px;
   }
-  .public-brand img,
-  .public-header--home .public-brand img {
+  .public-brand img {
     width: 38px;
     height: 38px;
-    padding: 2px;
-    border-radius: 8px;
   }
   .public-brand strong {
     font-size: clamp(0.875rem, 3.7vw, 1.15rem);

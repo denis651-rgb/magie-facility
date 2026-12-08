@@ -1,5 +1,6 @@
 "use client";
 
+import SiteIcon from "@/components/ui/SiteIcon";
 import Link from "next/link";
 import PublicImage from "@/components/layout/PublicImage";
 type Props = {
@@ -46,17 +47,7 @@ export default function ServiceTile({ service, readLabel, onOpen }: Props) {
               }}
             />
           ) : (
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 48 48"
-              width="56"
-              height="56"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <path d="M12 18h24v22H12zM18 18v-6a6 6 0 0 1 12 0v6M18 28h12M24 22v12" />
-            </svg>
+            <SiteIcon name="service" />
           )}
         </span>
         <span className="service-tile__category">{service.categoryName}</span>
@@ -64,7 +55,7 @@ export default function ServiceTile({ service, readLabel, onOpen }: Props) {
           <span className="service-tile__title">{service.title}</span>
         </h3>
         {service.summary && <p>{service.summary}</p>}
-        <span className="service-tile__read">{readLabel} <span aria-hidden="true">↗</span></span>
+        <span className="service-tile__read">{readLabel} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span></span>
       </Link>
     </article>
   );

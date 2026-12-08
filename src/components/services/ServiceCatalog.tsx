@@ -1,3 +1,4 @@
+import SiteIcon from "@/components/ui/SiteIcon";
 import type { Locale } from "@/i18n/config";
 import { publicMessages } from "@/i18n/public-messages";
 import { servicePath } from "@/lib/menu-routes";
@@ -129,7 +130,7 @@ export default async function ServiceCatalog({
                 className="text-link"
                 href={servicePath(locale, service.slug!)}
               >
-                {t.serviceRead} →
+                {t.serviceRead} <SiteIcon name="arrow-right" />
               </Link>
             </div>
           </article>

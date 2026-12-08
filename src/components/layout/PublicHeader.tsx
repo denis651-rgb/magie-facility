@@ -1,5 +1,6 @@
 "use client";
 
+import SiteIcon from "@/components/ui/SiteIcon";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -70,27 +71,6 @@ function LocaleFlag({ code }: { code: Locale }) {
   );
 }
 
-function GlobeIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="16"
-      height="16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="language-globe"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="9.5" />
-      <path d="M2.8 12h18.4" />
-      <path d="M12 2.5a13.5 13.5 0 0 1 0 19 13.5 13.5 0 0 1 0-19Z" />
-    </svg>
-  );
-}
-
 export default function PublicHeader({
   name,
   logoSrc,
@@ -107,7 +87,6 @@ export default function PublicHeader({
   const pathname = usePathname();
   const segment = pathname.split("/")[1];
   const locale = isLocale(segment) ? segment : "es";
-  const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
   const t = publicMessages[locale];
   const whatsapp = phone ? buildWhatsAppUrl(phone, t.quoteMessage) : undefined;
   const [scrolled, setScrolled] = useState(false);
@@ -115,23 +94,36 @@ export default function PublicHeader({
     document.documentElement.lang = locale;
   }, [locale]);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 0);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   const [open, setOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const navigationRef = useRef<HTMLDivElement>(null);
   const langRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!langOpen) return;
+    if (!open && !langOpen) return;
     const onPointerDown = (e: PointerEvent) => {
-      if (langRef.current && !langRef.current.contains(e.target as Node)) {
+      const target = e.target;
+      if (!(target instanceof Node)) return;
+      if (langOpen && !langRef.current?.contains(target)) {
         setLangOpen(false);
+      }
+      if (open && !navigationRef.current?.contains(target) && !toggleRef.current?.contains(target)) {
+        setOpen(false);
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLangOpen(false);
+      if (e.key !== "Escape") return;
+      if (langOpen) {
+        setLangOpen(false);
+      } else if (open) {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -139,7 +131,7 @@ export default function PublicHeader({
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [langOpen]);
+  }, [open, langOpen]);
   const current = menu.find(
     (route) =>
       pathname === route[locale] ||
@@ -154,7 +146,6 @@ export default function PublicHeader({
     <header
       className={
         "public-header" +
-        (isHome ? " public-header--home" : "") +
         (scrolled ? " public-header--scrolled" : "")
       }
     >
@@ -176,16 +167,18 @@ export default function PublicHeader({
           </span>
         </Link>
         <button
+          ref={toggleRef}
           className="menu-toggle"
           type="button"
+          aria-label={open ? t.close : t.menu}
           aria-expanded={open}
           aria-controls="public-navigation"
           onClick={() => setOpen(!open)}
         >
-          {open ? t.close : t.menu}{" "}
-          <span aria-hidden="true">{open ? "×" : "☰"}</span>
+          <SiteIcon name={open ? "close" : "menu"} />
         </button>
         <div
+          ref={navigationRef}
           id="public-navigation"
           className={"public-navigation" + (open ? " is-open" : "")}
         >
@@ -198,6 +191,7 @@ export default function PublicHeader({
                   <Link
                     key={route.key}
                     href={href}
+                    prefetch={current !== route}
                     aria-current={current === route ? "page" : undefined}
                     onClick={() => setOpen(false)}
                   >
@@ -216,23 +210,12 @@ export default function PublicHeader({
                 aria-haspopup="true"
                 onClick={() => setLangOpen((prev) => !prev)}
               >
-                <GlobeIcon />
+                <SiteIcon name="globe" />
                 <LocaleFlag code={locale} />
                 <span className="language-dropdown__code">{locale.toUpperCase()}</span>
-                <svg
-                  viewBox="0 0 16 16"
-                  width="12"
-                  height="12"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className={"language-dropdown__chevron" + (langOpen ? " is-open" : "")}
-                  aria-hidden="true"
-                >
-                  <path d="M4 6l4 4 4-4" />
-                </svg>
+                <span className={"language-dropdown__chevron" + (langOpen ? " is-open" : "")}>
+                  <SiteIcon name="chevron-down" />
+                </span>
               </button>
               {langOpen && (
                 <div className="language-dropdown__menu" role="menu" aria-label={t.language}>
@@ -281,10 +264,7 @@ export default function PublicHeader({
               target={whatsapp ? "_blank" : undefined}
               rel={whatsapp ? "noopener noreferrer" : undefined}
             >
-              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor">
-                <path d="M12.04 2C6.51 2 2.02 6.49 2.02 12.02c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33a9.98 9.98 0 0 0 4.95 1.31h.01c5.52 0 10.01-4.49 10.01-10.02C22.06 6.49 17.57 2 12.04 2Zm5.82 14.23c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.3 1.42.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z" />
-              </svg>
-              {t.quote} <span aria-hidden="true">↗</span>
+              {t.quote} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
             </a>
           </div>
         </div>
