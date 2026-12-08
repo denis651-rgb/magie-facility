@@ -37,6 +37,7 @@ const navigationData = cache(async () => {
       draft: false,
       depth: 0,
       pagination: false,
+      select: { slug: true, title: true, pageDesign: true, showServices: true },
       where: { _status: { equals: "published" } },
     }),
   ]);
@@ -74,7 +75,7 @@ export async function publicFooterContent(locale: Locale) {
     }),
   };
 }
-export async function publicPage(slug: string, locale: Locale) {
+export const publicPage = cache(async (slug: string, locale: Locale) => {
   const payload = await getPayload({ config });
   const result = await payload.find({
     collection: "pages",
@@ -90,7 +91,7 @@ export async function publicPage(slug: string, locale: Locale) {
   });
   const page = result.docs[0];
   return page?.title && page.slug ? page : undefined;
-}
+});
 export async function publicMenu(): Promise<MenuEntry[]> {
   const { navigation, pages, homeID } = await navigationData();
   const labelKeyMap = {
@@ -143,18 +144,21 @@ export async function publicMenu(): Promise<MenuEntry[]> {
   });
 }
 export async function publicLanguageRoutes(): Promise<LanguagePaths[]> {
-  const { pages, homeID } = await navigationData();
   const payload = await getPayload({ config });
-  const services = await payload.find({
-    collection: "services",
-    locale: "all",
-    fallbackLocale: false,
-    overrideAccess: true,
-    draft: false,
-    depth: 0,
-    pagination: false,
-    where: { _status: { equals: "published" } },
-  });
+  const [{ pages, homeID }, services] = await Promise.all([
+    navigationData(),
+    payload.find({
+      collection: "services",
+      locale: "all",
+      fallbackLocale: false,
+      overrideAccess: true,
+      draft: false,
+      depth: 0,
+      pagination: false,
+      select: { title: true, slug: true },
+      where: { _status: { equals: "published" } },
+    }),
+  ]);
   const groups: LanguagePaths[] = [];
   for (const page of pages) {
     const paths: LanguagePaths = {};

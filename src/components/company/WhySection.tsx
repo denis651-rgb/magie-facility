@@ -1,3 +1,4 @@
+import SiteIcon from "@/components/ui/SiteIcon";
 import config from "@payload-config";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import Link from "next/link";
@@ -34,7 +35,7 @@ export default async function WhySection({ locale }: { locale: Locale }) {
           <h1>{page?.title || c.whyTitle}</h1>
           {page?.content ? <div className="mf-company-prose"><RichText data={page.content} /></div> : <p className="mf-company-lead">{c.whyIntro}</p>}
           <Link className="mf-button" href={`/${locale}/${contactSegments[locale]}`}>
-            {publicMessages[locale].quoteShort}<span aria-hidden="true">↗</span>
+            {publicMessages[locale].quoteShort}<span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
           </Link>
         </div>
         <figure className="mf-company-hero__photo mf-company-hero__photo--wide">
@@ -49,7 +50,7 @@ export default async function WhySection({ locale }: { locale: Locale }) {
         <div className="mf-company-reasons">
           {c.reasons.map((reason) => (
             <article key={reason.title}>
-              <span className="mf-company-mark" aria-hidden="true">✓</span>
+              <span className="mf-company-mark" aria-hidden="true"><SiteIcon name="check" /></span>
               <h2>{reason.title}</h2>
               <p>{reason.text}</p>
             </article>

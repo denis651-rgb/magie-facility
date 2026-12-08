@@ -1,11 +1,13 @@
 "use client";
-import { useLayoutEffect, useRef, type CSSProperties } from "react";
+
+import SiteIcon from "@/components/ui/SiteIcon";
 import Link from "next/link";
 import PublicImage from "@/components/layout/PublicImage";
 type Props = {
   service: {
     id: number;
     title: string;
+    categoryName: string;
     summary?: string | null;
     href: string;
     image?: string;
@@ -13,50 +15,12 @@ type Props = {
     focalX?: number | null;
     focalY?: number | null;
   };
-  index: number;
+  readLabel: string;
   onOpen?: () => void;
 };
-export default function ServiceTile({ service, index, onOpen }: Props) {
-  const root = useRef<HTMLElement>(null);
-  useLayoutEffect(() => {
-    const element = root.current;
-    if (!element || !("IntersectionObserver" in window)) return;
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (preference.matches) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          element.classList.add("is-visible");
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.12 },
-    );
-    const disable = () => {
-      if (preference.matches) {
-        observer.disconnect();
-        element.classList.remove("has-motion");
-      }
-    };
-    element.classList.add("has-motion");
-    observer.observe(element);
-    preference.addEventListener("change", disable);
-    return () => {
-      observer.disconnect();
-      element.classList.remove("has-motion");
-      preference.removeEventListener("change", disable);
-    };
-  }, []);
+export default function ServiceTile({ service, readLabel, onOpen }: Props) {
   return (
-    <article
-      className="service-tile"
-      ref={root}
-      style={
-        {
-          "--tile-delay": Math.min((index % 5) * 70, 280) + "ms",
-        } as CSSProperties
-      }
-    >
+    <article className="service-tile">
       <Link
         className="service-tile__link"
         href={service.href}
@@ -83,23 +47,15 @@ export default function ServiceTile({ service, index, onOpen }: Props) {
               }}
             />
           ) : (
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 48 48"
-              width="56"
-              height="56"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <path d="M12 18h24v22H12zM18 18v-6a6 6 0 0 1 12 0v6M18 28h12M24 22v12" />
-            </svg>
+            <SiteIcon name="service" />
           )}
         </span>
+        <span className="service-tile__category">{service.categoryName}</span>
         <h3>
           <span className="service-tile__title">{service.title}</span>
         </h3>
         {service.summary && <p>{service.summary}</p>}
+        <span className="service-tile__read">{readLabel} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span></span>
       </Link>
     </article>
   );

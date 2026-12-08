@@ -1,4 +1,4 @@
-import Link from "next/link";
+import SiteIcon from "@/components/ui/SiteIcon";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { getPayload } from "payload";
 import config from "@payload-config";
@@ -153,19 +153,7 @@ export default async function WhyChooseUsPage({
               />
             ) : (
               <div className="why-image-placeholder">
-                <svg
-                  viewBox="0 0 48 48"
-                  width="56"
-                  height="56"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  aria-hidden="true"
-                >
-                  <rect x="5" y="7" width="38" height="34" rx="5" />
-                  <circle cx="17" cy="18" r="4" />
-                  <path d="m6 35 11-10 8 7 7-9 11 13" />
-                </svg>
+                <SiteIcon name="image" />
                 <span>{t.imagePending}</span>
               </div>
             )}
@@ -267,7 +255,7 @@ export default async function WhyChooseUsPage({
               <ul>
                 {commitments.map((item, index) => (
                   <li key={item.id || index}>
-                    <span aria-hidden="true">✓</span>
+                    <span aria-hidden="true"><SiteIcon name="check" /></span>
                     {item.text}
                   </li>
                 ))}
@@ -303,26 +291,11 @@ export default async function WhyChooseUsPage({
               {...quoteLinkProps}
             >
               {button}
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
             </a>
           </div>
         </section>
       </main>
-      <footer className="why-footer why-container">
-        <div>
-          <Link href={`/${locale}`} className="why-footer-brand">
-            MAGIE<span>FACILITY SERVICE C&amp;D</span>
-          </Link>
-          <p>{company.about || t.footer}</p>
-        </div>
-        <div className="why-footer-bottom">
-          <span>
-            © {new Date().getFullYear()}{" "}
-            {company.tradeName || "MAGIE Facility Service C&D"}
-          </span>
-          <span>{t.brand}</span>
-        </div>
-      </footer>
     </div>
   );
 }

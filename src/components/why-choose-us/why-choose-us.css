@@ -3,7 +3,7 @@
   --why-teal: #14615a;
   --why-muted: #586d70;
   --why-line: #dce5df;
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--public-font);
   color: var(--why-ink);
   line-height: 1.65;
   background: #f8faf7;
@@ -357,41 +357,6 @@
 .why-button-light:hover {
   background: #c3d99e;
 }
-.why-footer {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 36px;
-  padding-top: 45px;
-  padding-bottom: 22px;
-}
-.why-footer-brand {
-  font-size: 25px;
-  font-weight: 750;
-  letter-spacing: 0.13em;
-  text-decoration: none;
-}
-.why-footer-brand span {
-  display: block;
-  font-size: 8px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-}
-.why-footer p {
-  color: var(--why-muted);
-  font-size: 12px;
-  max-width: 340px;
-  margin-top: 14px;
-}
-.why-footer-bottom {
-  grid-column: 1/-1;
-  border-top: 1px solid var(--why-line);
-  padding-top: 20px;
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  font-size: 10px;
-  color: var(--why-muted);
-}
 @media (min-width: 1600px) {
   .why-hero {
     padding-block: 50px 95px;
@@ -502,13 +467,6 @@
     align-items: flex-start;
     flex-direction: column;
     gap: 16px;
-  }
-  .why-footer {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-  .why-footer-bottom {
-    flex-wrap: wrap;
   }
   .why-hero-photo {
     height: 210px;

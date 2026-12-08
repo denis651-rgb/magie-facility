@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import type { Locale } from "@/i18n/config";
 import { getPayload } from "payload";
 import config from "@payload-config";
@@ -38,7 +39,24 @@ export async function publicServices(locale: Locale = "es") {
   return result.docs;
 }
 
-export async function publicService(slug: string, locale: Locale = "es") {
+export async function publicFooterServices(locale: Locale) {
+  const payload = await getPayload({ config });
+  const result = await payload.find({
+    collection: "services",
+    locale,
+    fallbackLocale: false,
+    overrideAccess: true,
+    draft: false,
+    depth: 0,
+    pagination: false,
+    select: { title: true, slug: true, category: true, _status: true },
+    where: { _status: { equals: "published" } },
+    sort: "sortOrder",
+  });
+  return result.docs;
+}
+
+export const publicService = cache(async (slug: string, locale: Locale = "es") => {
   const payload = await getPayload({ config });
   const result = await payload.find({
     collection: "services",
@@ -54,7 +72,7 @@ export async function publicService(slug: string, locale: Locale = "es") {
   });
   const service = result.docs[0];
   return service?.title && service.slug ? service : undefined;
-}
+});
 
 export function serviceImage(
   service: Service,
@@ -74,6 +92,7 @@ export async function companyContact() {
   });
   return {
     name: settings.tradeName || "MAGIE Facility Service C&D",
+    phone: settings.phone || "",
     whatsapp:
       settings.whatsapp || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
   };

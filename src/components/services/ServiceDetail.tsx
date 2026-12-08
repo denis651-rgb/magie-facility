@@ -1,3 +1,4 @@
+import SiteIcon from "@/components/ui/SiteIcon";
 import "./service-detail.css";
 import PublicImage from "@/components/layout/PublicImage";
 import type { Locale } from "@/i18n/config";
@@ -105,18 +106,7 @@ export default async function ServiceDetail({
                   aria-label={t.quoteWhatsApp}
                 >
                   <span>{company.whatsapp}</span>
-                  <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    aria-hidden="true"
-                  >
-                    <path d="M21 11.5a9 9 0 0 1-13 8.1L3 21l1.4-5A9 9 0 1 1 21 11.5Z" />
-                    <path d="M8 7c0 5 4 8 8 8l1-2-3-1-1 1c-2-1-3-2-4-4l1-1-1-2Z" />
-                  </svg>
+                  <SiteIcon name="message" />
                 </a>
               ) : (
                 <p>{t.missingWhatsApp}</p>
@@ -164,7 +154,7 @@ export default async function ServiceDetail({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {item.title} ↗
+                    {item.title} <SiteIcon name="arrow-up-right" />
                   </a>
                 );
               })}

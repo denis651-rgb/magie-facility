@@ -5,7 +5,7 @@
   --ct-line: #dce5df;
   color: var(--ct-ink);
   background: #f7f9f6;
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--public-font);
   line-height: 1.65;
 }
 .contact-page * {
@@ -61,7 +61,6 @@
   background: var(--ct-green);
   color: #fff;
   border-radius: 18px;
-  box-shadow: 0 18px 40px #143f3c0d;
   overflow: hidden;
 }
 .contact-form-heading {
@@ -296,10 +295,6 @@
   background: #e9efdf;
   color: var(--ct-green);
 }
-.contact-detail-icon svg {
-  width: 22px;
-  height: 22px;
-}
 .contact-detail-row > span:nth-child(2) {
   min-width: 0;
 }
@@ -370,8 +365,6 @@
   overflow-wrap: anywhere;
 }
 .contact-social-grid svg {
-  width: 35px;
-  height: 35px;
   margin-bottom: 8px;
 }
 .contact-social-grid strong {
@@ -394,15 +387,6 @@
 .contact-social-soon {
   opacity: 0.65;
 }
-.contact-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  border-top: 1px solid var(--ct-line);
-  padding: 22px 0;
-  font-size: 10px;
-  color: var(--ct-muted);
-}
 .contact-review {
   --ct-ink: #173747;
   --ct-green: #164f45;
@@ -416,7 +400,7 @@
   overflow: auto;
   padding: 32px;
   color: var(--ct-ink);
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--public-font);
   box-shadow: 0 22px 80px #17374740;
 }
 .contact-review::backdrop {
@@ -579,15 +563,6 @@
     min-width: 0;
     flex: 1 1 130px;
     padding: 10px 8px;
-  }
-  .contact-social-grid svg {
-    width: 26px;
-    height: 26px;
-    margin-bottom: 4px;
-  }
-  .contact-footer {
-    flex-direction: column;
-    gap: 6px;
   }
   .contact-review {
     padding: 24px 18px;

@@ -1,5 +1,6 @@
 "use client";
 
+import SiteIcon from "@/components/ui/SiteIcon";
 import { useRef, useState, type FormEvent } from "react";
 import type { ContactCopy } from "@/i18n/contact-messages";
 import {
@@ -162,7 +163,7 @@ export default function ContactForm({
             disabled={!available}
           >
             {copy.buttonLabel}
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
           </button>
           <p
             className="contact-form-note"
@@ -188,7 +189,7 @@ export default function ContactForm({
           onClick={() => dialog.current?.close()}
           aria-label={copy.close}
         >
-          ×
+          <SiteIcon name="close" />
         </button>
         <h2 id="contact-review-title">{copy.reviewTitle}</h2>
         <p id="contact-review-description">{copy.reviewIntro}</p>
@@ -212,7 +213,7 @@ export default function ContactForm({
             target="_blank"
             rel="noopener noreferrer"
           >
-            {channel === "whatsapp" ? copy.openWhatsapp : copy.openEmail} ↗
+            {channel === "whatsapp" ? copy.openWhatsapp : copy.openEmail} <SiteIcon name="arrow-up-right" />
           </a>
         </div>
       </dialog>

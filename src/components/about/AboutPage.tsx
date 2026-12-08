@@ -1,9 +1,11 @@
+import SiteIcon from "@/components/ui/SiteIcon";
 import type { Locale } from "@/i18n/config";
 import { publicMessages } from "@/i18n/public-messages";
 import { contactSegments } from "@/lib/menu-routes";
 import AboutMotion from "./AboutMotion";
 import ValueIcon from "./ValueIcon";
 import PublicImage from "@/components/layout/PublicImage";
+import HeroVideo from "@/components/home/HeroVideo";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { getPayload } from "payload";
 import config from "@payload-config";
@@ -32,6 +34,7 @@ export default async function AboutPage({ page, locale }: Props) {
     }),
   ]);
   const about = page.about;
+  const values = about?.values ?? [];
   const name = company.tradeName || "MAGIE Facility Service C&D";
   const phone = (
     company.whatsapp ||
@@ -50,9 +53,9 @@ export default async function AboutPage({ page, locale }: Props) {
     (typeof image === "object" ? image.id : image);
   const first = about?.firstImage || page.heroImage;
   const second = about?.secondImage;
-  const position = (image: Media | number, defaultY = 50) =>
+  const position = (image: Media | number) =>
     typeof image === "object"
-      ? `${image.focalX ?? 50}% ${image.focalY ?? defaultY}%`
+      ? `${image.focalX ?? 50}% ${image.focalY ?? 50}%`
       : undefined;
   const photo = (image: Media | number, secondary = false) => (
     <PublicImage
@@ -70,18 +73,10 @@ export default async function AboutPage({ page, locale }: Props) {
     <AboutMotion key={page.id + "-" + locale}>
       <main className="about-page" lang={locale}>
         <section className="about-banner" aria-labelledby="about-title">
-          {page.heroImage && (
-            <PublicImage
-              src={imageSrc(page.heroImage)}
-              alt=""
-              variant="hero"
-              loading="eager"
-              fetchPriority="high"
-              sizes="100vw"
-              className="about-banner__image"
-              style={{ objectPosition: position(page.heroImage, 42) }}
-            />
-          )}
+          <HeroVideo
+            src="/videos/video-de-entrada.mp4"
+            className="about-banner__video"
+          />
           <div className="about-banner__shade" />
           <div className="about-container about-banner__content">
             <p>{name}</p>
@@ -127,7 +122,7 @@ export default async function AboutPage({ page, locale }: Props) {
               rel={validPhone ? "noopener noreferrer" : undefined}
             >
               {button}
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
             </a>
           </div>
           {(first || second) && (
@@ -142,7 +137,7 @@ export default async function AboutPage({ page, locale }: Props) {
           )}
         </section>
 
-        {!!about?.values?.length && (
+        {values.length > 0 && (
           <section
             className="about-values"
             aria-labelledby="about-values-title"
@@ -150,18 +145,24 @@ export default async function AboutPage({ page, locale }: Props) {
             <div className="about-container">
               <p className="about-eyebrow">{name}</p>
               <h2 id="about-values-title" data-reveal="up">
-                {about.valuesTitle || t.values}
+                {about?.valuesTitle || t.values}
               </h2>
-              <ul>
-                {about.values.map((value) => (
-                  <li key={value.id || value.label} data-reveal="right">
-                    <span className="about-value-mark" aria-hidden="true">
-                      <ValueIcon label={value.label} />
-                    </span>
-                    <h3>{value.label}</h3>
-                  </li>
+            </div>
+            <div className="about-values__strip" data-marquee>
+              <div className="about-values__track">
+                {[false, true].map((duplicate) => (
+                  <ul
+                    className="about-values__list"
+                    key={String(duplicate)}
+                    aria-hidden={duplicate || undefined}
+                    role="list"
+                  >
+                    {values.map((value) => (
+                      <li key={value.id || value.label}>{value.label}</li>
+                    ))}
+                  </ul>
                 ))}
-              </ul>
+              </div>
             </div>
           </section>
         )}
