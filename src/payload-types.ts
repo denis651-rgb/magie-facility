@@ -415,6 +415,14 @@ export interface Page {
       }[]
     | null;
   about?: {
+    /**
+     * Para la opción Imagen se usa la imagen principal de la página.
+     */
+    bannerMedia?: ('video' | 'image') | null;
+    /**
+     * Pega el enlace de un video que permita reproducirse en otros sitios. Si vacías el campo, se usa el video local.
+     */
+    bannerVideoUrl?: string | null;
     bannerTitle?: string | null;
     bannerSubtitle?: string | null;
     introTitle?: string | null;
@@ -425,6 +433,20 @@ export interface Page {
     firstImage?: (number | null) | Media;
     secondImage?: (number | null) | Media;
     buttonLabel?: string | null;
+    statsEnabled?: boolean | null;
+    statsTitle?: string | null;
+    /**
+     * Puedes escribir una cifra como +5.
+     */
+    experienceValue?: string | null;
+    experienceLabel?: string | null;
+    /**
+     * La tarjeta de ciudades se muestra cuando este campo tiene un valor.
+     */
+    citiesValue?: string | null;
+    citiesLabel?: string | null;
+    trainedStaffValue?: string | null;
+    trainedStaffLabel?: string | null;
     valuesTitle?: string | null;
     values?:
       | {
@@ -931,6 +953,8 @@ export interface PagesSelect<T extends boolean = true> {
   about?:
     | T
     | {
+        bannerMedia?: T;
+        bannerVideoUrl?: T;
         bannerTitle?: T;
         bannerSubtitle?: T;
         introTitle?: T;
@@ -938,6 +962,14 @@ export interface PagesSelect<T extends boolean = true> {
         firstImage?: T;
         secondImage?: T;
         buttonLabel?: T;
+        statsEnabled?: T;
+        statsTitle?: T;
+        experienceValue?: T;
+        experienceLabel?: T;
+        citiesValue?: T;
+        citiesLabel?: T;
+        trainedStaffValue?: T;
+        trainedStaffLabel?: T;
         valuesTitle?: T;
         values?:
           | T

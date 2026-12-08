@@ -90,6 +90,13 @@ const aboutText = [
   "introTitle",
   "introText",
   "buttonLabel",
+  "statsTitle",
+  "experienceValue",
+  "experienceLabel",
+  "citiesValue",
+  "citiesLabel",
+  "trainedStaffValue",
+  "trainedStaffLabel",
   "valuesTitle",
   "purposeTitle",
   "missionTitle",
@@ -224,6 +231,11 @@ function readEditorial(value: unknown): Editorial {
 
   const about = asObject(data.about);
   const aboutFields: NonNullable<Page["about"]> = textFields(about, aboutText);
+  if (about.bannerMedia === "image" || about.bannerMedia === "video")
+    aboutFields.bannerMedia = about.bannerMedia;
+  if (typeof about.bannerVideoUrl === "string" || about.bannerVideoUrl === null)
+    aboutFields.bannerVideoUrl = about.bannerVideoUrl;
+  if (typeof about.statsEnabled === "boolean") aboutFields.statsEnabled = about.statsEnabled;
   if (typeof about.approved === "boolean" || about.approved === null)
     aboutFields.approved = about.approved;
   if (about.values === null) aboutFields.values = null;
@@ -282,7 +294,14 @@ function localizedEditorial(
     seoDescription: asObject(page?.seoDescription)[locale],
     home: page?.pageDesign === "home" ? asObject(page?.home)[locale] : undefined,
     homeContent: page?.pageDesign === 'home' ? asObject(page?.homeContent)[locale] : undefined,
-    about: localizedGroup(page?.about),
+    about: {
+      ...localizedGroup(page?.about),
+      statsEnabled: page?.about?.statsEnabled,
+      ...(locale === defaultLocale && {
+        bannerMedia: page?.about?.bannerMedia,
+        bannerVideoUrl: page?.about?.bannerVideoUrl,
+      }),
+    },
     servicesContent: {
       ...localizedGroup(page?.servicesContent),
       ...(locale === defaultLocale

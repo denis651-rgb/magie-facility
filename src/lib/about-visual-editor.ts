@@ -3,6 +3,8 @@ import type {Page} from '@/payload-types'
 const textFields = new Set([
   'bannerTitle', 'bannerSubtitle', 'introTitle', 'introText', 'buttonLabel',
   'valuesTitle', 'purposeTitle', 'missionTitle', 'mission', 'visionTitle', 'vision',
+  'statsTitle', 'experienceValue', 'experienceLabel', 'citiesValue', 'citiesLabel',
+  'trainedStaffValue', 'trainedStaffLabel',
 ])
 export const aboutMultilineFields = new Set(['bannerSubtitle', 'introText', 'purposeTitle', 'mission', 'vision'])
 export const aboutImageLabels: Record<string, string> = {
