@@ -1,3 +1,5 @@
+@use './login';
+
 html[data-theme='light'] {
   --magie-navy: #162f47;
   --magie-teal: #14615a;
@@ -89,7 +91,7 @@ html[data-theme='light'] {
   background: var(--magie-teal-dark);
 }
 
-:is(.login, .create-first-user, .forgot-password) form,
+.create-first-user form,
 .confirmation-modal__wrapper {
   padding: clamp(16px, 4vw, 32px);
   border: 1px solid var(--magie-border);

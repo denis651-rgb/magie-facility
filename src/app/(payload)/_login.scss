@@ -1,0 +1,313 @@
+.template-minimal:is(.login, .forgot-password) {
+  --scene-size: clamp(520px, min(100vw, 100svh), 1120px);
+  --card-top: calc(var(--scene-size) * .253);
+  --crest-size: calc(var(--scene-size) * .324);
+  --theme-text: #f2fffd;
+  --theme-elevation-800: #d7eeec;
+  --theme-elevation-1000: #f2fffd;
+  --theme-input-bg: transparent;
+  --accessibility-outline: 2px solid #b5fff2;
+  display: block;
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  padding: var(--card-top) 16px clamp(24px, 6svh, 64px);
+  background: #041e27;
+  color: var(--theme-text);
+
+  &::before {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 12%, #0d827d50, transparent 65%),
+      linear-gradient(180deg, transparent 56%, #041e27a6 100%),
+      url('/images/magie-login-waves.webp') center / cover no-repeat;
+    content: '';
+  }
+
+  .template-minimal__wrap {
+    position: relative;
+    z-index: 1;
+    width: min(100%, calc(var(--scene-size) * .495));
+    max-width: none;
+    margin: 0 auto;
+    padding: calc(var(--scene-size) * .19) clamp(20px, calc(var(--scene-size) * .044), 50px) clamp(25px, 4.3svh, 48px);
+    border: 1px solid #e0fff574;
+    border-radius: clamp(17px, 2.1vw, 23px);
+    background: linear-gradient(152deg, #b8f6ed54, #48686e78 58%, #78919562), #09283052;
+    box-shadow: 0 14px 32px #00161c70, inset 0 1px 2px #e4fff341;
+    backdrop-filter: blur(11px);
+  }
+
+  .login__brand {
+    display: none;
+  }
+
+  .magie-login-crest {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 50%;
+    width: var(--crest-size);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border: 1px solid #b4ffef;
+    border-radius: 50%;
+    box-shadow: 0 0 16px #7ffff3b8, 0 0 48px #26d6bb88, 0 10px 28px #012d37a6;
+
+    &::before {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(116deg, transparent 39%, #baffee36 45%, #ffffffc7 50%, #d9fff957 54%, transparent 61%) 100% center / 280% 100% no-repeat;
+      opacity: 0;
+      pointer-events: none;
+      content: '';
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      // The artwork's circle is offset within the original square.
+      clip-path: circle(45% at 55% 50%);
+      transform: scale(1.1111) translateX(-5%);
+    }
+
+    &::after {
+      position: absolute;
+      inset: -7%;
+      border: 1px solid #8cfde68c;
+      border-radius: inherit;
+      box-shadow: inset 0 -3px 12px #59ffc686, 0 0 16px #45f6df48;
+      pointer-events: none;
+      content: '';
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      @media (prefers-reduced-motion: no-preference) {
+        transition: scale .26s ease-out;
+
+        &:hover {
+          scale: 1.045;
+        }
+
+        &:hover::before {
+          animation: magie-login-crest-shine .7s ease-out;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        &:hover::before {
+          background-position: 50% center;
+          opacity: .3;
+        }
+      }
+    }
+  }
+
+  :is(.magie-login-heading, .form-header h1) {
+    margin: 0 0 clamp(16px, 2.4svh, 26px);
+    color: #f6fffe;
+    font-family: 'Source Sans 3 Variable', Arial, sans-serif;
+    font-size: clamp(30px, calc(var(--scene-size) * .047), 52px);
+    font-weight: 750;
+    letter-spacing: -.025em;
+    line-height: 1.12;
+    text-align: center;
+    text-shadow: 0 2px 9px #041c21;
+  }
+
+  :is(.login__form, .forgot-password__form) {
+    display: grid;
+    gap: clamp(10px, 1.4svh, 16px);
+    margin: 0;
+  }
+
+  .login__form__inputWrap {
+    display: grid;
+    gap: clamp(12px, 1.7svh, 18px);
+    margin: 0;
+  }
+
+  :is(.login__form, .forgot-password__form) .field-type {
+    --login-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3Cpath d='M4 22v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2'/%3E%3C/svg%3E");
+    position: relative;
+    margin: 0;
+
+    &:has(input[name='password']) {
+      --login-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Crect x='4' y='10' width='16' height='12' rx='3'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3m-4 5v3'/%3E%3C/svg%3E");
+    }
+
+    &::after {
+      position: absolute;
+      top: 17px;
+      left: 15px;
+      width: 20px;
+      height: 20px;
+      pointer-events: none;
+      background: #d0e9e8;
+      mask: var(--login-icon) center / contain no-repeat;
+      content: '';
+    }
+  }
+
+  :is(.login__form, .forgot-password__form) label {
+    position: absolute;
+    z-index: 1;
+    top: 5px;
+    left: 44px;
+    margin: 0;
+    color: #e4f9f6;
+    font-size: 12px;
+    font-weight: 550;
+    line-height: 16px;
+    cursor: text;
+  }
+
+  :is(.login__form, .forgot-password__form) .field-type:not(:focus-within):has(input:is(:not([value]), [value='']):not(:autofill)) label {
+    top: 16px;
+    font-size: clamp(16px, calc(var(--scene-size) * .021), 23px);
+    font-weight: 450;
+    line-height: 22px;
+  }
+
+  :is(.login__form, .forgot-password__form) :is(input[type='email'], input[type='password'], input[type='text']) {
+    min-height: 54px;
+    padding: 19px 42px 5px 43px;
+    border: 1px solid #c5eee9a3;
+    border-radius: 15px;
+    background: #18393f7a;
+    color: #f4fffe;
+    caret-color: #a7ffeb;
+    font-size: max(16px, 1rem);
+  }
+
+  :is(.login__form, .forgot-password__form) input[type='email'] {
+    border-color: #a5fff0;
+    box-shadow: 0 0 12px #71f5dd61, inset 0 0 10px #6af5e12b;
+  }
+
+  :is(.login__form, .forgot-password__form) input:focus-visible {
+    outline: 2px solid #c3fff4;
+    outline-offset: 2px;
+  }
+
+  :is(.login__form, .forgot-password__form) a {
+    justify-self: end;
+    color: #f6fffe;
+    text-underline-offset: 3px;
+  }
+
+  :is(.login__form, .forgot-password__form) .btn.btn--style-primary {
+    width: 100%;
+    min-height: 54px;
+    margin: clamp(3px, 1svh, 10px) 0 0;
+    border: 1px solid #9de73d;
+    border-radius: 999px;
+    background: linear-gradient(#508500, #315e00);
+    color: #fff;
+    box-shadow: inset 0 1px 6px #d3ff778f, 0 4px 12px #031e1880;
+    font-size: clamp(16px, 2.3svh, 23px);
+    font-weight: 750;
+    text-transform: uppercase;
+  }
+
+  :is(.login__form, .forgot-password__form) .btn.btn--style-primary:not(:disabled):hover {
+    background: linear-gradient(#5c9500, #3b6b01);
+  }
+
+  @media (max-width: 550px) {
+    .template-minimal__wrap {
+      width: min(100%, 360px);
+    }
+  }
+}
+
+.template-minimal.forgot-password {
+  display: grid;
+  align-items: center;
+  padding-block: clamp(24px, 6svh, 64px);
+
+  .template-minimal__wrap {
+    width: min(100%, 480px);
+    padding-block: clamp(28px, 5svh, 48px);
+  }
+
+  .form-header {
+    margin: 0 0 10px;
+    text-align: center;
+
+    h1 {
+      margin-bottom: 12px;
+    }
+
+    p {
+      margin: 0;
+      color: #e4f9f6;
+      line-height: 1.55;
+    }
+  }
+
+  .forgot-password__form__actions {
+    display: grid;
+    gap: 12px;
+  }
+
+  .forgot-password__form a {
+    justify-self: center;
+  }
+}
+
+.magie-login-bubbles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+.magie-login-bubble__body {
+  fill: url('#magie-login-bubble-fill');
+  stroke: #b4fff0a8;
+  stroke-width: 1.25;
+}
+
+.magie-login-bubble__target {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.magie-login-bubble[data-popped='true'] :is(.magie-login-bubble__body, .magie-login-bubble__target) {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.magie-login-bubble__burst {
+  fill: none;
+  stroke: #c1ffed;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+  animation: magie-login-bubble-pop .3s ease-out forwards;
+}
+
+@keyframes magie-login-bubble-pop {
+  from { opacity: 1; transform: scale(.75); }
+  to { opacity: 0; transform: scale(1.85); }
+}
+
+@keyframes magie-login-crest-shine {
+  0% { background-position: 100% center; opacity: 0; }
+  18%, 75% { opacity: .86; }
+  100% { background-position: 0% center; opacity: 0; }
+}
