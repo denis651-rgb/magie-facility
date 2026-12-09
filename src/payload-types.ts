@@ -556,6 +556,7 @@ export interface Page {
      * Solo se aplica en escritorio. Se desactiva cuando el visitante prefiere movimiento reducido.
      */
     heroParallax?: boolean | null;
+    presentationImage?: (number | null) | Media;
     introTitle?: string | null;
     introText?: string | null;
     approachTitle?: string | null;
@@ -1059,6 +1060,7 @@ export interface PagesSelect<T extends boolean = true> {
         heroSubtitle?: T;
         heroOverlay?: T;
         heroParallax?: T;
+        presentationImage?: T;
         introTitle?: T;
         introText?: T;
         approachTitle?: T;

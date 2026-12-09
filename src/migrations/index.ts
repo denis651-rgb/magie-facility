@@ -26,6 +26,7 @@ import * as migration_20261205_171341_merged_home_visual_schema from './20261205
 import * as migration_20261208_200000_about_company_stats from './20261208_200000_about_company_stats';
 import * as migration_20261208_232008_about_banner_video from './20261208_232008_about_banner_video';
 import * as migration_20261208_233252_about_banner_media from './20261208_233252_about_banner_media';
+import * as migration_20261209_023042_services_presentation_image from './20261209_023042_services_presentation_image';
 
 export const migrations = [
   {
@@ -166,6 +167,11 @@ export const migrations = [
   {
     up: migration_20261208_233252_about_banner_media.up,
     down: migration_20261208_233252_about_banner_media.down,
-    name: '20261208_233252_about_banner_media'
+    name: '20261208_233252_about_banner_media',
+  },
+  {
+    up: migration_20261209_023042_services_presentation_image.up,
+    down: migration_20261209_023042_services_presentation_image.down,
+    name: '20261209_023042_services_presentation_image'
   },
 ];

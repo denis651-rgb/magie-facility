@@ -15,6 +15,15 @@ import ServicesHero from "./ServicesHero";
 import ServicesPresentation from "./ServicesPresentation";
 import "./services-hero.css";
 
+function pagePhoto(pageID: number, photo: NonNullable<NonNullable<Page["servicesContent"]>["presentationImage"]>) {
+  return {
+    src: `/media/paginas/${pageID}?media=${typeof photo === "object" ? photo.id : photo}`,
+    alt: typeof photo === "object" ? photo.alt || "" : "",
+    focalX: typeof photo === "object" ? photo.focalX : undefined,
+    focalY: typeof photo === "object" ? photo.focalY : undefined,
+  };
+}
+
 async function teamPhoto(locale: Locale) {
   const payload = await getPayload({ config });
   const { docs: [about] } = await payload.find({
@@ -29,12 +38,7 @@ async function teamPhoto(locale: Locale) {
   });
   const photo = about?.about?.firstImage || about?.about?.secondImage;
   if (!photo) return;
-  return {
-    src: `/media/paginas/${about.id}?media=${typeof photo === "object" ? photo.id : photo}`,
-    alt: typeof photo === "object" ? photo.alt || "" : "",
-    focalX: typeof photo === "object" ? photo.focalX : undefined,
-    focalY: typeof photo === "object" ? photo.focalY : undefined,
-  };
+  return pagePhoto(about.id, photo);
 }
 
 export default async function ServicesLanding({
@@ -49,9 +53,12 @@ export default async function ServicesLanding({
   const t = catalogMessages[locale];
   const ui = publicMessages[locale];
   const content = page?.servicesContent;
-  const [company, presentationPhoto] = await Promise.all([
+  const customPhoto = page && content?.presentationImage && !visualEditor
+    ? pagePhoto(page.id, content.presentationImage)
+    : undefined;
+  const [company, fallbackPhoto] = await Promise.all([
     companyContact(),
-    page?.pageDesign === "services" || content?.introText ? teamPhoto(locale) : undefined,
+    !customPhoto && (page?.pageDesign === "services" || content?.introText) ? teamPhoto(locale) : undefined,
   ]);
   const phone = company.whatsapp.replace(/\D/g, "");
   const whatsapp = /^[1-9]\d{6,14}$/.test(phone)
@@ -98,7 +105,7 @@ export default async function ServicesLanding({
                 introText={content?.introText}
                 approachTitle={content?.approachTitle}
                 approachText={content?.approachText}
-                photo={presentationPhoto}
+                photo={customPhoto ?? fallbackPhoto}
               />
             ) : page?.content ? (
               <div className="service-copy">

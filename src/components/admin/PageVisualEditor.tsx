@@ -20,6 +20,11 @@ import {aboutBannerMediaField, aboutBannerVideoField} from '@/blocks/AboutFields
 
 const aboutMediaPath = 'about.bannerMedia'
 const aboutVideoPath = 'about.bannerVideoUrl'
+const servicesPhotoPath = 'servicesContent.presentationImage'
+const catalogSections = {
+  title: 'Textos del catálogo y presupuesto',
+  tabs: ['Catálogo y categorías', 'Solicitud de presupuesto'],
+}
 
 const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
   const {id} = useDocumentInfo()
@@ -75,8 +80,9 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
       if(message.type==='field' && ((design==='projects' && message.path==='projectsContent') || (design==='services' && message.path==='servicesContent'))) {setPanel(message.path);return}
       if (message.type === 'image' && !isContact) {
         if (isAbout && !isAboutImagePath(message.path)) return
-        if (['home','services','projects'].includes(design) && message.path!=='heroImage') return
-        setImagePath(isAbout ? message.path : 'heroImage')
+        const isServicesPhoto = design === 'services' && message.path === servicesPhotoPath
+        if (['home','services','projects'].includes(design) && message.path!=='heroImage' && !isServicesPhoto) return
+        setImagePath(isServicesPhoto ? servicesPhotoPath : isAbout ? message.path : 'heroImage')
         setImageOpen(true)
         return
       }
@@ -147,9 +153,9 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
             </FieldPathContext>
           )}
         </section>
-      ) : panel && <VisualFieldPanel collection="pages" path={panel} readOnly={readOnly || processing} onClose={()=>setPanel(undefined)}/>}
+      ) : panel && <VisualFieldPanel collection="pages" path={panel} readOnly={readOnly || processing} onClose={()=>setPanel(undefined)} sections={panel === 'servicesContent' ? catalogSections : undefined}/>}
       {imageOpen && !isContact && <section className="why-visual-image-panel" aria-labelledby="why-image-panel-title">
-        <div><h3 id="why-image-panel-title">{aboutImageLabels[imagePath]}</h3><button ref={closeImage} type="button" onClick={() => setImageOpen(false)}>Cerrar selección</button></div>
+        <div><h3 id="why-image-panel-title">{imagePath === servicesPhotoPath ? 'Imagen de presentación' : aboutImageLabels[imagePath]}</h3><button ref={closeImage} type="button" onClick={() => setImageOpen(false)}>Cerrar selección</button></div>
         <FieldPathContext key={imagePath} value={imagePath}><UploadField path={imagePath} schemaPath={`pages.${imagePath}`} readOnly={readOnly || processing} field={{
           name: imagePath.split('.').at(-1)!, type: 'upload', relationTo: 'media', label: 'Elige o sube una fotografía',
           admin: {sortOptions: '-updatedAt', description: 'La selección se guarda al guardar el borrador o publicar la página.'},

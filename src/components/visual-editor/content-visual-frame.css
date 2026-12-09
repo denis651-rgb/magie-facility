@@ -1,4 +1,9 @@
 .content-visual-frame .page-visual-image { position: relative; }
+.content-visual-frame .services-presentation .page-visual-image:has(> button):not(:has(img)) {
+  min-height: 230px;
+  border: 1px dashed #b7c9c0;
+  border-radius: 16px;
+}
 .content-visual-frame .services-cover .page-visual-image { display:contents; }
 .content-visual-frame .portfolio-hero .page-visual-image { display:contents; }
 .content-visual-frame .magie-home__hero-media .page-visual-image { display:contents; }

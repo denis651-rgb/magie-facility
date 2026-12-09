@@ -4,29 +4,33 @@ import type {ComponentProps} from 'react'
 import type {Media} from '@/payload-types'
 import PublicImage from '@/components/layout/PublicImage'
 import {usePageVisual} from './PageVisualContext'
-export function PageImageButton() {
+type PageImagePath = 'heroImage' | 'servicesContent.presentationImage'
+
+export function PageImageButton({path = 'heroImage'}: {path?: PageImagePath} = {}) {
   const editor=usePageVisual()
-  return editor?.editable ? <button type="button" className="why-edit-image" onClick={()=>editor.send({type:'image',path:'heroImage'})}>Cambiar imagen de portada</button> : null
+  return editor?.editable ? <button type="button" className="why-edit-image" onClick={()=>editor.send({type:'image',path})}>{path === 'heroImage' ? 'Cambiar imagen de portada' : 'Cambiar imagen'}</button> : null
 }
-export default function PageHeroImage({editButton=true,...props}:ComponentProps<typeof PublicImage> & {editButton?:boolean}) {
+export default function PageHeroImage({editButton=true,path='heroImage',...props}:ComponentProps<typeof PublicImage> & {editButton?:boolean; path?: PageImagePath}) {
   const editor=usePageVisual()
   const [media,setMedia]=useState<Media>()
-  const image=editor?.page.heroImage
+  const image=path === 'heroImage' ? editor?.page.heroImage : editor?.page.servicesContent?.presentationImage
   const id=typeof image==='object' ? image?.id : image
+  const locale = editor?.locale
   useEffect(()=>{
-    if (!editor || !id) { setMedia(undefined); return }
+    if (!locale || !id) { setMedia(undefined); return }
     const abort=new AbortController()
     setMedia(undefined)
-    fetch(`/api/media/${id}?depth=0`,{signal:abort.signal}).then(async response=>{
+    fetch(`/api/media/${id}?depth=0&locale=${locale}`,{signal:abort.signal}).then(async response=>{
       if (!response.ok) return
       const data=await response.json()
-      if (typeof data.url==='string' && new URL(data.url,window.location.origin).origin===window.location.origin) setMedia(data)
+      if (!abort.signal.aborted && typeof data.url==='string' && new URL(data.url,window.location.origin).origin===window.location.origin) setMedia(data)
     }).catch(()=>{})
     return ()=>abort.abort()
-  },[id,Boolean(editor)])
+  },[id,locale])
   if (!editor) return <PublicImage {...props}/>
+  if (path !== 'heroImage' && !props.src && !id && !editor.editable) return null
   return <div className="page-visual-image">
-    {media?.url ? <PublicImage {...props} src={media.url} style={{...props.style,objectPosition:`${media.focalX ?? 50}% ${media.focalY ?? 50}%`}}/> : props.src && !id ? <PublicImage {...props}/> : null}
-    {editButton && <PageImageButton/>}
+    {media?.id === id && media?.url ? <PublicImage {...props} src={media.url} alt={path === 'heroImage' ? props.alt : media.alt} style={{...props.style,objectPosition:`${media.focalX ?? 50}% ${media.focalY ?? 50}%`}}/> : props.src && !id ? <PublicImage {...props}/> : null}
+    {editButton && <PageImageButton path={path}/>}
   </div>
 }
