@@ -2,14 +2,17 @@ import type { CollectionConfig } from 'payload'
 
 import { activeCategoryOrAdministrator, adminWrites } from '../access/roles'
 import { automaticSlugField, deriveSlugFrom } from '../hooks/automaticSlug'
+import { adminPreviewField } from './adminPreviewField'
 
 export const ServiceCategories: CollectionConfig = {
   slug: 'service-categories',
   labels: { singular: 'Categoría de servicio', plural: 'Categorías de servicios' },
-  admin: { hideAPIURL: true, group: 'Catálogo', useAsTitle: 'name' },
+  defaultPopulate: { name: true, description: true, image: true, slug: true },
+  admin: { hideAPIURL: true, group: 'Catálogo', useAsTitle: 'name', defaultColumns: ['adminPreview'] },
   access: { ...adminWrites, read: activeCategoryOrAdministrator },
   hooks: { beforeValidate: [deriveSlugFrom('name', { syncWithLabel: true })] },
   fields: [
+    adminPreviewField,
     { name: 'name', label: 'Nombre', type: 'text', localized: true, required: true },
     automaticSlugField,
     { name: 'description', label: 'Descripción', type: 'textarea', localized: true },

@@ -33,6 +33,16 @@ export const homeFields: Field = {
           description:
             "Textos de la portada principal y del bloque «Una empresa con propósito». Si dejas algún campo vacío, se usará el texto predeterminado del idioma.",
           fields: [
+            {
+              name: "heroVideo",
+              label: "Video de fondo de la portada",
+              type: "upload",
+              relationTo: "home-videos",
+              admin: {
+                description:
+                  "Arrastra un video aquí o pulsa para seleccionarlo desde tu dispositivo. Acepta MP4 y WebM. Si lo dejas vacío, seguirá apareciendo el video actual de MAGIE. Se guarda por idioma.",
+              },
+            },
             text("headline", "Titular principal"),
             text("intro", "Descripción de portada", true),
             text("purposeEyebrow", "Etiqueta de propósito"),

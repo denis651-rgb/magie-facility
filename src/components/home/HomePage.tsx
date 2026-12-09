@@ -78,6 +78,13 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
   const selectedPage = pageOverride ?? passedPage ?? pages?.docs[0];
   const page = selectedPage?.title ? selectedPage : undefined;
   const h = page?.home?.[0];
+  const selectedHeroVideo = h?.heroVideo;
+  const selectedHeroVideoID = typeof selectedHeroVideo === "object" && selectedHeroVideo !== null
+    ? selectedHeroVideo.id
+    : selectedHeroVideo;
+  const heroVideoSrc = selectedHeroVideoID && page
+    ? `/media/inicio/${page.id}?video=${selectedHeroVideoID}&locale=${locale}`
+    : undefined;
   const t=getHomeUI(locale,page?.homeContent);
   const pageMediaSrc = (media: number | Media | null | undefined, fallback: string) => {
     const mediaID = typeof media === "object" ? media?.id : media;
@@ -175,7 +182,7 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
   return (
     <main className="magie-home">
       <section className="magie-home__hero">
-        <HeroVideo/>
+        <HeroVideo src={heroVideoSrc}/>
         {!visualEditor && <div className="magie-home__hero-light" aria-hidden="true"><LightRays raysOrigin="top-right" raysColor="#a8d98b" raysSpeed={0.32} rayLength={1.3} lightSpread={0.85} raySharpness={0.12} intensity={0.75} maxDevicePixelRatio={0.75} followMouse={false} clickPulse={false} intro={false}/></div>}
         <div className="magie-home__hero-copy">
           <p className="magie-home__brand">{companyName}</p>
