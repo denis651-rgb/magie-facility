@@ -304,6 +304,7 @@ function localizedEditorial(
               ? {
                   submissionChannel: page.contact?.submissionChannel,
                   showSocial: page.contact?.showSocial,
+                  showFaq: page.contact?.showFaq,
                 }
               : {}),
           },

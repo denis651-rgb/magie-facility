@@ -171,6 +171,16 @@
   background: #ffffff12;
   border-color: #dae9b3;
 }
+/* Keep the form palette when the browser fills a saved name or address. */
+.contact-field :is(input, textarea):is(:autofill, :-webkit-autofill) {
+  box-shadow: inset 0 0 0 1000px #21574e;
+  -webkit-text-fill-color: #fff;
+  color: #fff;
+  caret-color: #fff;
+}
+.contact-field :is(input, textarea):is(:autofill, :-webkit-autofill):focus {
+  box-shadow: inset 0 0 0 1000px #265b52;
+}
 .contact-field input[aria-invalid="true"],
 .contact-field textarea[aria-invalid="true"] {
   border-color: #ffd3bf;
@@ -619,4 +629,93 @@
   .contact-field textarea {
     transition: none;
   }
+}
+
+.contact-faq {
+  border-top: 1px solid var(--ct-line);
+  padding: clamp(36px, 6vw, 72px) 0;
+}
+.contact-faq h2 {
+  margin: 0 0 32px;
+  text-align: center;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  color: var(--ct-ink);
+}
+.contact-faq-list {
+  max-width: 900px;
+  margin-inline: auto;
+}
+.contact-faq-item {
+  border-bottom: 1px solid var(--ct-line);
+}
+.contact-faq-item:first-child {
+  border-top: 1px solid var(--ct-line);
+}
+.contact-faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 64px;
+  margin: 0;
+  padding: 20px 0;
+  color: var(--ct-green);
+  font: 600 1.05rem/1.5 var(--public-font);
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+summary.contact-faq-question { cursor: pointer; }
+.contact-faq-question::-webkit-details-marker { display: none; }
+summary.contact-faq-question:hover { color: #10665b; }
+summary.contact-faq-question:focus-visible {
+  outline: 2px solid var(--ct-green);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.contact-faq-toggle {
+  box-sizing: content-box;
+  flex: 0 0 20px;
+  padding: 5px;
+  border-radius: 50%;
+  background: #e5efe8;
+}
+.contact-faq-item[open] .contact-faq-toggle > :last-child { display: none; }
+.contact-faq-answer {
+  max-width: 72ch;
+  margin: 0;
+  padding: 0 40px 24px 0;
+  color: #51676a;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+@media (max-width: 760px) {
+  .contact-faq h2 { margin-bottom: 24px; }
+  .contact-faq-question { gap: 16px; font-size: 1rem; }
+  .contact-faq-answer { padding-right: 0; }
+}
+
+/* A compact sea-green cover keeps the contact form close to the introduction. */
+.contact-banner {
+  background: #c6e5de;
+  border-bottom: 1px solid #a5cfc5;
+}
+.contact-banner .contact-intro {
+  max-width: 1240px;
+  padding-block: 150px 52px;
+}
+.contact-banner .contact-intro h1 {
+  max-width: 900px;
+  letter-spacing: -0.03em;
+}
+.contact-banner .contact-intro > p:last-child {
+  max-width: 700px;
+  color: #285650;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+}
+.contact-body { padding-top: 48px; }
+@media (max-width: 760px) {
+  .contact-banner .contact-intro { padding-block: 116px 32px; }
+  .contact-banner .contact-intro h1 { font-size: clamp(2.2rem, 8vw, 3rem); }
+  .contact-body { padding-top: 28px; }
 }

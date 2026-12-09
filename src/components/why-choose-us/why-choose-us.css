@@ -520,3 +520,59 @@
     transform: none;
   }
 }
+
+/* Full-width cover reuses the team's existing CMS photograph. */
+.why-page .why-banner {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 600px;
+  padding: 164px 0 76px;
+  background: #103d38;
+  color: #fff;
+}
+.why-banner-photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.why-banner::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(4 25 29 / 94%) 0%, rgb(4 25 29 / 80%) 37%, rgb(4 25 29 / 38%) 72%, rgb(4 25 29 / 25%) 100%);
+}
+.why-banner .why-hero-copy { max-width: 720px; }
+.why-banner h1 {
+  max-width: 720px;
+  font-size: clamp(2.8rem, 4.8vw, 5rem);
+  letter-spacing: -0.03em;
+}
+.why-banner .why-eyebrow { color: #e0eeaf; }
+.why-banner .why-lead {
+  max-width: 620px;
+  color: #f0f7f3;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+}
+.why-banner .why-edit-image { top: 110px; }
+.why-visual-frame .why-banner [data-visual-field] { outline-color: #e0eeaf99; }
+.why-visual-frame .why-banner [data-visual-field]:focus {
+  outline-color: #e0eeaf;
+  background: #103d38cc;
+}
+@media (max-width: 760px) {
+  .why-page .why-banner {
+    min-height: 480px;
+    padding-block: 145px 48px;
+  }
+  .why-banner::before { background: rgb(4 25 29 / 76%); }
+  .why-banner-photo { object-position: 65% center; }
+  .why-banner h1 { font-size: clamp(2.2rem, 8vw, 3.3rem); }
+  .why-banner .why-edit-image { top: 86px; font-size: 12px; padding: 8px 12px; }
+}

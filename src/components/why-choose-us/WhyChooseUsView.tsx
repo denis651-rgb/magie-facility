@@ -108,43 +108,24 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
   return (
     <div className="why-page">
       <main>
-        <section className="why-hero why-container" aria-labelledby="why-title">
-          <div className="why-hero-copy">
+        <section className="why-hero why-banner" aria-labelledby="why-title">
+          {(controls ? controls.imageURL : imageID) && (
+            <img
+              src={controls ? controls.imageURL : `/media/paginas/${page.id}?media=${imageID}`}
+              alt=""
+              className="why-banner-photo"
+              fetchPriority="high"
+            />
+          )}
+          {controls && <button type="button" className="why-edit-image" onClick={controls.onImage}>Cambiar fotografía del banner</button>}
+          <div className="why-container"><div className="why-hero-copy">
             <p className="why-eyebrow">
               <span />
               {text("whyChooseUs.eyebrow", content?.eyebrow || t.brand, "Texto sobre el título", "span")}
             </p>
             {text("whyChooseUs.headline", content?.headline || page.title, "Título de presentación", "h1", undefined, "why-title")}
             {(content?.intro || controls?.editable) && text("whyChooseUs.intro", content?.intro || "", "Presentación breve", "p", "why-lead")}
-          </div>
-          <div className={`why-visual${imageID ? " why-visual-photo" : ""}`}>
-            {controls && <button type="button" className="why-edit-image" onClick={controls.onImage}>Cambiar fotografía del banner</button>}
-            {(controls ? controls.imageURL : imageID) ? (
-              <img
-                src={controls ? controls.imageURL : `/media/paginas/${page.id}?media=${imageID}`}
-                alt={
-                  typeof page.heroImage === "object"
-                    ? page.heroImage?.alt || ""
-                    : ""
-                }
-                className="why-hero-photo"
-              />
-            ) : (
-              <div className="why-image-placeholder">
-                <SiteIcon name="image" />
-                <span>{t.imagePending}</span>
-              </div>
-            )}
-            <div className="why-visual-caption">
-              <span className="why-caption-mark" aria-hidden="true">
-                ✳
-              </span>
-              <span>{t.detail}</span>
-              <span className="why-caption-number" aria-hidden="true">
-                01 / MAGIE
-              </span>
-            </div>
-          </div>
+          </div></div>
         </section>
 
         {benefits.length > 0 && (

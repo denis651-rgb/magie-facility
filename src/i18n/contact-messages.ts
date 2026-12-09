@@ -23,6 +23,7 @@ export const contactMessages = {
     sideDescription:
       "Estamos aquí para conocer tus necesidades y orientarte sobre nuestros servicios.",
     socialEyebrow: "Sigamos en contacto",
+    faqTitle: "Preguntas frecuentes",
     socialTitle: "Encuéntranos en nuestras redes sociales",
     socialDescription:
       "Conoce nuestras novedades y nuestra forma de cuidar los espacios.",
@@ -76,6 +77,7 @@ export const contactMessages = {
     sideDescription:
       "Wir möchten Ihre Anforderungen kennenlernen und Sie zu unseren Leistungen informieren.",
     socialEyebrow: "Bleiben wir in Kontakt",
+    faqTitle: "Häufig gestellte Fragen",
     socialTitle: "Unsere sozialen Netzwerke",
     socialDescription:
       "Entdecken Sie Neuigkeiten und Einblicke in unsere Arbeit.",
@@ -128,6 +130,7 @@ export const contactMessages = {
     sideDescription:
       "Nous sommes à votre écoute pour comprendre vos besoins et vous présenter nos services.",
     socialEyebrow: "Gardons le contact",
+    faqTitle: "Questions fréquentes",
     socialTitle: "Retrouvez-nous sur les réseaux",
     socialDescription:
       "Découvrez nos actualités et notre façon de prendre soin des espaces.",
@@ -180,6 +183,7 @@ export const contactMessages = {
     sideDescription:
       "Siamo qui per conoscere le tue esigenze e presentarti i nostri servizi.",
     socialEyebrow: "Restiamo in contatto",
+    faqTitle: "Domande frequenti",
     socialTitle: "Seguici sui social",
     socialDescription:
       "Scopri le novità e il nostro modo di prenderci cura degli spazi.",

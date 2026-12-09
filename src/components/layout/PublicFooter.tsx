@@ -1,4 +1,5 @@
 import SiteIcon from "@/components/ui/SiteIcon";
+import {showsCompanyAddress} from '@/lib/google-maps';
 import Link from "next/link";
 import config from "@payload-config";
 import { getPayload } from "payload";
@@ -41,7 +42,7 @@ export default async function PublicFooter({ locale, menu }: { locale: Locale; m
           <address>
             {company.phone && <a href={"tel:" + company.phone.replace(/[^+\d]/g, "")}>{company.phone}</a>}
             {company.email && <a href={"mailto:" + company.email}>{company.email}</a>}
-            <span>{[company.address, company.postalCode, company.city, company.country].filter(Boolean).join(", ")}</span>
+            {showsCompanyAddress(company) && <span>{[company.address, company.postalCode, company.city, company.country].filter(Boolean).join(", ")}</span>}
           </address>
           {social.length > 0 && <div className="mf-footer__social">{social.map((item) => (
             <a key={item.id} href={item.url} target="_blank" rel="noopener noreferrer">{item.platform} <SiteIcon name="arrow-up-right" /></a>

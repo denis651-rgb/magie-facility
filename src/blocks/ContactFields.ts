@@ -76,6 +76,26 @@ export const contactFields: Field = {
           ],
         },
         {
+          label: "Preguntas frecuentes",
+          fields: [
+            { name: "showFaq", label: "Mostrar preguntas frecuentes", type: "checkbox", defaultValue: true },
+            text("faqTitle", "Título de preguntas frecuentes"),
+            {
+              name: "faqs",
+              label: "Preguntas y respuestas",
+              type: "array",
+              localized: true,
+              maxRows: 50,
+              labels: { singular: "Pregunta", plural: "Preguntas" },
+              admin: { description: "Añade, ordena o elimina preguntas. Revisa las respuestas para que reflejen las condiciones reales de MAGIE. Cada idioma tiene su propia lista." },
+              fields: [
+                { name: "question", label: "Pregunta", type: "text", required: true, maxLength: 500 },
+                { name: "answer", label: "Respuesta", type: "textarea", required: true, maxLength: 12000 },
+              ],
+            },
+          ],
+        },
+        {
           label: "Redes sociales",
           fields: [
             {

@@ -517,6 +517,18 @@ export interface Page {
     subjectPlaceholder?: string | null;
     messageLabel?: string | null;
     messagePlaceholder?: string | null;
+    showFaq?: boolean | null;
+    faqTitle?: string | null;
+    /**
+     * Añade, ordena o elimina preguntas. Revisa las respuestas para que reflejen las condiciones reales de MAGIE. Cada idioma tiene su propia lista.
+     */
+    faqs?:
+      | {
+          question: string;
+          answer: string;
+          id?: string | null;
+        }[]
+      | null;
     showSocial?: boolean | null;
     socialEyebrow?: string | null;
     socialTitle?: string | null;
@@ -1014,6 +1026,15 @@ export interface PagesSelect<T extends boolean = true> {
         subjectPlaceholder?: T;
         messageLabel?: T;
         messagePlaceholder?: T;
+        showFaq?: T;
+        faqTitle?: T;
+        faqs?:
+          | T
+          | {
+              question?: T;
+              answer?: T;
+              id?: T;
+            };
         showSocial?: T;
         socialEyebrow?: T;
         socialTitle?: T;
@@ -1128,6 +1149,14 @@ export interface CompanySetting {
   phone?: string | null;
   whatsapp?: string | null;
   email?: string | null;
+  googleMapsUrl?: string | null;
+  googleMapsQuery?: string | null;
+  googleMapsResolvedUrl?: string | null;
+  googleMapsAddressMode?: ('address' | 'map-only') | null;
+  googleMapsAddressReviewedFor?: string | null;
+  /**
+   * Texto que se muestra debajo del mapa. Puedes corregirlo sin mover el punto seleccionado.
+   */
   address?: string | null;
   postalCode?: string | null;
   city?: string | null;
@@ -1251,6 +1280,11 @@ export interface CompanySettingsSelect<T extends boolean = true> {
   phone?: T;
   whatsapp?: T;
   email?: T;
+  googleMapsUrl?: T;
+  googleMapsQuery?: T;
+  googleMapsResolvedUrl?: T;
+  googleMapsAddressMode?: T;
+  googleMapsAddressReviewedFor?: T;
   address?: T;
   postalCode?: T;
   city?: T;

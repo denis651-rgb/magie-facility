@@ -2,17 +2,19 @@ import type {Page, CompanySetting} from '@/payload-types';
 import type {Locale} from '@/i18n/config';
 import {getContactCopy} from '@/lib/contact-content';
 import {validContactDestination} from '@/lib/contact-form';
+import {showsCompanyAddress} from '@/lib/google-maps';
 import ContactForm from './ContactForm';
 import ContactIcon from './ContactIcon';
 import ContactMap from './ContactMap';
 import ContactText, {type ContactVisualControls} from './ContactText';
 import './contact.css';
+import {Plus} from 'lucide-react';
 
-export type ContactCompany = Pick<CompanySetting, 'tradeName' | 'phone' | 'whatsapp' | 'email' | 'address' | 'postalCode' | 'city' | 'country' | 'socialLinks'>;
+export type ContactCompany = Pick<CompanySetting, 'tradeName' | 'phone' | 'whatsapp' | 'email' | 'address' | 'postalCode' | 'city' | 'country' | 'socialLinks' | 'googleMapsQuery' | 'googleMapsResolvedUrl' | 'googleMapsAddressMode'>;
 export type ContactViewProps = {page: Page; company: ContactCompany; locale: Locale; fallbackWhatsapp?: string};
 export function publicContactCompany(company: CompanySetting): ContactCompany {
-  const {tradeName,phone,whatsapp,email,address,postalCode,city,country,socialLinks} = company;
-  return {tradeName,phone,whatsapp,email,address,postalCode,city,country,socialLinks};
+  const {tradeName,phone,whatsapp,email,address,postalCode,city,country,socialLinks,googleMapsQuery,googleMapsResolvedUrl,googleMapsAddressMode} = company;
+  return {tradeName,phone,whatsapp,email,address,postalCode,city,country,socialLinks,googleMapsQuery,googleMapsResolvedUrl,googleMapsAddressMode};
 }
 
 export default function ContactPageView({page,company,locale,fallbackWhatsapp='',controls}: ContactViewProps & {controls?:ContactVisualControls}) {
@@ -50,15 +52,18 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
   });
   return (
     <div className="contact-page">
-      <main className="contact-container">
-        <header className="contact-intro">
+      <main>
+        <header className="contact-banner">
+          <div className="contact-intro contact-container">
           <p className="contact-eyebrow">
             <span />
             <ContactText field="eyebrow" value={copy.eyebrow} label="Texto sobre el título" controls={controls} />
           </p>
           <ContactText field="title" value={copy.title} label="Título principal" as="h1" controls={controls} />
           <ContactText field="intro" value={copy.intro} label="Introducción" as="p" controls={controls} />
+          </div>
         </header>
+        <div className="contact-container contact-body">
         <div className="contact-layout">
           <ContactForm
             visualControls={controls}
@@ -72,12 +77,15 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
           >
             <ContactText field="sideTitle" value={copy.sideTitle} label="Título junto al mapa" as="h2" id="contact-company-title" controls={controls} />
             <ContactText field="sideDescription" value={copy.sideDescription} label="Descripción junto al mapa" as="p" className="contact-company-description" controls={controls} />
-            {company.address && (
+            {(company.address || company.googleMapsQuery) && (
               <ContactMap
                 address={address}
                 locale={locale}
                 title={copy.mapTitle}
                 openLabel={copy.openMap}
+                mapQuery={company.googleMapsQuery}
+                mapURL={company.googleMapsResolvedUrl}
+                showAddress={showsCompanyAddress(company)}
               />
             )}
             <address className="contact-company-details">
@@ -121,7 +129,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
                     </span>
                   </div>
                 )}
-              {!company.address && address && <p>{address}</p>}
+              {showsCompanyAddress(company) && !company.address && address && <p>{address}</p>}
             </address>
           </aside>
         </div>
@@ -167,6 +175,29 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
             </div>
           </section>
         )}
+        {settings.showFaq !== false && Boolean(settings.faqs?.length) && (
+          <section className="contact-faq" aria-labelledby="contact-faq-title">
+            <ContactText field="faqTitle" value={copy.faqTitle} label="Título de preguntas frecuentes" as="h2" id="contact-faq-title" controls={controls} />
+            <div className="contact-faq-list">
+              {settings.faqs?.map((item, index) => {
+                const question = <ContactText field={`faqs.${index}.question`} value={item.question} label={`Pregunta ${index + 1}`} controls={controls} />;
+                const answer = <ContactText field={`faqs.${index}.answer`} value={item.answer} label={`Respuesta ${index + 1}`} as="p" className="contact-faq-answer" controls={controls} />;
+                return controls?.editable ? (
+                  <div className="contact-faq-item" key={item.id || index}>
+                    <h3 className="contact-faq-question">{question}</h3>
+                    {answer}
+                  </div>
+                ) : (
+                  <details className="contact-faq-item" key={item.id || index} open={index === 0}>
+                    <summary className="contact-faq-question">{question}<Plus aria-hidden="true" className="contact-faq-toggle" size={20} /></summary>
+                    {answer}
+                  </details>
+                );
+              })}
+            </div>
+          </section>
+        )}
+        </div>
       </main>
     </div>
   );

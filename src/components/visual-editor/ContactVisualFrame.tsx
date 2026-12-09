@@ -8,6 +8,6 @@ import './contact-visual-frame.css'
 export default function ContactVisualFrame(props: ContactViewProps) {
   const {page,editable,send} = useVisualPage(props.page)
   return <div className={editable ? 'why-visual-frame contact-visual-frame is-editing' : 'why-visual-frame contact-visual-frame'}>
-    <ContactPageView {...props} page={page} controls={{editable,onChange:(path,value)=>send({type:'change',path,value})}} />
+    <ContactPageView {...props} page={page} controls={{editable,page,onChange:(path,value)=>send({type:'change',path,value})}} />
   </div>
 }

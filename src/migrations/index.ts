@@ -23,6 +23,9 @@ import * as migration_20261201_214140_home_page_design from './20261201_214140_h
 import * as migration_20261204_172620_home_visual_content from './20261204_172620_home_visual_content';
 import * as migration_20261204_172621_classify_home_page from './20261204_172621_classify_home_page';
 import * as migration_20261205_171341_merged_home_visual_schema from './20261205_171341_merged_home_visual_schema';
+import * as migration_20261208_204140_company_google_maps from './20261208_204140_company_google_maps';
+import * as migration_20261208_211001_google_maps_address_options from './20261208_211001_google_maps_address_options';
+import * as migration_20261208_234125_contact_faq from './20261208_234125_contact_faq';
 
 export const migrations = [
   {
@@ -148,6 +151,21 @@ export const migrations = [
   {
     up: migration_20261205_171341_merged_home_visual_schema.up,
     down: migration_20261205_171341_merged_home_visual_schema.down,
-    name: '20261205_171341_merged_home_visual_schema'
+    name: '20261205_171341_merged_home_visual_schema',
+  },
+  {
+    up: migration_20261208_204140_company_google_maps.up,
+    down: migration_20261208_204140_company_google_maps.down,
+    name: '20261208_204140_company_google_maps',
+  },
+  {
+    up: migration_20261208_211001_google_maps_address_options.up,
+    down: migration_20261208_211001_google_maps_address_options.down,
+    name: '20261208_211001_google_maps_address_options',
+  },
+  {
+    up: migration_20261208_234125_contact_faq.up,
+    down: migration_20261208_234125_contact_faq.down,
+    name: '20261208_234125_contact_faq'
   },
 ];

@@ -79,11 +79,59 @@
           "sideTitle": "Una conversación es el primer paso.",
           "sideDescription": "Estamos aquí para conocer tus necesidades y orientarte sobre nuestros servicios.",
           "socialEyebrow": "Sigamos en contacto",
+          "faqTitle": "Preguntas frecuentes",
           "socialTitle": "Encuéntranos en nuestras redes sociales",
           "socialDescription": "Conoce nuestras novedades y nuestra forma de cuidar los espacios.",
           "messagePrefix": "Hola, quisiera solicitar información a MAGIE.",
           "submissionChannel": "whatsapp",
-          "showSocial": true
+          "showSocial": true,
+          "showFaq": true,
+          "faqs": [
+            {
+              "question": "¿Cómo puedo solicitar una cotización de limpieza profesional con MAGIE?",
+              "answer": "Completa el formulario de esta página y prepara tu solicitud por el canal de contacto indicado. Cuéntanos qué tipo de espacio tienes, dónde se encuentra y qué limpieza necesitas para que podamos orientarte."
+            },
+            {
+              "question": "¿La cotización o la visita de evaluación tienen algún costo?",
+              "answer": "Consúltanos las condiciones de la cotización y de una posible visita de evaluación. Antes de confirmar una visita o contratar el servicio, solicita que te indiquemos si existe algún costo."
+            },
+            {
+              "question": "¿Es necesario que MAGIE visite el lugar para cotizar un servicio de limpieza?",
+              "answer": "Depende del tipo de trabajo y de la información disponible. Puedes compartir una descripción del espacio y sus necesidades; el equipo te indicará si necesita una visita para preparar la propuesta."
+            },
+            {
+              "question": "¿Qué pasa si al llegar encuentran condiciones diferentes a las que envié para la cotización?",
+              "answer": "Comunícanos cualquier cambio antes de la visita. Si el alcance del trabajo resulta diferente, será necesario revisar la propuesta y acordar contigo las condiciones antes de continuar."
+            },
+            {
+              "question": "¿MAGIE lleva sus propios productos, maquinaria y equipos de limpieza?",
+              "answer": "Al solicitar tu presupuesto, confirma qué productos, maquinaria y equipos incluye la propuesta. Si el espacio requiere productos especiales o tiene alguna restricción, indícalo para que podamos tenerlo en cuenta."
+            },
+            {
+              "question": "¿Qué días realiza servicios de limpieza MAGIE?",
+              "answer": "Indícanos el día y el horario que prefieres. El equipo confirmará la disponibilidad y coordinará contigo la fecha del servicio."
+            },
+            {
+              "question": "¿Puedo contratar una limpieza por una sola vez o también servicios recurrentes?",
+              "answer": "Puedes consultarnos tanto por una limpieza puntual como por una atención periódica. Cuéntanos la frecuencia que necesitas para confirmar las opciones disponibles y preparar una propuesta."
+            },
+            {
+              "question": "¿MAGIE ofrece servicios de limpieza para hogares y empresas?",
+              "answer": "Consulta nuestro catálogo de servicios y cuéntanos si necesitas atención para una vivienda, una oficina u otro tipo de espacio. Confirmaremos contigo qué servicio se ajusta a tu necesidad."
+            },
+            {
+              "question": "¿En qué ciudades ofrece servicios de limpieza MAGIE?",
+              "answer": "Indícanos la ciudad y la dirección del lugar donde necesitas la limpieza. El equipo confirmará la cobertura y las condiciones de desplazamiento antes de coordinar el servicio."
+            },
+            {
+              "question": "¿El personal de limpieza de MAGIE está capacitado y verificado?",
+              "answer": "Puedes solicitar al equipo información sobre la experiencia, formación y procedimientos de selección del personal asignado. Si tu espacio exige acreditaciones o requisitos de acceso específicos, comunícalos antes de contratar."
+            },
+            {
+              "question": "¿Por qué elegir a MAGIE para un servicio de limpieza?",
+              "answer": "Queremos conocer las necesidades de tu espacio y ayudarte a definir una propuesta adecuada. En la página «¿Por qué elegirnos?» puedes conocer mejor nuestra forma de trabajar y consultar cualquier duda antes de decidir."
+            }
+          ]
         }
       }
     },
@@ -162,6 +210,7 @@
           "sideTitle": "Ein Gespräch ist der erste Schritt.",
           "sideDescription": "Wir möchten Ihre Anforderungen kennenlernen und Sie zu unseren Leistungen informieren.",
           "socialEyebrow": "Bleiben wir in Kontakt",
+          "faqTitle": null,
           "socialTitle": "Unsere sozialen Netzwerke",
           "socialDescription": "Entdecken Sie Neuigkeiten und Einblicke in unsere Arbeit.",
           "messagePrefix": "Guten Tag, ich möchte Informationen von MAGIE anfragen."
@@ -243,6 +292,7 @@
           "sideTitle": "Tout commence par une conversation.",
           "sideDescription": "Nous sommes à votre écoute pour comprendre vos besoins et vous présenter nos services.",
           "socialEyebrow": "Gardons le contact",
+          "faqTitle": null,
           "socialTitle": "Retrouvez-nous sur les réseaux",
           "socialDescription": "Découvrez nos actualités et notre façon de prendre soin des espaces.",
           "messagePrefix": "Bonjour, je souhaite recevoir des informations de MAGIE."
@@ -324,6 +374,7 @@
           "sideTitle": "Una conversazione è il primo passo.",
           "sideDescription": "Siamo qui per conoscere le tue esigenze e presentarti i nostri servizi.",
           "socialEyebrow": "Restiamo in contatto",
+          "faqTitle": null,
           "socialTitle": "Seguici sui social",
           "socialDescription": "Scopri le novità e il nostro modo di prenderci cura degli spazi.",
           "messagePrefix": "Buongiorno, vorrei informazioni da MAGIE."

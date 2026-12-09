@@ -10,6 +10,8 @@
     "postalCode": "3007",
     "city": "Bern",
     "country": "Suiza",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=46.9352807%2C7.4394628",
+    "googleMapsAddressMode": "address",
     "socialLinks": []
   },
   "translations": {

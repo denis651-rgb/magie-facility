@@ -1,4 +1,5 @@
 import SiteIcon from "@/components/ui/SiteIcon";
+import {showsCompanyAddress} from '@/lib/google-maps';
 import {
   faFacebookF, faInstagram, faLinkedinIn, faPinterestP, faSnapchat,
   faTelegram, faThreads, faTiktok, faWhatsapp, faXTwitter, faYoutube,
@@ -129,7 +130,7 @@ export async function Footer({
                 {company.phone}
               </a>
             )}
-            {company.address && (
+            {showsCompanyAddress(company) && company.address && (
               <span>
                 {[company.address, company.postalCode, company.city]
                   .filter(Boolean)
