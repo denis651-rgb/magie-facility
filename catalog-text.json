@@ -1,0 +1,634 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "active": true,
+      "sortOrder": 0,
+      "parent": null,
+      "translations": {
+        "es": {
+          "slug": "limpieza-de-espacios",
+          "name": "Limpieza de espacios",
+          "description": "Cuidamos tus espacios para que disfrutes de lo importante.\n\nEn MAGIE FACILITY SERVICE C&D ofrecemos limpieza profesional para viviendas, oficinas, edificios y locales comerciales. Adaptamos cada servicio a tus necesidades y cuidamos los detalles."
+        },
+        "de": {
+          "slug": "reinigung-von-raumen",
+          "name": "Reinigung von Räumen",
+          "description": "Professionelle Reinigung für Wohnungen, Büros, Gebäude und Geschäfte."
+        },
+        "fr": {
+          "slug": "nettoyage-de-locaux",
+          "name": "Nettoyage de locaux",
+          "description": "Nettoyage professionnel de logements, bureaux, immeubles et commerces."
+        },
+        "it": {
+          "slug": "pulizia-di-ambienti",
+          "name": "Pulizia di ambienti",
+          "description": "Pulizia professionale di abitazioni, uffici, edifici e negozi."
+        }
+      }
+    },
+    {
+      "active": true,
+      "sortOrder": 0,
+      "parent": null,
+      "translations": {
+        "es": {
+          "slug": "limpiezas-puntuales-y-especializadas",
+          "name": "Limpiezas puntuales y especializadas",
+          "description": "Limpiezas a fondo para necesidades específicas, con técnicas adecuadas para cada superficie."
+        },
+        "de": {
+          "slug": "einmalige-und-spezialisierte-reinigungen",
+          "name": "Einmalige und spezialisierte Reinigungen",
+          "description": "Gründliche Reinigung für besondere Anforderungen und unterschiedliche Oberflächen."
+        },
+        "fr": {
+          "slug": "nettoyages-ponctuels-et-specialises",
+          "name": "Nettoyages ponctuels et spécialisés",
+          "description": "Nettoyage approfondi adapté aux besoins spécifiques et aux différentes surfaces."
+        },
+        "it": {
+          "slug": "pulizie-occasionali-e-specializzate",
+          "name": "Pulizie occasionali e specializzate",
+          "description": "Pulizia approfondita adatta a esigenze specifiche e a superfici diverse."
+        }
+      }
+    },
+    {
+      "active": true,
+      "sortOrder": 0,
+      "parent": null,
+      "translations": {
+        "es": {
+          "slug": "mantenimiento-y-conserjeria",
+          "name": "Mantenimiento y conserjería",
+          "description": "Cuidado regular de edificios e instalaciones para mantenerlos limpios, ordenados y en buen estado."
+        },
+        "de": {
+          "slug": "unterhalt-und-hauswartung",
+          "name": "Unterhalt und Hauswartung",
+          "description": "Regelmässige Pflege und Betreuung von Gebäuden und Anlagen."
+        },
+        "fr": {
+          "slug": "entretien-et-conciergerie",
+          "name": "Entretien et conciergerie",
+          "description": "Entretien régulier et suivi des bâtiments et installations."
+        },
+        "it": {
+          "slug": "manutenzione-e-portineria",
+          "name": "Manutenzione e portineria",
+          "description": "Cura regolare e gestione di edifici e strutture."
+        }
+      }
+    }
+  ],
+  "services": [
+    {
+      "category": "limpieza-de-espacios",
+      "featured": false,
+      "sortOrder": 0,
+      "translations": {
+        "es": {
+          "slug": "limpieza-basica",
+          "title": "Limpieza básica",
+          "summary": "Mantenimiento habitual de los espacios mediante limpieza de superficies, eliminación de polvo, aspirado y fregado de suelos, garantizando un entorno limpio y agradable.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "de": {
+          "slug": "regelmaessige-reinigung",
+          "title": "Regelmäßige Reinigung",
+          "summary": "Regelmäßige Reinigung von Räumen: Wir reinigen Oberflächen, entfernen Staub, saugen und wischen die Böden, damit die Räume sauber und angenehm bleiben.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "fr": {
+          "slug": "nettoyage-courant",
+          "title": "Nettoyage courant",
+          "summary": "Entretien régulier des espaces : nettoyage des surfaces, dépoussiérage, passage de l’aspirateur et lavage des sols pour garder des lieux propres et agréables.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "it": {
+          "slug": "pulizia-ordinaria",
+          "title": "Pulizia ordinaria",
+          "summary": "Pulizia regolare degli ambienti: puliamo le superfici, rimuoviamo la polvere, passiamo l’aspirapolvere e laviamo i pavimenti per mantenere gli spazi puliti e accoglienti.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        }
+      }
+    },
+    {
+      "category": "limpiezas-puntuales-y-especializadas",
+      "featured": false,
+      "sortOrder": 8,
+      "translations": {
+        "es": {
+          "slug": "limpieza-de-alfombras",
+          "title": "Limpieza de alfombras",
+          "summary": "Limpieza de alfombras adaptada al tejido y a su estado.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "de": {
+          "slug": "teppichreinigung",
+          "title": "Teppichreinigung",
+          "summary": "Teppichreinigung, abgestimmt auf Material und Zustand.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "fr": {
+          "slug": "nettoyage-de-tapis",
+          "title": "Nettoyage de tapis",
+          "summary": "Nettoyage des tapis selon leur matière et leur état.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "it": {
+          "slug": "pulizia-di-tappeti",
+          "title": "Pulizia di tappeti",
+          "summary": "Pulizia dei tappeti in base al tessuto e alle condizioni.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        }
+      }
+    },
+    {
+      "category": "limpieza-de-espacios",
+      "featured": false,
+      "sortOrder": 1,
+      "translations": {
+        "es": {
+          "slug": "limpieza-de-edificios",
+          "title": "Limpieza de edificios",
+          "summary": "Limpieza de zonas comunes de edificios, como portales, pasillos y escaleras.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "de": {
+          "slug": "gebaudereinigung",
+          "title": "Gebäudereinigung",
+          "summary": "Reinigung von Gemeinschaftsbereichen wie Eingängen, Fluren und Treppenhäusern.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "fr": {
+          "slug": "nettoyage-d-immeubles",
+          "title": "Nettoyage d’immeubles",
+          "summary": "Nettoyage des parties communes, comme les entrées, les couloirs et les escaliers.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "it": {
+          "slug": "pulizia-di-edifici",
+          "title": "Pulizia di edifici",
+          "summary": "Pulizia delle aree comuni, come ingressi, corridoi e scale.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        }
+      }
+    },
+    {
+      "category": "limpiezas-puntuales-y-especializadas",
+      "featured": false,
+      "sortOrder": 10,
+      "translations": {
+        "es": {
+          "slug": "limpieza-de-escaleras-mecanicas",
+          "title": "Limpieza de escaleras mecánicas",
+          "summary": "Limpieza de peldaños y superficies accesibles de escaleras mecánicas.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "de": {
+          "slug": "rolltreppenreinigung",
+          "title": "Rolltreppenreinigung",
+          "summary": "Reinigung von Stufen und zugänglichen Oberflächen von Rolltreppen.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "fr": {
+          "slug": "nettoyage-d-escaliers-mecaniques",
+          "title": "Nettoyage d’escaliers mécaniques",
+          "summary": "Nettoyage des marches et des surfaces accessibles des escaliers mécaniques.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "it": {
+          "slug": "pulizia-di-scale-mobili",
+          "title": "Pulizia di scale mobili",
+          "summary": "Pulizia dei gradini e delle superfici accessibili delle scale mobili.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        }
+      }
+    },
+    {
+      "category": "limpieza-de-espacios",
+      "featured": false,
+      "sortOrder": 4,
+      "translations": {
+        "es": {
+          "slug": "limpieza-de-garajes-y-estacionamientos",
+          "title": "Limpieza de garajes y estacionamientos",
+          "summary": "Limpieza de suelos y zonas de circulación en garajes y estacionamientos.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "de": {
+          "slug": "reinigung-von-garagen-und-parkflachen",
+          "title": "Reinigung von Garagen und Parkflächen",
+          "summary": "Reinigung von Böden und Verkehrsflächen in Garagen und auf Parkplätzen.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "fr": {
+          "slug": "nettoyage-de-garages-et-parkings",
+          "title": "Nettoyage de garages et parkings",
+          "summary": "Nettoyage des sols et des zones de circulation dans les garages et parkings.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "it": {
+          "slug": "pulizia-di-garage-e-parcheggi",
+          "title": "Pulizia di garage e parcheggi",
+          "summary": "Pulizia dei pavimenti e delle aree di transito in garage e parcheggi.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        }
+      }
+    },
+    {
+      "category": "limpieza-de-espacios",
+      "featured": false,
+      "sortOrder": 3,
+      "translations": {
+        "es": {
+          "slug": "limpieza-de-locales-comerciales",
+          "title": "Limpieza de locales comerciales",
+          "summary": "Limpieza de zonas de atención al público y espacios de trabajo en comercios.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "de": {
+          "slug": "reinigung-von-geschaftsraumen",
+          "title": "Reinigung von Geschäftsräumen",
+          "summary": "Reinigung von Kunden- und Arbeitsbereichen in Geschäften.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "fr": {
+          "slug": "nettoyage-de-locaux-commerciaux",
+          "title": "Nettoyage de locaux commerciaux",
+          "summary": "Nettoyage des espaces d’accueil et des zones de travail dans les commerces.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "it": {
+          "slug": "pulizia-di-locali-commerciali",
+          "title": "Pulizia di locali commerciali",
+          "summary": "Pulizia delle aree aperte al pubblico e degli spazi di lavoro nei negozi.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        }
+      }
+    },
+    {
+      "category": "mantenimiento-y-conserjeria",
+      "featured": false,
+      "sortOrder": 11,
+      "translations": {
+        "es": {
+          "slug": "limpieza-de-mantenimiento-periodico",
+          "title": "Limpieza de mantenimiento periódico",
+          "summary": "Limpieza programada según la frecuencia y el uso de cada espacio.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "de": {
+          "slug": "unterhaltsreinigung",
+          "title": "Unterhaltsreinigung",
+          "summary": "Planmässige Reinigung nach vereinbartem Intervall und Nutzung der Räume.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "fr": {
+          "slug": "nettoyage-d-entretien-periodique",
+          "title": "Nettoyage d’entretien périodique",
+          "summary": "Nettoyage planifié selon la fréquence convenue et l’usage des locaux.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "it": {
+          "slug": "pulizia-periodica-di-manutenzione",
+          "title": "Pulizia periodica di manutenzione",
+          "summary": "Pulizia programmata in base alla frequenza concordata e all’uso degli spazi.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        }
+      }
+    },
+    {
+      "category": "limpieza-de-espacios",
+      "featured": false,
+      "sortOrder": 0,
+      "translations": {
+        "es": {
+          "slug": "limpieza-de-oficinas",
+          "title": "Limpieza de oficinas.",
+          "summary": "Espacios de trabajo limpios y organizados que favorecen el bienestar, la comodidad y una imagen profesional.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "de": {
+          "slug": "buroreinigung",
+          "title": "Büroreinigung.",
+          "summary": "Reinigung von Büros und Arbeitsbereichen mit Tätigkeiten und Einsatzzeiten, die auf die Bedürfnisse der jeweiligen Räume abgestimmt sind.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "fr": {
+          "slug": "nettoyage-de-bureaux",
+          "title": "Nettoyage de bureaux.",
+          "summary": "Nettoyage de bureaux et d’espaces de travail, avec des tâches et une fréquence adaptées aux besoins de chaque lieu.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "it": {
+          "slug": "pulizia-degli-uffici",
+          "title": "Pulizia degli uffici.",
+          "summary": "Pulizia di uffici e aree di lavoro, con attività e frequenza adattate alle esigenze di ogni spazio.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        }
+      }
+    },
+    {
+      "category": "limpiezas-puntuales-y-especializadas",
+      "featured": false,
+      "sortOrder": 7,
+      "translations": {
+        "es": {
+          "slug": "limpieza-de-ventanas-cristales-y-fachadas",
+          "title": "Limpieza de ventanas, cristales y fachadas",
+          "summary": "Limpieza de ventanas, superficies acristaladas y fachadas según el material y el acceso.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "de": {
+          "slug": "fenster-glas-und-fassadenreinigung",
+          "title": "Fenster-, Glas- und Fassadenreinigung",
+          "summary": "Reinigung von Fenstern, Glasflächen und Fassaden je nach Material und Zugänglichkeit.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "fr": {
+          "slug": "nettoyage-de-fenetres-vitrages-et-facades",
+          "title": "Nettoyage de fenêtres, vitrages et façades",
+          "summary": "Nettoyage des fenêtres, vitrages et façades selon le matériau et les conditions d’accès.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "it": {
+          "slug": "pulizia-di-finestre-vetrate-e-facciate",
+          "title": "Pulizia di finestre, vetrate e facciate",
+          "summary": "Pulizia di finestre, superfici vetrate e facciate in base al materiale e all’accessibilità.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        }
+      }
+    },
+    {
+      "category": "limpieza-de-espacios",
+      "featured": false,
+      "sortOrder": 2,
+      "translations": {
+        "es": {
+          "slug": "limpieza-de-viviendas",
+          "title": "Limpieza de viviendas",
+          "summary": "Limpieza de las estancias del hogar, adaptada a cada vivienda.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "de": {
+          "slug": "wohnungsreinigung",
+          "title": "Wohnungsreinigung",
+          "summary": "Reinigung der Wohnräume, abgestimmt auf die jeweilige Wohnung.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "fr": {
+          "slug": "nettoyage-de-logements",
+          "title": "Nettoyage de logements",
+          "summary": "Nettoyage des pièces du logement, adapté à chaque habitation.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "it": {
+          "slug": "pulizia-di-abitazioni",
+          "title": "Pulizia di abitazioni",
+          "summary": "Pulizia degli ambienti domestici, adattata a ogni abitazione.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        }
+      }
+    },
+    {
+      "category": "limpiezas-puntuales-y-especializadas",
+      "featured": false,
+      "sortOrder": 5,
+      "translations": {
+        "es": {
+          "slug": "limpieza-final-de-obra",
+          "title": "Limpieza final de obra",
+          "summary": "Retirada del polvo y de restos de suciedad tras obras o reformas.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "de": {
+          "slug": "bauendreinigung",
+          "title": "Bauendreinigung",
+          "summary": "Entfernung von Staub und Schmutz nach Bau- oder Renovierungsarbeiten.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "fr": {
+          "slug": "nettoyage-de-fin-de-chantier",
+          "title": "Nettoyage de fin de chantier",
+          "summary": "Élimination de la poussière et des salissures après des travaux de construction ou de rénovation.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "it": {
+          "slug": "pulizia-di-fine-cantiere",
+          "title": "Pulizia di fine cantiere",
+          "summary": "Rimozione di polvere e sporco dopo lavori di costruzione o ristrutturazione.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        }
+      }
+    },
+    {
+      "category": "limpiezas-puntuales-y-especializadas",
+      "featured": false,
+      "sortOrder": 6,
+      "translations": {
+        "es": {
+          "slug": "limpieza-industrial",
+          "title": "Limpieza industrial",
+          "summary": "Limpieza de espacios industriales adaptada al tipo de instalación.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "de": {
+          "slug": "industriereinigung",
+          "title": "Industriereinigung",
+          "summary": "Reinigung von Industriebereichen, abgestimmt auf die jeweilige Anlage.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "fr": {
+          "slug": "nettoyage-industriel",
+          "title": "Nettoyage industriel",
+          "summary": "Nettoyage des espaces industriels, adapté au type d’installation.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "it": {
+          "slug": "pulizia-industriale",
+          "title": "Pulizia industriale",
+          "summary": "Pulizia degli ambienti industriali, adattata al tipo di impianto.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        }
+      }
+    },
+    {
+      "category": "limpiezas-puntuales-y-especializadas",
+      "featured": false,
+      "sortOrder": 9,
+      "translations": {
+        "es": {
+          "slug": "limpieza-profunda",
+          "title": "Limpieza profunda",
+          "summary": "Limpieza a fondo de superficies y zonas donde se acumula suciedad.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "de": {
+          "slug": "grundreinigung",
+          "title": "Grundreinigung",
+          "summary": "Gründliche Reinigung von Oberflächen und Bereichen mit angesammeltem Schmutz.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "fr": {
+          "slug": "nettoyage-en-profondeur",
+          "title": "Nettoyage en profondeur",
+          "summary": "Nettoyage approfondi des surfaces et des zones où les salissures s’accumulent.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "it": {
+          "slug": "pulizia-approfondita",
+          "title": "Pulizia approfondita",
+          "summary": "Pulizia approfondita delle superfici e delle zone in cui si accumula lo sporco.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        }
+      }
+    },
+    {
+      "category": "mantenimiento-y-conserjeria",
+      "featured": false,
+      "sortOrder": 12,
+      "translations": {
+        "es": {
+          "slug": "servicio-de-conserjeria",
+          "title": "Servicio de conserjería",
+          "summary": "Atención diaria de edificios y apoyo en el cuidado de sus zonas comunes.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "de": {
+          "slug": "hauswartdienst",
+          "title": "Hauswartdienst",
+          "summary": "Laufende Betreuung von Gebäuden und Unterstützung bei der Pflege der Gemeinschaftsbereiche.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "fr": {
+          "slug": "service-de-conciergerie",
+          "title": "Service de conciergerie",
+          "summary": "Suivi quotidien des bâtiments et aide à l’entretien des parties communes.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        },
+        "it": {
+          "slug": "servizio-di-portineria",
+          "title": "Servizio di portineria",
+          "summary": "Gestione quotidiana degli edifici e supporto nella cura delle aree comuni.",
+          "description": null,
+          "seoTitle": null,
+          "seoDescription": null
+        }
+      }
+    }
+  ]
+}
