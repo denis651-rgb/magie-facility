@@ -14,6 +14,7 @@ import { aboutFields } from "../blocks/AboutFields";
 import { homeFields } from "../blocks/HomeFields";
 import { projectsFields } from "../blocks/ProjectsFields";
 import { servicesFields } from "../blocks/ServicesFields";
+import { adminPreviewField } from "./adminPreviewField";
 
 export const Pages: CollectionConfig = {
   slug: "pages",
@@ -22,13 +23,7 @@ export const Pages: CollectionConfig = {
     hideAPIURL: true,
     group: "Contenido",
     useAsTitle: "title",
-    defaultColumns: [
-      "title",
-      "heroImage",
-      "pageDesign",
-      "_status",
-      "updatedAt",
-    ],
+    defaultColumns: ["adminPreview"],
   },
   versions: { drafts: true },
   access: {
@@ -41,6 +36,7 @@ export const Pages: CollectionConfig = {
     beforeValidate: [deriveSlugFrom("title")],
   },
   fields: [
+    adminPreviewField,
     {
       name: "visualEditor",
       type: "ui",

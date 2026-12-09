@@ -20,6 +20,7 @@ import {aboutBannerMediaField, aboutBannerVideoField} from '@/blocks/AboutFields
 
 const aboutMediaPath = 'about.bannerMedia'
 const aboutVideoPath = 'about.bannerVideoUrl'
+const homeVideoPath = 'home.0.heroVideo'
 
 const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
   const {id} = useDocumentInfo()
@@ -121,6 +122,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
         {['home','projects'].includes(design) && <a className="why-visual-settings-link" href="/admin/collections/projects" target="_blank" rel="noopener noreferrer">Administrar trabajos ↗</a>}
         <button type="button" aria-pressed={visual} onClick={() => setVisual(!visual)}>{visual ? 'Ver formulario completo' : 'Volver a edición visual'}</button>
         {visual && <>
+          {design==='home' && <button type="button" aria-expanded={panel === homeVideoPath} onClick={() => setPanel(panel === homeVideoPath ? undefined : homeVideoPath)}>Cambiar video de portada</button>}
           {isAbout && <button type="button" aria-expanded={panel === aboutMediaPath} onClick={() => setPanel(panel === aboutMediaPath ? undefined : aboutMediaPath)}>Portada</button>}
           <button type="button" aria-pressed={!mobile} onClick={() => setMobile(false)}>Escritorio</button>
           <button type="button" aria-pressed={mobile} onClick={() => setMobile(true)}>Móvil</button>
@@ -130,7 +132,18 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
     </div>
     {visual && <>
       <p className="why-visual-help">{isContact ? 'Haz clic en los textos, etiquetas o ayudas de los campos para editarlos. Los campos de esta vista no envían solicitudes.' : 'Haz clic en un texto para escribir o en la fotografía para cambiarla.'} Utiliza <strong>Guardar borrador</strong> o <strong>Publicar cambios</strong> arriba. La cabecera, el pie y los datos compartidos se gestionan en sus ajustes.</p>
-      {panel === aboutMediaPath ? (
+      {panel === homeVideoPath ? (
+        <section className="why-visual-image-panel" aria-label="Cambiar video de portada">
+          <div><h3>Video de fondo de la portada</h3><button type="button" onClick={() => setPanel(undefined)}>Cerrar</button></div>
+          <p>Elige un video de tu dispositivo. Acepta MP4 y WebM. Si no seleccionas otro, se seguirá mostrando el video actual de MAGIE. El cambio se guarda al publicar la página.</p>
+          <FieldPathContext value={homeVideoPath}>
+            <UploadField path={homeVideoPath} schemaPath="pages.home.heroVideo" readOnly={readOnly || processing} field={{
+              name: 'heroVideo', type: 'upload', relationTo: 'home-videos', label: 'Seleccionar o subir video',
+              admin: { sortOptions: '-updatedAt', description: 'Puedes seleccionar un video ya subido o elegir uno desde tu dispositivo.' },
+            }} />
+          </FieldPathContext>
+        </section>
+      ) : panel === aboutMediaPath ? (
         <section className="why-visual-image-panel" aria-label="Portada">
           <FieldPathContext value={aboutMediaPath}>
             <SelectField path={aboutMediaPath} field={aboutBannerMediaField} readOnly={readOnly || processing} />

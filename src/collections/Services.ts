@@ -2,11 +2,12 @@ import type { CollectionConfig } from 'payload'
 
 import { administratorOnly, adminWrites, ignorePublicDraftRequests, publishedOrAdministrator } from '../access/roles'
 import { automaticSlugField, deriveSlugFrom } from '../hooks/automaticSlug'
+import { adminPreviewField } from './adminPreviewField'
 
 export const Services: CollectionConfig = {
   slug: 'services',
   labels: { singular: 'Servicio', plural: 'Servicios' },
-  admin: { hideAPIURL: true, group: 'Catálogo', useAsTitle: 'title' },
+  admin: { hideAPIURL: true, group: 'Catálogo', useAsTitle: 'title', defaultColumns: ['adminPreview'] },
   versions: { drafts: true },
   access: { ...adminWrites, read: publishedOrAdministrator, readVersions: administratorOnly },
   hooks: {
@@ -14,6 +15,7 @@ export const Services: CollectionConfig = {
     beforeValidate: [deriveSlugFrom('title')],
   },
   fields: [
+    adminPreviewField,
     {name:'visualEditor',type:'ui',admin:{disableListColumn:true,components:{Field:'@/components/admin/RecordVisualEditor#ServiceVisualEditor'}}},
     {
       type: 'tabs',

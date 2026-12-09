@@ -1,13 +1,15 @@
 import type { CollectionConfig } from 'payload'
 
 import { administratorOnly, adminWrites } from '../access/roles'
+import { adminPreviewField } from './adminPreviewField'
 
 export const ExternalMedia: CollectionConfig = {
   slug: 'external-media',
   labels: { singular: 'Enlace multimedia', plural: 'Enlaces multimedia' },
-  admin: { group: 'Contenido', useAsTitle: 'title', hideAPIURL: true },
+  admin: { group: 'Contenido', useAsTitle: 'title', hideAPIURL: true, defaultColumns: ['adminPreview'] },
   access: { ...adminWrites, read: administratorOnly },
   fields: [
+    adminPreviewField,
     { name: 'title', label: 'Título', type: 'text', required: true },
     {
       name: 'url',

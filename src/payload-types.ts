@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    'home-videos': HomeVideo;
     'external-media': ExternalMedia;
     'service-categories': ServiceCategory;
     services: Service;
@@ -83,6 +84,7 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    'home-videos': HomeVideosSelect<false> | HomeVideosSelect<true>;
     'external-media': ExternalMediaSelect<false> | ExternalMediaSelect<true>;
     'service-categories': ServiceCategoriesSelect<false> | ServiceCategoriesSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
@@ -189,6 +191,21 @@ export interface Media {
   focalX?: number | null;
   focalY?: number | null;
 }
+/** Video uploaded for the home page background. */
+export interface HomeVideo {
+  id: number;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "external-media".
@@ -282,7 +299,7 @@ export interface Project {
   services?: (number | Service)[] | null;
   gallery?: (number | Media)[] | null;
   /**
-   * Selecciona los enlaces que quieras asociar a esta ficha.
+   * Pega enlaces de YouTube, Vimeo, Facebook, Instagram o TikTok. Los videos aparecen antes que las fotos.
    */
   externalMedia?: (number | ExternalMedia)[] | null;
   featured?: boolean | null;
@@ -302,6 +319,7 @@ export interface Page {
   pageDesign?: ('home' | 'standard' | 'about' | 'why-choose-us' | 'contact' | 'services' | 'projects') | null;
   home?:
     | {
+        heroVideo?: (number | null) | HomeVideo;
         headline?: string | null;
         intro?: string | null;
         purposeEyebrow?: string | null;
@@ -652,6 +670,10 @@ export interface PayloadLockedDocument {
         relationTo: 'media';
         value: number | Media;
       } | null)
+      | ({
+          relationTo: 'home-videos';
+          value: number | HomeVideo;
+        } | null)
     | ({
         relationTo: 'external-media';
         value: number | ExternalMedia;
@@ -759,6 +781,19 @@ export interface MediaSelect<T extends boolean = true> {
   focalX?: T;
   focalY?: T;
 }
+export interface HomeVideosSelect<T extends boolean = true> {
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "external-media_select".
@@ -839,6 +874,7 @@ export interface PagesSelect<T extends boolean = true> {
   home?:
     | T
     | {
+        heroVideo?: T;
         headline?: T;
         intro?: T;
         purposeEyebrow?: T;

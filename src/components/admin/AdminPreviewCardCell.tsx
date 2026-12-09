@@ -1,0 +1,215 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import { Thumbnail } from '@payloadcms/ui'
+import type { DefaultCellComponentProps } from 'payload'
+import Link from 'next/link'
+import { videoEmbed } from '@/lib/video-embed'
+
+type RecordValue = Record<string, unknown>
+
+function objectValue(value: unknown): RecordValue | undefined {
+  return value && typeof value === 'object' && !Array.isArray(value)
+    ? value as RecordValue
+    : undefined
+}
+
+function textValue(value: unknown): string {
+  if (typeof value === 'string') return value.trim()
+  if (typeof value === 'number') return String(value)
+  if (Array.isArray(value)) return value.map(textValue).filter(Boolean).join(' ')
+  const object = objectValue(value)
+  if (!object) return ''
+  if (typeof object.text === 'string') return object.text.trim()
+  if (object.root) return textValue(object.root)
+  if (Array.isArray(object.children)) return object.children.map(textValue).filter(Boolean).join(' ')
+  return ''
+}
+
+function relation(value: unknown): RecordValue | undefined {
+  if (Array.isArray(value)) return value.map(objectValue).find(Boolean)
+  return objectValue(value)
+}
+
+function relationRef(value: unknown): unknown {
+  if (Array.isArray(value)) return value[0]
+  return value
+}
+
+function relationId(value: unknown): string | number | undefined {
+  if (typeof value === 'string' || typeof value === 'number') return value
+  const object = objectValue(value)
+  return typeof object?.id === 'string' || typeof object?.id === 'number' ? object.id : undefined
+}
+
+function shorten(value: string, length = 132) {
+  const text = value.replace(/\s+/g, ' ').trim()
+  return text.length > length ? `${text.slice(0, length).trimEnd()}…` : text
+}
+
+const pageDesignLabels: Record<string, string> = {
+  home: 'Inicio',
+  standard: 'Página de contenido',
+  about: 'Nosotros',
+  'why-choose-us': '¿Por qué elegirnos?',
+  contact: 'Contacto',
+  services: 'Servicios',
+  projects: 'Trabajos realizados',
+}
+
+const pageDescriptions: Record<string, string> = {
+  home: 'Portada, presentación de la empresa y servicios destacados.',
+  standard: 'Página informativa con contenido y fotografía principal.',
+  about: 'Historia, presentación, misión, visión y valores de MAGIE.',
+  'why-choose-us': 'Beneficios, forma de trabajo y compromisos de MAGIE.',
+  contact: 'Canales de contacto, ubicación y formulario de presupuesto.',
+  services: 'Presentación del catálogo y categorías de servicios.',
+  projects: 'Galería de trabajos, fotografías y resultados realizados.',
+}
+
+const pageCopyKeys: Record<string, string[]> = {
+  home: ['intro', 'purposeIntro', 'missionText', 'visionText', 'projectText'],
+  about: ['introText', 'bannerSubtitle', 'mission', 'vision'],
+  'why-choose-us': ['intro', 'benefitsIntro', 'processIntro', 'ctaDescription'],
+  contact: ['intro', 'sideDescription', 'formDescription'],
+  services: ['heroSubtitle', 'catalogIntro', 'catalogDescription'],
+  projects: ['intro'],
+}
+
+export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: DefaultCellComponentProps) {
+  const row = rowData as RecordValue
+  const id = typeof row.id === 'string' || typeof row.id === 'number' ? row.id : undefined
+  const href = linkURL || (id === undefined ? undefined : `/admin/collections/${collectionSlug}/${id}`)
+  const mediaRef = collectionSlug === 'services'
+    ? relationRef(row.coverImage) ?? relationRef(row.gallery)
+    : collectionSlug === 'projects'
+      ? relationRef(row.gallery)
+      : relationRef(row.heroImage) ?? relationRef(row.image) ?? relationRef(row.gallery) ?? relationRef(row.coverImage)
+  const serviceCategoryRef = collectionSlug === 'services' ? row.category : undefined
+  const mediaObject = relation(mediaRef)
+  const categoryObject = relation(serviceCategoryRef)
+  const mediaId = relationId(mediaRef)
+  const categoryId = relationId(serviceCategoryRef)
+  const [loadedMedia, setLoadedMedia] = useState<RecordValue>()
+  const [loadedCategory, setLoadedCategory] = useState<RecordValue>()
+
+  useEffect(() => {
+    const controller = new AbortController()
+    setLoadedMedia(undefined)
+    setLoadedCategory(undefined)
+
+    const load = async (slug: string, relationID: string | number, setter: (value: RecordValue | undefined) => void) => {
+      try {
+        const response = await fetch(`/api/${slug}/${encodeURIComponent(String(relationID))}?depth=0`, {
+          credentials: 'same-origin',
+          signal: controller.signal,
+        })
+        if (!response.ok) return
+        const doc = objectValue(await response.json())
+        if (doc) setter(doc)
+      } catch {
+        // Keep the card usable if an optional preview cannot be loaded.
+      }
+    }
+
+    if (mediaId !== undefined && !textValue(mediaObject?.url) && !textValue(mediaObject?.thumbnailURL)) {
+      void load('media', mediaId, setLoadedMedia)
+    }
+    if (categoryId !== undefined && !textValue(categoryObject?.name)) {
+      void load('service-categories', categoryId, setLoadedCategory)
+    }
+
+    return () => controller.abort()
+  }, [categoryId, categoryObject?.name, mediaId, mediaObject?.thumbnailURL, mediaObject?.url])
+
+  const media = mediaObject && (textValue(mediaObject.url) || textValue(mediaObject.thumbnailURL))
+    ? mediaObject
+    : loadedMedia || mediaObject
+  const serviceCategory = categoryObject && textValue(categoryObject.name)
+    ? categoryObject
+    : loadedCategory || categoryObject
+  const external = relation(row.externalMedia)
+  const externalVideo = typeof external?.url === 'string' ? videoEmbed(external.url) : undefined
+  const mediaURL = textValue(media?.thumbnailURL) || textValue(media?.url)
+  const rawTitle = collectionSlug === 'service-categories' ? row.name : row.title || row.filename || row.alt
+  const title = textValue(rawTitle) || 'Contenido sin título'
+  const design = textValue(row.pageDesign)
+  const pageGroupKeys: Record<string, string> = {
+    home: 'home',
+    about: 'about',
+    'why-choose-us': 'whyChooseUs',
+    contact: 'contact',
+    services: 'servicesContent',
+    projects: 'projectsContent',
+  }
+  const pageGroup = relation(row[pageGroupKeys[design] || ''])
+
+  let description = ''
+  let category = ''
+  let provider = ''
+  let previewURL = mediaURL
+  let previewAlt = textValue(media?.alt) || title
+  let isVideoFile = false
+
+  if (collectionSlug === 'external-media') {
+    const url = textValue(row.url)
+    const video = videoEmbed(url)
+    provider = video?.label || 'Enlace multimedia'
+    previewURL = video?.thumbnail || ''
+    previewAlt = title
+    description = url ? (() => { try { return new URL(url).hostname.replace(/^www\./, '') } catch { return url } })() : ''
+  } else if (collectionSlug === 'home-videos') {
+    isVideoFile = true
+    provider = 'Video de portada'
+    previewURL = textValue(row.thumbnailURL) || textValue(row.url)
+    description = textValue(row.filename)
+  } else if (collectionSlug === 'projects') {
+    description = shorten(textValue(row.summary))
+    if (!previewURL && externalVideo?.thumbnail) previewURL = externalVideo.thumbnail
+    const gallery = Array.isArray(row.gallery) ? row.gallery.length : 0
+    provider = gallery ? `${gallery} ${gallery === 1 ? 'foto' : 'fotos'}` : external ? 'Video o enlace' : ''
+  } else if (collectionSlug === 'pages') {
+    provider = pageDesignLabels[design] || 'Página del sitio'
+    const groupCopy = (pageCopyKeys[design] || []).map((key) => textValue(pageGroup?.[key])).find(Boolean) || ''
+    description = shorten(textValue(row.seoDescription) || textValue(row.content) || groupCopy || pageDescriptions[design] || 'Página del sitio MAGIE.')
+    if (!previewURL && typeof pageGroup?.bannerVideoUrl === 'string') {
+      previewURL = videoEmbed(pageGroup.bannerVideoUrl)?.thumbnail || ''
+    }
+    const homeVideo = relation(pageGroup?.heroVideo)
+    if (!previewURL && typeof homeVideo?.url === 'string') {
+      previewURL = homeVideo.url
+      isVideoFile = true
+    }
+  } else if (collectionSlug === 'service-categories') {
+    description = shorten(textValue(row.description))
+  } else if (collectionSlug === 'services') {
+    category = textValue(serviceCategory?.name) || (row.category ? 'Categoría asignada' : '')
+    description = shorten(textValue(row.summary))
+  } else if (collectionSlug === 'media') {
+    previewURL = textValue(row.thumbnailURL) || textValue(row.url)
+    previewAlt = textValue(row.filename) || title
+  }
+
+  const filename = textValue(media?.filename) || title
+  const card = (
+    <span className={`magie-admin-card magie-admin-card--${collectionSlug}`}>
+      <span className={`magie-admin-card__image${isVideoFile ? ' magie-admin-card__image--video' : ''}`}>
+        {isVideoFile && previewURL ? (
+          <video src={previewURL} muted playsInline preload="metadata" aria-label={`Vista previa de ${title}`} />
+        ) : previewURL ? (
+          <Thumbnail collectionSlug="media" doc={{ filename }} fileSrc={previewURL} loading="lazy" size="medium" />
+        ) : (
+          <span className="magie-admin-card__placeholder" aria-hidden="true">{provider || 'MAGIE'}</span>
+        )}
+        {provider && <span className="magie-admin-card__badge">{provider}</span>}
+      </span>
+      <span className="magie-admin-card__copy">
+        <span className="magie-admin-card__title" title={title}>{title}</span>
+        {category && <span className="magie-admin-card__meta">{category}</span>}
+        {description && <span className="magie-admin-card__description">{description}</span>}
+      </span>
+    </span>
+  )
+
+  return href ? <Link className="magie-admin-card-link" href={href}>{card}</Link> : card
+}

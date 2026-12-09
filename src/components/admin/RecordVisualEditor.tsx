@@ -21,6 +21,7 @@ import {
   type VisualRecord,
 } from '@/lib/record-visual-editor'
 import VisualFieldPanel from './VisualFieldPanel'
+import ProjectMediaManager from './ProjectMediaManager'
 import './why-visual-editor.css'
 
 export function RecordVisualEditor({
@@ -190,14 +191,22 @@ export function RecordVisualEditor({
             <strong>Guardar borrador</strong> o{' '}
             <strong>Publicar cambios</strong> arriba.
           </p>
-          {panel && (
-            <VisualFieldPanel
-              collection={collection}
-              path={panel}
-              readOnly={locked}
-              onClose={() => setPanel(undefined)}
-            />
-          )}
+          {panel &&
+            (kind === 'project' &&
+            (panel === 'gallery' || panel === 'externalMedia') ? (
+              <ProjectMediaManager
+                section={panel}
+                readOnly={locked}
+                onClose={() => setPanel(undefined)}
+              />
+            ) : (
+              <VisualFieldPanel
+                collection={collection}
+                path={panel}
+                readOnly={locked}
+                onClose={() => setPanel(undefined)}
+              />
+            ))}
           {!ready && (
             <p className="why-visual-loading" role="status">
               Cargando la ficha editable…
