@@ -317,7 +317,7 @@
   text-align: center;
   box-shadow: 0 6px 20px rgb(10 69 75 / 8%);
 }
-:is(.about-purpose__card, .about-stats__card)::before {
+:is(.about-purpose__card, .about-stats__card, .services-contact[data-reveal])::before {
   position: absolute;
   inset: 0 6% auto;
   height: 3px;
@@ -344,10 +344,10 @@
   background: #d6e8e6;
 }
 @media (hover: hover) {
-  :is(.about-purpose__card, .about-stats__card):hover {
+  :is(.about-purpose__card, .about-stats__card, .services-contact[data-reveal]):hover {
     box-shadow: 0 14px 35px rgb(10 69 75 / 17%);
   }
-  :is(.about-purpose__card, .about-stats__card):hover::before {
+  :is(.about-purpose__card, .about-stats__card, .services-contact[data-reveal]):hover::before {
     transform: scaleX(1);
   }
   .about-purpose__card:hover .about-purpose__mark {
@@ -356,7 +356,7 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  :is(.about-purpose__card, .about-stats__card)::before {
+  :is(.about-purpose__card, .about-stats__card, .services-contact[data-reveal])::before {
     transition: transform .4s ease-out;
   }
   .about-purpose__mark {
@@ -493,6 +493,16 @@
 }
 .corporate-footer__social a:active {
   background: #ffffff24;
+}
+.corporate-footer__social a.corporate-footer__social-brand {
+  background: #fff;
+}
+.corporate-footer__social a.corporate-footer__social-brand:is(:hover, :focus-visible) {
+  border-color: var(--footer-accent);
+}
+.corporate-footer__social-brand img {
+  display: block;
+  object-fit: contain;
 }
 .corporate-footer__bottom {
   display: flex;

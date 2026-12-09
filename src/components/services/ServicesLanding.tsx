@@ -7,6 +7,8 @@ import config from "@payload-config";
 import ServiceCatalog from "./ServiceCatalog";
 import { catalogMessages } from "@/i18n/catalog-messages";
 import Reveal from "@/components/home/Reveal";
+import AboutMotion from "@/components/about/AboutMotion";
+import { Fragment } from "react";
 import { publicMessages } from "@/i18n/public-messages";
 import { companyContact } from "@/lib/public-services";
 import { contactSegments } from "@/lib/menu-routes";
@@ -76,6 +78,7 @@ export default async function ServicesLanding({
         (typeof image === "object" ? image.id : image)
       : undefined;
   const overlay = Math.min(0.85, Math.max(0.45, content?.heroOverlay ?? 0.6));
+  const QuoteMotion = visualEditor ? Fragment : AboutMotion;
   return (
     <main className="services-landing-shell">
       <ServicesHero
@@ -125,7 +128,8 @@ export default async function ServicesLanding({
           </div>
         </section>
         <ServiceCatalog locale={locale} interactive content={content} />
-        <section className="services-contact quote-box">
+        <QuoteMotion>
+        <section className="services-contact quote-box" data-reveal={visualEditor ? undefined : "up"}>
           <PageText as="h2" path="servicesContent.quoteTitle" label="Título del presupuesto" value={content?.quoteTitle || t.quoteTitle} fallback={t.quoteTitle}/>
           <PageText as="p" path="servicesContent.quoteText" label="Texto del presupuesto" value={content?.quoteText || t.quoteText} fallback={t.quoteText} multiline />
           <a
@@ -137,6 +141,7 @@ export default async function ServicesLanding({
             <PageText path="servicesContent.quoteLabel" label="Botón del presupuesto" value={content?.quoteLabel || (whatsapp ? ui.quoteWhatsApp : t.contact)} fallback={whatsapp ? ui.quoteWhatsApp : t.contact}/> ↗
           </a>
         </section>
+        </QuoteMotion>
       </Reveal>
     </main>
   );

@@ -55,12 +55,14 @@ export default function ServiceTile({ service, onOpen,readLabel,locale='es' }: P
             <SiteIcon name="service" />
           )}
         </span>
-        <span className="service-tile__category">{service.categoryName}</span>
-        <h3>
-          <span className="service-tile__title record-text">{service.title}</span>
-        </h3>
-        {service.summary && <p className="record-text">{service.summary}</p>}
-        {readLabel && <span className="service-tile__read"><PageText path="servicesContent.readLabel" value={readLabel} fallback={publicMessages[locale].serviceRead} label="Texto del enlace del servicio"/> <span aria-hidden="true"><SiteIcon name="arrow-up-right"/></span></span>}
+        <div className="service-tile__caption">
+          <span className="service-tile__category">{service.categoryName}</span>
+          <h3>
+            <span className="service-tile__title record-text">{service.title}</span>
+          </h3>
+          {service.summary && <p className="record-text">{service.summary}</p>}
+          {readLabel && <span className="service-tile__read"><PageText path="servicesContent.readLabel" value={readLabel} fallback={publicMessages[locale].serviceRead} label="Texto del enlace del servicio"/> <span aria-hidden="true"><SiteIcon name="arrow-up-right"/></span></span>}
+        </div>
       </Link>
       <PageControl collection="services" id={service.id} label="Editar este servicio"/>
     </article>

@@ -11,6 +11,8 @@ import { catalogMessages } from "@/i18n/catalog-messages";
 import { publicMessages } from "@/i18n/public-messages";
 import { usePathname, useSearchParams } from "next/navigation";
 import { readCatalogVisit, saveCatalogVisit } from "@/lib/catalog-visit";
+import { usePageVisual } from "@/components/visual-editor/PageVisualContext";
+import { useServiceCardRail } from "./useServiceCardRail";
 type Category = {
   id: number;
   name: string;
@@ -49,7 +51,13 @@ export default function CatalogExplorer({
   };
 }) {
   const [selected, setSelected] = useState<number | null>(null);
+  const editor = usePageVisual();
   const results = useRef<HTMLDivElement>(null);
+  const rail = useRef<HTMLDivElement>(null);
+  const visible = services.filter(
+    (service) => selected === null || service.category === selected,
+  );
+  useServiceCardRail(rail, selected, visible.length, !editor);
   const scrollRequested = useRef(false);
   const pathname = usePathname();
   const returnToken = useSearchParams().get("catalogReturn");
@@ -110,9 +118,6 @@ export default function CatalogExplorer({
   }, [selected]);
   const id = useId();
   const t = catalogMessages[locale];
-  const visible = services.filter(
-    (service) => selected === null || service.category === selected,
-  );
   const select = (category: number | null) => {
     if (selected === category) return;
     scrollRequested.current = true;
@@ -174,16 +179,18 @@ export default function CatalogExplorer({
             ? t.results
             : categories.find((category) => category.id === selected)?.name}
         </h2>
-        <div className="service-tiles" key={selected ?? "all"}>
-          {visible.map((service) => (
-            <ServiceTile
-              key={service.id}
-              service={service}
-              locale={locale}
-              readLabel={labels?.read || publicMessages[locale].serviceRead}
-              onOpen={() => saveCatalogVisit(pathname, selected, service.href)}
-            />
-          ))}
+        <div className={editor ? undefined : "service-card-rail"} ref={rail}>
+          <div className="service-tiles" key={selected ?? "all"}>
+            {visible.map((service) => (
+              <ServiceTile
+                key={service.id}
+                service={service}
+                locale={locale}
+                readLabel={labels?.read || publicMessages[locale].serviceRead}
+                onOpen={() => saveCatalogVisit(pathname, selected, service.href)}
+              />
+            ))}
+          </div>
         </div>
         {!visible.length && <PageText as="p" path="servicesContent.emptyText" label="Mensaje sin servicios" value={labels?.empty || t.empty} fallback={t.empty} multiline />}
       </div>
