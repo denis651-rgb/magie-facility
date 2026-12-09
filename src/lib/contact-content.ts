@@ -18,11 +18,13 @@ export const contactEditableFields = new Set([
   'formTitle', 'formDescription', 'buttonLabel',
   'firstNameLabel', 'firstNamePlaceholder', 'lastNameLabel', 'lastNamePlaceholder',
   'cityLabel', 'cityPlaceholder', 'subjectLabel', 'subjectPlaceholder',
-  'messageLabel', 'messagePlaceholder', 'socialEyebrow', 'socialTitle', 'socialDescription',
+  'messageLabel', 'messagePlaceholder', 'socialEyebrow', 'socialTitle', 'socialDescription', 'faqTitle',
 ])
 
-export function isEditableContactPath(path: unknown): path is string {
+export function isEditableContactPath(path: unknown, page?: Pick<Page, 'contact'>): path is string {
   if (typeof path !== 'string') return false
   const parts = path.split('.')
-  return parts.length === 2 && parts[0] === 'contact' && contactEditableFields.has(parts[1])
+  if (parts.length === 2 && parts[0] === 'contact' && contactEditableFields.has(parts[1])) return true
+  const row = /^contact\.faqs\.(0|[1-9]\d*)\.(question|answer)$/.exec(path)
+  return Boolean(row && Array.isArray(page?.contact?.faqs) && Number(row[1]) < page.contact.faqs.length)
 }

@@ -1,12 +1,27 @@
 import type { GlobalConfig } from "payload";
 
 import { administratorOnly } from "../access/roles";
+import {companyGoogleMaps} from '../hooks/companyGoogleMaps';
+import {resolveGoogleMapsLink} from '../lib/resolve-google-maps';
 
 export const CompanySettings: GlobalConfig = {
   slug: "company-settings",
   label: "Datos de la empresa",
   admin: { hideAPIURL: true, group: "Configuración" },
   access: { read: administratorOnly, update: administratorOnly },
+  hooks: {beforeValidate: [companyGoogleMaps]},
+  endpoints: [{path: '/resolve-map', method: 'post', handler: async (req) => {
+    if (!administratorOnly({req})) return Response.json({error: 'Inicia sesión como administrador.'}, {status: 403});
+    try {
+      const origin = req.headers.get('origin');
+      if (origin && new URL(origin).host !== req.headers.get('host')) return Response.json({error: 'Solicitud no permitida.'}, {status: 403});
+      const body = await req.json?.();
+      if (typeof body?.url !== 'string') return Response.json({error: 'Pega el enlace de Google Maps.'}, {status: 400});
+      return Response.json(await resolveGoogleMapsLink(body.url), {headers: {'Cache-Control': 'no-store'}});
+    } catch (error) {
+      return Response.json({error: error instanceof Error ? error.message : 'No pudimos leer el enlace.'}, {status: 400});
+    }
+  }}],
   fields: [
     {
       type: "tabs",
@@ -92,7 +107,13 @@ export const CompanySettings: GlobalConfig = {
             { name: "phone", label: "Teléfono", type: "text" },
             { name: "whatsapp", label: "WhatsApp", type: "text" },
             { name: "email", label: "Correo electrónico", type: "email" },
-            { name: "address", label: "Dirección", type: "text" },
+            {name: 'googleMapsUrl', label: 'Ubicación en Google Maps', type: 'text', maxLength: 2048,
+              admin: {components: {Field: '@/components/admin/GoogleMapsField'}}},
+            {name: 'googleMapsQuery', type: 'text', admin: {hidden: true}},
+            {name: 'googleMapsResolvedUrl', type: 'text', admin: {hidden: true}},
+            {name: 'googleMapsAddressMode', type: 'select', defaultValue: 'address', options: [{label: 'Mostrar dirección', value: 'address'}, {label: 'Mostrar solo el mapa', value: 'map-only'}], admin: {hidden: true}},
+            {name: 'googleMapsAddressReviewedFor', type: 'text', admin: {hidden: true}},
+            { name: "address", label: "Dirección", type: "text", admin: {description: 'Texto que se muestra debajo del mapa. Puedes corregirlo sin mover el punto seleccionado.'} },
             { name: "postalCode", label: "Código postal", type: "text" },
             { name: "city", label: "Ciudad", type: "text" },
             {

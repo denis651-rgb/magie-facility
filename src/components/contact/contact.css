@@ -171,6 +171,16 @@
   background: #ffffff12;
   border-color: #dae9b3;
 }
+/* Keep the form palette when the browser fills a saved name or address. */
+.contact-field :is(input, textarea):is(:autofill, :-webkit-autofill) {
+  box-shadow: inset 0 0 0 1000px #21574e;
+  -webkit-text-fill-color: #fff;
+  color: #fff;
+  caret-color: #fff;
+}
+.contact-field :is(input, textarea):is(:autofill, :-webkit-autofill):focus {
+  box-shadow: inset 0 0 0 1000px #265b52;
+}
 .contact-field input[aria-invalid="true"],
 .contact-field textarea[aria-invalid="true"] {
   border-color: #ffd3bf;
@@ -312,6 +322,12 @@
   background: #e9efdf;
   color: var(--ct-green);
 }
+@media (hover: hover) {
+  .contact-detail-row:hover .contact-detail-icon {
+    background: #0a454b;
+    color: #a6d352;
+  }
+}
 .contact-detail-row > span:nth-child(2) {
   min-width: 0;
 }
@@ -383,6 +399,28 @@
 }
 .contact-social-grid svg {
   margin-bottom: 8px;
+}
+.contact-social-grid > a > svg {
+  box-sizing: content-box;
+  padding: 12px;
+  border-radius: 50%;
+  background: #e9efdf;
+}
+.contact-social-grid > a:focus-visible > svg {
+  background: #0a454b;
+  color: #a6d352;
+}
+@media (hover: hover) {
+  .contact-social-grid > a:hover > svg {
+    background: #0a454b;
+    color: #a6d352;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact-detail-icon,
+  .contact-social-grid > a > svg {
+    transition: background-color .25s ease-out, color .25s ease-out;
+  }
 }
 .contact-social-grid strong {
   font-size: 14px;
@@ -619,4 +657,142 @@
   .contact-field textarea {
     transition: none;
   }
+}
+
+.contact-faq {
+  border-top: 1px solid var(--ct-line);
+  padding: clamp(36px, 6vw, 72px) 0;
+}
+.contact-faq h2 {
+  margin: 0 0 32px;
+  text-align: center;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  color: var(--ct-ink);
+}
+.contact-faq-list {
+  max-width: 900px;
+  margin-inline: auto;
+}
+.contact-faq-item {
+  border-bottom: 1px solid var(--ct-line);
+}
+.contact-faq-item:first-child {
+  border-top: 1px solid var(--ct-line);
+}
+.contact-faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 64px;
+  margin: 0;
+  padding: 20px 0;
+  color: var(--ct-green);
+  font: 600 1.05rem/1.5 var(--public-font);
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+summary.contact-faq-question { cursor: pointer; }
+.contact-faq-question::-webkit-details-marker { display: none; }
+summary.contact-faq-question:hover { color: #10665b; }
+summary.contact-faq-question:focus-visible {
+  outline: 2px solid var(--ct-green);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.contact-faq-toggle {
+  box-sizing: content-box;
+  flex: 0 0 20px;
+  padding: 5px;
+  border-radius: 50%;
+  background: #e5efe8;
+}
+.contact-faq-item[open] .contact-faq-toggle > :last-child { display: none; }
+.contact-faq-answer {
+  max-width: 72ch;
+  margin: 0;
+  padding: 0 40px 24px 0;
+  color: #51676a;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+@media (max-width: 760px) {
+  .contact-faq h2 { margin-bottom: 24px; }
+  .contact-faq-question { gap: 16px; font-size: 1rem; }
+  .contact-faq-answer { padding-right: 0; }
+}
+
+/* A compact sea-green cover keeps the contact form close to the introduction. */
+.contact-banner {
+  background: #c6e5de;
+  border-bottom: 1px solid #a5cfc5;
+}
+.contact-banner .contact-intro {
+  max-width: 1240px;
+  padding-block: 150px 52px;
+}
+.contact-banner .contact-intro h1 {
+  max-width: 900px;
+  letter-spacing: -0.03em;
+}
+.contact-banner .contact-intro > p:last-child {
+  max-width: 700px;
+  color: #285650;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+}
+.contact-body { padding-top: 48px; }
+@media (max-width: 760px) {
+  .contact-banner .contact-intro { padding-block: 116px 32px; }
+  .contact-banner .contact-intro h1 { font-size: clamp(2.2rem, 8vw, 3rem); }
+  .contact-body { padding-top: 28px; }
+}
+
+/* The photo is decorative; the real contact form remains directly below. */
+.contact-banner {
+  position: relative;
+  isolation: isolate;
+}
+.contact-banner-photo {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 45%;
+  overflow: hidden;
+}
+.contact-banner-photo > .page-visual-image { width: 100%; height: 100%; }
+.contact-banner-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% 55%;
+}
+.contact-banner-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #c6e5de 0%, rgb(198 229 222 / 82%) 15%, rgb(198 229 222 / 12%) 44%, transparent 75%);
+  pointer-events: none;
+}
+.contact-banner .contact-intro { padding-block: 150px 60px; }
+.contact-banner .contact-intro h1 { max-width: 57%; }
+.contact-banner .contact-intro > p:last-child { max-width: 48%; }
+.contact-banner-photo .why-edit-image { top: 110px; z-index: 2; }
+@media (max-width: 760px) {
+  .contact-banner .contact-intro { padding-block: 116px 24px; }
+  .contact-banner .contact-intro h1,
+  .contact-banner .contact-intro > p:last-child { max-width: 100%; }
+  .contact-banner-photo {
+    position: relative;
+    z-index: auto;
+    inset: auto;
+    height: 180px;
+    order: 1;
+  }
+  .contact-banner { display: flex; flex-direction: column; }
+  .contact-banner-photo img { object-position: 65% 62%; }
+  .contact-banner-photo::after {
+    background: linear-gradient(180deg, #c6e5de, rgb(198 229 222 / 12%) 38%, transparent 75%);
+  }
+  .contact-banner-photo .why-edit-image { top: 20px; }
 }

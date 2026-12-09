@@ -74,9 +74,9 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
       if (readOnly || processing || !editable) return
       if(message.type==='field' && design==='home' && /^home\.0\.(pillars|compareItems|sectors|qualities|testimonials|steps|cantons)$/.test(message.path)) {setPanel(message.path);return}
       if(message.type==='field' && ((design==='projects' && message.path==='projectsContent') || (design==='services' && message.path==='servicesContent'))) {setPanel(message.path);return}
-      if (message.type === 'image' && !isContact) {
+      if (message.type === 'image') {
         if (isAbout && !isAboutImagePath(message.path)) return
-        if (['home','services','projects'].includes(design) && message.path!=='heroImage') return
+        if (['home','services','projects','contact'].includes(design) && message.path!=='heroImage') return
         setImagePath(isAbout ? message.path : 'heroImage')
         setImageOpen(true)
         return
@@ -92,7 +92,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
         setModified(true)
         return
       }
-      if (!(isContact ? isEditableContactPath(message.path) : isAbout ? isEditableAboutPath(message.path, data) : design==='home' ? isNativeHomePath(message.path,data) : design==='why-choose-us' ? isEditableWhyPath(message.path, data) : isRemainingTextPath(design,message.path))) return
+      if (!(isContact ? isEditableContactPath(message.path, data) : isAbout ? isEditableAboutPath(message.path, data) : design==='home' ? isNativeHomePath(message.path,data) : design==='why-choose-us' ? isEditableWhyPath(message.path, data) : isRemainingTextPath(design,message.path))) return
       const field = getField(message.path)
       if (field?.value === message.value) return
       dispatchFields({type: 'UPDATE', path: message.path, value: message.value, valid: true, errorMessage: undefined})
@@ -161,7 +161,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
           )}
         </section>
       ) : panel && <VisualFieldPanel collection="pages" path={panel} readOnly={readOnly || processing} onClose={()=>setPanel(undefined)}/>}
-      {imageOpen && !isContact && <section className="why-visual-image-panel" aria-labelledby="why-image-panel-title">
+      {imageOpen && <section className="why-visual-image-panel" aria-labelledby="why-image-panel-title">
         <div><h3 id="why-image-panel-title">{aboutImageLabels[imagePath]}</h3><button ref={closeImage} type="button" onClick={() => setImageOpen(false)}>Cerrar selección</button></div>
         <FieldPathContext key={imagePath} value={imagePath}><UploadField path={imagePath} schemaPath={`pages.${imagePath}`} readOnly={readOnly || processing} field={{
           name: imagePath.split('.').at(-1)!, type: 'upload', relationTo: 'media', label: 'Elige o sube una fotografía',
@@ -176,7 +176,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
           referrerPolicy="same-origin"
         />
       </div>
-      <p className="why-visual-footnote">{contentHelp[design] || (isContact ? 'Los teléfonos, WhatsApp, correo, dirección del mapa y perfiles sociales se editan en Datos de la empresa. El canal de solicitud, el saludo y la visibilidad de redes están en Ver formulario completo.' : isAbout ? 'Puedes editar los textos y las tres fotografías. Para añadir, ordenar o eliminar valores y aprobar los textos corporativos, utiliza Ver formulario completo. La vista de edición no muestra animaciones.' : 'Los cambios se muestran aquí antes de publicarse. Para añadir, ordenar o eliminar tarjetas, cambiar iconos o editar las opciones de Google, abre «Ver formulario completo». ')}</p>
+      <p className="why-visual-footnote">{contentHelp[design] || (isContact ? 'Los teléfonos, WhatsApp, correo, dirección del mapa y perfiles sociales se editan en Datos de la empresa. Para añadir, ordenar o eliminar preguntas, abre Ver formulario completo → Preguntas frecuentes. Allí también puedes ocultar esta sección. El canal de solicitud y las opciones de redes están en el formulario completo.' : isAbout ? 'Puedes editar los textos y las tres fotografías. Para añadir, ordenar o eliminar valores y aprobar los textos corporativos, utiliza Ver formulario completo. La vista de edición no muestra animaciones.' : 'Los cambios se muestran aquí antes de publicarse. Para añadir, ordenar o eliminar tarjetas, cambiar iconos o editar las opciones de Google, abre «Ver formulario completo». ')}</p>
     </>}
   </div>
 }

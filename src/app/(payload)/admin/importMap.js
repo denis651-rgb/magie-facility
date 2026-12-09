@@ -29,6 +29,7 @@ import { default as default_5fa296e4d0059448612855ea0b3d656f } from '@/component
 import { PageHeroImageField as PageHeroImageField_bff79b4c5b93b9234f1ccf8ca8e8e727 } from '@/components/admin/BannerImageField'
 import { default as default_3057301a1c6943d548074fa6f7a94b67 } from '@/components/admin/HomeContentField'
 import { BannerImageField as BannerImageField_bff79b4c5b93b9234f1ccf8ca8e8e727 } from '@/components/admin/BannerImageField'
+import { default as default_83a757a8653dd14e3f313ceacc96ca97 } from '@/components/admin/GoogleMapsField'
 import { AdminIcon as AdminIcon_66cdd4a9c3bf6b79287efde5c627e612 } from '@/components/layout/AdminBrand'
 import { AdminLogo as AdminLogo_66cdd4a9c3bf6b79287efde5c627e612 } from '@/components/layout/AdminBrand'
 import { default as default_2c1a9ba6591e66293bcc2a729cddbdb1 } from '@/components/admin/AdminLoginHeading'
@@ -70,6 +71,7 @@ export const importMap = {
   "@/components/admin/BannerImageField#PageHeroImageField": PageHeroImageField_bff79b4c5b93b9234f1ccf8ca8e8e727,
   "@/components/admin/HomeContentField#default": default_3057301a1c6943d548074fa6f7a94b67,
   "@/components/admin/BannerImageField#BannerImageField": BannerImageField_bff79b4c5b93b9234f1ccf8ca8e8e727,
+  "@/components/admin/GoogleMapsField#default": default_83a757a8653dd14e3f313ceacc96ca97,
   "@/components/layout/AdminBrand#AdminIcon": AdminIcon_66cdd4a9c3bf6b79287efde5c627e612,
   "@/components/layout/AdminBrand#AdminLogo": AdminLogo_66cdd4a9c3bf6b79287efde5c627e612,
   "@/components/admin/AdminLoginHeading#default": default_2c1a9ba6591e66293bcc2a729cddbdb1,

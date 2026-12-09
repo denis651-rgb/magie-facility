@@ -69,8 +69,8 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
-    'home-videos': HomeVideo;
     'external-media': ExternalMedia;
+    'home-videos': HomeVideo;
     'service-categories': ServiceCategory;
     services: Service;
     projects: Project;
@@ -84,8 +84,8 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
-    'home-videos': HomeVideosSelect<false> | HomeVideosSelect<true>;
     'external-media': ExternalMediaSelect<false> | ExternalMediaSelect<true>;
+    'home-videos': HomeVideosSelect<false> | HomeVideosSelect<true>;
     'service-categories': ServiceCategoriesSelect<false> | ServiceCategoriesSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
@@ -191,21 +191,6 @@ export interface Media {
   focalX?: number | null;
   focalY?: number | null;
 }
-/** Video uploaded for the home page background. */
-export interface HomeVideo {
-  id: number;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "external-media".
@@ -219,6 +204,26 @@ export interface ExternalMedia {
   url: string;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * Videos que puedes elegir para la portada de Inicio.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-videos".
+ */
+export interface HomeVideo {
+  id: number;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -319,6 +324,9 @@ export interface Page {
   pageDesign?: ('home' | 'standard' | 'about' | 'why-choose-us' | 'contact' | 'services' | 'projects') | null;
   home?:
     | {
+        /**
+         * Arrastra un video aquí o pulsa para seleccionarlo desde tu dispositivo. Acepta MP4 y WebM. Si lo dejas vacío, seguirá apareciendo el video actual de MAGIE. Se guarda por idioma.
+         */
         heroVideo?: (number | null) | HomeVideo;
         headline?: string | null;
         intro?: string | null;
@@ -557,6 +565,18 @@ export interface Page {
     subjectPlaceholder?: string | null;
     messageLabel?: string | null;
     messagePlaceholder?: string | null;
+    showFaq?: boolean | null;
+    faqTitle?: string | null;
+    /**
+     * Añade, ordena o elimina preguntas. Revisa las respuestas para que reflejen las condiciones reales de MAGIE. Cada idioma tiene su propia lista.
+     */
+    faqs?:
+      | {
+          question: string;
+          answer: string;
+          id?: string | null;
+        }[]
+      | null;
     showSocial?: boolean | null;
     socialEyebrow?: string | null;
     socialTitle?: string | null;
@@ -670,13 +690,13 @@ export interface PayloadLockedDocument {
         relationTo: 'media';
         value: number | Media;
       } | null)
-      | ({
-          relationTo: 'home-videos';
-          value: number | HomeVideo;
-        } | null)
     | ({
         relationTo: 'external-media';
         value: number | ExternalMedia;
+      } | null)
+    | ({
+        relationTo: 'home-videos';
+        value: number | HomeVideo;
       } | null)
     | ({
         relationTo: 'service-categories';
@@ -781,6 +801,20 @@ export interface MediaSelect<T extends boolean = true> {
   focalX?: T;
   focalY?: T;
 }
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "external-media_select".
+ */
+export interface ExternalMediaSelect<T extends boolean = true> {
+  title?: T;
+  url?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-videos_select".
+ */
 export interface HomeVideosSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
@@ -793,16 +827,6 @@ export interface HomeVideosSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "external-media_select".
- */
-export interface ExternalMediaSelect<T extends boolean = true> {
-  title?: T;
-  url?: T;
-  updatedAt?: T;
-  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1082,6 +1106,15 @@ export interface PagesSelect<T extends boolean = true> {
         subjectPlaceholder?: T;
         messageLabel?: T;
         messagePlaceholder?: T;
+        showFaq?: T;
+        faqTitle?: T;
+        faqs?:
+          | T
+          | {
+              question?: T;
+              answer?: T;
+              id?: T;
+            };
         showSocial?: T;
         socialEyebrow?: T;
         socialTitle?: T;
@@ -1196,6 +1229,14 @@ export interface CompanySetting {
   phone?: string | null;
   whatsapp?: string | null;
   email?: string | null;
+  googleMapsUrl?: string | null;
+  googleMapsQuery?: string | null;
+  googleMapsResolvedUrl?: string | null;
+  googleMapsAddressMode?: ('address' | 'map-only') | null;
+  googleMapsAddressReviewedFor?: string | null;
+  /**
+   * Texto que se muestra debajo del mapa. Puedes corregirlo sin mover el punto seleccionado.
+   */
   address?: string | null;
   postalCode?: string | null;
   city?: string | null;
@@ -1319,6 +1360,11 @@ export interface CompanySettingsSelect<T extends boolean = true> {
   phone?: T;
   whatsapp?: T;
   email?: T;
+  googleMapsUrl?: T;
+  googleMapsQuery?: T;
+  googleMapsResolvedUrl?: T;
+  googleMapsAddressMode?: T;
+  googleMapsAddressReviewedFor?: T;
   address?: T;
   postalCode?: T;
   city?: T;

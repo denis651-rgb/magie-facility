@@ -4,6 +4,7 @@ import { getPayload } from "payload";
 import config from "../src/payload.config";
 import { locales } from "../src/i18n/config";
 import { asObject } from "./portable-content";
+import {mapAddressReviewKey} from '../src/lib/google-maps';
 
 const file = "page-structures/contact-settings.json";
 const companyFields = [
@@ -16,6 +17,8 @@ const companyFields = [
   "postalCode",
   "city",
   "country",
+  "googleMapsUrl",
+  "googleMapsAddressMode",
 ] as const;
 const siteFields = [
   "whatsappGreeting",
@@ -161,6 +164,15 @@ try {
         },
         company,
       );
+      // An imported location and its reviewed display choice are one package.
+      if (typeof companyUpdate.googleMapsUrl === 'string') {
+        const differentLocalAddress = ['address','postalCode','city','country'].some(key => typeof shared[key] === 'string' && !empty(asObject(company)[key]) && asObject(company)[key] !== shared[key]);
+        const mode = shared.googleMapsAddressMode === 'map-only' || (!replace && differentLocalAddress) || (!shared.address && !shared.city) ? 'map-only' : 'address';
+        companyUpdate.googleMapsAddressMode = mode;
+        companyUpdate.googleMapsAddressReviewedFor = mapAddressReviewKey(mode, companyUpdate.googleMapsUrl);
+      } else if (companyUpdate.googleMapsAddressMode === 'address') {
+        companyUpdate.googleMapsAddressReviewedFor = mapAddressReviewKey('address', company.googleMapsUrl || '');
+      }
       if (
         locale === "es" &&
         sourceSocial.length &&

@@ -520,3 +520,244 @@
     transform: none;
   }
 }
+
+/* Full-width cover reuses the team's existing CMS photograph. */
+.why-page .why-banner {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 600px;
+  padding: 164px 0 76px;
+  background: #103d38;
+  color: #fff;
+}
+.why-banner-photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.why-banner::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(4 25 29 / 94%) 0%, rgb(4 25 29 / 80%) 37%, rgb(4 25 29 / 38%) 72%, rgb(4 25 29 / 25%) 100%);
+}
+.why-banner .why-hero-copy { max-width: 720px; }
+.why-banner h1 {
+  max-width: 720px;
+  font-size: clamp(2.8rem, 4.8vw, 5rem);
+  letter-spacing: -0.03em;
+}
+.why-banner .why-eyebrow { color: #e0eeaf; }
+.why-banner .why-lead {
+  max-width: 620px;
+  color: #f0f7f3;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+}
+.why-banner .why-edit-image { top: 110px; }
+.why-visual-frame .why-banner [data-visual-field] { outline-color: #e0eeaf99; }
+.why-visual-frame .why-banner [data-visual-field]:focus {
+  outline-color: #e0eeaf;
+  background: #103d38cc;
+}
+@media (max-width: 760px) {
+  .why-page .why-banner {
+    min-height: 480px;
+    padding-block: 145px 48px;
+  }
+  .why-banner::before { background: rgb(4 25 29 / 76%); }
+  .why-banner-photo { object-position: 65% center; }
+  .why-banner h1 { font-size: clamp(2.2rem, 8vw, 3.3rem); }
+  .why-banner .why-edit-image { top: 86px; font-size: 12px; padding: 8px 12px; }
+}
+
+/* Benefits follow the mission and vision cards, including their hover feedback. */
+.why-benefit-grid {
+  gap: 24px;
+  border: 0;
+}
+.why-benefit-card {
+  position: relative;
+  min-width: 0;
+  padding: clamp(24px, 3vw, 38px);
+  border: 1px solid #d6e8e6;
+  border-radius: 16px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 6px 20px rgb(10 69 75 / 8%);
+}
+.why-benefit-card::before {
+  position: absolute;
+  inset: 0 6% auto;
+  height: 3px;
+  border-radius: 0 0 6px 6px;
+  background: #a6d352;
+  transform: scaleX(.24);
+  content: '';
+}
+.why-benefit-card .why-benefit-top {
+  justify-content: center;
+  margin-bottom: 24px;
+}
+.why-benefit-card .why-icon {
+  width: 84px;
+  height: 84px;
+  border-radius: 16px;
+  background: #d9efb2;
+  color: #0a454b;
+  box-shadow: 0 6px 18px rgb(102 153 38 / 19%);
+}
+.why-benefit-card .why-icon svg { width: 44px; height: 44px; }
+.why-benefit-card h3 { font-size: 1.5rem; margin-bottom: 16px; }
+.why-benefit-card p { font-size: 1rem; line-height: 1.8; }
+@media (hover: hover) {
+  .why-benefit-card:hover {
+    background: #fff;
+    box-shadow: 0 14px 35px rgb(10 69 75 / 17%);
+  }
+  .why-benefit-card:hover::before { transform: scaleX(1); }
+  .why-benefit-card:hover .why-icon { background: #0a454b; color: #a6d352; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .why-benefit-card { transition: translate .3s ease-out, box-shadow .3s ease-out; }
+  .why-benefit-card::before { transition: transform .4s ease-out; }
+  .why-benefit-card .why-icon { transition: background-color .25s ease-out, color .25s ease-out; }
+  @media (hover: hover) {
+    .why-benefit-card:hover { translate: 0 -5px; }
+  }
+}
+/* Keep the editing canvas steady while placing the caret in a text. */
+.why-visual-frame.is-editing .why-benefit-card:hover { translate: none; }
+@media (max-width: 1050px) {
+  .why-benefit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .why-benefit-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .why-benefit-card .why-icon { width: 68px; height: 68px; }
+  .why-benefit-card .why-icon svg { width: 36px; height: 36px; }
+}
+
+/* An ordered timeline keeps every explanation visible, including on touch screens. */
+.why-timeline { position: relative; }
+.why-timeline li {
+  position: relative;
+  isolation: isolate;
+  gap: 24px;
+  padding: 0 0 24px;
+  border: 0;
+}
+.why-timeline li:first-child { border-top: 0; }
+.why-timeline li:last-child { padding-bottom: 0; }
+.why-timeline li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 52px;
+  bottom: -4px;
+  left: 27px;
+  width: 2px;
+  background: #b8d5c8;
+}
+.why-step-marker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 56px;
+  height: 56px;
+  margin-top: 16px;
+  border: 1px solid #b8d5c8;
+  border-radius: 50%;
+  background: #e6efde;
+  color: #14615a;
+}
+.why-step-marker .site-icon { width: 26px; height: 26px; }
+.why-step-count {
+  position: absolute;
+  top: -9px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding-inline: 3px;
+  border: 2px solid #f8faf7;
+  border-radius: 50%;
+  background: #14615a;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.why-step-content {
+  flex: 1;
+  min-width: 0;
+  padding: 20px 24px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+}
+.why-timeline .why-step-content h3 { font-size: 1.2rem; margin-bottom: 10px; }
+.why-timeline .why-step-content p { font-size: 1rem; line-height: 1.75; }
+@media (hover: hover) {
+  .why-timeline li:hover .why-step-content {
+    border-color: #cbded2;
+    background: #fff;
+    box-shadow: 0 8px 24px rgb(10 69 75 / 8%);
+  }
+  .why-timeline li:hover .why-step-marker { background: #14615a; color: #d9efb2; }
+}
+.why-timeline li:focus-within .why-step-content { border-color: #14615a; background: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .why-step-content { transition: background-color .25s ease-out, border-color .25s ease-out, box-shadow .25s ease-out; }
+  .why-step-marker { transition: background-color .25s ease-out, color .25s ease-out; }
+}
+@media (max-width: 760px) {
+  .why-timeline li { gap: 12px; padding-bottom: 18px; }
+  .why-step-content { padding: 14px 12px; }
+  .why-step-marker { flex-basis: 46px; height: 46px; margin-top: 14px; }
+  .why-timeline li:not(:last-child)::before { left: 22px; top: 50px; }
+  .why-step-marker .site-icon { width: 23px; height: 23px; }
+  .why-timeline .why-step-content h3 { font-size: 1.1rem; }
+  .why-timeline .why-step-content p { font-size: .95rem; }
+}
+
+/* Quiet feedback for the commitments, with the same green icon language. */
+.why-commitment-panel li {
+  align-items: center;
+  gap: 16px;
+  padding: 16px 12px;
+  border-radius: 8px;
+}
+.why-commitment-panel li > .why-commitment-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #d5e5c4;
+  color: #14615a;
+}
+.why-commitment-icon .site-icon { width: 23px; height: 23px; }
+.why-commitment-panel li > .why-text { min-width: 0; }
+@media (hover: hover) {
+  .why-commitment-panel li:hover { background: #f6f9f1; }
+  .why-commitment-panel li:hover > .why-commitment-icon {
+    background: #14615a;
+    color: #d9efb2;
+  }
+}
+.why-commitment-panel li:focus-within { background: #f6f9f1; }
+@media (prefers-reduced-motion: no-preference) {
+  .why-commitment-panel li { transition: background-color .25s ease-out; }
+  .why-commitment-icon { transition: background-color .25s ease-out, color .25s ease-out; }
+}
+@media (max-width: 760px) {
+  .why-commitment-panel li { gap: 12px; padding: 14px 8px; }
+  .why-commitment-panel li > .why-commitment-icon { flex-basis: 40px; height: 40px; }
+  .why-commitment-icon .site-icon { width: 21px; height: 21px; }
+}

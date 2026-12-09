@@ -205,11 +205,11 @@ body ::selection {
   color: #123f39;
   transition: background-color .25s ease, color .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
-body:has(:is(.magie-home__hero, .about-banner, .services-cover, .portfolio-shell .portfolio-hero)) .public-header {
+body:has(:is(.magie-home__hero, .about-banner, .services-cover, .portfolio-shell .portfolio-hero, .why-banner, .contact-banner)) .public-header {
   position: fixed;
 }
 .public-header--scrolled,
-body:has(:is(.magie-home__hero, .about-banner, .services-cover, .portfolio-shell .portfolio-hero)) .public-header {
+body:has(:is(.magie-home__hero, .about-banner, .services-cover, .portfolio-shell .portfolio-hero, .why-banner, .contact-banner)) .public-header {
   --header-accent: #d7ed35;
   color: #fff;
 }
@@ -737,3 +737,5 @@ body :is(.about-banner__content, .services-cover__content, .portfolio-shell .por
  .services-contact { margin: 20px 14px 0; }
 }
 @media (prefers-reduced-motion: reduce) { .catalog-area { transition: none; } }
+
+body:has(.contact-banner) .public-header { background-color: #123f39; }

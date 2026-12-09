@@ -24,11 +24,16 @@ import * as migration_20261204_172620_home_visual_content from './20261204_17262
 import * as migration_20261204_172621_classify_home_page from './20261204_172621_classify_home_page';
 import * as migration_20261205_171341_merged_home_visual_schema from './20261205_171341_merged_home_visual_schema';
 import * as migration_20261208_200000_about_company_stats from './20261208_200000_about_company_stats';
+import * as migration_20261208_204140_company_google_maps from './20261208_204140_company_google_maps';
+import * as migration_20261208_211001_google_maps_address_options from './20261208_211001_google_maps_address_options';
 import * as migration_20261208_232008_about_banner_video from './20261208_232008_about_banner_video';
 import * as migration_20261208_233252_about_banner_media from './20261208_233252_about_banner_media';
+import * as migration_20261208_234125_contact_faq from './20261208_234125_contact_faq';
 import * as migration_20261209_010000_home_background_upload from './20261209_010000_home_background_upload';
 import * as migration_20261209_020000_home_video_locked_relation from './20261209_020000_home_video_locked_relation';
+import * as migration_20261209_023022_merged_maps_faq_about_schema from './20261209_023022_merged_maps_faq_about_schema';
 import * as migration_20261209_030000_fix_home_video_version_column from './20261209_030000_fix_home_video_version_column';
+import * as migration_20261209_144446_merged_home_video_schema from './20261209_144446_merged_home_video_schema';
 
 export const migrations = [
   {
@@ -162,6 +167,16 @@ export const migrations = [
     name: '20261208_200000_about_company_stats',
   },
   {
+    up: migration_20261208_204140_company_google_maps.up,
+    down: migration_20261208_204140_company_google_maps.down,
+    name: '20261208_204140_company_google_maps',
+  },
+  {
+    up: migration_20261208_211001_google_maps_address_options.up,
+    down: migration_20261208_211001_google_maps_address_options.down,
+    name: '20261208_211001_google_maps_address_options',
+  },
+  {
     up: migration_20261208_232008_about_banner_video.up,
     down: migration_20261208_232008_about_banner_video.down,
     name: '20261208_232008_about_banner_video',
@@ -169,7 +184,12 @@ export const migrations = [
   {
     up: migration_20261208_233252_about_banner_media.up,
     down: migration_20261208_233252_about_banner_media.down,
-    name: '20261208_233252_about_banner_media'
+    name: '20261208_233252_about_banner_media',
+  },
+  {
+    up: migration_20261208_234125_contact_faq.up,
+    down: migration_20261208_234125_contact_faq.down,
+    name: '20261208_234125_contact_faq',
   },
   {
     up: migration_20261209_010000_home_background_upload.up,
@@ -182,8 +202,18 @@ export const migrations = [
     name: '20261209_020000_home_video_locked_relation',
   },
   {
+    up: migration_20261209_023022_merged_maps_faq_about_schema.up,
+    down: migration_20261209_023022_merged_maps_faq_about_schema.down,
+    name: '20261209_023022_merged_maps_faq_about_schema',
+  },
+  {
     up: migration_20261209_030000_fix_home_video_version_column.up,
     down: migration_20261209_030000_fix_home_video_version_column.down,
     name: '20261209_030000_fix_home_video_version_column',
+  },
+  {
+    up: migration_20261209_144446_merged_home_video_schema.up,
+    down: migration_20261209_144446_merged_home_video_schema.down,
+    name: '20261209_144446_merged_home_video_schema'
   },
 ];

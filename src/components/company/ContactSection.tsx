@@ -1,4 +1,5 @@
 import SiteIcon from "@/components/ui/SiteIcon";
+import {showsCompanyAddress} from '@/lib/google-maps';
 import config from "@payload-config";
 import { getPayload } from "payload";
 import type { Locale } from "@/i18n/config";
@@ -54,7 +55,7 @@ export default async function ContactSection({ locale }: { locale: Locale }) {
               {whatsapp && <div><dt>WhatsApp</dt><dd><a href={buildWhatsAppUrl(whatsapp, t.quoteMessage)} target="_blank" rel="noopener noreferrer">+{whatsapp} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span></a></dd></div>}
               {telephone && <div><dt>{t.phone}</dt><dd><a href={`tel:${telephone}`}>{company.phone}</a></dd></div>}
               {email && <div><dt>{t.email}</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>}
-              {location && <div><dt>{c.locationLabel}</dt><dd>{location}</dd></div>}
+              {showsCompanyAddress(company) && location && <div><dt>{c.locationLabel}</dt><dd>{location}</dd></div>}
             </dl>
             {socials.length > 0 && <div className="mf-contact-social"><p>{c.social}</p>{socials.map((item) => <a key={item.id || item.href} href={item.href} target="_blank" rel="noopener noreferrer">{item.platform} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span></a>)}</div>}
           </div>

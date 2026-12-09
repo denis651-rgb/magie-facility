@@ -59,7 +59,6 @@ export const Pages: CollectionConfig = {
       type: "upload",
       relationTo: "media",
       admin: {
-        condition: (data) => data.pageDesign !== "contact",
         components: {
           Field: "@/components/admin/BannerImageField#PageHeroImageField",
         },

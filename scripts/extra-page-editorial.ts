@@ -76,6 +76,17 @@ export function extraEditorial(
       contact.submissionChannel = source.submissionChannel;
     if (typeof source.showSocial === "boolean")
       contact.showSocial = source.showSocial;
+    if (typeof source.showFaq === "boolean") contact.showFaq = source.showFaq;
+    if (source.faqs === null) contact.faqs = null;
+    if (Array.isArray(source.faqs)) {
+      contact.faqs = source.faqs.map((row) => {
+        const item = asObject(row);
+        return {
+          question: typeof item.question === "string" ? item.question : "",
+          answer: typeof item.answer === "string" ? item.answer : "",
+        };
+      });
+    }
     if (Object.keys(contact).length) result.contact = contact;
   }
   return result;

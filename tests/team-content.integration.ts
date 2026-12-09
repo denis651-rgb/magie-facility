@@ -56,7 +56,14 @@ try {
   const files = (await readdir("page-structures")).filter(
     (file) => file.endsWith(".json") && file !== "contact-settings.json",
   );
-  const catalog = await loadJSON("catalog.json");
+  const catalog = await loadJSON("catalog-text.json");
+  assert.equal(catalog.heroImage, undefined, "El catálogo de texto no contiene portada");
+  for (const category of catalog.categories)
+    assert.equal(category.image, undefined, "El catálogo de texto no contiene imágenes de categorías");
+  for (const entry of catalog.services) {
+    assert.equal(entry.coverImage, undefined, "El catálogo de texto no contiene imágenes de servicios");
+    assert.equal(entry.gallery, undefined, "El catálogo de texto no contiene galerías");
+  }
   const portfolio = await loadJSON("projects-text.json");
   const pages = await payload.find({ ...scope, collection: "pages" });
   const services = await payload.find({ ...scope, collection: "services" });

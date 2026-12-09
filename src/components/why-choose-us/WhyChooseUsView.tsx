@@ -1,9 +1,8 @@
-import SiteIcon from "@/components/ui/SiteIcon";
+import SiteIcon, {type SiteIconName} from "@/components/ui/SiteIcon";
 import Link from "next/link";
 import { createElement, type ReactNode } from "react";
 import type { Page, CompanySetting } from "@/payload-types";
 import type { Locale } from "@/i18n/config";
-import ValueIcon from "@/components/about/ValueIcon";
 import InlineVisualText, { type VisualTextTag } from "@/components/visual-editor/InlineVisualText";
 import "./why-choose-us.css";
 
@@ -89,6 +88,18 @@ const labels = {
   },
 } satisfies Record<Locale, Record<string, string>>;
 
+// Keep the saved CMS choices while giving each benefit its own drawing.
+const benefitIcons: Record<string, SiteIconName> = {
+  mission: 'house-cog',
+  seguridad: 'search-sparkles',
+  responsabilidad: 'clipboard-check',
+  puntualidad: 'calendar-clock',
+  calidad: 'badge-check',
+  compromiso: 'messages-square',
+};
+const processIcons: SiteIconName[] = ['messages-square', 'clipboard-check', 'calendar-clock', 'badge-check'];
+const commitmentIcons: SiteIconName[] = ['clipboard-check', 'house-cog', 'messages-square'];
+
 export default function WhyChooseUsView({page, locale, company, quoteHref, whatsapp, editorial, catalog, controls}: WhyViewProps & { controls?: WhyEditorControls }) {
   const t = labels[locale];
   const content = page.whyChooseUs;
@@ -108,43 +119,24 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
   return (
     <div className="why-page">
       <main>
-        <section className="why-hero why-container" aria-labelledby="why-title">
-          <div className="why-hero-copy">
+        <section className="why-hero why-banner" aria-labelledby="why-title">
+          {(controls ? controls.imageURL : imageID) && (
+            <img
+              src={controls ? controls.imageURL : `/media/paginas/${page.id}?media=${imageID}`}
+              alt=""
+              className="why-banner-photo"
+              fetchPriority="high"
+            />
+          )}
+          {controls && <button type="button" className="why-edit-image" onClick={controls.onImage}>Cambiar fotografía del banner</button>}
+          <div className="why-container"><div className="why-hero-copy">
             <p className="why-eyebrow">
               <span />
               {text("whyChooseUs.eyebrow", content?.eyebrow || t.brand, "Texto sobre el título", "span")}
             </p>
             {text("whyChooseUs.headline", content?.headline || page.title, "Título de presentación", "h1", undefined, "why-title")}
             {(content?.intro || controls?.editable) && text("whyChooseUs.intro", content?.intro || "", "Presentación breve", "p", "why-lead")}
-          </div>
-          <div className={`why-visual${imageID ? " why-visual-photo" : ""}`}>
-            {controls && <button type="button" className="why-edit-image" onClick={controls.onImage}>Cambiar fotografía del banner</button>}
-            {(controls ? controls.imageURL : imageID) ? (
-              <img
-                src={controls ? controls.imageURL : `/media/paginas/${page.id}?media=${imageID}`}
-                alt={
-                  typeof page.heroImage === "object"
-                    ? page.heroImage?.alt || ""
-                    : ""
-                }
-                className="why-hero-photo"
-              />
-            ) : (
-              <div className="why-image-placeholder">
-                <SiteIcon name="image" />
-                <span>{t.imagePending}</span>
-              </div>
-            )}
-            <div className="why-visual-caption">
-              <span className="why-caption-mark" aria-hidden="true">
-                ✳
-              </span>
-              <span>{t.detail}</span>
-              <span className="why-caption-number" aria-hidden="true">
-                01 / MAGIE
-              </span>
-            </div>
-          </div>
+          </div></div>
         </section>
 
         {benefits.length > 0 && (
@@ -163,13 +155,10 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
               </div>
               <div className="why-benefit-grid">
                 {benefits.map((item, index) => (
-                  <article className="why-benefit" key={item.id || index}>
+                  <article className="why-benefit why-benefit-card" key={item.id || index}>
                     <div className="why-benefit-top">
-                      <span className="why-icon">
-                        <ValueIcon label={item.icon || "calidad"} />
-                      </span>
-                      <span className="why-card-index" aria-hidden="true">
-                        {String(index + 1).padStart(2, "0")}
+                      <span className="why-icon" aria-hidden="true">
+                        <SiteIcon name={benefitIcons[item.icon || 'calidad'] || 'badge-check'} />
                       </span>
                     </div>
                     {text(`whyChooseUs.benefits.${index}.title`, item.title, `Título del beneficio ${index + 1}`, "h3")}
@@ -194,13 +183,14 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
               {text("whyChooseUs.processTitle", content?.processTitle || t.process, "Título del proceso", "h2", undefined, "why-process-title")}
               {(content?.processIntro || controls?.editable) && text("whyChooseUs.processIntro", content?.processIntro || "", "Introducción del proceso", "p")}
             </div>
-            <ol className="why-steps">
+            <ol className="why-steps why-timeline">
               {steps.map((item, index) => (
                 <li key={item.id || index}>
-                  <span className="why-step-number" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
+                  <span className="why-step-marker" aria-hidden="true">
+                    <SiteIcon name={processIcons[index] || 'clipboard-check'} />
+                    <span className="why-step-count">{String(index + 1).padStart(2, "0")}</span>
                   </span>
-                  <div>
+                  <div className="why-step-content">
                     {text(`whyChooseUs.steps.${index}.title`, item.title, `Título del paso ${index + 1}`, "h3")}
                     {text(`whyChooseUs.steps.${index}.description`, item.description, `Descripción del paso ${index + 1}`, "p")}
                   </div>
@@ -227,7 +217,7 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
               <ul>
                 {commitments.map((item, index) => (
                   <li key={item.id || index}>
-                    <span aria-hidden="true"><SiteIcon name="check"/></span>
+                    <span className="why-commitment-icon" aria-hidden="true"><SiteIcon name={commitmentIcons[index] || 'check'}/></span>
                     {text(`whyChooseUs.commitments.${index}.text`, item.text, `Compromiso ${index + 1}`, "span")}
                   </li>
                 ))}

@@ -7,7 +7,11 @@ import type { Service, ServiceCategory } from "../src/payload-types";
 import { asObject, keepLocalUploads, portableRichText } from "./portable-content";
 import { catalogMediaImporter, exportCatalogImage, readCatalogImage, type CatalogImage } from "./catalog-media";
 
-const file = "catalog.json";
+const [action, ...flags] = process.argv.slice(2);
+if (!["export", "import"].includes(action) || flags.some((flag) => flag !== "--text-only"))
+  throw new Error("Usa catalog:export o catalog:import [--text-only].");
+const textOnly = flags.includes("--text-only");
+const file = textOnly ? "catalog-text.json" : "catalog.json";
 const validSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const query = { locale: "all", fallbackLocale: false, depth: 0 } as const;
 type Translations<T> = Partial<Record<Locale, T>>;
@@ -104,14 +108,14 @@ function readCatalog(value: unknown): Catalog {
   }
   return validateCatalog({
     version: 1,
-    heroImage: input.heroImage == null ? undefined : readCatalogImage(input.heroImage),
+    heroImage: textOnly || input.heroImage == null ? undefined : readCatalogImage(input.heroImage),
     categories: input.categories.map((entry) => {
       const data = asObject(entry);
       return {
         active: data.active !== false,
         sortOrder: typeof data.sortOrder === "number" ? data.sortOrder : 0,
         parent: data.parent == null ? null : slug(data.parent),
-        image: data.image == null ? undefined : readCatalogImage(data.image),
+        image: textOnly || data.image == null ? undefined : readCatalogImage(data.image),
         translations: translationsOf(data.translations, categoryText),
       };
     }),
@@ -121,8 +125,8 @@ function readCatalog(value: unknown): Catalog {
         category: slug(data.category),
         featured: data.featured === true,
         sortOrder: typeof data.sortOrder === "number" ? data.sortOrder : 0,
-        coverImage: data.coverImage == null ? undefined : readCatalogImage(data.coverImage),
-        gallery: Array.isArray(data.gallery) ? data.gallery.map(readCatalogImage) : undefined,
+        coverImage: textOnly || data.coverImage == null ? undefined : readCatalogImage(data.coverImage),
+        gallery: !textOnly && Array.isArray(data.gallery) ? data.gallery.map(readCatalogImage) : undefined,
         translations: translationsOf(data.translations, serviceText),
       };
     }),
@@ -133,8 +137,8 @@ async function exportCatalog(payload: Payload) {
   const [categories, services, pages, media] = await Promise.all([
     payload.find({ ...query, collection: "service-categories", pagination: false }),
     payload.find({ ...query, collection: "services", pagination: false, where: { _status: { equals: "published" } } }),
-    payload.find(servicesPage),
-    payload.find({ ...query, collection: "media", pagination: false }),
+    textOnly ? Promise.resolve({ docs: [] }) : payload.find(servicesPage),
+    textOnly ? Promise.resolve({ docs: [] }) : payload.find({ ...query, collection: "media", pagination: false }),
   ]);
   const assets = new Map(media.docs.map((doc) => [doc.id, doc]));
   const exported = new Map<number, Promise<CatalogImage>>();
@@ -148,7 +152,7 @@ async function exportCatalog(payload: Payload) {
     return pending;
   }
   function optionalImage(id: number | null | undefined) {
-    return id == null ? undefined : image(id);
+    return textOnly || id == null ? undefined : image(id);
   }
   const names = new Map(categories.docs.map((doc) => [doc.id, slug(asObject(doc.slug)[defaultLocale])]));
   const categoryKey = (id: number | undefined | null) => slug(id == null ? undefined : names.get(id));
@@ -164,12 +168,12 @@ async function exportCatalog(payload: Payload) {
     services: (await Promise.all(services.docs.map(async (doc) => ({
       category: categoryKey(idOf(doc.category)), featured: doc.featured === true, sortOrder: doc.sortOrder ?? 0,
       coverImage: await optionalImage(idOf(doc.coverImage)),
-      gallery: doc.gallery?.length ? await Promise.all(doc.gallery.map((asset) => image(idOf(asset)!))) : undefined,
+      gallery: !textOnly && doc.gallery?.length ? await Promise.all(doc.gallery.map((asset) => image(idOf(asset)!))) : undefined,
       translations: exportTranslations(doc, "title", serviceText),
     })))).sort((a, b) => primary(a).localeCompare(primary(b))),
   });
   await writeFile(file, JSON.stringify(catalog, null, 2) + "\n");
-  console.log(`Exportado: ${file} (${catalog.categories.length} categorías, ${catalog.services.length} fichas publicadas).`);
+  console.log(`Exportado: ${file} (${catalog.categories.length} categorías, ${catalog.services.length} fichas publicadas${textOnly ? "; solo textos, sin archivos" : ""}).`);
 }
 
 function matchExisting<T extends Service | ServiceCategory>(docs: T[], source: Category | Entry) {
@@ -318,8 +322,6 @@ async function importCatalog(payload: Payload, catalog: Catalog) {
   }
 }
 
-const action = process.argv[2];
-if (action !== "export" && action !== "import") throw new Error("Usa catalog:export o catalog:import.");
 const payload = await getPayload({ config });
 try {
   if (action === "export") await exportCatalog(payload);
