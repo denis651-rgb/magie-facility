@@ -125,9 +125,13 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
       : copy.compare.items,
   };
   const serviceTitle = h?.serviceTitle || copy.serviceTitle;
-  const sectorsTitle = h?.sectorsTitle || copy.sectorsTitle;
-  const sectorsIntro = h?.sectorsIntro || copy.sectorsIntro;
-  const sectors = h?.sectors?.length ? h.sectors : copy.sectors;
+  const sectorsTitle = h?.sectorsTitle?.trim() || copy.sectorsTitle;
+  const sectorsIntro = h?.sectorsIntro?.trim() || copy.sectorsIntro;
+  const savedSectors = (h?.sectors ?? []).map((sector, index) => ({ sector, index }));
+  const visibleSectors = visualEditor ? savedSectors : savedSectors.filter(({ sector }) => sector.title?.trim());
+  const sectors = visibleSectors.length
+    ? visibleSectors
+    : copy.sectors.map((sector, index) => ({ sector, index }));
   const whyEyebrow = h?.whyEyebrow || copy.why;
   const whyTitle = h?.whyTitle || copy.whyTitle;
   const whyText = h?.whyText || copy.whyText;
@@ -151,7 +155,9 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
   const quote = /^[1-9]\d{6,14}$/.test(phone) ? buildWhatsAppUrl(phone, t.quoteMessage) : undefined;
   const contactHref = `/${locale}/${contactSegments[locale]}`;
   const catalogHref = page?.showServices ? "#home-services" : catalog;
-  const featuredServices = services.docs.filter((service) => service.featured && service.title && service.slug).slice(0, 3);
+  const availableServices = services.docs.filter((service) => service.title && service.slug);
+  const featuredServices = availableServices.filter((service) => service.featured);
+  const homeServices = (featuredServices.length ? featuredServices : availableServices).slice(0, 3);
   const featuredProjects = projects.docs.filter((project) => project.title).slice(0, 3);
 
   function quoteButton() {
@@ -251,9 +257,9 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
             </div>
             <Link className="magie-home__section-link" href={catalog}><PageText path="homeContent.ui.allServices" value={t.allServices} label="Texto del enlace"/> <span aria-hidden="true"><SiteIcon name="arrow-right"/></span></Link>
           </div>
-          {featuredServices.length > 0 ? (
+          {homeServices.length > 0 ? (
             <div className="magie-home__grid">
-              {featuredServices.map((service) => (
+              {homeServices.map((service) => (
                 <article data-reveal-item className="magie-home__card" key={service.id}>
                   <img
                     src={service.coverImage ? serviceImage(service, service.coverImage) : "/images/magie-interior.webp"}
@@ -275,7 +281,7 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
         </section></Reveal>
       )}
 
-      <Reveal><section data-reveal-item className="magie-home__sectors magie-home__section" aria-labelledby="home-sectors-heading">
+      <Reveal><section data-reveal-item id="home-sectors" className="magie-home__sectors magie-home__section" aria-labelledby="home-sectors-heading">
         <div className="magie-home__section-heading">
           <div>
             <p className="magie-home__eyebrow"><PageText path="homeContent.ui.services" value={t.services} label="Texto del enlace"/></p>
@@ -284,8 +290,8 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
           </div>
         </div>
         <div className="magie-home__sectors-grid">
-          {sectors.map((sector, index) => (
-            <article data-reveal-item key={sector.title} className="magie-home__sector-card">
+          {sectors.map(({ sector, index }) => (
+            <article data-reveal-item key={index} className="magie-home__sector-card">
               <PageText as="span" className="magie-home__sector-tag" path={`home.0.sectors.${index}.tag`} value={sector.tag} label="Texto de tarjeta de Inicio" multiline/>
               <PageText as="h3" path={`home.0.sectors.${index}.title`} value={sector.title} label="Texto de tarjeta de Inicio" multiline/>
               <PageText as="p" path={`home.0.sectors.${index}.description`} value={sector.description} label="Texto de tarjeta de Inicio" multiline/>

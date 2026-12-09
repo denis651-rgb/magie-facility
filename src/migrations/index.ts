@@ -23,9 +23,13 @@ import * as migration_20261201_214140_home_page_design from './20261201_214140_h
 import * as migration_20261204_172620_home_visual_content from './20261204_172620_home_visual_content';
 import * as migration_20261204_172621_classify_home_page from './20261204_172621_classify_home_page';
 import * as migration_20261205_171341_merged_home_visual_schema from './20261205_171341_merged_home_visual_schema';
+import * as migration_20261208_200000_about_company_stats from './20261208_200000_about_company_stats';
 import * as migration_20261208_204140_company_google_maps from './20261208_204140_company_google_maps';
 import * as migration_20261208_211001_google_maps_address_options from './20261208_211001_google_maps_address_options';
+import * as migration_20261208_232008_about_banner_video from './20261208_232008_about_banner_video';
+import * as migration_20261208_233252_about_banner_media from './20261208_233252_about_banner_media';
 import * as migration_20261208_234125_contact_faq from './20261208_234125_contact_faq';
+import * as migration_20261209_023022_merged_maps_faq_about_schema from './20261209_023022_merged_maps_faq_about_schema';
 
 export const migrations = [
   {
@@ -154,6 +158,11 @@ export const migrations = [
     name: '20261205_171341_merged_home_visual_schema',
   },
   {
+    up: migration_20261208_200000_about_company_stats.up,
+    down: migration_20261208_200000_about_company_stats.down,
+    name: '20261208_200000_about_company_stats',
+  },
+  {
     up: migration_20261208_204140_company_google_maps.up,
     down: migration_20261208_204140_company_google_maps.down,
     name: '20261208_204140_company_google_maps',
@@ -164,8 +173,23 @@ export const migrations = [
     name: '20261208_211001_google_maps_address_options',
   },
   {
+    up: migration_20261208_232008_about_banner_video.up,
+    down: migration_20261208_232008_about_banner_video.down,
+    name: '20261208_232008_about_banner_video',
+  },
+  {
+    up: migration_20261208_233252_about_banner_media.up,
+    down: migration_20261208_233252_about_banner_media.down,
+    name: '20261208_233252_about_banner_media',
+  },
+  {
     up: migration_20261208_234125_contact_faq.up,
     down: migration_20261208_234125_contact_faq.down,
-    name: '20261208_234125_contact_faq'
+    name: '20261208_234125_contact_faq',
+  },
+  {
+    up: migration_20261209_023022_merged_maps_faq_about_schema.up,
+    down: migration_20261209_023022_merged_maps_faq_about_schema.down,
+    name: '20261209_023022_merged_maps_faq_about_schema'
   },
 ];

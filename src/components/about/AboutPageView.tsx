@@ -1,4 +1,5 @@
-import HeroVideo from "@/components/home/HeroVideo";
+import AboutBannerVideo from "./AboutBannerVideo";
+import { youtubeVideoId } from "@/lib/youtube-video";
 import SiteIcon from "@/components/ui/SiteIcon";
 import {createElement, type ReactNode} from 'react'
 import type {Locale} from '@/i18n/config'
@@ -9,6 +10,13 @@ import InlineVisualText, {type VisualTextTag} from '@/components/visual-editor/I
 import PublicImage from '@/components/layout/PublicImage'
 import AboutMotion from './AboutMotion'
 import ValueIcon from './ValueIcon'
+
+const statsCopy = {
+  es: { title: 'MAGIE en cifras', experience: 'Años de experiencia', cities: 'Ciudades atendidas', staff: 'Personal capacitado' },
+  de: { title: 'MAGIE in Zahlen', experience: 'Jahre Erfahrung', cities: 'Betreute Städte', staff: 'Geschultes Personal' },
+  fr: { title: 'MAGIE en chiffres', experience: 'Années d’expérience', cities: 'Villes desservies', staff: 'Personnel formé' },
+  it: { title: 'MAGIE in cifre', experience: 'Anni di esperienza', cities: 'Città servite', staff: 'Personale formato' },
+} satisfies Record<Locale, { title: string; experience: string; cities: string; staff: string }>
 
 export type AboutViewProps = {
   page: Page; locale: Locale; company: Pick<CompanySetting,'tradeName'>;
@@ -21,6 +29,12 @@ export type AboutVisualControls = {
 export default function AboutPageView({page,locale,company,quoteHref,whatsapp:validPhone,introFallback,introFallbackText,controls}: AboutViewProps & {controls?:AboutVisualControls}) {
   const t = publicMessages[locale]
   const about = page.about
+  const stats = statsCopy[locale]
+  const indicators = [
+    { key: 'experience', value: about?.experienceValue?.trim() || '+5', label: about?.experienceLabel?.trim() || stats.experience },
+    { key: 'cities', value: about?.citiesValue?.trim() || '', label: about?.citiesLabel?.trim() || stats.cities },
+    { key: 'trainedStaff', value: about?.trainedStaffValue?.trim() || '100%', label: about?.trainedStaffLabel?.trim() || stats.staff },
+  ].filter(({ value }) => value || controls?.editable)
   const name = company.tradeName || 'MAGIE Facility Service C&D'
   const button = about?.buttonLabel || t.quoteShort
   const text = (field: string, value: string, label: string, as: VisualTextTag, className?: string, id?: string) => {
@@ -29,6 +43,8 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
   }
   const imageSrc = (image: Media | number) => '/media/paginas/' + page.id + '?media=' + (typeof image === 'object' ? image.id : image)
   const position = (image: Media | number, defaultY = 50) => typeof image === 'object' ? `${image.focalX ?? 50}% ${image.focalY ?? defaultY}%` : undefined
+  const bannerImage = page.heroImage
+  const bannerPreview = controls?.images.heroImage
   const first = about?.firstImage || page.heroImage
   const second = about?.secondImage
   const photo = (image: Media | number | null | undefined, path: string, secondary = false) => {
@@ -46,17 +62,28 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
   }
   const content = (
       <main className="about-page" lang={locale}>
-        <div className="about-banner-stage">
-          <section className="about-banner" aria-labelledby="about-title">
-            <HeroVideo src="/videos/video-de-entrada.mp4" className="about-banner__video"/>
-            <div className="about-banner__shade" />
-            <div className="about-container about-banner__content">
-              <p>{name}</p>
-              {text('bannerTitle', about?.bannerTitle || t.about, 'Título del banner', 'h1', undefined, 'about-title')}
-              {(about?.bannerSubtitle || controls) && text('bannerSubtitle', about?.bannerSubtitle || '', 'Subtítulo del banner', 'div', 'about-banner__subtitle')}
-            </div>
-          </section>
-        </div>
+        <section className="about-banner" aria-labelledby="about-title">
+          {bannerImage && (
+            <PublicImage
+              src={controls ? bannerPreview?.url || undefined : imageSrc(bannerImage)}
+              alt=""
+              variant="hero"
+              sizes="100vw"
+              loading="eager"
+              className="about-banner__image"
+              style={{ objectPosition: position(bannerPreview || bannerImage) }}
+            />
+          )}
+          {about?.bannerMedia !== "image" && (
+            <AboutBannerVideo videoId={youtubeVideoId(about?.bannerVideoUrl ?? "")} />
+          )}
+          <div className="about-banner__shade" />
+          <div className="about-container about-banner__content">
+            <p>{name}</p>
+            {text('bannerTitle', about?.bannerTitle || t.about, 'Título del banner', 'h1', undefined, 'about-title')}
+            {(about?.bannerSubtitle || controls) && text('bannerSubtitle', about?.bannerSubtitle || '', 'Subtítulo del banner', 'div', 'about-banner__subtitle')}
+          </div>
+        </section>
 
         <section
           className="about-container about-intro"
@@ -88,6 +115,20 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
           )}
         </section>
 
+        {about?.statsEnabled !== false && indicators.length > 0 && (
+          <section className="about-container about-stats" aria-labelledby="about-stats-title">
+            {text('statsTitle', about?.statsTitle?.trim() || stats.title, 'Título de trayectoria y cobertura', 'h2', undefined, 'about-stats-title')}
+            <ul className="about-stats__list" role="list">
+              {indicators.map(({ key, value, label }) => (
+                <li className="about-stats__card" data-reveal="up" key={key}>
+                  {text(`${key}Value`, value, `Cifra de ${label}`, 'span', 'about-stats__value')}
+                  {text(`${key}Label`, label, `Etiqueta de ${label}`, 'span', 'about-stats__label')}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {!!about?.values?.length && (
           <section
             className="about-values"
@@ -96,6 +137,7 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
             <div className="about-container">
               <p className="about-eyebrow">{name}</p>
               {text('valuesTitle', about.valuesTitle || t.values, 'Título de valores', 'h2', undefined, 'about-values-title')}
+            </div>
               <div className="about-values__strip" data-marquee><div className="about-values__track">{(controls ? [false] : [false,true]).map(duplicate => <ul className="about-values__list" key={String(duplicate)} aria-hidden={duplicate || undefined} role="list">
                 {(about.values || []).map((value, index) => (
                   <li key={value.id || value.label} data-reveal="right">
@@ -106,7 +148,6 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
                   </li>
                 ))}
               </ul>)}</div></div>
-            </div>
           </section>
         )}
 
@@ -121,16 +162,16 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
               <p className="about-review-note">{t.provisional}</p>
             )}
             <div className="about-purpose__grid">
-              <section data-reveal="up">
+              <section className="about-purpose__card about-purpose__card--mission" data-reveal="up">
                 <span className="about-purpose__mark" aria-hidden="true">
-                  <ValueIcon label="mission" />
+                  <SiteIcon name="rocket" />
                 </span>
                 {text('missionTitle', about?.missionTitle || t.mission, 'Título de misión', 'h3')}
                 {(about?.mission || controls) && text('mission', about?.mission || '', 'Misión', 'p')}
               </section>
-              <section data-reveal="up">
+              <section className="about-purpose__card about-purpose__card--vision" data-reveal="up">
                 <span className="about-purpose__mark" aria-hidden="true">
-                  <ValueIcon label="vision" />
+                  <SiteIcon name="lightbulb" />
                 </span>
                 {text('visionTitle', about?.visionTitle || t.vision, 'Título de visión', 'h3')}
                 {(about?.vision || controls) && text('vision', about?.vision || '', 'Visión', 'p')}

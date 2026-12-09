@@ -7,6 +7,7 @@ import {
 import CleaningIntroReveal from "@/components/home/CleaningIntroReveal";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
 import PublicHeader from "@/components/layout/PublicHeader";
+import { publicServiceGroups } from "@/lib/public-services";
 import { Footer } from "@/components/layout/Footer";
 import { contactSegments } from "@/lib/menu-routes";
 import { publicMessages } from "@/i18n/public-messages";
@@ -54,7 +55,7 @@ async function PublicLayout({
   locale: Locale;
 }) {
   const payload = await getPayload({ config });
-  const [company, menu, languageRoutes] =
+  const [company, menu, languageRoutes, serviceGroups] =
     await Promise.all([
       payload.findGlobal({
         slug: "company-settings",
@@ -64,6 +65,7 @@ async function PublicLayout({
       }),
       publicMenu(),
       publicLanguageRoutes(),
+      publicServiceGroups(locale),
     ]);
   const digits = (
     company.whatsapp ||
@@ -84,6 +86,7 @@ async function PublicLayout({
         phone={phone}
         menu={menu}
         languageRoutes={languageRoutes}
+        serviceGroups={serviceGroups}
       />
       {children}
       <FloatingWhatsApp

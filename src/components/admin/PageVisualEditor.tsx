@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
-  FieldPathContext, UploadField, useAllFormFields, useDocumentInfo, useForm, useFormModified,
+  FieldPathContext, SelectField, TextField, UploadField, useAllFormFields, useDocumentInfo, useForm, useFormModified,
   useFormProcessing, useFormSubmitted, useLocale,
 } from '@payloadcms/ui'
 import type { UIFieldClientComponent } from 'payload'
@@ -16,6 +16,10 @@ import {isNativeHomePath} from '@/lib/home-visual-editor'
 import './why-visual-editor.css'
 import {RecordVisualEditor} from './RecordVisualEditor'
 import VisualFieldPanel from './VisualFieldPanel'
+import {aboutBannerMediaField, aboutBannerVideoField} from '@/blocks/AboutFields'
+
+const aboutMediaPath = 'about.bannerMedia'
+const aboutVideoPath = 'about.bannerVideoUrl'
 
 const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
   const {id} = useDocumentInfo()
@@ -117,6 +121,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
         {['home','projects'].includes(design) && <a className="why-visual-settings-link" href="/admin/collections/projects" target="_blank" rel="noopener noreferrer">Administrar trabajos ↗</a>}
         <button type="button" aria-pressed={visual} onClick={() => setVisual(!visual)}>{visual ? 'Ver formulario completo' : 'Volver a edición visual'}</button>
         {visual && <>
+          {isAbout && <button type="button" aria-expanded={panel === aboutMediaPath} onClick={() => setPanel(panel === aboutMediaPath ? undefined : aboutMediaPath)}>Portada</button>}
           <button type="button" aria-pressed={!mobile} onClick={() => setMobile(false)}>Escritorio</button>
           <button type="button" aria-pressed={mobile} onClick={() => setMobile(true)}>Móvil</button>
           <button type="button" aria-pressed={!editable} onClick={() => setEditable(!editable)}>{editable ? 'Ver sin marcas' : 'Activar edición'}</button>
@@ -125,7 +130,24 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
     </div>
     {visual && <>
       <p className="why-visual-help">{isContact ? 'Haz clic en los textos, etiquetas o ayudas de los campos para editarlos. Los campos de esta vista no envían solicitudes.' : 'Haz clic en un texto para escribir o en la fotografía para cambiarla.'} Utiliza <strong>Guardar borrador</strong> o <strong>Publicar cambios</strong> arriba. La cabecera, el pie y los datos compartidos se gestionan en sus ajustes.</p>
-      {panel && <VisualFieldPanel collection="pages" path={panel} readOnly={readOnly || processing} onClose={()=>setPanel(undefined)}/>}
+      {panel === aboutMediaPath ? (
+        <section className="why-visual-image-panel" aria-label="Portada">
+          <FieldPathContext value={aboutMediaPath}>
+            <SelectField path={aboutMediaPath} field={aboutBannerMediaField} readOnly={readOnly || processing} />
+          </FieldPathContext>
+          {fields[aboutMediaPath]?.value === 'image' ? (
+            <FieldPathContext value="heroImage">
+              <UploadField path="heroImage" schemaPath="pages.heroImage" readOnly={readOnly || processing} field={{
+                name: 'heroImage', type: 'upload', relationTo: 'media', label: 'Imagen de portada',
+              }} />
+            </FieldPathContext>
+          ) : (
+            <FieldPathContext value={aboutVideoPath}>
+              <TextField path={aboutVideoPath} field={aboutBannerVideoField} validate={aboutBannerVideoField.validate} readOnly={readOnly || processing} />
+            </FieldPathContext>
+          )}
+        </section>
+      ) : panel && <VisualFieldPanel collection="pages" path={panel} readOnly={readOnly || processing} onClose={()=>setPanel(undefined)}/>}
       {imageOpen && !isContact && <section className="why-visual-image-panel" aria-labelledby="why-image-panel-title">
         <div><h3 id="why-image-panel-title">{aboutImageLabels[imagePath]}</h3><button ref={closeImage} type="button" onClick={() => setImageOpen(false)}>Cerrar selección</button></div>
         <FieldPathContext key={imagePath} value={imagePath}><UploadField path={imagePath} schemaPath={`pages.${imagePath}`} readOnly={readOnly || processing} field={{
