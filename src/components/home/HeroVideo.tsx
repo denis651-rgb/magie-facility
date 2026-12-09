@@ -44,7 +44,7 @@ export default function HeroVideo({
         onPlaying={(event) => event.currentTarget.classList.add("is-playing")}
         onError={(event) => event.currentTarget.classList.remove("is-playing")}
       >
-        <source src={src} type="video/mp4" />
+        <source src={src} />
       </video>
     </div>
   );

@@ -3,9 +3,12 @@ import type { Locale } from '@/i18n/config'
 import type { Project } from '@/payload-types'
 import { servicePath, contactSegments } from '@/lib/menu-routes'
 import { buildWhatsAppUrl } from '@/lib/whatsapp'
-import { safeExternalLink, projectCardLabels } from '@/lib/project-card'
+import { projectCardLabels } from '@/lib/project-card'
 import Link from 'next/link'
 import ProjectGallery from './ProjectGallery'
+import type { VideoEmbed } from '@/lib/video-embed'
+import VideoProviderIcon from './VideoProviderIcon'
+import { videoEmbed } from '@/lib/video-embed'
 import PageText from '@/components/visual-editor/PageText'
 import PageControl from '@/components/visual-editor/PageControl'
 import { portfolioCopy } from './copy'
@@ -57,25 +60,35 @@ export default function ProjectCardView({
   )
   const external = (project.externalMedia || []).flatMap((item) => {
     if (typeof item !== 'object') return []
-    const href = safeExternalLink(item.url)
-    return href ? [{ id: item.id, title: item.title, href }] : []
+    const video = videoEmbed(item.url)
+    if (!video) return []
+    return [{ id: item.id, title: item.title, ...video }]
   })
+  const mediaVideos = external.filter((item) => item.provider !== 'link')
+  const externalLinks = external.filter((item) => item.provider === 'link')
+  const hasMedia = photos.length > 0 || mediaVideos.length > 0
   return (
     <article
-      className={`portfolio-project${photos.length || controls?.editable ? '' : ' portfolio-project--text'}`}
+      className={`portfolio-project${
+        hasMedia || controls?.editable ? '' : ' portfolio-project--text'
+      }${mediaVideos.length ? ' portfolio-project--video' : ''}`}
     >
-      {(photos.length > 0 || controls?.editable) && (
-        <div>
-          {photos.length > 0 ? (
+      {(hasMedia || controls?.editable) && (
+        <div className="portfolio-project__media">
+          {photos.length > 0 || mediaVideos.length > 0 ? (
             <ProjectGallery
               photos={photos}
+              videos={mediaVideos.map(({ title, ...video }) => ({
+                ...video,
+                title: title || project.title,
+              })) as Array<VideoEmbed & { id: string | number; title: string } >}
               title={project.title}
               locale={locale}
               openLabel={openPhotoLabel}
             />
-          ) : (
+          ) : controls?.editable ? (
             <div className="record-photo-pending">Fotografías pendientes</div>
-          )}
+          ) : null}
           <RecordFieldButton
             path="gallery"
             label="Editar fotografías del trabajo"
@@ -133,22 +146,24 @@ export default function ProjectCardView({
         )}
         <RecordFieldButton
           path="externalMedia"
-          label="Editar enlaces multimedia"
+          label="Editar videos y enlaces"
           controls={controls}
         />
-        {external.length > 0 && (
+        {externalLinks.length > 0 && (
           <div
             className="portfolio-project__external"
             aria-label={relatedMediaLabel}
           >
-            {external.map((item) => (
+            {externalLinks.map((item) => (
               <a
                 key={item.id}
-                href={item.href}
+                href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {item.title} <span aria-hidden="true"><SiteIcon name="arrow-up-right"/></span>
+                <VideoProviderIcon provider={item.provider} />{' '}
+                {item.title || item.url}{' '}
+                <span aria-hidden="true"><SiteIcon name="arrow-up-right"/></span>
               </a>
             ))}
           </div>

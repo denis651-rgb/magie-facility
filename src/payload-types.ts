@@ -70,6 +70,7 @@ export interface Config {
     users: User;
     media: Media;
     'external-media': ExternalMedia;
+    'home-videos': HomeVideo;
     'service-categories': ServiceCategory;
     services: Service;
     projects: Project;
@@ -84,6 +85,7 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'external-media': ExternalMediaSelect<false> | ExternalMediaSelect<true>;
+    'home-videos': HomeVideosSelect<false> | HomeVideosSelect<true>;
     'service-categories': ServiceCategoriesSelect<false> | ServiceCategoriesSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
@@ -204,6 +206,26 @@ export interface ExternalMedia {
   createdAt: string;
 }
 /**
+ * Videos que puedes elegir para la portada de Inicio.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-videos".
+ */
+export interface HomeVideo {
+  id: number;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "service-categories".
  */
@@ -282,7 +304,7 @@ export interface Project {
   services?: (number | Service)[] | null;
   gallery?: (number | Media)[] | null;
   /**
-   * Selecciona los enlaces que quieras asociar a esta ficha.
+   * Pega enlaces de YouTube, Vimeo, Facebook, Instagram o TikTok. Los videos aparecen antes que las fotos.
    */
   externalMedia?: (number | ExternalMedia)[] | null;
   featured?: boolean | null;
@@ -302,6 +324,10 @@ export interface Page {
   pageDesign?: ('home' | 'standard' | 'about' | 'why-choose-us' | 'contact' | 'services' | 'projects') | null;
   home?:
     | {
+        /**
+         * Arrastra un video aquí o pulsa para seleccionarlo desde tu dispositivo. Acepta MP4 y WebM. Si lo dejas vacío, seguirá apareciendo el video actual de MAGIE. Se guarda por idioma.
+         */
+        heroVideo?: (number | null) | HomeVideo;
         headline?: string | null;
         intro?: string | null;
         purposeEyebrow?: string | null;
@@ -669,6 +695,10 @@ export interface PayloadLockedDocument {
         value: number | ExternalMedia;
       } | null)
     | ({
+        relationTo: 'home-videos';
+        value: number | HomeVideo;
+      } | null)
+    | ({
         relationTo: 'service-categories';
         value: number | ServiceCategory;
       } | null)
@@ -783,6 +813,23 @@ export interface ExternalMediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-videos_select".
+ */
+export interface HomeVideosSelect<T extends boolean = true> {
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "service-categories_select".
  */
 export interface ServiceCategoriesSelect<T extends boolean = true> {
@@ -851,6 +898,7 @@ export interface PagesSelect<T extends boolean = true> {
   home?:
     | T
     | {
+        heroVideo?: T;
         headline?: T;
         intro?: T;
         purposeEyebrow?: T;

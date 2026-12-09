@@ -7,6 +7,7 @@ import { buildConfig } from "payload";
 import sharp from "sharp";
 
 import { ExternalMedia } from "./collections/ExternalMedia";
+import { HomeVideos } from "./collections/HomeVideos";
 import { Media } from "./collections/Media";
 import { Pages } from "./collections/Pages";
 import { Projects } from "./collections/Projects";
@@ -51,6 +52,7 @@ export default buildConfig({
     Users,
     Media,
     ExternalMedia,
+    HomeVideos,
     ServiceCategories,
     Services,
     Projects,

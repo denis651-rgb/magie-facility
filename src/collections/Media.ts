@@ -4,10 +4,12 @@ import { administratorOnly, adminWrites } from "../access/roles";
 import { automaticImageFocus } from "../hooks/automaticImageFocus";
 import { preventLinkedMediaDeletion } from "../hooks/preventLinkedMediaDeletion";
 import { mediaStoragePath } from "../lib/media-storage";
+import { adminPreviewField } from "./adminPreviewField";
 
 export const Media: CollectionConfig = {
   slug: "media",
   labels: { singular: "Archivo", plural: "Fotos y archivos" },
+  defaultPopulate: { alt: true, filename: true, url: true, thumbnailURL: true },
   access: { ...adminWrites, read: administratorOnly },
   hooks: {
     beforeOperation: [automaticImageFocus],
@@ -43,10 +45,12 @@ export const Media: CollectionConfig = {
     hideAPIURL: true,
     group: "Contenido",
     useAsTitle: "alt",
+    defaultColumns: ["adminPreview"],
     description:
       "Las fotos nuevas reciben un punto de enfoque automático si no has elegido uno. Puedes ajustarlo al editar la imagen para indicar qué zona debe mantenerse visible en portadas, categorías y círculos. La foto original se conserva.",
   },
   fields: [
+    adminPreviewField,
     {
       name: "framingPreview",
       type: "ui",

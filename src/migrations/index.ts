@@ -29,7 +29,11 @@ import * as migration_20261208_211001_google_maps_address_options from './202612
 import * as migration_20261208_232008_about_banner_video from './20261208_232008_about_banner_video';
 import * as migration_20261208_233252_about_banner_media from './20261208_233252_about_banner_media';
 import * as migration_20261208_234125_contact_faq from './20261208_234125_contact_faq';
+import * as migration_20261209_010000_home_background_upload from './20261209_010000_home_background_upload';
+import * as migration_20261209_020000_home_video_locked_relation from './20261209_020000_home_video_locked_relation';
 import * as migration_20261209_023022_merged_maps_faq_about_schema from './20261209_023022_merged_maps_faq_about_schema';
+import * as migration_20261209_030000_fix_home_video_version_column from './20261209_030000_fix_home_video_version_column';
+import * as migration_20261209_144446_merged_home_video_schema from './20261209_144446_merged_home_video_schema';
 
 export const migrations = [
   {
@@ -188,8 +192,28 @@ export const migrations = [
     name: '20261208_234125_contact_faq',
   },
   {
+    up: migration_20261209_010000_home_background_upload.up,
+    down: migration_20261209_010000_home_background_upload.down,
+    name: '20261209_010000_home_background_upload',
+  },
+  {
+    up: migration_20261209_020000_home_video_locked_relation.up,
+    down: migration_20261209_020000_home_video_locked_relation.down,
+    name: '20261209_020000_home_video_locked_relation',
+  },
+  {
     up: migration_20261209_023022_merged_maps_faq_about_schema.up,
     down: migration_20261209_023022_merged_maps_faq_about_schema.down,
-    name: '20261209_023022_merged_maps_faq_about_schema'
+    name: '20261209_023022_merged_maps_faq_about_schema',
+  },
+  {
+    up: migration_20261209_030000_fix_home_video_version_column.up,
+    down: migration_20261209_030000_fix_home_video_version_column.down,
+    name: '20261209_030000_fix_home_video_version_column',
+  },
+  {
+    up: migration_20261209_144446_merged_home_video_schema.up,
+    down: migration_20261209_144446_merged_home_video_schema.down,
+    name: '20261209_144446_merged_home_video_schema'
   },
 ];
