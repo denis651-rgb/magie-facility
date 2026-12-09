@@ -73,9 +73,9 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
       if (readOnly || processing || !editable) return
       if(message.type==='field' && design==='home' && /^home\.0\.(pillars|compareItems|sectors|qualities|testimonials|steps|cantons)$/.test(message.path)) {setPanel(message.path);return}
       if(message.type==='field' && ((design==='projects' && message.path==='projectsContent') || (design==='services' && message.path==='servicesContent'))) {setPanel(message.path);return}
-      if (message.type === 'image' && !isContact) {
+      if (message.type === 'image') {
         if (isAbout && !isAboutImagePath(message.path)) return
-        if (['home','services','projects'].includes(design) && message.path!=='heroImage') return
+        if (['home','services','projects','contact'].includes(design) && message.path!=='heroImage') return
         setImagePath(isAbout ? message.path : 'heroImage')
         setImageOpen(true)
         return
@@ -148,7 +148,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
           )}
         </section>
       ) : panel && <VisualFieldPanel collection="pages" path={panel} readOnly={readOnly || processing} onClose={()=>setPanel(undefined)}/>}
-      {imageOpen && !isContact && <section className="why-visual-image-panel" aria-labelledby="why-image-panel-title">
+      {imageOpen && <section className="why-visual-image-panel" aria-labelledby="why-image-panel-title">
         <div><h3 id="why-image-panel-title">{aboutImageLabels[imagePath]}</h3><button ref={closeImage} type="button" onClick={() => setImageOpen(false)}>Cerrar selección</button></div>
         <FieldPathContext key={imagePath} value={imagePath}><UploadField path={imagePath} schemaPath={`pages.${imagePath}`} readOnly={readOnly || processing} field={{
           name: imagePath.split('.').at(-1)!, type: 'upload', relationTo: 'media', label: 'Elige o sube una fotografía',

@@ -15,12 +15,22 @@
           "introTitle": null,
           "introText": null,
           "buttonLabel": null,
+          "statsTitle": null,
+          "experienceValue": null,
+          "experienceLabel": null,
+          "citiesValue": null,
+          "citiesLabel": null,
+          "trainedStaffValue": null,
+          "trainedStaffLabel": null,
           "valuesTitle": null,
           "purposeTitle": null,
           "missionTitle": null,
           "mission": null,
           "visionTitle": null,
           "vision": null,
+          "bannerMedia": "video",
+          "bannerVideoUrl": null,
+          "statsEnabled": true,
           "approved": false
         },
         "servicesContent": {
@@ -82,7 +92,7 @@
           "faqTitle": "Preguntas frecuentes",
           "socialTitle": "Encuéntranos en nuestras redes sociales",
           "socialDescription": "Conoce nuestras novedades y nuestra forma de cuidar los espacios.",
-          "messagePrefix": "Hola, quisiera solicitar información a MAGIE.",
+          "messagePrefix": "Hola, equipo de MAGIE Facility Service C&D. Me gustaría solicitar un presupuesto para el siguiente servicio:",
           "submissionChannel": "whatsapp",
           "showSocial": true,
           "showFaq": true,
@@ -148,12 +158,20 @@
           "introTitle": null,
           "introText": null,
           "buttonLabel": null,
+          "statsTitle": null,
+          "experienceValue": null,
+          "experienceLabel": null,
+          "citiesValue": null,
+          "citiesLabel": null,
+          "trainedStaffValue": null,
+          "trainedStaffLabel": null,
           "valuesTitle": null,
           "purposeTitle": null,
           "missionTitle": null,
           "mission": null,
           "visionTitle": null,
           "vision": null,
+          "statsEnabled": true,
           "approved": false
         },
         "servicesContent": {
@@ -213,7 +231,7 @@
           "faqTitle": null,
           "socialTitle": "Unsere sozialen Netzwerke",
           "socialDescription": "Entdecken Sie Neuigkeiten und Einblicke in unsere Arbeit.",
-          "messagePrefix": "Guten Tag, ich möchte Informationen von MAGIE anfragen."
+          "messagePrefix": "Guten Tag, liebes Team von MAGIE Facility Service C&D. Ich möchte ein Angebot für die folgende Leistung anfragen:"
         }
       }
     },
@@ -230,12 +248,20 @@
           "introTitle": null,
           "introText": null,
           "buttonLabel": null,
+          "statsTitle": null,
+          "experienceValue": null,
+          "experienceLabel": null,
+          "citiesValue": null,
+          "citiesLabel": null,
+          "trainedStaffValue": null,
+          "trainedStaffLabel": null,
           "valuesTitle": null,
           "purposeTitle": null,
           "missionTitle": null,
           "mission": null,
           "visionTitle": null,
           "vision": null,
+          "statsEnabled": true,
           "approved": false
         },
         "servicesContent": {
@@ -295,7 +321,7 @@
           "faqTitle": null,
           "socialTitle": "Retrouvez-nous sur les réseaux",
           "socialDescription": "Découvrez nos actualités et notre façon de prendre soin des espaces.",
-          "messagePrefix": "Bonjour, je souhaite recevoir des informations de MAGIE."
+          "messagePrefix": "Bonjour à l’équipe de MAGIE Facility Service C&D. Je souhaiterais recevoir un devis pour la prestation suivante :"
         }
       }
     },
@@ -312,12 +338,20 @@
           "introTitle": null,
           "introText": null,
           "buttonLabel": null,
+          "statsTitle": null,
+          "experienceValue": null,
+          "experienceLabel": null,
+          "citiesValue": null,
+          "citiesLabel": null,
+          "trainedStaffValue": null,
+          "trainedStaffLabel": null,
           "valuesTitle": null,
           "purposeTitle": null,
           "missionTitle": null,
           "mission": null,
           "visionTitle": null,
           "vision": null,
+          "statsEnabled": true,
           "approved": false
         },
         "servicesContent": {
@@ -377,7 +411,7 @@
           "faqTitle": null,
           "socialTitle": "Seguici sui social",
           "socialDescription": "Scopri le novità e il nostro modo di prenderci cura degli spazi.",
-          "messagePrefix": "Buongiorno, vorrei informazioni da MAGIE."
+          "messagePrefix": "Buongiorno al team di MAGIE Facility Service C&D. Vorrei richiedere un preventivo per il seguente servizio:"
         }
       }
     }

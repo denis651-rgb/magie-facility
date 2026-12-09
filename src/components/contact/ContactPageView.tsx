@@ -9,6 +9,7 @@ import ContactMap from './ContactMap';
 import ContactText, {type ContactVisualControls} from './ContactText';
 import './contact.css';
 import {Plus} from 'lucide-react';
+import PageHeroImage from '@/components/visual-editor/PageHeroImage';
 
 export type ContactCompany = Pick<CompanySetting, 'tradeName' | 'phone' | 'whatsapp' | 'email' | 'address' | 'postalCode' | 'city' | 'country' | 'socialLinks' | 'googleMapsQuery' | 'googleMapsResolvedUrl' | 'googleMapsAddressMode'>;
 export type ContactViewProps = {page: Page; company: ContactCompany; locale: Locale; fallbackWhatsapp?: string};
@@ -20,6 +21,7 @@ export function publicContactCompany(company: CompanySetting): ContactCompany {
 export default function ContactPageView({page,company,locale,fallbackWhatsapp='',controls}: ContactViewProps & {controls?:ContactVisualControls}) {
   const settings: Partial<NonNullable<Page['contact']>> = page.contact || {};
   const copy = getContactCopy(settings,locale);
+  const heroImageID = typeof page.heroImage === 'object' ? page.heroImage?.id : page.heroImage;
   const channel = settings.submissionChannel === "email" ? "email" : "whatsapp";
   const destination =
     channel === "email"
@@ -54,6 +56,18 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
     <div className="contact-page">
       <main>
         <header className="contact-banner">
+          <div className="contact-banner-photo">
+            <PageHeroImage
+              src={heroImageID ? `/media/paginas/${page.id}?media=${heroImageID}` : '/images/contact-phone-v1.webp'}
+              alt=""
+              variant="hero"
+              sizes="(max-width: 760px) 100vw, 55vw"
+              loading="eager"
+              fetchPriority="high"
+              width={1200}
+              height={800}
+            />
+          </div>
           <div className="contact-intro contact-container">
           <p className="contact-eyebrow">
             <span />
@@ -188,7 +202,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
                     {answer}
                   </div>
                 ) : (
-                  <details className="contact-faq-item" key={item.id || index} open={index === 0}>
+                  <details className="contact-faq-item" key={item.id || index}>
                     <summary className="contact-faq-question">{question}<Plus aria-hidden="true" className="contact-faq-toggle" size={20} /></summary>
                     {answer}
                   </details>

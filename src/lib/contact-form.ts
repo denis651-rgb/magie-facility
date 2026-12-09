@@ -48,6 +48,12 @@ export function buildContactRequest(
     subjectLabel: string;
     messageLabel: string;
     messagePrefix: string;
+    requestHeading: string;
+    requestService: string;
+    requestName: string;
+    requestCity: string;
+    requestDetails: string;
+    requestClosing: string;
   },
 ): string {
   if (Object.keys(validateContact(values)).length)
@@ -55,15 +61,18 @@ export function buildContactRequest(
   if (!validContactDestination(channel, destination))
     throw new Error("Contact destination unavailable");
   const message = [
+    labels.requestHeading,
+    '',
     labels.messagePrefix,
     "",
-    `${labels.firstNameLabel}: ${values.firstName.trim()}`,
-    `${labels.lastNameLabel}: ${values.lastName.trim()}`,
-    `${labels.cityLabel}: ${values.city.trim()}`,
-    `${labels.subjectLabel}: ${values.subject.trim()}`,
+    `${labels.requestService}: ${values.subject.trim()}`,
+    `${labels.requestName}: ${values.firstName.trim()} ${values.lastName.trim()}`,
+    `${labels.requestCity}: ${values.city.trim()}`,
     ...(values.message.trim()
-      ? ["", `${labels.messageLabel}:`, values.message.trim()]
+      ? ["", `${labels.requestDetails}:`, values.message.trim()]
       : []),
+    '',
+    labels.requestClosing,
   ].join("\n");
   return channel === "whatsapp"
     ? `https://wa.me/${destination.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`
