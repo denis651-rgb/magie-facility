@@ -9,6 +9,7 @@ import {
   serviceImage,
 } from "@/lib/public-services";
 import CatalogExplorer from "./CatalogExplorer";
+import ServiceCardText from "./ServiceCardText";
 import PublicImage from "@/components/layout/PublicImage";
 import type { Page } from "@/payload-types";
 import { catalogMessages } from "@/i18n/catalog-messages";
@@ -120,12 +121,10 @@ export default async function ServiceCatalog({
               />
             )}
             <div>
-              <h3>
-                <Link href={servicePath(locale, service.slug!)}>
-                  {service.title}
-                </Link>
-              </h3>
-              {service.summary && <p>{service.summary}</p>}
+              <ServiceCardText id={service.id} title={service.title!} summary={service.summary}>
+                <h3><Link href={servicePath(locale, service.slug!)}>{service.title}</Link></h3>
+                {service.summary && <p>{service.summary}</p>}
+              </ServiceCardText>
               <Link
                 className="text-link"
                 href={servicePath(locale, service.slug!)}

@@ -157,7 +157,7 @@ export const homeFields: Field = {
         },
         {
           label: "Cobertura, garantía y cotización",
-          description: "El formulario de presupuesto se comparte con Contacto. Sus textos, campos y canal de envío se editan en Páginas → Contacto.",
+          description: "El formulario de cotización se comparte con Contacto. Sus textos, campos y canal de envío se editan en Páginas → Contacto.",
           fields: [
             text("coverageTitle", "Título de cobertura"),
             text("coverageIntro", "Introducción de cobertura", true),

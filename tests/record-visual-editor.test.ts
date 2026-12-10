@@ -4,7 +4,6 @@ import {
   isRecordPanel,
   isRecordTextPath,
   recordClientData,
-  type VisualRecord,
 } from '../src/lib/record-visual-editor'
 for (const href of [
   '/admin/collections/services/2?locale=es',
@@ -24,10 +23,10 @@ for (const href of [
   {},
 ])
   assert.equal(isRecordAdminHref(href), false, String(href))
-const record = { benefits: [{ text: 'Beneficio' }] } as VisualRecord
-for (const path of ['title', 'summary', 'benefits.0.text'])
-  assert.equal(isRecordTextPath('service', path, record), true, path)
+for (const path of ['title', 'summary'])
+  assert.equal(isRecordTextPath('service', path), true, path)
 for (const path of [
+  'benefits.0.text',
   'benefits.1.text',
   'benefits.-1.text',
   'benefits.00.text',
@@ -39,10 +38,11 @@ for (const path of [
   null,
   {},
 ])
-  assert.equal(isRecordTextPath('service', path, record), false, String(path))
-assert.equal(isRecordTextPath('project', 'benefits.0.text', record), false)
-assert.equal(isRecordTextPath('standard', 'summary', record), false)
-assert.equal(isRecordPanel('service', 'description'), true)
+  assert.equal(isRecordTextPath('service', path), false, String(path))
+assert.equal(isRecordTextPath('project', 'benefits.0.text'), false)
+assert.equal(isRecordTextPath('standard', 'summary'), false)
+for (const path of ['description', 'benefits', 'gallery', 'externalMedia'])
+  assert.equal(isRecordPanel('service', path), false, path)
 assert.equal(isRecordPanel('project', 'services'), true)
 assert.equal(isRecordPanel('standard', 'content'), true)
 for (const kind of ['service', 'project', 'standard'] as const)

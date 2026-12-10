@@ -33,6 +33,7 @@ export async function GET(
     !service ||
     ![
       service.heroImage,
+      service.servicesContent?.presentationImage,
       ...(service.pageDesign === "about"
         ? [service.about?.firstImage, service.about?.secondImage]
         : []),

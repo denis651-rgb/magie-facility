@@ -2,7 +2,7 @@
 import PageText from "@/components/visual-editor/PageText";
 import {usePageVisual} from "@/components/visual-editor/PageVisualContext";
 import { useLayoutEffect, useRef } from "react";
-import PublicImage from "@/components/layout/PublicImage";
+import PageHeroImage from "@/components/visual-editor/PageHeroImage";
 type Props = {
   introTitle?: string | null;
   introText?: string | null;
@@ -18,6 +18,7 @@ export default function ServicesPresentation({
   photo,
 }: Props) {
   const editor=usePageVisual();
+  const showPhoto = Boolean(photo || editor?.editable || editor?.page.servicesContent?.presentationImage);
   const root = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const element = root.current;
@@ -54,8 +55,8 @@ export default function ServicesPresentation({
     };
   }, [Boolean(editor)]);
   return (
-    <div className={`service-copy services-presentation${photo ? " services-presentation--with-photo" : ""}`} ref={root}>
-      {photo && <PublicImage className="services-presentation__photo" src={photo.src} alt={photo.alt} sizes="auto, (max-width: 720px) 90vw, 40vw" style={{objectPosition: `${photo.focalX ?? 50}% ${photo.focalY ?? 50}%`}}/>}
+    <div className={`service-copy services-presentation${showPhoto ? " services-presentation--with-photo" : ""}`} ref={root}>
+      {showPhoto && <PageHeroImage path="servicesContent.presentationImage" className="services-presentation__photo" src={photo?.src} alt={photo?.alt ?? ""} sizes="auto, (max-width: 720px) 90vw, 40vw" style={{objectPosition: `${photo?.focalX ?? 50}% ${photo?.focalY ?? 50}%`}}/>}
       <div className="services-presentation__copy">
       {(introTitle || introText || editor) && (
         <div className="services-presentation__block">

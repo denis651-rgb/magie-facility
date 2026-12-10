@@ -3,7 +3,8 @@
 import SiteIcon from "@/components/ui/SiteIcon";
 import Link from "next/link";
 import PublicImage from "@/components/layout/PublicImage";
-import PageControl from '@/components/visual-editor/PageControl';
+import { usePageVisual } from '@/components/visual-editor/PageVisualContext';
+import ServiceCardText from './ServiceCardText';
 import PageText from '@/components/visual-editor/PageText';
 import type {Locale} from '@/i18n/config';
 import {publicMessages} from '@/i18n/public-messages';
@@ -24,22 +25,9 @@ type Props = {
   locale?:Locale;
 };
 export default function ServiceTile({ service, onOpen,readLabel,locale='es' }: Props) {
-  return (
-    <article className="service-tile">
-      <Link
-        className="service-tile__link"
-        href={service.href}
-        aria-label={service.title}
-        onClick={(event) => {
-          if (
-            !event.metaKey &&
-            !event.ctrlKey &&
-            !event.shiftKey &&
-            event.button === 0
-          )
-            onOpen?.();
-        }}
-      >
+  const editing = usePageVisual()?.editable;
+  const content = (
+    <>
         <span className="service-tile__visual">
           {service.image ? (
             <PublicImage
@@ -55,14 +43,26 @@ export default function ServiceTile({ service, onOpen,readLabel,locale='es' }: P
             <SiteIcon name="service" />
           )}
         </span>
-        <span className="service-tile__category">{service.categoryName}</span>
-        <h3>
-          <span className="service-tile__title record-text">{service.title}</span>
-        </h3>
-        {service.summary && <p className="record-text">{service.summary}</p>}
-        {readLabel && <span className="service-tile__read"><PageText path="servicesContent.readLabel" value={readLabel} fallback={publicMessages[locale].serviceRead} label="Texto del enlace del servicio"/> <span aria-hidden="true"><SiteIcon name="arrow-up-right"/></span></span>}
-      </Link>
-      <PageControl collection="services" id={service.id} label="Editar este servicio"/>
+        <div className="service-tile__caption">
+          <span className="service-tile__category">{service.categoryName}</span>
+          <ServiceCardText id={service.id} title={service.title} summary={service.summary} titleClassName="service-tile__title record-text">
+            <h3><span className="service-tile__title record-text">{service.title}</span></h3>
+            {service.summary && <p className="record-text">{service.summary}</p>}
+          </ServiceCardText>
+          {readLabel && <span className="service-tile__read"><PageText path="servicesContent.readLabel" value={readLabel} fallback={publicMessages[locale].serviceRead} label="Texto del enlace del servicio"/> <span aria-hidden="true"><SiteIcon name="arrow-up-right"/></span></span>}
+        </div>
+    </>
+  );
+  return (
+    <article className="service-tile">
+      {editing ? <div className="service-tile__link service-tile__link--editing">{content}</div> : (
+        <Link className="service-tile__link" href={service.href} aria-label={service.title}
+          onClick={event => {
+            if (!event.metaKey && !event.ctrlKey && !event.shiftKey && event.button === 0) onOpen?.();
+          }}>
+          {content}
+        </Link>
+      )}
     </article>
   );
 }

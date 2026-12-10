@@ -1,6 +1,7 @@
 import type { GlobalConfig } from "payload";
 
 import { administratorOnly } from "../access/roles";
+import { typographyControls, typographyDefault, typographyMax, typographyMin } from "../lib/site-typography";
 
 export const SiteSettings: GlobalConfig = {
   slug: "site-settings",
@@ -8,6 +9,20 @@ export const SiteSettings: GlobalConfig = {
   admin: { hideAPIURL: true, group: "Configuración" },
   access: { read: administratorOnly, update: administratorOnly },
   fields: [
+    {
+      name: "typography",
+      label: "Tipografía del sitio",
+      type: "group",
+      admin: { description: "Tamaños en porcentaje. Puedes previsualizarlos desde la barra del editor visual de cualquier página." },
+      fields: typographyControls.map(({ name, label }) => ({
+        name,
+        label,
+        type: "number",
+        min: typographyMin,
+        max: typographyMax,
+        defaultValue: typographyDefault,
+      })),
+    },
     {
       name: "whatsappGreeting",
       label: "Saludo del botón de WhatsApp",

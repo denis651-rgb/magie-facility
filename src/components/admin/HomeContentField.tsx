@@ -4,7 +4,7 @@ import type {JSONFieldClientComponent} from 'payload'
 import {homeTextEntries,cleanHomeContent} from '@/lib/home-content'
 import type {Locale} from '@/i18n/config'
 import '@/components/visual-editor/content-visual-frame.css'
-const sectionNames:Record<string,string>={headline:'Portada',intro:'Presentación',purpose:'Misión, visión y pilares',compare:'Antes y después',quoteForm:'Formulario de presupuesto',sectors:'Sectores',qualities:'Razones para elegirnos',testimonials:'Testimonios',cantons:'Zonas atendidas',steps:'Pasos del servicio',ui:'Enlaces y botones'}
+const sectionNames:Record<string,string>={headline:'Portada',intro:'Presentación',purpose:'Misión, visión y pilares',compare:'Antes y después',quoteForm:'Formulario de cotización',sectors:'Sectores',qualities:'Razones para elegirnos',testimonials:'Testimonios',cantons:'Zonas atendidas',steps:'Pasos del servicio',ui:'Enlaces y botones'}
 const HomeContentField:JSONFieldClientComponent=({path,readOnly})=> {
   const {value,setValue,disabled}=useField<unknown>({path})
   const locale=(useLocale()?.code || 'es') as Locale

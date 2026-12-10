@@ -62,7 +62,7 @@ const pageDescriptions: Record<string, string> = {
   standard: 'Página informativa con contenido y fotografía principal.',
   about: 'Historia, presentación, misión, visión y valores de MAGIE.',
   'why-choose-us': 'Beneficios, forma de trabajo y compromisos de MAGIE.',
-  contact: 'Canales de contacto, ubicación y formulario de presupuesto.',
+  contact: 'Canales de contacto, ubicación y formulario de cotización.',
   services: 'Presentación del catálogo y categorías de servicios.',
   projects: 'Galería de trabajos, fotografías y resultados realizados.',
 }
