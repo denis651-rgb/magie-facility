@@ -21,6 +21,33 @@
 .why-visual-image-panel > div:first-child { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
 .why-visual-image-panel h3 { margin: 0; }
 .why-visual-image-panel button { cursor: pointer; }
+.site-typography-panel p { margin: 0 0 16px; color: #435c5b; }
+.site-typography-panel p[role="status"]:last-child { margin: 12px 0 0; }
+.site-typography-panel fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 16px 24px;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+}
+.site-typography-panel__legend { margin-bottom: 10px; color: #435c5b; }
+.site-typography-panel label { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; color: #174c45; }
+.site-typography-panel output { font-variant-numeric: tabular-nums; }
+.site-typography-panel input { grid-column: 1 / -1; width: 100%; min-height: 28px; accent-color: #14615a; }
+.site-typography-panel__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.site-typography-panel button {
+  min-height: 42px;
+  padding: 6px 12px;
+  border: 1px solid #a5bbb3;
+  border-radius: 6px;
+  background: #fff;
+  color: #174c45;
+  font: inherit;
+}
+.site-typography-panel .site-typography-panel__save { background: #174c45; color: #fff; }
+.site-typography-panel button:disabled { opacity: .55; cursor: default; }
+.site-typography-panel :is(button, input):focus-visible { outline: 2px solid #14615a; outline-offset: 3px; }
 .why-visual-new { padding: 18px; border: 1px solid #dce5df; border-radius: 8px; background: white; }
 .record-field-panel { position:relative; scroll-margin-top:100px; }
 .record-field-panel > p { color:#516a62; font-size:13px; }

@@ -84,7 +84,7 @@
   text-shadow: 0 2px 8px rgb(0 0 0 / 70%);
 }
 .about-banner__content > p {
-  font-size: clamp(.85rem, 1.3vw, 1rem);
+  font-size: calc(clamp(.85rem, 1.3vw, 1rem) * var(--magie-font-scale, 1));
   letter-spacing: 0.12em;
   text-transform: uppercase;
   font-weight: 800;
@@ -92,7 +92,7 @@
   color: #e3f68d;
 }
 .about-banner h1 {
-  font-size: clamp(3rem, 6.1vw, 5.5rem);
+  font-size: calc(clamp(3rem, 6.1vw, 5.5rem) * var(--magie-font-scale, 1));
   line-height: 1.05;
   font-weight: 700;
   color: #fff;
@@ -100,7 +100,7 @@
   margin: 0 0 24px;
 }
 .about-banner__subtitle {
-  font-size: clamp(1.125rem, 1.7vw, 1.45rem);
+  font-size: calc(clamp(1.125rem, 1.7vw, 1.45rem) * var(--magie-font-scale, 1));
   max-width: 46ch;
   margin: auto;
   text-wrap: balance;
@@ -115,7 +115,7 @@
   padding-block: 64px 64px;
 }
 .about-eyebrow {
-  font-size: 12px;
+  font-size: calc(12px * var(--magie-font-scale, 1));
   letter-spacing: 0.13em;
   font-weight: 700;
   text-transform: uppercase;
@@ -123,7 +123,7 @@
   margin: 0 0 16px;
 }
 .about-page h2 {
-  font-size: clamp(1.9rem, 3vw, 2.65rem);
+  font-size: calc(clamp(1.9rem, 3vw, 2.65rem) * var(--magie-font-scale, 1));
   line-height: 1.15;
   letter-spacing: -0.025em;
   margin: 0 0 24px;
@@ -136,7 +136,7 @@
   overflow-wrap: anywhere;
 }
 .about-prose :is(h1, h2, h3) {
-  font-size: 1.2rem;
+  font-size: calc(1.2rem * var(--magie-font-scale, 1));
   line-height: 1.4;
   margin-block: 20px 10px;
 }
@@ -208,7 +208,7 @@
 }
 .about-stats__value {
   color: #0a454b;
-  font: 700 clamp(2.4rem, 6vw, 4.25rem) / 1 var(--public-display-font);
+  font: 700 calc(clamp(2.4rem, 6vw, 4.25rem) * var(--magie-font-scale, 1)) / 1 var(--public-display-font);
 }
 .about-stats__label {
   color: var(--about-ink);
@@ -236,7 +236,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 9px clamp(14px, 2vw, 24px);
-  font: 700 clamp(1.1rem, 2.4vw, 1.85rem) / 1.15 var(--public-display-font);
+  font: 700 calc(clamp(1.1rem, 2.4vw, 1.85rem) * var(--magie-font-scale, 1)) / 1.15 var(--public-display-font);
 }
 .about-values__list li {
   display: flex;
@@ -298,7 +298,7 @@
   text-align: center;
 }
 .about-review-note {
-  font-size: 13px;
+  font-size: calc(13px * var(--magie-font-scale, 1));
   color: #526565;
   margin: -4px 0 40px;
 }
@@ -390,7 +390,7 @@
   50% { box-shadow: 0 5px 26px 3px rgb(166 211 82 / 57%); }
 }
 .about-purpose h3 {
-  font-size: 1.65rem;
+  font-size: calc(1.65rem * var(--magie-font-scale, 1));
   margin: 18px 0 12px;
   letter-spacing: -0.02em;
 }
@@ -434,7 +434,7 @@
 }
 .corporate-footer h2 {
   color: #fff;
-  font-size: 1rem;
+  font-size: calc(1rem * var(--magie-font-scale, 1));
   margin: 0 0 10px;
 }
 .corporate-footer__company img {
@@ -446,14 +446,14 @@
 }
 .corporate-footer__company p {
   color: var(--footer-secondary);
-  font-size: 14px;
+  font-size: calc(14px * var(--magie-font-scale, 1));
   margin: 0;
 }
 .corporate-footer address {
   display: grid;
   gap: 6px;
   font-style: normal;
-  font-size: 14px;
+  font-size: calc(14px * var(--magie-font-scale, 1));
   overflow-wrap: anywhere;
   color: var(--footer-secondary);
 }
@@ -463,7 +463,7 @@
   padding: 0;
   display: grid;
   gap: 6px;
-  font-size: 14px;
+  font-size: calc(14px * var(--magie-font-scale, 1));
 }
 .corporate-footer a {
   color: #fff;
@@ -512,7 +512,7 @@
   border-top: 1px solid var(--footer-line);
   margin-top: 18px;
   padding-top: 9px;
-  font-size: 12px;
+  font-size: calc(12px * var(--magie-font-scale, 1));
   line-height: 1.4;
   color: var(--footer-secondary);
 }
@@ -573,17 +573,17 @@
     padding-block: 36px;
   }
   .about-banner h1 {
-    font-size: clamp(2.5rem, 9vw, 3rem);
+    font-size: calc(clamp(2.5rem, 9vw, 3rem) * var(--magie-font-scale, 1));
     margin-bottom: 12px;
   }
   .about-banner__subtitle {
-    font-size: 0.9rem;
+    font-size: calc(0.9rem * var(--magie-font-scale, 1));
     line-height: 1.5;
   }
   .about-page h2,
   .about-values h2,
   .about-purpose > .about-container > h2 {
-    font-size: clamp(1.35rem, 5.2vw, 1.75rem);
+    font-size: calc(clamp(1.35rem, 5.2vw, 1.75rem) * var(--magie-font-scale, 1));
     margin-bottom: 12px;
   }
   .about-intro {
@@ -615,7 +615,7 @@
     margin-top: 18px;
   }
   .about-purpose__grid p {
-    font-size: 0.82rem;
+    font-size: calc(0.82rem * var(--magie-font-scale, 1));
     line-height: 1.5;
   }
   .corporate-footer__grid {
@@ -623,13 +623,13 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .corporate-footer h2 {
-    font-size: 0.95rem;
+    font-size: calc(0.95rem * var(--magie-font-scale, 1));
   }
   .corporate-footer__company p {
-    font-size: 13px;
+    font-size: calc(13px * var(--magie-font-scale, 1));
   }
   .corporate-footer ul {
-    font-size: 13px;
+    font-size: calc(13px * var(--magie-font-scale, 1));
   }
   .corporate-footer__bottom {
     margin-top: 14px;
@@ -639,7 +639,7 @@
     padding: 9px 13px;
     right: 14px;
     bottom: 14px;
-    font-size: 12px;
+    font-size: calc(12px * var(--magie-font-scale, 1));
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -650,11 +650,11 @@
 }
 
 .about-values h2 {
-  font-size: 30px;
+  font-size: calc(30px * var(--magie-font-scale, 1));
   text-align: left;
 }
 .about-purpose > .about-container > h2 {
-  font-size: clamp(1.65rem, 2.6vw, 2.1rem);
+  font-size: calc(clamp(1.65rem, 2.6vw, 2.1rem) * var(--magie-font-scale, 1));
 }
 
 /* Visible by default. JavaScript enables the one-time scroll entrances. */
@@ -743,7 +743,7 @@
 .whatsapp-widget__welcome p {
   margin: 0;
   padding-top: 4px;
-  font-size: 16px;
+  font-size: calc(16px * var(--magie-font-scale, 1));
 }
 .whatsapp-widget__close {
   position: absolute;
@@ -753,7 +753,7 @@
   border: 0;
   background: transparent;
   color: var(--whatsapp-ink);
-  font-size: 27px;
+  font-size: calc(27px * var(--magie-font-scale, 1));
   cursor: pointer;
 }
 .whatsapp-widget__body {

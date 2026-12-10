@@ -27,6 +27,7 @@ import * as migration_20261208_200000_about_company_stats from './20261208_20000
 import * as migration_20261208_232008_about_banner_video from './20261208_232008_about_banner_video';
 import * as migration_20261208_233252_about_banner_media from './20261208_233252_about_banner_media';
 import * as migration_20261209_023042_services_presentation_image from './20261209_023042_services_presentation_image';
+import * as migration_20261209_210000_site_typography from './20261209_210000_site_typography';
 
 export const migrations = [
   {
@@ -172,6 +173,11 @@ export const migrations = [
   {
     up: migration_20261209_023042_services_presentation_image.up,
     down: migration_20261209_023042_services_presentation_image.down,
-    name: '20261209_023042_services_presentation_image'
+    name: '20261209_023042_services_presentation_image',
+  },
+  {
+    up: migration_20261209_210000_site_typography.up,
+    down: migration_20261209_210000_site_typography.down,
+    name: '20261209_210000_site_typography',
   },
 ];

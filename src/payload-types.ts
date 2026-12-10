@@ -255,9 +255,6 @@ export interface Service {
     | null;
   coverImage?: (number | null) | Media;
   gallery?: (number | Media)[] | null;
-  /**
-   * Selecciona los enlaces que quieras asociar a esta ficha.
-   */
   externalMedia?: (number | ExternalMedia)[] | null;
   /**
    * Permite mostrar este servicio entre los destacados de Inicio. Si Inicio muestra el catálogo completo, aparecen todos los servicios publicados.
@@ -1218,6 +1215,16 @@ export interface Navigation {
  */
 export interface SiteSetting {
   id: number;
+  /**
+   * Tamaños en porcentaje. Puedes previsualizarlos desde la barra del editor visual de cualquier página.
+   */
+  typography?: {
+    scale?: number | null;
+    headings?: number | null;
+    subheadings?: number | null;
+    body?: number | null;
+    interface?: number | null;
+  };
   whatsappGreeting?: string | null;
   whatsappWelcome?: string | null;
   favicon?: (number | null) | Media;
@@ -1324,6 +1331,15 @@ export interface NavigationSelect<T extends boolean = true> {
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
+  typography?:
+    | T
+    | {
+        scale?: T;
+        headings?: T;
+        subheadings?: T;
+        body?: T;
+        interface?: T;
+      };
   whatsappGreeting?: T;
   whatsappWelcome?: T;
   favicon?: T;

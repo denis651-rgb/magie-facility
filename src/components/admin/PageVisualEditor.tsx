@@ -16,6 +16,7 @@ import {isNativeHomePath} from '@/lib/home-visual-editor'
 import './why-visual-editor.css'
 import {RecordVisualEditor} from './RecordVisualEditor'
 import VisualFieldPanel from './VisualFieldPanel'
+import SiteTypographyPanel from './SiteTypographyPanel'
 import {aboutBannerMediaField, aboutBannerVideoField} from '@/blocks/AboutFields'
 
 const aboutMediaPath = 'about.bannerMedia'
@@ -37,8 +38,8 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
   const previewKind = design==='why-choose-us' ? 'why' : design
   const previewTitles:Record<string,string>={why:'¿Por qué elegirnos?',contact:'Contacto',about:'Nuestra Empresa',home:'Inicio',services:'Servicios',projects:'Trabajos realizados'}
   const contentHelp:Record<string,string>={
-    home:'Los textos de misión y visión se comparten con Nuestra Empresa; el formulario se comparte con Contacto. Los servicios y trabajos se editan en sus fichas. Para añadir, ordenar o eliminar tarjetas de Inicio, guarda el formulario completo y vuelve a abrir la vista visual.',
-    services:'Edita aquí la presentación, el catálogo y los textos de la cotización. Cada servicio y sus fotografías se gestionan en Administrar servicios. Las opciones de Google y de la portada están en Ver formulario completo.',
+    home:'Los textos de misión y visión se comparten con Nuestra Empresa y el formulario con Contacto. Haz clic en el título o resumen de una tarjeta de servicio para editarlo. Los trabajos se editan en sus fichas.',
+    services:'Haz clic en el título o resumen de una tarjeta de servicio para editarlo. Las fotos se gestionan en la ficha del servicio.',
     projects:'Edita aquí la portada y los textos comunes. El título, la descripción y las fotos de cada trabajo se gestionan en Administrar trabajos. Las opciones de Google están en Ver formulario completo.',
   }
   const {getData, getField, dispatchFields, setModified, disabled} = useForm()
@@ -53,6 +54,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
   const [imagePath, setImagePath] = useState('heroImage')
   const [ready, setReady] = useState(false)
   const [panel,setPanel]=useState<string>()
+  const [typographyOpen, setTypographyOpen] = useState(false)
   const iframe = useRef<HTMLIFrameElement>(null)
   const closeImage = useRef<HTMLButtonElement>(null)
   const invalidPaths = Object.entries(fields).filter(([,field]) => field.valid === false).map(([path]) => path).join('|')
@@ -127,6 +129,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
         {['home','projects'].includes(design) && <a className="why-visual-settings-link" href="/admin/collections/projects" target="_blank" rel="noopener noreferrer">Administrar trabajos ↗</a>}
         <button type="button" aria-pressed={visual} onClick={() => setVisual(!visual)}>{visual ? 'Ver formulario completo' : 'Volver a edición visual'}</button>
         {visual && <>
+          {!readOnly && <button type="button" aria-expanded={typographyOpen} onClick={() => setTypographyOpen(!typographyOpen)}>Tipografía del sitio</button>}
           {isAbout && <button type="button" aria-expanded={panel === aboutMediaPath} onClick={() => setPanel(panel === aboutMediaPath ? undefined : aboutMediaPath)}>Portada</button>}
           <button type="button" aria-pressed={!mobile} onClick={() => setMobile(false)}>Escritorio</button>
           <button type="button" aria-pressed={mobile} onClick={() => setMobile(true)}>Móvil</button>
@@ -135,6 +138,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
       </div>
     </div>
     {visual && <>
+      {typographyOpen && !readOnly && <SiteTypographyPanel iframe={iframe} onClose={() => setTypographyOpen(false)} />}
       <p className="why-visual-help">{isContact ? 'Haz clic en los textos, etiquetas o ayudas de los campos para editarlos. Los campos de esta vista no envían solicitudes.' : 'Haz clic en un texto para escribir o en la fotografía para cambiarla.'} Utiliza <strong>Guardar borrador</strong> o <strong>Publicar cambios</strong> arriba. La cabecera, el pie y los datos compartidos se gestionan en sus ajustes.</p>
       {panel === aboutMediaPath ? (
         <section className="why-visual-image-panel" aria-label="Portada">

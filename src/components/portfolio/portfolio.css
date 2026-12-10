@@ -68,7 +68,7 @@
 .portfolio-hero__eyebrow {
   margin: 0 0 14px;
   color: #d7ed35;
-  font-size: 0.82rem;
+  font-size: calc(0.82rem * var(--magie-font-scale, 1));
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -77,7 +77,7 @@
 .portfolio-hero h1 {
   margin: 0 0 18px;
   max-width: 18ch;
-  font-size: clamp(2.3rem, 4.6vw, 4.1rem);
+  font-size: calc(clamp(2.3rem, 4.6vw, 4.1rem) * var(--magie-font-scale, 1));
   font-weight: 800;
   line-height: 1.06;
   letter-spacing: -0.03em;
@@ -88,7 +88,7 @@
 .portfolio-hero__intro {
   margin: 0 0 26px;
   max-width: 60ch;
-  font-size: clamp(1rem, 1.3vw, 1.18rem);
+  font-size: calc(clamp(1rem, 1.3vw, 1.18rem) * var(--magie-font-scale, 1));
   line-height: 1.65;
   color: rgba(235, 246, 244, 0.9);
 }
@@ -104,7 +104,7 @@
   background: rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(8px);
   color: #ffffff;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--magie-font-scale, 1));
   font-weight: 600;
 }
 
@@ -116,7 +116,7 @@
   border-radius: 50%;
   background: #d7ed35;
   color: #06282e;
-  font-size: 0.88rem;
+  font-size: calc(0.88rem * var(--magie-font-scale, 1));
   font-weight: 800;
 }
 
@@ -207,7 +207,7 @@
   border: 1px solid rgba(215, 237, 53, 0.5);
   border-radius: 999px;
   padding: 6px 16px;
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--magie-font-scale, 1));
   font-weight: 700;
   color: #d7ed35;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
@@ -288,7 +288,7 @@
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.95);
   color: #0e2e31;
-  font-size: 24px !important;
+  font-size: calc(24px * var(--magie-font-scale, 1)) !important;
   display: grid;
   place-items: center;
   z-index: 2;
@@ -311,13 +311,13 @@
   flex: 1;
   text-align: center;
   margin: 0;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--magie-font-scale, 1));
 }
 
 .project-gallery__controls p span {
   display: block;
   color: #a3c4be;
-  font-size: 0.82rem;
+  font-size: calc(0.82rem * var(--magie-font-scale, 1));
   margin-top: 2px;
 }
 
@@ -328,7 +328,7 @@
   border-radius: 10px;
   width: 40px;
   height: 40px;
-  font-size: 16px;
+  font-size: calc(16px * var(--magie-font-scale, 1));
   font-weight: 700;
 }
 
@@ -359,7 +359,7 @@
   border-radius: 50% 50% 50% 8px;
   background: var(--public-dark);
   color: #d7ed35;
-  font-size: 0.95rem;
+  font-size: calc(0.95rem * var(--magie-font-scale, 1));
   font-weight: 800;
   box-shadow: 0 6px 16px rgba(6, 56, 63, 0.18);
 }
@@ -379,7 +379,7 @@
   border-radius: 999px;
   background: var(--public-tint);
   padding: 6px 14px;
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--magie-font-scale, 1));
   font-weight: 700;
   color: #075962;
   text-decoration: none;
@@ -395,7 +395,7 @@
 
 .portfolio-project__copy h2 {
   font-family: var(--public-display-font);
-  font-size: clamp(1.5rem, 2.2vw, 2.05rem);
+  font-size: calc(clamp(1.5rem, 2.2vw, 2.05rem) * var(--magie-font-scale, 1));
   line-height: 1.2;
   letter-spacing: -0.015em;
   font-weight: 700;
@@ -406,7 +406,7 @@
 .portfolio-project__summary {
   flex: 1;
   color: #36575a;
-  font-size: 1rem;
+  font-size: calc(1rem * var(--magie-font-scale, 1));
   line-height: 1.7;
   margin: 0 0 24px;
 }
@@ -420,7 +420,7 @@
 
 .portfolio-project__external a {
   color: var(--portfolio-petrol);
-  font-size: 0.85rem;
+  font-size: calc(0.85rem * var(--magie-font-scale, 1));
   font-weight: 600;
   text-underline-offset: 3px;
 }
@@ -436,7 +436,7 @@
   background: var(--public-dark);
   color: #ffffff !important;
   border: 1.5px solid rgba(185, 221, 72, 0.5);
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--magie-font-scale, 1));
   font-weight: 750;
   text-decoration: none !important;
   box-shadow: 0 10px 24px rgba(7, 89, 98, 0.22);
@@ -452,7 +452,7 @@
 }
 
 .portfolio-text-link span {
-  font-size: 0.95rem;
+  font-size: calc(0.95rem * var(--magie-font-scale, 1));
   line-height: 1;
 }
 
@@ -477,7 +477,7 @@
 }
 
 .portfolio-cta h2 {
-  font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+  font-size: calc(clamp(1.8rem, 2.8vw, 2.6rem) * var(--magie-font-scale, 1));
   line-height: 1.15;
   letter-spacing: -0.03em;
   font-weight: 800;
@@ -488,7 +488,7 @@
   max-width: 54ch;
   margin: 0;
   color: #d1e5e1;
-  font-size: 1.02rem;
+  font-size: calc(1.02rem * var(--magie-font-scale, 1));
   line-height: 1.6;
 }
 
@@ -502,7 +502,7 @@
   background: var(--portfolio-lime);
   color: #102e26;
   font-weight: 750;
-  font-size: 0.95rem;
+  font-size: calc(0.95rem * var(--magie-font-scale, 1));
   text-decoration: none;
   box-shadow: 0 4px 16px rgba(163, 209, 59, 0.35);
   transition: all 0.2s ease;
@@ -550,7 +550,7 @@
   background: #ffffff;
   padding: 4px 12px;
   border-radius: 6px;
-  font-size: 0.75rem;
+  font-size: calc(0.75rem * var(--magie-font-scale, 1));
   color: #315451;
 }
 
@@ -559,7 +559,7 @@
 }
 
 .portfolio-empty h2 {
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-size: calc(clamp(1.8rem, 3vw, 2.5rem) * var(--magie-font-scale, 1));
   line-height: 1.15;
   letter-spacing: -0.03em;
   margin: 0 0 16px;
@@ -580,10 +580,10 @@
     padding: 38px 16px 30px;
   }
   .portfolio-hero__content h1 {
-    font-size: clamp(1.55rem, 6.5vw, 2.15rem);
+    font-size: calc(clamp(1.55rem, 6.5vw, 2.15rem) * var(--magie-font-scale, 1));
   }
   .portfolio-hero__content p {
-    font-size: 0.88rem;
+    font-size: calc(0.88rem * var(--magie-font-scale, 1));
     line-height: 1.48;
   }
   .portfolio-page {
@@ -628,14 +628,14 @@
     width: 26px;
     height: 26px;
     margin-bottom: 6px;
-    font-size: 0.7rem;
+    font-size: calc(0.7rem * var(--magie-font-scale, 1));
   }
   .portfolio-project__services {
     gap: 5px;
     margin: 0 0 6px;
   }
   .portfolio-project__services li {
-    font-size: 0.64rem;
+    font-size: calc(0.64rem * var(--magie-font-scale, 1));
     padding: 3px 8px;
   }
   .portfolio-cta {
@@ -652,7 +652,7 @@
     padding: 0;
   }
   .portfolio-empty h2 {
-    font-size: 1.35rem;
+    font-size: calc(1.35rem * var(--magie-font-scale, 1));
   }
 }
 
@@ -663,21 +663,21 @@
   .project-gallery__enlarge {
     bottom: 6px;
     padding: 3px 8px;
-    font-size: 0.58rem;
+    font-size: calc(0.58rem * var(--magie-font-scale, 1));
     white-space: nowrap;
     max-width: calc(100% - 10px);
   }
   .portfolio-project__copy h2 {
-    font-size: 1rem;
+    font-size: calc(1rem * var(--magie-font-scale, 1));
     line-height: 1.25;
   }
   .portfolio-project__copy p {
-    font-size: 0.78rem;
+    font-size: calc(0.78rem * var(--magie-font-scale, 1));
     line-height: 1.42;
   }
   .portfolio-text-link {
     margin-top: 8px;
-    font-size: 0.78rem;
+    font-size: calc(0.78rem * var(--magie-font-scale, 1));
   }
   .portfolio-cta .portfolio-button {
     width: 100%;

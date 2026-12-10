@@ -9,6 +9,7 @@ import Link from "next/link";
 import { getPayload } from "payload";
 
 import ServiceCatalog from "@/components/services/ServiceCatalog";
+import ServiceCardText from "@/components/services/ServiceCardText";
 import HeroVideo from "./HeroVideo";
 import HeroHeadline from "./HeroHeadline";
 import LightRays from "./react-bits/LightRays";
@@ -267,9 +268,10 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
                     loading="lazy"
                   />
                   <div>
-                    <h3 className="record-text"><Link href={servicePath(locale, service.slug || "")}>{service.title}</Link></h3>
-                    {service.summary && <p className="record-text">{service.summary}</p>}
-                    <PageControl collection="services" id={service.id} label="Editar este servicio"/>
+                    <ServiceCardText id={service.id} title={service.title || ""} summary={service.summary} titleClassName="record-text">
+                      <h3 className="record-text"><Link href={servicePath(locale, service.slug || "")}>{service.title}</Link></h3>
+                      {service.summary && <p className="record-text">{service.summary}</p>}
+                    </ServiceCardText>
                     <Link className="magie-home__section-link" href={servicePath(locale, service.slug || "")}>
                       <PageText path="homeContent.ui.serviceRead" value={t.serviceRead} label="Texto del enlace"/> <span aria-hidden="true"><SiteIcon name="arrow-right"/></span>
                     </Link>

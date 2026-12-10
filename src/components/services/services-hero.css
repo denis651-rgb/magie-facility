@@ -71,7 +71,7 @@
 .services-cover__eyebrow {
   margin: 0 0 16px;
   color: #e7f2d8;
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--magie-font-scale, 1));
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -80,7 +80,7 @@
 .services-cover h1 {
   max-width: 18ch;
   margin: 0;
-  font-size: clamp(2.5rem, 7.4vw, 6rem);
+  font-size: calc(clamp(2.5rem, 7.4vw, 6rem) * var(--magie-font-scale, 1));
   line-height: 1.02;
   letter-spacing: -0.045em;
   overflow-wrap: anywhere;
@@ -91,7 +91,7 @@
 .services-cover__subtitle {
   max-width: 48ch;
   margin: 20px 0 0;
-  font-size: clamp(1rem, 1.7vw, 1.25rem);
+  font-size: calc(clamp(1rem, 1.7vw, 1.25rem) * var(--magie-font-scale, 1));
   line-height: 1.6;
   text-wrap: pretty;
 }
@@ -215,7 +215,7 @@
 
 .services-presentation__block h2 {
   margin: 0;
-  font-size: clamp(1.35rem, 2.7vw, 2rem);
+  font-size: calc(clamp(1.35rem, 2.7vw, 2rem) * var(--magie-font-scale, 1));
   line-height: 1.2;
   text-wrap: balance;
 }
@@ -245,7 +245,7 @@
 .catalog-explorer__intro h2,
 .services-contact h2 {
   margin: 0;
-  font-size: clamp(1.8rem, 4.6vw, 3.4rem);
+  font-size: calc(clamp(1.8rem, 4.6vw, 3.4rem) * var(--magie-font-scale, 1));
   letter-spacing: -0.035em;
   line-height: 1.1;
   text-wrap: balance;
@@ -299,7 +299,7 @@
 
 .catalog-area__placeholder {
   color: var(--services-green);
-  font-size: 2rem;
+  font-size: calc(2rem * var(--magie-font-scale, 1));
 }
 
 .services-landing-shell .catalog-area__body {
@@ -308,7 +308,7 @@
 }
 
 .services-landing-shell .catalog-area__body strong {
-  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  font-size: calc(clamp(1.1rem, 2vw, 1.45rem) * var(--magie-font-scale, 1));
 }
 
 .services-landing-shell .catalog-area__body > span {
@@ -390,13 +390,13 @@
 
 .service-tile__category {
   color: var(--services-green);
-  font-size: 0.76rem;
+  font-size: calc(0.76rem * var(--magie-font-scale, 1));
   font-weight: 700;
 }
 
 .service-tile h3 {
   margin: 5px 0 0;
-  font-size: 1.32rem;
+  font-size: calc(1.32rem * var(--magie-font-scale, 1));
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
