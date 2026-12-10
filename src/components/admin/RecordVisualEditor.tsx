@@ -1,5 +1,7 @@
 'use client'
 
+import SiteTypographyPanel from './SiteTypographyPanel'
+
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   useAllFormFields,
@@ -18,7 +20,6 @@ import {
   recordClientData,
   recordCollections,
   type RecordKind,
-  type VisualRecord,
 } from '@/lib/record-visual-editor'
 import VisualFieldPanel from './VisualFieldPanel'
 import ProjectMediaManager from './ProjectMediaManager'
@@ -44,6 +45,7 @@ export function RecordVisualEditor({
     [ready, setReady] = useState(false),
     [panel, setPanel] = useState<string>()
   const iframe = useRef<HTMLIFrameElement>(null)
+  const [typographyOpen, setTypographyOpen] = useState(false)
   const collection = recordCollections[kind]
   const locked = Boolean(readOnly || disabled || processing)
   const label =
@@ -94,7 +96,7 @@ export function RecordVisualEditor({
         message.type !== 'change' ||
         typeof message.value !== 'string' ||
         message.value.length > 12000 ||
-        !isRecordTextPath(kind, message.path, getData() as VisualRecord)
+        !isRecordTextPath(kind, message.path)
       )
         return
       if (getField(message.path)?.value === message.value) return
@@ -158,6 +160,11 @@ export function RecordVisualEditor({
           </button>
           {visual && (
             <>
+              {kind === 'standard' && !locked && (
+                <button type="button" aria-expanded={typographyOpen} onClick={() => setTypographyOpen(!typographyOpen)}>
+                  Tipografía del sitio
+                </button>
+              )}
               <button
                 type="button"
                 aria-pressed={!mobile}
@@ -185,9 +192,12 @@ export function RecordVisualEditor({
       </div>
       {visual && (
         <>
+          {kind === 'standard' && typographyOpen && !locked && (
+            <SiteTypographyPanel iframe={iframe} onClose={() => setTypographyOpen(false)} />
+          )}
           <p className="why-visual-help">
             Haz clic en los textos para escribir. Los controles junto a las
-            fotos, descripción y relaciones abren su edición. Utiliza{' '}
+            fotos y relaciones abren su edición. Utiliza{' '}
             <strong>Guardar borrador</strong> o{' '}
             <strong>Publicar cambios</strong> arriba.
           </p>
@@ -229,7 +239,7 @@ export function RecordVisualEditor({
             {kind === 'project'
               ? 'Esta ficha muestra el mismo bloque que aparece en Trabajos realizados. Asocia los servicios que correspondan y elige si quieres destacar el trabajo en Inicio.'
               : kind === 'service'
-                ? 'El título, resumen y fotografías se comparten con el catálogo e Inicio. Puedes añadir beneficios y cambiar la categoría desde los controles de esta vista.'
+                ? 'El título, el resumen y la foto de portada se comparten con el catálogo e Inicio. Puedes cambiar la categoría desde esta vista.'
                 : 'El contenido con formato se edita sin perder sus títulos, listas o enlaces.'}{' '}
             Las opciones de visibilidad y buscadores permanecen en Ver
             formulario completo.

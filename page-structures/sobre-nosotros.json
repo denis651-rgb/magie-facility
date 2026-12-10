@@ -70,6 +70,15 @@
             },
             {
               "label": "Respeto al medio ambiente"
+            },
+            {
+              "label": "Honestidad"
+            },
+            {
+              "label": "Integridad"
+            },
+            {
+              "label": "Confianza"
             }
           ]
         },
@@ -157,6 +166,15 @@
             },
             {
               "label": "Umweltbewusstsein"
+            },
+            {
+              "label": "Ehrlichkeit"
+            },
+            {
+              "label": "Integrität"
+            },
+            {
+              "label": "Vertrauen"
             }
           ]
         },
@@ -242,6 +260,15 @@
             },
             {
               "label": "Respect de l’environnement"
+            },
+            {
+              "label": "Honnêteté"
+            },
+            {
+              "label": "Intégrité"
+            },
+            {
+              "label": "Confiance"
             }
           ]
         },
@@ -327,6 +354,15 @@
             },
             {
               "label": "Rispetto dell’ambiente"
+            },
+            {
+              "label": "Onestà"
+            },
+            {
+              "label": "Integrità"
+            },
+            {
+              "label": "Fiducia"
             }
           ]
         },

@@ -13,11 +13,13 @@ import { contactSegments } from "@/lib/menu-routes";
 import { publicMessages } from "@/i18n/public-messages";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { brandFaviconUrl, brandLogoUrl } from "@/lib/brand-media";
+import { normalizeSiteTypography, typographyStyle, typographyStyleId } from "@/lib/site-typography";
 import config from "@payload-config";
 import { getPayload } from "payload";
 import "@fontsource-variable/source-sans-3";
 import "@fontsource/barlow-condensed/latin-600.css";
 import "@fontsource/barlow-condensed/latin-700.css";
+import "./typography.css";
 import "./services.css";
 import "@/components/about/about.css";
 import type { Metadata } from "next";
@@ -33,8 +35,18 @@ export const metadata: Metadata = {
 export default async function Layout({ children }: { children: ReactNode }) {
   const requestedLocale = (await headers()).get("x-magie-locale") || "es";
   const locale = isLocale(requestedLocale) ? requestedLocale : "es";
+  const payload = await getPayload({ config });
+  const settings = await payload.findGlobal({
+    slug: "site-settings",
+    depth: 0,
+    select: { typography: true },
+    overrideAccess: true,
+  });
   return (
     <html lang={locale}>
+      <head>
+        <style id={typographyStyleId}>{typographyStyle(normalizeSiteTypography(settings.typography))}</style>
+      </head>
       <body>
         <CleaningIntroReveal />
         <PublicLoading>

@@ -15,9 +15,9 @@ export const preventLinkedMediaDeletion: CollectionBeforeDeleteHook = async ({ i
       SELECT 'Datos de la empresa' AS area FROM company_settings WHERE logo_id = ${mediaID}
       UNION ALL SELECT 'Configuración del sitio' FROM site_settings WHERE favicon_id = ${mediaID}
       UNION ALL SELECT 'Categorías de servicios' FROM service_categories WHERE image_id = ${mediaID}
-      UNION ALL SELECT 'Páginas' FROM pages WHERE ${mediaID} IN (hero_image_id, about_first_image_id, about_second_image_id)
+      UNION ALL SELECT 'Páginas' FROM pages WHERE ${mediaID} IN (hero_image_id, about_first_image_id, about_second_image_id, services_content_presentation_image_id)
       UNION ALL SELECT 'Versiones de páginas' FROM _pages_v
-        WHERE ${mediaID} IN (version_hero_image_id, version_about_first_image_id, version_about_second_image_id)
+        WHERE ${mediaID} IN (version_hero_image_id, version_about_first_image_id, version_about_second_image_id, version_services_content_presentation_image_id)
       UNION ALL SELECT 'Servicios' FROM services WHERE cover_image_id = ${mediaID}
       UNION ALL SELECT 'Versiones de servicios' FROM _services_v WHERE version_cover_image_id = ${mediaID}
       UNION ALL SELECT 'Galerías de servicios' FROM services_rels WHERE media_id = ${mediaID}

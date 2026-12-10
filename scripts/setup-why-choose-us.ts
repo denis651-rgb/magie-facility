@@ -37,7 +37,7 @@ try {
         headline: "Tu espacio merece una atención especial.",
         intro:
           "Cada espacio tiene su ritmo y sus necesidades. En MAGIE queremos ayudarte a cuidarlo con una propuesta de limpieza y mantenimiento adaptada a ti.",
-        buttonLabel: "Solicitar presupuesto",
+        buttonLabel: "Solicitar cotización",
         benefitsTitle: "Los detalles hacen la diferencia.",
         benefitsIntro:
           "Estas son las bases de la atención que queremos ofrecerte. Una forma de trabajar que empieza por entender lo que necesitas.",
@@ -91,7 +91,7 @@ try {
           {
             title: "Preparamos la propuesta",
             description:
-              "Concretamos el alcance, las condiciones y el presupuesto del servicio.",
+              "Concretamos el alcance, las condiciones y la cotización del servicio.",
           },
           {
             title: "Coordinamos el trabajo",

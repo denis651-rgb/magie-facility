@@ -1,6 +1,6 @@
 # MAGIE FACILITY SERVICE C&D
 
-Sitio corporativo para una empresa de limpieza y mantenimiento en Suiza. La primera versión contempla catálogo, trabajos, páginas corporativas en español y alemán y presupuestos por WhatsApp.
+Sitio corporativo para una empresa de limpieza y mantenimiento en Suiza. La primera versión contempla catálogo, trabajos, páginas corporativas en español y alemán y cotizaciones por WhatsApp.
 
 La base técnica utiliza Next.js, Payload CMS y PostgreSQL. El panel en español está en `/admin`. El alcance editorial y las páginas públicas están descritos en [los requisitos](docs/requirements.md).
 
@@ -29,7 +29,7 @@ Payload guarda los archivos multimedia en `media/` por defecto. Para moverlos a 
 
 En el administrador, cambia el logotipo en **Configuración → Datos de la empresa → Logotipo** y el favicon en **Configuración → Configuración del sitio → Ícono del sitio**. Ambas selecciones se aplican al sitio y al panel. Al eliminar archivos, Payload comprueba también si están vinculados en versiones anteriores.
 
-Las migraciones inicializan la página **Servicios** en las bases que aún no tienen esa página. Ábrela en `/es/paginas/servicios` y edita sus textos e imagen principal en **Admin → Contenido → Páginas → Servicios**. Ahí encontrarás las pestañas de portada, presentación, catálogo y presupuesto. Las categorías y fichas se gestionan desde **Catálogo**.
+Las migraciones inicializan la página **Servicios** en las bases que aún no tienen esa página. Ábrela en `/es/paginas/servicios` y edita sus textos e imagen principal en **Admin → Contenido → Páginas → Servicios**. Ahí encontrarás las pestañas de portada, presentación, catálogo y cotización. Las categorías y fichas se gestionan desde **Catálogo**.
 
 ## Editor visual de páginas
 

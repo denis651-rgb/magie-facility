@@ -22,7 +22,7 @@ export const whyChooseUsFields: Field = {
             text("eyebrow", "Texto pequeño sobre el título"),
             text("headline", "Título del banner"),
             text("intro", "Presentación breve", true),
-            text("buttonLabel", "Texto del botón de presupuesto"),
+            text("buttonLabel", "Texto del botón de cotización"),
             {
               name: "bannerImageControl",
               type: "ui",

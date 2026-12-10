@@ -17,7 +17,7 @@ export default function FloatingWhatsApp({ phone }: { phone: string }) {
   const available = /^[1-9]\d{6,14}$/.test(digits);
   return (
     <Link
-      className="public-floating-whatsapp"
+      className={available ? "public-floating-whatsapp public-floating-whatsapp--brand" : "public-floating-whatsapp"}
       href={
         available
           ? buildWhatsAppUrl(digits, copy.quoteMessage)
@@ -28,7 +28,9 @@ export default function FloatingWhatsApp({ phone }: { phone: string }) {
       aria-label={copy.widgetContact}
       title={copy.widgetContact}
     >
-      <SiteIcon name="message" />
+      {available
+        ? <img src="/icons/whatsapp.svg" alt="" width={38} height={38} />
+        : <SiteIcon name="message" />}
     </Link>
   );
 }

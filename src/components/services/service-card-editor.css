@@ -1,0 +1,22 @@
+.service-card-editor__actions { display: flex; flex-wrap: wrap; align-items: center; }
+.service-card-editor__actions button:disabled { opacity: .55; cursor: default; }
+.service-card-editor__status { margin-block: 8px 0; }
+.service-card-editor { display: contents; }
+.service-card-editor__text {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-transform: inherit;
+  cursor: text;
+  outline: 1px dashed #14615a55;
+  outline-offset: 4px;
+}
+.service-card-editor__text:hover, .service-card-editor__text:focus-visible {
+  outline: 2px solid #14615a;
+}
+.service-card-editor__text:disabled { cursor: wait; }

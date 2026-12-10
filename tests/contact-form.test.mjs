@@ -19,7 +19,7 @@ test('prepara WhatsApp con acentos, saltos y caracteres especiales sin enviar na
   assert.equal(url.origin, 'https://wa.me')
   assert.equal(url.pathname, '/41791234567')
   assert.match(url.searchParams.get('text'), /Nombre completo: Ana Pérez/)
-  assert.ok(url.searchParams.get('text').startsWith(`SOLICITUD DE PRESUPUESTO\n\n${labels.messagePrefix}`))
+  assert.ok(url.searchParams.get('text').startsWith(`SOLICITUD DE COTIZACIÓN\n\n${labels.messagePrefix}`))
   assert.ok(url.searchParams.get('text').endsWith(labels.requestClosing))
   assert.ok(url.searchParams.get('text').includes(values.city))
   assert.ok(url.searchParams.get('text').includes(values.subject))

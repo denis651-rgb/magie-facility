@@ -93,11 +93,13 @@ export default function VisualFieldPanel({
   path,
   onClose,
   readOnly,
+  sections,
 }: {
   collection: CollectionSlug
   path: string
   onClose: () => void
   readOnly?: boolean
+  sections?: { title: string; tabs: readonly string[] }
 }) {
   const { getEntityConfig } = useConfig()
   const { docPermissions } = useDocumentInfo()
@@ -113,28 +115,47 @@ export default function VisualFieldPanel({
   if (!located) return null
   const { field, parentPath, parentSchemaPath, parentIndexPath, schemaPath } =
     located
+  const sectionTabs = sections && field.type === 'group'
+    ? field.fields.flatMap((child) => child.type === 'tabs'
+      ? child.tabs.filter((tab) => typeof tab.label === 'string' && sections.tabs.includes(tab.label))
+      : [])
+    : []
   return (
     <section
-      className="why-visual-image-panel record-field-panel"
-      aria-label="Editar contenido seleccionado"
+      className={sections
+        ? 'why-visual-image-panel record-field-panel record-field-panel--sections'
+        : 'why-visual-image-panel record-field-panel'}
+      aria-label={sections?.title ?? 'Editar contenido seleccionado'}
     >
       <div>
         <h3>
-          {'label' in field && typeof field.label === 'string'
+          {sections?.title ?? ('label' in field && typeof field.label === 'string'
             ? field.label
-            : 'Editar contenido'}
+            : 'Editar contenido')}
         </h3>
         <button ref={close} type="button" onClick={onClose}>
           Volver a la vista
         </button>
       </div>
       <p>
-        Guarda un borrador o publica para conservar los cambios. Al añadir,
-        quitar u ordenar tarjetas de Inicio, guarda y vuelve a abrir la página
-        para actualizar su estructura.
+        Guarda un borrador o publica para conservar los cambios.
+        {path.startsWith('home.') && ' Al añadir, quitar u ordenar tarjetas de Inicio, guarda y vuelve a abrir la página para actualizar su estructura.'}
       </p>
-      <div inert={readOnly || undefined}>
-        {field.type === 'richText' ? (
+      <div className={sections ? 'record-field-panel__fields' : undefined} inert={readOnly || undefined}>
+        {sectionTabs.length ? sectionTabs.map((tab) => (
+          <section className="record-field-panel__section" key={String(tab.label)}>
+            <h4>{typeof tab.label === 'string' ? tab.label : null}</h4>
+            <RenderFields
+              fields={tab.fields}
+              parentIndexPath=""
+              parentPath={path}
+              parentSchemaPath={schemaPath}
+              permissions={docPermissions?.fields ?? true}
+              readOnly={readOnly}
+              forceRender
+            />
+          </section>
+        )) : field.type === 'richText' ? (
           <FormattedField key={path} schemaPath={schemaPath} path={path} />
         ) : (
           <RenderFields

@@ -28,19 +28,19 @@ export const Services: CollectionConfig = {
             automaticSlugField,
             { name: 'category', label: 'Categoría', type: 'relationship', relationTo: 'service-categories', required: true, admin: { description: 'Selecciona el grupo al que pertenece este servicio.' } },
             { name: 'summary', label: 'Resumen', type: 'textarea', localized: true },
-            { name: 'description', label: 'Descripción', type: 'richText', localized: true },
-            { name: 'benefits', label: 'Beneficios', type: 'array', localized: true, fields: [
+            // Retain previously stored descriptions for existing data and imports.
+            { name: 'description', label: 'Descripción', type: 'richText', localized: true, admin: { hidden: true } },
+            { name: 'benefits', label: 'Beneficios', type: 'array', localized: true, admin: { hidden: true }, fields: [
               { name: 'text', label: 'Texto', type: 'text', required: true },
             ] },
           ],
         },
         {
-          label: 'Fotos y visibilidad',
-          description: 'Selecciona una foto principal y, si tienes más fotos del servicio, agrégalas a la galería.',
+          label: 'Foto y visibilidad',
           fields: [
             { name: 'coverImage', label: 'Imagen de portada', type: 'upload', relationTo: 'media' },
-            { name: 'gallery', label: 'Galería', type: 'relationship', relationTo: 'media', hasMany: true },
-            { name: 'externalMedia', label: 'Enlaces multimedia', type: 'relationship', relationTo: 'external-media', hasMany: true, admin: { description: 'Selecciona los enlaces que quieras asociar a esta ficha.' } },
+            { name: 'gallery', label: 'Galería', type: 'relationship', relationTo: 'media', hasMany: true, admin: { hidden: true } },
+            { name: 'externalMedia', label: 'Enlaces multimedia', type: 'relationship', relationTo: 'external-media', hasMany: true, admin: { hidden: true } },
             { name: 'featured', label: 'Destacar en el sitio', type: 'checkbox', defaultValue: false, admin: { description: 'Permite mostrar este servicio entre los destacados de Inicio. Si Inicio muestra el catálogo completo, aparecen todos los servicios publicados.' } },
             { name: 'sortOrder', label: 'Orden', type: 'number', defaultValue: 0, admin: { hidden: true, disableBulkEdit: true, disableListColumn: true, disableListFilter: true } },
           ],

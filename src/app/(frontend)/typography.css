@@ -1,0 +1,50 @@
+body {
+  --magie-font-role: var(--magie-type-body, 1);
+  --magie-font-scale: calc(var(--magie-type-scale, 1) * var(--magie-font-role));
+  font-size: calc(1rem * var(--magie-font-scale));
+}
+
+:where(nav, button, input, textarea, select, label, summary, [role="button"], .header-quote, .corporate-footer__quote, a[class*="__button"], a[class*="__cta"], a[class*="-button"], a[class*="section-link"]) {
+  --magie-font-role: var(--magie-type-interface, 1);
+  --magie-font-scale: calc(var(--magie-type-scale, 1) * var(--magie-font-role));
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  --magie-font-role: var(--magie-type-subheadings, 1);
+  --magie-font-scale: calc(var(--magie-type-scale, 1) * var(--magie-font-role));
+}
+
+:where(h1) {
+  --magie-font-role: var(--magie-type-headings, 1);
+  font-size: calc(2rem * var(--magie-font-scale));
+}
+
+:where(h2) { font-size: calc(1.5rem * var(--magie-font-scale)); }
+:where(h3) { font-size: calc(1.17rem * var(--magie-font-scale)); }
+:where(h4) { font-size: calc(1rem * var(--magie-font-scale)); }
+:where(h5) { font-size: calc(.83rem * var(--magie-font-scale)); }
+:where(h6) { font-size: calc(.67rem * var(--magie-font-scale)); }
+
+/* Card titles and category copy keep their role inside linked and button cards. */
+:where(
+  .service-tile h3,
+  .service-card h3,
+  .catalog-area__body strong,
+  .magie-home__card h3,
+  .magie-home__sector-card h3,
+  .magie-home__project-blob-card h3,
+  .magie-home__qualities h3,
+  .magie-home__process li h3,
+  .magie-home__testimonial-author strong,
+  .magie-purpose__card-tag,
+  .magie-purpose__pillar strong,
+  .portfolio-project__copy h2
+) {
+  --magie-font-role: var(--magie-type-headings, 1);
+  --magie-font-scale: calc(var(--magie-type-scale, 1) * var(--magie-font-role));
+}
+
+:where(.catalog-area__body > span, .service-tile__category) {
+  --magie-font-role: var(--magie-type-body, 1);
+  --magie-font-scale: calc(var(--magie-type-scale, 1) * var(--magie-font-role));
+}

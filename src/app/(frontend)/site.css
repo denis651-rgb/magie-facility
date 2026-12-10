@@ -54,7 +54,7 @@ img {
 
 .mf-eyebrow {
   color: #377374;
-  font-size: .78rem;
+  font-size: calc(.78rem * var(--magie-font-scale, 1));
   font-weight: 750;
   letter-spacing: .15em;
   text-transform: uppercase;
@@ -126,7 +126,7 @@ select:focus-visible {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 11px;
+  font-size: calc(11px * var(--magie-font-scale, 1));
   letter-spacing: .02em;
 }
 
@@ -154,12 +154,12 @@ select:focus-visible {
 }
 
 .public-brand strong {
-  font-size: 23px;
+  font-size: calc(23px * var(--magie-font-scale, 1));
   letter-spacing: .13em;
 }
 
 .public-brand small {
-  font-size: 8px;
+  font-size: calc(8px * var(--magie-font-scale, 1));
 }
 
 .public-navigation {
@@ -171,7 +171,7 @@ select:focus-visible {
 }
 
 .public-navigation nav a {
-  font-size: 12px;
+  font-size: calc(12px * var(--magie-font-scale, 1));
   white-space: nowrap;
 }
 
@@ -191,13 +191,13 @@ select:focus-visible {
 .language-switch a,
 .language-switch span {
   padding: 5px !important;
-  font-size: 10px !important;
+  font-size: calc(10px * var(--magie-font-scale, 1)) !important;
 }
 
 .header-quote {
   background: var(--mf-lime);
   color: #173c2c;
-  font-size: 12px;
+  font-size: calc(12px * var(--magie-font-scale, 1));
   padding: 12px;
 }
 
@@ -210,7 +210,7 @@ select:focus-visible {
   padding: 54px 0 0;
   background: var(--mf-deep);
   color: #d6e7e3;
-  font-size: 14px;
+  font-size: calc(14px * var(--magie-font-scale, 1));
   line-height: 1.65;
 }
 
@@ -236,14 +236,14 @@ select:focus-visible {
 }
 
 .mf-footer__brand>span {
-  font-size: 27px;
+  font-size: calc(27px * var(--magie-font-scale, 1));
   letter-spacing: .14em;
   font-weight: 750;
 }
 
 .mf-footer__brand small {
   display: block;
-  font-size: 9px;
+  font-size: calc(9px * var(--magie-font-scale, 1));
   letter-spacing: .06em;
 }
 
@@ -254,7 +254,7 @@ select:focus-visible {
 .mf-footer h2 {
   color: white;
   margin: 0 0 15px;
-  font-size: 16px;
+  font-size: calc(16px * var(--magie-font-scale, 1));
 }
 
 .mf-footer nav,
@@ -287,7 +287,7 @@ select:focus-visible {
   padding-block: 20px;
   margin-top: 40px;
   border-top: 1px solid #ffffff24;
-  font-size: 12px;
+  font-size: calc(12px * var(--magie-font-scale, 1));
 }
 
 @media (min-width: 1281px) {
@@ -303,7 +303,7 @@ select:focus-visible {
   }
 
   .public-navigation nav a {
-    font-size: 15px;
+    font-size: calc(15px * var(--magie-font-scale, 1));
   }
 
   .public-navigation.is-open {
@@ -338,7 +338,7 @@ select:focus-visible {
   }
 
   .public-brand strong {
-    font-size: 20px;
+    font-size: calc(20px * var(--magie-font-scale, 1));
   }
 
   .mf-footer__grid {

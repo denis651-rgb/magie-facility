@@ -68,12 +68,12 @@ export default function HomeQuoteForm({ locale, phone, copy:initialCopy }: Props
     <section className="magie-home-quote" id="cotizacion" aria-labelledby="magie-quote-heading">
       <div className="magie-home-quote__inner">
         <div className="magie-home-quote__header">
-          <PageText as="p" className="magie-home__eyebrow" path="homeContent.quoteForm.eyebrow" label="Texto de presupuesto de Inicio" value={copy.eyebrow} multiline/>
-          <PageText as="h2" id="magie-quote-heading" path="homeContent.quoteForm.title" label="Texto de presupuesto de Inicio" value={copy.title} multiline/>
-          <PageText as="p" className="magie-home-quote__intro" path="homeContent.quoteForm.intro" label="Texto de presupuesto de Inicio" value={copy.intro} multiline/>
+          <PageText as="p" className="magie-home__eyebrow" path="homeContent.quoteForm.eyebrow" label="Texto de cotización de Inicio" value={copy.eyebrow} multiline/>
+          <PageText as="h2" id="magie-quote-heading" path="homeContent.quoteForm.title" label="Texto de cotización de Inicio" value={copy.title} multiline/>
+          <PageText as="p" className="magie-home-quote__intro" path="homeContent.quoteForm.intro" label="Texto de cotización de Inicio" value={copy.intro} multiline/>
           <div className="magie-home-quote__guarantee-note">
             <span className="magie-home-quote__badge-icon" aria-hidden="true">✓</span>
-            <PageText as="span" path="homeContent.quoteForm.badge" label="Texto de presupuesto de Inicio" value={copy.badge} multiline/>
+            <PageText as="span" path="homeContent.quoteForm.badge" label="Texto de cotización de Inicio" value={copy.badge} multiline/>
           </div>
         </div>
 
@@ -147,7 +147,7 @@ export default function HomeQuoteForm({ locale, phone, copy:initialCopy }: Props
             <button type={editor ? "button" : "submit"} className="magie-home__button magie-home__button--primary">
               <PageText path="homeContent.quoteForm.submitButton" label="Etiqueta del formulario de Inicio" value={copy.submitButton}/> <span className="magie-home__button-icon" aria-hidden="true">↗</span>
             </button>
-            <PageText as="p" className="magie-home-quote__disclaimer" path="homeContent.quoteForm.disclaimer" label="Texto de presupuesto de Inicio" value={copy.disclaimer} multiline/>
+            <PageText as="p" className="magie-home-quote__disclaimer" path="homeContent.quoteForm.disclaimer" label="Texto de cotización de Inicio" value={copy.disclaimer} multiline/>
           </div>
         </form>
       </div>

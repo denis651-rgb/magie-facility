@@ -4,9 +4,7 @@ import type { Service, Media } from '@/payload-types'
 import { publicMessages } from '@/i18n/public-messages'
 import PublicImage from '@/components/layout/PublicImage'
 import CatalogBackLink from './CatalogBackLink'
-import { RichText } from '@payloadcms/richtext-lexical/react'
 import { buildWhatsAppUrl } from '@/lib/whatsapp'
-import { safeExternalLink } from '@/lib/project-card'
 import RecordText, {
   RecordFieldButton,
   type RecordControls,
@@ -128,26 +126,6 @@ export default function ServiceDetailView({
                 controls={controls}
               />
             )}
-            {(service.description || controls?.editable) && (
-              <div className="service-copy">
-                {service.description && (
-                  <RichText
-                    data={service.description}
-                    converters={({ defaultConverters }) => ({
-                      ...defaultConverters,
-                      heading: ({ node, nodesToJSX }) => (
-                        <h2>{nodesToJSX({ nodes: node.children })}</h2>
-                      ),
-                    })}
-                  />
-                )}
-                <RecordFieldButton
-                  path="description"
-                  label="Editar descripción con formato"
-                  controls={controls}
-                />
-              </div>
-            )}
             <section className="service-info__quote">
               <h2 className="service-info__eyebrow">{t.quoteShort}</h2>
               {whatsapp ? (
@@ -167,75 +145,6 @@ export default function ServiceDetailView({
             </section>
           </div>
         </div>
-        {(!!service.benefits?.length || controls?.editable) && (
-          <section>
-            <h2>{t.benefits}</h2>
-            <RecordFieldButton
-              path="benefits"
-              label="Añadir, ordenar o quitar beneficios"
-              controls={controls}
-            />
-            <ul>
-              {service.benefits?.map((item, index) => (
-                <li key={item.id || index}>
-                  <RecordText
-                    path={`benefits.${index}.text`}
-                    value={item.text}
-                    label="Beneficio del servicio"
-                    controls={controls}
-                  />
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-        {(!!service.gallery?.length || controls?.editable) && (
-          <section>
-            <h2>{t.gallery}</h2>
-            <RecordFieldButton
-              path="gallery"
-              label="Editar fotografías de la galería"
-              controls={controls}
-            />
-            <div className="gallery">
-              {service.gallery?.map((image) => (
-                <PublicImage
-                  key={typeof image === 'object' ? image.id : image}
-                  src={imageSource(image)}
-                  alt={typeof image === 'object' ? image.alt : ''}
-                  loading="lazy"
-                  sizes="auto, (max-width: 600px) 90vw, 38vw"
-                />
-              ))}
-            </div>
-          </section>
-        )}
-        {(!!service.externalMedia?.length || controls?.editable) && (
-          <section>
-            <h2>{t.moreService}</h2>
-            <RecordFieldButton
-              path="externalMedia"
-              label="Editar enlaces multimedia"
-              controls={controls}
-            />
-            <div className="external-links">
-              {service.externalMedia?.map((item) => {
-                if (typeof item !== 'object' || !safeExternalLink(item.url))
-                  return null
-                return (
-                  <a
-                    key={item.id}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {item.title} <SiteIcon name="arrow-up-right"/>
-                  </a>
-                )
-              })}
-            </div>
-          </section>
-        )}
       </article>
     </main>
   )

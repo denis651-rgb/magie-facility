@@ -32,8 +32,10 @@ import * as migration_20261208_234125_contact_faq from './20261208_234125_contac
 import * as migration_20261209_010000_home_background_upload from './20261209_010000_home_background_upload';
 import * as migration_20261209_020000_home_video_locked_relation from './20261209_020000_home_video_locked_relation';
 import * as migration_20261209_023022_merged_maps_faq_about_schema from './20261209_023022_merged_maps_faq_about_schema';
+import * as migration_20261209_023042_services_presentation_image from './20261209_023042_services_presentation_image';
 import * as migration_20261209_030000_fix_home_video_version_column from './20261209_030000_fix_home_video_version_column';
 import * as migration_20261209_144446_merged_home_video_schema from './20261209_144446_merged_home_video_schema';
+import * as migration_20261209_210000_site_typography from './20261209_210000_site_typography';
 
 export const migrations = [
   {
@@ -207,6 +209,11 @@ export const migrations = [
     name: '20261209_023022_merged_maps_faq_about_schema',
   },
   {
+    up: migration_20261209_023042_services_presentation_image.up,
+    down: migration_20261209_023042_services_presentation_image.down,
+    name: '20261209_023042_services_presentation_image',
+  },
+  {
     up: migration_20261209_030000_fix_home_video_version_column.up,
     down: migration_20261209_030000_fix_home_video_version_column.down,
     name: '20261209_030000_fix_home_video_version_column',
@@ -214,6 +221,11 @@ export const migrations = [
   {
     up: migration_20261209_144446_merged_home_video_schema.up,
     down: migration_20261209_144446_merged_home_video_schema.down,
-    name: '20261209_144446_merged_home_video_schema'
+    name: '20261209_144446_merged_home_video_schema',
+  },
+  {
+    up: migration_20261209_210000_site_typography.up,
+    down: migration_20261209_210000_site_typography.down,
+    name: '20261209_210000_site_typography',
   },
 ];
