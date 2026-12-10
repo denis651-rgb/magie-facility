@@ -126,7 +126,7 @@ export default function CatalogExplorer({
   return (
     <section id="servicios-catalogo" className="catalog-explorer" aria-labelledby={id + "-title"}>
       <header className="catalog-explorer__intro">
-        <PageControl path="servicesContent" label="Administrar textos del catálogo y presupuesto"/>
+        <PageControl path="servicesContent" label="Administrar textos del catálogo y cotización"/>
         <PageText as="h2" id={id + "-title"} path="servicesContent.catalogTitle" label="Título del catálogo" value={labels?.title || t.areas} fallback={t.areas}/>
         <PageText as="p" path="servicesContent.catalogIntro" label="Introducción del catálogo" value={labels?.intro || t.intro} fallback={t.intro} multiline />
       </header>

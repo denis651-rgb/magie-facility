@@ -74,7 +74,7 @@
             "quoteEyebrow": "Ponte en contacto",
             "quoteTitle": "Cotiza con nosotros",
             "quoteIntro": "Recibe una propuesta detallada en menos de 24 horas, ajustada a tus requerimientos y sin compromiso.",
-            "quoteBadge": "Presupuesto sin compromiso en 24h · Atención multilingüe directa",
+            "quoteBadge": "Cotización sin compromiso en 24h · Atención multilingüe directa",
             "quoteNameLabel": "Nombre completo o Empresa",
             "quoteNamePlaceholder": "Ej. Jean Dupont / Régie Immobilière",
             "quotePhoneLabel": "Teléfono / WhatsApp",
@@ -122,7 +122,7 @@
                 "text": "Escríbenos por WhatsApp o llamada indicando el tipo de espacio y la intervención requerida."
               },
               {
-                "title": "2. Presupuesto en 24h",
+                "title": "2. Cotización en 24h",
                 "text": "Analizamos tu solicitud y preparamos una propuesta clara y sin sorpresas."
               },
               {

@@ -79,10 +79,10 @@ export const servicesFields: Field = {
           ],
         },
         {
-          label: "Solicitud de presupuesto",
+          label: "Solicitud de cotización",
           fields: [
-            text("quoteTitle", "Título del bloque de presupuesto"),
-            text("quoteText", "Invitación a solicitar presupuesto", true),
+            text("quoteTitle", "Título del bloque de cotización"),
+            text("quoteText", "Invitación a solicitar cotización", true),
             text("quoteLabel", "Texto del botón"),
             {
               ...text("quoteMessage", "Mensaje inicial de WhatsApp", true),

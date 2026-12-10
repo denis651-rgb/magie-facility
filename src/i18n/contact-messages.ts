@@ -6,7 +6,7 @@ export const contactMessages = {
     title: "Hablemos de tus espacios.",
     intro:
       "Cuéntanos qué necesitas. Juntos podemos dar el primer paso para cuidar tu espacio.",
-    formTitle: "Solicita tu presupuesto",
+    formTitle: "Solicita tu cotización",
     formDescription: "Completa tus datos y cuéntanos cómo podemos ayudarte.",
     firstNameLabel: "Nombre",
     firstNamePlaceholder: "Tu nombre",
@@ -58,7 +58,7 @@ export const contactMessages = {
     title: "Sprechen wir über Ihre Räume.",
     intro:
       "Erzählen Sie uns, was Sie benötigen. Gemeinsam planen wir den nächsten Schritt.",
-    formTitle: "Angebot anfragen",
+    formTitle: "Offerte anfragen",
     formDescription:
       "Geben Sie Ihre Daten ein und beschreiben Sie Ihr Anliegen.",
     firstNameLabel: "Vorname",

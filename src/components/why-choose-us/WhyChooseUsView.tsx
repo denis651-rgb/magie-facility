@@ -30,7 +30,7 @@ const labels = {
     process: "Así damos el siguiente paso",
     commitments: "Lo importante, desde el principio.",
     cta: "Hablemos de tu espacio.",
-    quote: "Solicitar presupuesto",
+    quote: "Solicitar cotización",
     services: "Explorar servicios",
     note: "Propuesta de contenido · pendiente de revisión por MAGIE",
     imagePending: "Imagen pendiente",
@@ -46,7 +46,7 @@ const labels = {
     process: "So geht es weiter",
     commitments: "Von Anfang an klar.",
     cta: "Sprechen wir über Ihre Räume.",
-    quote: "Angebot anfordern",
+    quote: "Offerte anfordern",
     services: "Leistungen entdecken",
     note: "Inhaltsentwurf · Prüfung durch MAGIE ausstehend",
     imagePending: "Bild ausstehend",
@@ -262,7 +262,7 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
               href={quoteHref}
               {...quoteLinkProps}
             >
-              {text("whyChooseUs.buttonLabel", button, "Texto del botón de presupuesto", "span")}
+              {text("whyChooseUs.buttonLabel", button, "Texto del botón de cotización", "span")}
               <span aria-hidden="true"><SiteIcon name="arrow-up-right"/></span>
             </a>
           </div>

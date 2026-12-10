@@ -99,7 +99,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     headline: "Servicios integrales de limpieza y mantenimiento profesional en Suiza.",
     intro: "Soluciones de alta calidad para empresas, comunidades de propietarios y residencias. Maquinaria especializada, personal asegurado y cumplimiento estricto de estándares suizos.",
     trustBadges: [
-      "Presupuesto personalizado en 24h",
+      "Cotización personalizada en 24h",
       "Personal asegurado contra todo riesgo (RC)",
       "Tecnología ecológica y agua pura desmineralizada",
     ],
@@ -175,7 +175,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       eyebrow: "Ponte en contacto",
       title: "Cotiza con nosotros",
       intro: "Recibe una propuesta detallada en menos de 24 horas, ajustada a tus requerimientos y sin compromiso.",
-      badge: "Presupuesto sin compromiso en 24h · Atención multilingüe directa",
+      badge: "Cotización sin compromiso en 24h · Atención multilingüe directa",
       nameLabel: "Nombre completo o Empresa",
       namePlaceholder: "Ej. Jean Dupont / Régie Immobilière",
       phoneLabel: "Teléfono / WhatsApp",
@@ -270,7 +270,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     processTitle: "Cómo trabajamos contigo.",
     steps: [
       { title: "1. Consulta inicial", text: "Escríbenos por WhatsApp o llamada indicando el tipo de espacio y la intervención requerida." },
-      { title: "2. Presupuesto en 24h", text: "Analizamos tu solicitud y preparamos una propuesta clara y sin sorpresas." },
+      { title: "2. Cotización en 24h", text: "Analizamos tu solicitud y preparamos una propuesta clara y sin sorpresas." },
       { title: "3. Ejecución profesional", text: "Acordamos la fecha idónea y nuestro equipo acude puntualmente con todo el equipo técnico necesario." },
     ],
     contactText: "Cuéntanos sobre tu proyecto o instalación y recibe una cotización personalizada.",

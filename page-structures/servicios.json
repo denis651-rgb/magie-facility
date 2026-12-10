@@ -7,7 +7,7 @@
       "title": "Servicios",
       "editorial": {
         "seoTitle": "Servicios de limpieza y mantenimiento | MAGIE",
-        "seoDescription": "Consulta los servicios de limpieza y mantenimiento de MAGIE por categoría. Conoce cada servicio y solicita un presupuesto adaptado a tus necesidades.",
+        "seoDescription": "Consulta los servicios de limpieza y mantenimiento de MAGIE por categoría. Conoce cada servicio y solicita una cotización adaptada a tus necesidades.",
         "content": {
           "root": {
             "type": "root",
@@ -116,7 +116,7 @@
                 "children": [
                   {
                     "mode": "normal",
-                    "text": "Selecciona una categoría para ver sus servicios. Abre cada ficha para conocer la descripción, consultar las imágenes y solicitar información o un presupuesto por WhatsApp.",
+                    "text": "Selecciona una categoría para ver sus servicios. Abre cada ficha para conocer la descripción, consultar las imágenes y solicitar información o una cotización por WhatsApp.",
                     "type": "text",
                     "style": "",
                     "detail": 0,
@@ -158,9 +158,9 @@
           "readLabel": "Ver servicio",
           "emptyText": "Todavía no hay servicios publicados en esta categoría.",
           "quoteTitle": "Hablemos de tus necesidades",
-          "quoteText": "Cuéntanos qué espacio necesitas atender y con qué frecuencia. Te prepararemos un presupuesto adaptado.",
-          "quoteLabel": "Solicitar presupuesto por WhatsApp",
-          "quoteMessage": "Hola, quisiera solicitar un presupuesto.",
+          "quoteText": "Cuéntanos qué espacio necesitas atender y con qué frecuencia. Te prepararemos una cotización adaptada.",
+          "quoteLabel": "Solicitar cotización por WhatsApp",
+          "quoteMessage": "Hola, quisiera solicitar una cotización.",
           "heroOverlay": 0.6,
           "heroParallax": true
         },

@@ -130,15 +130,15 @@ export default async function ServicesLanding({
         <ServiceCatalog locale={locale} interactive content={content} />
         <QuoteMotion>
         <section className="services-contact quote-box" data-reveal={visualEditor ? undefined : "up"}>
-          <PageText as="h2" path="servicesContent.quoteTitle" label="Título del presupuesto" value={content?.quoteTitle || t.quoteTitle} fallback={t.quoteTitle}/>
-          <PageText as="p" path="servicesContent.quoteText" label="Texto del presupuesto" value={content?.quoteText || t.quoteText} fallback={t.quoteText} multiline />
+          <PageText as="h2" path="servicesContent.quoteTitle" label="Título de la cotización" value={content?.quoteTitle || t.quoteTitle} fallback={t.quoteTitle}/>
+          <PageText as="p" path="servicesContent.quoteText" label="Texto de la cotización" value={content?.quoteText || t.quoteText} fallback={t.quoteText} multiline />
           <a
             className="quote-button"
             href={whatsapp || "/" + locale + "/" + contactSegments[locale]}
             target={whatsapp ? "_blank" : undefined}
             rel={whatsapp ? "noopener noreferrer" : undefined}
           >
-            <PageText path="servicesContent.quoteLabel" label="Botón del presupuesto" value={content?.quoteLabel || (whatsapp ? ui.quoteWhatsApp : t.contact)} fallback={whatsapp ? ui.quoteWhatsApp : t.contact}/> ↗
+            <PageText path="servicesContent.quoteLabel" label="Botón de la cotización" value={content?.quoteLabel || (whatsapp ? ui.quoteWhatsApp : t.contact)} fallback={whatsapp ? ui.quoteWhatsApp : t.contact}/> ↗
           </a>
         </section>
         </QuoteMotion>

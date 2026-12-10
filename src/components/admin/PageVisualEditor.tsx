@@ -22,8 +22,8 @@ const aboutMediaPath = 'about.bannerMedia'
 const aboutVideoPath = 'about.bannerVideoUrl'
 const servicesPhotoPath = 'servicesContent.presentationImage'
 const catalogSections = {
-  title: 'Textos del catálogo y presupuesto',
-  tabs: ['Catálogo y categorías', 'Solicitud de presupuesto'],
+  title: 'Textos del catálogo y cotización',
+  tabs: ['Catálogo y categorías', 'Solicitud de cotización'],
 }
 
 const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
@@ -38,7 +38,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
   const previewTitles:Record<string,string>={why:'¿Por qué elegirnos?',contact:'Contacto',about:'Nuestra Empresa',home:'Inicio',services:'Servicios',projects:'Trabajos realizados'}
   const contentHelp:Record<string,string>={
     home:'Los textos de misión y visión se comparten con Nuestra Empresa; el formulario se comparte con Contacto. Los servicios y trabajos se editan en sus fichas. Para añadir, ordenar o eliminar tarjetas de Inicio, guarda el formulario completo y vuelve a abrir la vista visual.',
-    services:'Edita aquí la presentación, el catálogo y los textos del presupuesto. Cada servicio y sus fotografías se gestionan en Administrar servicios. Las opciones de Google y de la portada están en Ver formulario completo.',
+    services:'Edita aquí la presentación, el catálogo y los textos de la cotización. Cada servicio y sus fotografías se gestionan en Administrar servicios. Las opciones de Google y de la portada están en Ver formulario completo.',
     projects:'Edita aquí la portada y los textos comunes. El título, la descripción y las fotos de cada trabajo se gestionan en Administrar trabajos. Las opciones de Google están en Ver formulario completo.',
   }
   const {getData, getField, dispatchFields, setModified, disabled} = useForm()
