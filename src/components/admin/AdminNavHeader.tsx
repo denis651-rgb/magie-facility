@@ -2,16 +2,52 @@
 
 import { Link, useNav } from '@payloadcms/ui'
 import { usePathname } from 'next/navigation'
+import { useLayoutEffect, useRef } from 'react'
 
 import { adminLogo } from '@/components/layout/AdminBrand'
+
+// Payload can remount the navigation when moving between admin views.
+let sidebarScrollTop = 0
 
 export default function AdminNavHeader() {
   const pathname = usePathname()
   const { setNavOpen } = useNav()
+  const headerRef = useRef<HTMLDivElement>(null)
   const isDashboard = pathname === '/admin' || pathname === '/admin/'
 
+  useLayoutEffect(() => {
+    const sidebar = headerRef.current?.closest<HTMLElement>('.nav__scroll')
+    if (!sidebar) return
+
+    const position = sidebarScrollTop
+    let restored = false
+    const rememberPosition = () => {
+      if (restored) sidebarScrollTop = sidebar.scrollTop
+    }
+    const rememberBeforeNavigation = (event: MouseEvent) => {
+      const link = event.target instanceof Element ? event.target.closest('a[href]') : null
+      if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        sidebarScrollTop = sidebar.scrollTop
+      }
+    }
+
+    sidebar.scrollTop = position
+    // Restore again after Next.js has applied its route scroll/focus handling.
+    const frame = requestAnimationFrame(() => {
+      sidebar.scrollTop = position
+      restored = true
+    })
+    sidebar.addEventListener('scroll', rememberPosition, { passive: true })
+    sidebar.addEventListener('click', rememberBeforeNavigation, true)
+    return () => {
+      cancelAnimationFrame(frame)
+      sidebar.removeEventListener('scroll', rememberPosition)
+      sidebar.removeEventListener('click', rememberBeforeNavigation, true)
+    }
+  }, [pathname])
+
   return (
-    <div className="magie-admin-nav">
+    <div ref={headerRef} className="magie-admin-nav">
       <div className="magie-admin-nav__brand">
         <img src={adminLogo} alt="" width={43} height={43} />
         <span><strong>MAGIE</strong><span>Gestión del sitio web</span></span>
