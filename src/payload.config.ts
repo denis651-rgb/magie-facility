@@ -1,4 +1,5 @@
 import { postgresAdapter } from "@payloadcms/db-postgres";
+import { createDatabaseConnector } from "@aws-amplifygen3/db-js";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { es } from "@payloadcms/translations/languages/es";
 import path from "node:path";
@@ -22,7 +23,11 @@ import { defaultLocale, locales, localeLabels } from "./i18n/config";
 import { brandFaviconUrl } from "./lib/brand-media";
 
 const srcDir = path.dirname(fileURLToPath(import.meta.url));
-const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
+const serverURL = process.env.NEXT_PUBLIC_SERVER_URL || process.env.AMPLIFY_APP_URL;
+const amplifyDatabase = Boolean(process.env.AMPLIFY_BACKEND_BRANCH_ARN);
+const pool = amplifyDatabase
+  ? await createDatabaseConnector().pgConfig()
+  : { connectionString: process.env.DATABASE_URL };
 const localOrigin = process.env.NODE_ENV === "development"
   ? serverURL?.match(/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/)
   : undefined;
@@ -74,7 +79,8 @@ export default buildConfig({
   secret: process.env.PAYLOAD_SECRET ?? "",
   typescript: { outputFile: path.join(srcDir, "payload-types.ts") },
   db: postgresAdapter({
-    pool: { connectionString: process.env.DATABASE_URL },
+    pool,
+    disableCreateDatabase: amplifyDatabase,
     migrationDir: path.join(srcDir, "migrations"),
     push: false,
   }),

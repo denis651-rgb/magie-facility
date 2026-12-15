@@ -29,9 +29,49 @@ Payload guarda los archivos multimedia en `media/` por defecto. Para moverlos a 
 
 ## Entorno de pruebas en AWS Amplify
 
-Conecta `prueba-dev` a una aplicación de pruebas en **AWS Amplify Gen 3** con el plan Basic. El archivo `amplify.jsonc` configura el adaptador genérico de Next.js para el despliegue SSR. En Git, integra primero los cambios del equipo en `prueba-dev` y promueve a `main` los que superen las pruebas.
+### Activar el PostgreSQL integrado
 
-Configura `DATABASE_URL` y `PAYLOAD_SECRET` como secretos del entorno de Amplify. Usa una base PostgreSQL de pruebas accesible desde el servicio. Restaura una copia de los datos que quieras probar y aplica las migraciones pendientes con `npm run payload -- migrate`, apuntando a esa base. Configura `NEXT_PUBLIC_SERVER_URL` con la URL HTTPS asignada al sitio de pruebas.
+1. En **AWS Amplify Gen 3**, crea la aplicación `magie-prueba-dev` con el plan **Basic**. Conecta el repositorio y elige la rama Git `prueba-dev`. Mantén `amplify.jsonc` como configuración de compilación.
+2. Marca **Add a database and authentication**. Si ya creaste la aplicación sin backend, puedes agregarlo con `aws amplifygen3 app edit --app magie-prueba-dev --backend add --region us-east-1`. Usa la región y el nombre reales de tu aplicación.
+3. Agrega `PAYLOAD_SECRET` como secreto de Amplify para el entorno donde se despliega la rama. Genera un valor nuevo y mantenlo estable entre despliegues. Para generar uno en local, ejecuta `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`.
+4. Despliega `prueba-dev`. Amplify proporciona los datos de conexión del backend al servidor. El conector de AWS obtiene los tokens de PostgreSQL y renueva las credenciales para conexiones nuevas. En local, Payload sigue leyendo `DATABASE_URL`. Los usuarios de `/admin` se gestionan desde Payload.
+5. Si necesitas fijar el origen, configura `NEXT_PUBLIC_SERVER_URL` con la URL HTTPS de Amplify y vuelve a desplegar. La app usa `AMPLIFY_APP_URL` como origen cuando AWS la proporciona y no hay un valor explícito.
+
+### Llevar los datos locales a Amplify
+
+Usa AWS CLI v2 con el comando `amplifygen3`, Docker y los clientes de PostgreSQL 17 o posteriores (`psql` y `pg_restore`). Haz la primera restauración sobre una base de pruebas nueva. Si el primer despliegue ya está listo y el esquema todavía está vacío, espera para crear usuarios en `/admin` hasta terminar la importación.
+
+Desde PowerShell en el proyecto, genera un respaldo de la base local fuera del repositorio. El archivo incluye usuarios y hashes de contraseñas, así que guárdalo en un lugar privado.
+
+```powershell
+$magieDump = Join-Path $env:TEMP 'magie-prueba-dev.dump'
+docker compose --env-file .env.local exec -T postgres pg_dump -U magie -d magie_facility --format=custom --schema=public --no-privileges --file=/tmp/magie-prueba-dev.dump
+docker compose --env-file .env.local cp postgres:/tmp/magie-prueba-dev.dump "$magieDump"
+```
+
+En AWS, abre el despliegue de `prueba-dev` y localiza el **ARN de la rama del backend**. Seleccionar el ARN evita restaurar la copia en otra base. Inicia sesión con tu perfil de AWS y confirma que apunta a la base de pruebas. Genera un token nuevo justo antes de restaurar.
+
+```powershell
+$magieBackend = 'ARN_DE_LA_RAMA_DEL_BACKEND'
+$magieToc = Join-Path $env:TEMP 'magie-prueba-dev.toc'
+pg_restore --list "$magieDump" |
+  Where-Object { $_ -notmatch '^\d+;\s+\d+\s+\d+\s+(SCHEMA\s+-\s+public|COMMENT\s+-\s+SCHEMA\s+public)(\s|$)' } |
+  Set-Content -LiteralPath "$magieToc" -Encoding utf8
+
+$magieDbUrl = aws amplifygen3 db token --branch-arn "$magieBackend" --output text --query uri
+if ($LASTEXITCODE -ne 0 -or -not $magieDbUrl) { throw 'No se pudo obtener la conexión de pruebas.' }
+try {
+  $magieExisting = psql --dbname="$magieDbUrl" -X -At -v ON_ERROR_STOP=1 -c "SELECT count(*) FROM pg_tables WHERE schemaname = 'public' AND tablename IN ('pages', 'services', 'users', 'payload_migrations');"
+  if ($LASTEXITCODE -ne 0) { throw 'No se pudo verificar la base de destino.' }
+  if ($magieExisting -ne '0') { throw 'La base de destino ya contiene tablas de Payload.' }
+  pg_restore --dbname="$magieDbUrl" --single-transaction --no-owner --no-privileges --use-list="$magieToc" "$magieDump"
+  if ($LASTEXITCODE -ne 0) { throw 'La restauración no se completó.' }
+} finally {
+  Remove-Variable magieDbUrl
+}
+```
+
+El respaldo lleva el esquema de Payload y su historial de migraciones. Para este primer traslado, restaura el respaldo en la base vacía antes de intentar inicializar las tablas. Después, comprueba `/admin`, los cuatro idiomas y las páginas de Servicios y Sobre nosotros desde la URL de Amplify.
 
 Los registros de Payload conservan los nombres de los archivos multimedia y las fotos locales se mantienen fuera de Git. Para reproducir las fotos y videos del sitio, prepara una copia de los archivos y un mecanismo de almacenamiento compatible con Amplify antes de validar el despliegue. El almacenamiento local que usa Payload en este repositorio requiere una adaptación para guardar archivos de forma persistente en Amplify.
 
