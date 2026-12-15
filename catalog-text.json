@@ -325,7 +325,7 @@
       "translations": {
         "es": {
           "slug": "limpieza-de-mantenimiento-periodico",
-          "title": "Limpieza de mantenimiento periódico",
+          "title": "Limpieza de mantenimiento",
           "summary": "Limpieza programada según la frecuencia y el uso de cada espacio.",
           "description": null,
           "seoTitle": null,
@@ -403,7 +403,7 @@
       "translations": {
         "es": {
           "slug": "limpieza-de-ventanas-cristales-y-fachadas",
-          "title": "Limpieza de ventanas, cristales y fachadas",
+          "title": "Limpieza de cristales y fachadas",
           "summary": "Limpieza de ventanas, superficies acristaladas y fachadas según el material y el acceso.",
           "description": null,
           "seoTitle": null,
@@ -598,7 +598,7 @@
       "translations": {
         "es": {
           "slug": "servicio-de-conserjeria",
-          "title": "Servicio de conserjería",
+          "title": "Servicio de conserje",
           "summary": "Atención diaria de edificios y apoyo en el cuidado de sus zonas comunes.",
           "description": null,
           "seoTitle": null,

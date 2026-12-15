@@ -569,6 +569,19 @@
   display: block;
   object-fit: contain;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .corporate-footer__social a > :is(img, svg) {
+    transition: transform .25s ease-out;
+  }
+  .corporate-footer__social a:focus-visible > :is(img, svg) {
+    transform: scale(1.15);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .corporate-footer__social a:hover > :is(img, svg) {
+    transform: scale(1.15);
+  }
+}
 .corporate-footer__bottom {
   display: flex;
   flex-wrap: wrap;

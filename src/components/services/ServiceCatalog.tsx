@@ -68,6 +68,7 @@ export default async function ServiceCatalog({
         categoryName: category.name,
         href: servicePath(locale, service.slug!),
         image: serviceImage(service, cover) || category.image,
+        hasCoverImage: Boolean(cover),
         focalX: cover ? image?.focalX : category.focalX,
         focalY: cover ? image?.focalY : category.focalY,
         alt: image?.alt || "",

@@ -9,6 +9,7 @@ import { catalogMessages } from "@/i18n/catalog-messages";
 import Reveal from "@/components/home/Reveal";
 import AboutMotion from "@/components/about/AboutMotion";
 import { Fragment } from "react";
+import SiteIcon from "@/components/ui/SiteIcon";
 import { publicMessages } from "@/i18n/public-messages";
 import { companyContact } from "@/lib/public-services";
 import { contactSegments } from "@/lib/menu-routes";
@@ -66,7 +67,6 @@ export default async function ServicesLanding({
   const whatsapp = /^[1-9]\d{6,14}$/.test(phone)
     ? buildWhatsAppUrl(phone, content?.quoteMessage || ui.quoteMessage)
     : undefined;
-  const callNumber = company.phone.replace(/[^\d+]/g, "") || (whatsapp ? `+${phone}` : "");
   const quoteHref = whatsapp || "/" + locale + "/" + contactSegments[locale];
   const image = page?.heroImage;
   const heroImage = image && typeof image === "object" ? image : undefined;
@@ -88,7 +88,7 @@ export default async function ServicesLanding({
         defaultEyebrow={company.name}
         title={content?.heroTitle || page?.title || ui.servicesTitle}
         defaultTitle={page?.title || ui.servicesTitle}
-        subtitle={content?.heroSubtitle}
+        subtitle={content?.heroSubtitle || t.subtitle}
         image={imageURL}
         focalX={heroImage?.focalX}
         focalY={heroImage?.focalY}
@@ -138,7 +138,8 @@ export default async function ServicesLanding({
             target={whatsapp ? "_blank" : undefined}
             rel={whatsapp ? "noopener noreferrer" : undefined}
           >
-            <PageText path="servicesContent.quoteLabel" label="Botón de la cotización" value={content?.quoteLabel || (whatsapp ? ui.quoteWhatsApp : t.contact)} fallback={whatsapp ? ui.quoteWhatsApp : t.contact}/> ↗
+            <PageText path="servicesContent.quoteLabel" label="Botón de la cotización" value={content?.quoteLabel || (whatsapp ? ui.quote : t.contact)} fallback={whatsapp ? ui.quote : t.contact}/>
+            <SiteIcon name={whatsapp ? "message" : "arrow-up-right"} />
           </a>
         </section>
         </QuoteMotion>

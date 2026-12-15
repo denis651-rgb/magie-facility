@@ -1,0 +1,17 @@
+::view-transition-group(.service-photo-morph) {
+  animation-duration: 400ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-image-pair(.service-photo-morph) {
+  overflow: clip;
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.service-photo-morph),
+  ::view-transition-old(.service-photo-morph),
+  ::view-transition-new(.service-photo-morph) {
+    animation-duration: 0s;
+  }
+}

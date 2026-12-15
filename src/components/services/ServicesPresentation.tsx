@@ -26,7 +26,7 @@ export default function ServicesPresentation({
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (preference.matches) return;
     const targets = element.querySelectorAll<HTMLElement>(
-      ".services-presentation__block",
+      ".services-presentation__block, .services-presentation__media",
     );
     const observer = new IntersectionObserver(
       (entries) => {
@@ -56,7 +56,9 @@ export default function ServicesPresentation({
   }, [Boolean(editor)]);
   return (
     <div className={`service-copy services-presentation${showPhoto ? " services-presentation--with-photo" : ""}`} ref={root}>
-      {showPhoto && <PageHeroImage path="servicesContent.presentationImage" className="services-presentation__photo" src={photo?.src} alt={photo?.alt ?? ""} sizes="auto, (max-width: 720px) 90vw, 40vw" style={{objectPosition: `${photo?.focalX ?? 50}% ${photo?.focalY ?? 50}%`}}/>}
+      {showPhoto && <div className="services-presentation__media">
+        <PageHeroImage path="servicesContent.presentationImage" className="services-presentation__photo" src={photo?.src} alt={photo?.alt ?? ""} loading="lazy" sizes="auto, (max-width: 720px) 90vw, 40vw" style={{objectPosition: `${photo?.focalX ?? 50}% ${photo?.focalY ?? 50}%`}}/>
+      </div>}
       <div className="services-presentation__copy">
       {(introTitle || introText || editor) && (
         <div className="services-presentation__block">

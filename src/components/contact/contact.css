@@ -417,9 +417,19 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .contact-detail-icon,
-  .contact-social-grid > a > svg {
+  .contact-detail-icon {
     transition: background-color .25s ease-out, color .25s ease-out;
+  }
+  .contact-social-grid > a > svg {
+    transition: background-color .25s ease-out, color .25s ease-out, transform .25s ease-out;
+  }
+  .contact-social-grid > a:focus-visible > svg {
+    transform: scale(1.15);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .contact-social-grid > a:hover > svg {
+    transform: scale(1.15);
   }
 }
 .contact-social-grid strong {
