@@ -31,6 +31,13 @@
   color: #fff;
   text-align: center;
 }
+@media (min-width: 1024px) {
+  .about-banner {
+    min-height: 70vh;
+    min-height: 70svh;
+  }
+}
+
 .about-banner__image,
 .about-banner__video,
 .about-banner__video video {
@@ -207,8 +214,28 @@
   overflow-wrap: anywhere;
 }
 .about-stats__value {
+  font-variant-numeric: tabular-nums;
   color: #0a454b;
   font: 700 calc(clamp(2.4rem, 6vw, 4.25rem) * var(--magie-font-scale, 1)) / 1 var(--public-display-font);
+}
+.about-stats__icon {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background: #deefeb;
+  color: #0a454b;
+}
+.about-stats__accessible-value {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .about-stats__label {
   color: var(--about-ink);
@@ -285,6 +312,36 @@
 @keyframes about-values-scroll {
   to { transform: translateX(-50%); }
 }
+.about-commitment {
+  padding-block: clamp(56px, 9vw, 112px);
+  background: #0a454b;
+  color: #fff;
+  text-align: center;
+}
+.about-commitment .about-container {
+  margin-block: 0;
+}
+.about-commitment h2 {
+  margin: 0;
+  color: #d3ec72;
+}
+.about-commitment blockquote {
+  max-width: 29ch;
+  margin: 18px auto 24px;
+  font-family: var(--public-display-font);
+  font-size: calc(clamp(1.9rem, 5vw, 3.5rem) * var(--magie-font-scale, 1));
+  font-weight: 700;
+  line-height: 1.12;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.about-commitment blockquote p { margin: 0; }
+.about-commitment figcaption {
+  font-size: calc(.8rem * var(--magie-font-scale, 1));
+  font-weight: 700;
+  letter-spacing: .09em;
+}
+
 .about-purpose {
   padding-block: 72px;
 }
