@@ -165,20 +165,14 @@ export function RecordVisualEditor({
                   Tipografía del sitio
                 </button>
               )}
-              <button
-                type="button"
-                aria-pressed={!mobile}
-                onClick={() => setMobile(false)}
-              >
-                Escritorio
-              </button>
-              <button
-                type="button"
-                aria-pressed={mobile}
-                onClick={() => setMobile(true)}
-              >
-                Móvil
-              </button>
+              <div className="why-visual-viewport" role="group" aria-label="Tamaño de la vista previa">
+                <button type="button" aria-pressed={!mobile} onClick={() => setMobile(false)}>
+                  Escritorio
+                </button>
+                <button type="button" aria-pressed={mobile} onClick={() => setMobile(true)}>
+                  Móvil
+                </button>
+              </div>
               <button
                 type="button"
                 aria-pressed={!editable}
@@ -192,9 +186,6 @@ export function RecordVisualEditor({
       </div>
       {visual && (
         <>
-          {kind === 'standard' && typographyOpen && !locked && (
-            <SiteTypographyPanel iframe={iframe} onClose={() => setTypographyOpen(false)} />
-          )}
           <p className="why-visual-help">
             Haz clic en los textos para escribir. Los controles junto a las
             fotos y relaciones abren su edición. Utiliza{' '}
@@ -222,18 +213,23 @@ export function RecordVisualEditor({
               Cargando la ficha editable…
             </p>
           )}
-          <div className="why-visual-canvas" data-mobile={mobile}>
-            <iframe
-              ref={iframe}
-              key={`${kind}-${id}-${locale}`}
-              title={`${label} editable`}
-              src={`/${locale}/editor/${kind}/${id}`}
-              onLoad={() => {
-                setReady(false)
-                connect()
-              }}
-              referrerPolicy="same-origin"
-            />
+          <div className="why-visual-workspace">
+            {kind === 'standard' && typographyOpen && !locked && (
+              <SiteTypographyPanel iframe={iframe} onClose={() => setTypographyOpen(false)} />
+            )}
+            <div className="why-visual-canvas" data-mobile={mobile}>
+              <iframe
+                ref={iframe}
+                key={`${kind}-${id}-${locale}`}
+                title={`${label} editable`}
+                src={`/${locale}/editor/${kind}/${id}`}
+                onLoad={() => {
+                  setReady(false)
+                  connect()
+                }}
+                referrerPolicy="same-origin"
+              />
+            </div>
           </div>
           <p className="why-visual-footnote">
             {kind === 'project'

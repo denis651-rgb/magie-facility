@@ -1304,6 +1304,9 @@ export interface SiteSetting {
   };
   whatsappGreeting?: string | null;
   whatsappWelcome?: string | null;
+  /**
+   * Se usa como icono de la pestaña cuando no hay un logotipo disponible en Datos de la empresa.
+   */
   favicon?: (number | null) | Media;
   whatsappDefaultMessage?: string | null;
   seoDefaultTitle?: string | null;

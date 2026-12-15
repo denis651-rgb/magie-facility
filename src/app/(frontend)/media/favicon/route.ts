@@ -7,13 +7,22 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   const payload = await getPayload({ config });
-  const { favicon } = await payload.findGlobal({
-    slug: "site-settings",
-    depth: 1,
-    overrideAccess: true,
-  });
-  const file = await readPublicImage(payload, typeof favicon === "object" ? favicon : undefined).catch(() => undefined);
-  if (file) {
+  const [{ logo }, { favicon }] = await Promise.all([
+    payload.findGlobal({ slug: "company-settings", depth: 0, select: { logo: true }, overrideAccess: true }),
+    payload.findGlobal({ slug: "site-settings", depth: 0, select: { favicon: true }, overrideAccess: true }),
+  ]);
+  for (const candidate of [logo, favicon]) {
+    const id = typeof candidate === "object" ? candidate?.id : candidate;
+    if (!id) continue;
+    const media = await payload.findByID({
+      collection: "media",
+      id,
+      depth: 0,
+      overrideAccess: true,
+      disableErrors: true,
+    });
+    const file = await readPublicImage(payload, media).catch(() => undefined);
+    if (!file) continue;
     const png = await sharp(file).autoOrient().resize(64, 64, {
       fit: "contain",
       background: "#00000000",

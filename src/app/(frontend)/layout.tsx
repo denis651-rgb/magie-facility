@@ -12,7 +12,7 @@ import { Footer } from "@/components/layout/Footer";
 import { contactSegments } from "@/lib/menu-routes";
 import { publicMessages } from "@/i18n/public-messages";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import { brandFaviconUrl, brandLogoUrl } from "@/lib/brand-media";
+import { brandFaviconUrl, brandLogoUrl, selectedBrandLogoUrl } from "@/lib/brand-media";
 import { normalizeSiteTypography, typographyStyle, typographyStyleId } from "@/lib/site-typography";
 import config from "@payload-config";
 import { getPayload } from "payload";
@@ -27,10 +27,21 @@ import { Suspense, type ReactNode } from "react";
 import Loading from "./loading";
 import { PublicLoading } from "./public-loading";
 
-export const metadata: Metadata = {
-  title: "MAGIE FACILITY SERVICE C&D",
-  icons: { icon: { url: brandFaviconUrl, type: "image/png", sizes: "64x64" } },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const payload = await getPayload({ config });
+  const { logo } = await payload.findGlobal({
+    slug: "company-settings",
+    depth: 0,
+    select: { logo: true },
+    overrideAccess: true,
+  });
+  const logoId = typeof logo === "object" ? logo?.id : logo;
+  const url = logoId ? `${brandFaviconUrl}?logo=${logoId}` : brandFaviconUrl;
+  return {
+    title: "MAGIE FACILITY SERVICE C&D",
+    icons: { icon: { url, type: "image/png", sizes: "64x64" } },
+  };
+}
 
 export default async function Layout({ children }: { children: ReactNode }) {
   const requestedLocale = (await headers()).get("x-magie-locale") || "es";
@@ -89,7 +100,7 @@ async function PublicLayout({
   const quoteHref = phone
     ? buildWhatsAppUrl(phone, publicMessages[locale].quoteMessage)
     : contactHref;
-  const logoSrc = brandLogoUrl;
+  const logoSrc = selectedBrandLogoUrl(company.logo) ?? brandLogoUrl;
   return (
     <>
       <PublicHeader

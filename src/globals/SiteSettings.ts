@@ -45,6 +45,7 @@ export const SiteSettings: GlobalConfig = {
       label: "Ícono del sitio",
       type: "upload",
       relationTo: "media",
+      admin: { description: "Se usa como icono de la pestaña cuando no hay un logotipo disponible en Datos de la empresa." },
     },
     {
       name: "whatsappDefaultMessage",

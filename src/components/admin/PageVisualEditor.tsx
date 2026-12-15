@@ -133,14 +133,15 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
           {design==='home' && <button type="button" aria-expanded={panel === homeVideoPath} onClick={() => setPanel(panel === homeVideoPath ? undefined : homeVideoPath)}>Cambiar video de portada</button>}
           {!readOnly && <button type="button" aria-expanded={typographyOpen} onClick={() => setTypographyOpen(!typographyOpen)}>Tipografía del sitio</button>}
           {isAbout && <button type="button" aria-expanded={panel === aboutMediaPath} onClick={() => setPanel(panel === aboutMediaPath ? undefined : aboutMediaPath)}>Portada</button>}
-          <button type="button" aria-pressed={!mobile} onClick={() => setMobile(false)}>Escritorio</button>
-          <button type="button" aria-pressed={mobile} onClick={() => setMobile(true)}>Móvil</button>
+          <div className="why-visual-viewport" role="group" aria-label="Tamaño de la vista previa">
+            <button type="button" aria-pressed={!mobile} onClick={() => setMobile(false)}>Escritorio</button>
+            <button type="button" aria-pressed={mobile} onClick={() => setMobile(true)}>Móvil</button>
+          </div>
           <button type="button" aria-pressed={!editable} onClick={() => setEditable(!editable)}>{editable ? 'Ver sin marcas' : 'Activar edición'}</button>
         </>}
       </div>
     </div>
     {visual && <>
-      {typographyOpen && !readOnly && <SiteTypographyPanel iframe={iframe} onClose={() => setTypographyOpen(false)} />}
       <p className="why-visual-help">{isContact ? 'Haz clic en los textos, etiquetas o ayudas de los campos para editarlos. Los campos de esta vista no envían solicitudes.' : 'Haz clic en un texto para escribir o en la fotografía para cambiarla.'} Utiliza <strong>Guardar borrador</strong> o <strong>Publicar cambios</strong> arriba. La cabecera, el pie y los datos compartidos se gestionan en sus ajustes.</p>
       {panel === homeVideoPath ? (
         <section className="why-visual-image-panel" aria-label="Cambiar video de portada">
@@ -179,12 +180,15 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
         }} /></FieldPathContext>
       </section>}
       {!ready && <p className="why-visual-loading" role="status">Cargando la página para editar… Si no aparece, puedes utilizar el formulario completo.</p>}
-      <div className="why-visual-canvas" data-mobile={mobile}>
-        <iframe
-          key={`${id}-${locale}-${previewKind}`} ref={iframe} title={`Página ${previewTitles[previewKind]} editable`}
-          src={`/${locale}/editor/${previewKind}/${id}`} onLoad={() => { setReady(false); connectFrame() }}
-          referrerPolicy="same-origin"
-        />
+      <div className="why-visual-workspace">
+        {typographyOpen && !readOnly && <SiteTypographyPanel iframe={iframe} onClose={() => setTypographyOpen(false)} />}
+        <div className="why-visual-canvas" data-mobile={mobile}>
+          <iframe
+            key={`${id}-${locale}-${previewKind}`} ref={iframe} title={`Página ${previewTitles[previewKind]} editable`}
+            src={`/${locale}/editor/${previewKind}/${id}`} onLoad={() => { setReady(false); connectFrame() }}
+            referrerPolicy="same-origin"
+          />
+        </div>
       </div>
       <p className="why-visual-footnote">{contentHelp[design] || (isContact ? 'Los teléfonos, WhatsApp, correo, dirección del mapa y perfiles sociales se editan en Datos de la empresa. Para añadir, ordenar o eliminar preguntas, abre Ver formulario completo → Preguntas frecuentes. Allí también puedes ocultar esta sección. El canal de solicitud y las opciones de redes están en el formulario completo.' : isAbout ? 'Puedes editar los textos y las tres fotografías. Para añadir, ordenar o eliminar valores y aprobar los textos corporativos, utiliza Ver formulario completo. La vista de edición no muestra animaciones.' : 'Los cambios se muestran aquí antes de publicarse. Para añadir, ordenar o eliminar tarjetas, cambiar iconos o editar las opciones de Google, abre «Ver formulario completo». ')}</p>
     </>}
