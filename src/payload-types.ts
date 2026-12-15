@@ -443,7 +443,7 @@ export interface Page {
      */
     bannerMedia?: ('video' | 'image') | null;
     /**
-     * Pega el enlace de un video que permita reproducirse en otros sitios. Si vacías el campo, se usa el video local.
+     * Pega un enlace HTTPS directo a un archivo MP4 o WebM. Si el campo está vacío o contiene un enlace anterior de YouTube, se usa el video local.
      */
     bannerVideoUrl?: string | null;
     bannerTitle?: string | null;

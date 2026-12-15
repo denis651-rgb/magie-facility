@@ -1,5 +1,6 @@
 import type { Field, SelectField, TextField } from "payload";
 import { youtubeVideoId } from "@/lib/youtube-video";
+import { directAboutBannerVideo } from "@/lib/about-banner-video";
 
 export const aboutBannerMediaField = {
   name: "bannerMedia",
@@ -20,18 +21,18 @@ export const aboutBannerMediaField = {
 
 export const aboutBannerVideoField = {
   name: "bannerVideoUrl",
-  label: "Enlace de YouTube del video de portada",
+  label: "Enlace directo del video de portada",
   type: "text",
   maxLength: 2048,
   admin: {
-    description: "Pega el enlace de un video que permita reproducirse en otros sitios. Si vacías el campo, se usa el video local.",
+    description: "Pega un enlace HTTPS directo a un archivo MP4 o WebM. Si el campo está vacío o contiene un enlace anterior de YouTube, se usa el video local.",
   },
   validate: (value: unknown) => {
     if (value == null) return true;
-    if (typeof value === "string" && (!value.trim() || (value.length <= 2048 && youtubeVideoId(value)))) {
+    if (typeof value === "string" && (!value.trim() || (value.length <= 2048 && (directAboutBannerVideo(value) || youtubeVideoId(value))))) {
       return true;
     }
-    return "Ingresa un enlace HTTPS válido de YouTube.";
+    return "Ingresa un enlace HTTPS directo a un archivo MP4 o WebM.";
   },
 } satisfies TextField;
 

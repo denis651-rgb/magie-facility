@@ -17,7 +17,7 @@ export default function MetricCounter({ value }: { value: string }) {
 
     let frame = 0;
     let startedAt: number | undefined;
-    const duration = 1100;
+    const duration = 1800;
     function tick(time: number) {
       startedAt ??= time;
       const progress = Math.min((time - startedAt) / duration, 1);
