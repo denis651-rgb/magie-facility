@@ -27,6 +27,14 @@ PostgreSQL escucha en `127.0.0.1:5433`. Docker conserva los datos en un volumen 
 
 Payload guarda los archivos multimedia en `media/` por defecto. Para moverlos a otro directorio, detén la aplicación, copia los archivos existentes a la nueva ubicación, configura `MEDIA_STORAGE_PATH` en `.env.local` y vuelve a iniciarla. PostgreSQL conserva sus referencias. El respaldo requiere la base y ese directorio.
 
+## Entorno de pruebas en AWS Amplify
+
+Conecta `prueba-dev` a una aplicación de pruebas en **AWS Amplify Gen 3** con el plan Basic. El archivo `amplify.jsonc` configura el adaptador genérico de Next.js para el despliegue SSR. En Git, integra primero los cambios del equipo en `prueba-dev` y promueve a `main` los que superen las pruebas.
+
+Configura `DATABASE_URL` y `PAYLOAD_SECRET` como secretos del entorno de Amplify. Usa una base PostgreSQL de pruebas accesible desde el servicio. Restaura una copia de los datos que quieras probar y aplica las migraciones pendientes con `npm run payload -- migrate`, apuntando a esa base. Configura `NEXT_PUBLIC_SERVER_URL` con la URL HTTPS asignada al sitio de pruebas.
+
+Los registros de Payload conservan los nombres de los archivos multimedia y las fotos locales se mantienen fuera de Git. Para reproducir las fotos y videos del sitio, prepara una copia de los archivos y un mecanismo de almacenamiento compatible con Amplify antes de validar el despliegue. El almacenamiento local que usa Payload en este repositorio requiere una adaptación para guardar archivos de forma persistente en Amplify.
+
 En el administrador, cambia el logotipo en **Configuración → Datos de la empresa → Logotipo** y el favicon en **Configuración → Configuración del sitio → Ícono del sitio**. Ambas selecciones se aplican al sitio y al panel. Al eliminar archivos, Payload comprueba también si están vinculados en versiones anteriores.
 
 Las migraciones inicializan la página **Servicios** en las bases que aún no tienen esa página. Ábrela en `/es/paginas/servicios` y edita sus textos e imagen principal en **Admin → Contenido → Páginas → Servicios**. Ahí encontrarás las pestañas de portada, presentación, catálogo y cotización. Las categorías y fichas se gestionan desde **Catálogo**.
