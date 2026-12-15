@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { resetPasswordRequirements } from "@/lib/admin-password";
 
 const tracks = [
   "M 1586 311 C 1270 287 1130 456 975 581 C 834 690 703 710 520 701 C 282 690 109 572 -50 500",
@@ -62,12 +63,14 @@ export default function AdminLoginBubbles({ children }: { children: ReactNode })
   const [surface, setSurface] = useState<Element | null>(null);
 
   useEffect(() => {
-    setSurface(document.querySelector(".template-minimal:is(.login, .forgot-password)"));
+    setSurface(document.querySelector(".template-minimal:is(.login, .forgot-password, :has(.reset-password__wrap))"));
   }, [pathname]);
+  const resetHeader = surface?.querySelector(".reset-password__wrap:has(form) .form-header");
 
   return (
     <>
       {children}
+      {resetHeader && createPortal(<p>{resetPasswordRequirements}</p>, resetHeader)}
       {surface && createPortal(
         <svg className="magie-login-bubbles" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
