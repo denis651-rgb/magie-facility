@@ -21,6 +21,7 @@ import { SiteSettings } from "./globals/SiteSettings";
 import { ContactPage } from "./globals/ContactPage";
 import { defaultLocale, locales, localeLabels } from "./i18n/config";
 import { brandFaviconUrl } from "./lib/brand-media";
+import { configurePayloadEmail } from "./lib/payload-email";
 
 const srcDir = path.dirname(fileURLToPath(import.meta.url));
 const serverURL = process.env.NEXT_PUBLIC_SERVER_URL || process.env.AMPLIFY_APP_URL;
@@ -77,6 +78,7 @@ export default buildConfig({
     ? [`http://${localOrigin[1] === "localhost" ? "127.0.0.1" : "localhost"}${localOrigin[2] ?? ""}`]
     : [],
   secret: process.env.PAYLOAD_SECRET ?? "",
+  email: configurePayloadEmail(),
   typescript: { outputFile: path.join(srcDir, "payload-types.ts") },
   db: postgresAdapter({
     pool,

@@ -36,6 +36,7 @@
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
     "@gsap/react": "^2.1.2",
     "@payloadcms/db-postgres": "3.94.2",
+    "@payloadcms/email-nodemailer": "3.94.2",
     "@payloadcms/next": "3.94.2",
     "@payloadcms/richtext-lexical": "3.94.2",
     "@payloadcms/translations": "3.94.2",

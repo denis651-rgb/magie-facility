@@ -37,6 +37,12 @@ Payload guarda los archivos multimedia en `media/` por defecto. Para moverlos a 
 4. Despliega `prueba-dev`. Amplify proporciona los datos de conexión del backend al servidor. El conector de AWS obtiene los tokens de PostgreSQL y renueva las credenciales para conexiones nuevas. En local, Payload sigue leyendo `DATABASE_URL`. Los usuarios de `/admin` se gestionan desde Payload.
 5. Si necesitas fijar el origen, configura `NEXT_PUBLIC_SERVER_URL` con la URL HTTPS de Amplify y vuelve a desplegar. La app usa `AMPLIFY_APP_URL` como origen cuando AWS la proporciona y no hay un valor explícito.
 
+### Enviar correos de recuperación de Payload
+
+En **Environment variables** de Amplify, agrega `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` y `SMTP_FROM_ADDRESS` al entorno que despliega `prueba-dev`. Usa el servidor SMTP de tu proveedor y una dirección remitente que ese proveedor haya autorizado. Configura `SMTP_PASSWORD` como **Secret** con alcance **All** para que esté disponible en el servidor Next.js. Usa el puerto 587 con STARTTLS o el 465 con TLS directo. Si omites el puerto, se usa el 587.
+
+Vuelve a desplegar y prueba **¿Olvidaste tu contraseña?** con una cuenta administradora de pruebas. Confirma que el correo llega y que el enlace abre el formulario de restablecimiento en la URL de Amplify. `NEXT_PUBLIC_SERVER_URL` puede fijar esa dirección si usas un dominio personalizado.
+
 ### Llevar los datos locales a Amplify
 
 Usa AWS CLI v2 con el comando `amplifygen3`, Docker y los clientes de PostgreSQL 17 o posteriores (`psql` y `pg_restore`). Haz la primera restauración sobre una base de pruebas nueva. Si el primer despliegue ya está listo y el esquema todavía está vacío, espera para crear usuarios en `/admin` hasta terminar la importación.
