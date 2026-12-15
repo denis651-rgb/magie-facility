@@ -11,7 +11,7 @@ export async function GET(request: Request) {
     depth: 1,
     overrideAccess: true,
   });
-  const image = await servePublicImage(request, typeof logo === "object" ? logo : undefined);
+  const image = await servePublicImage(payload, request, typeof logo === "object" ? logo : undefined);
   if (image.status !== 404) return image;
   return new Response(null, {
     status: 307,

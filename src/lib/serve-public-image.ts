@@ -1,6 +1,8 @@
 import { readFile, stat } from "node:fs/promises";
 import sharp from "sharp";
 import type { Media } from "@/payload-types";
+import type { Payload } from "payload";
+import { readAmplifyImage, useAmplifyMedia } from "./amplify-media";
 import { mediaFilePath } from "./media-storage";
 import { cardImageWidths, heroImageWidths } from "./responsive-media";
 
@@ -12,7 +14,13 @@ export function storedImagePath(media: Media | null | undefined): string | undef
   return mediaFilePath(media.filename);
 }
 
-export async function servePublicImage(request: Request, media: Media | null | undefined) {
+export async function readPublicImage(payload: Payload, media: Media | null | undefined) {
+  const file = storedImagePath(media);
+  if (!file) return;
+  return useAmplifyMedia ? readAmplifyImage(payload, media!.filename!) : readFile(file);
+}
+
+export async function servePublicImage(payload: Payload, request: Request, media: Media | null | undefined) {
   const file = storedImagePath(media);
   if (!file) return new Response(null, { status: 404 });
   const requestedWidth = new URL(request.url).searchParams.get("width");
@@ -27,6 +35,13 @@ export async function servePublicImage(request: Request, media: Media | null | u
   });
 
   try {
+    if (useAmplifyMedia) {
+      const original = await readPublicImage(payload, media);
+      if (!original) return new Response(null, { status: 404 });
+      const image = width === null ? original : await resizeImage(original, width);
+      headers.set("Content-Type", width === null ? media!.mimeType! : "image/webp");
+      return new Response(new Uint8Array(image), { headers });
+    }
     if (width !== null) {
       const { size, mtimeMs } = await stat(file);
       const etag = `W/"webp1-${width}-${size}-${mtimeMs}"`;
@@ -36,11 +51,7 @@ export async function servePublicImage(request: Request, media: Media | null | u
       if (request.headers.get("if-none-match") === etag) {
         return new Response(null, { status: 304, headers });
       }
-      const resized = await sharp(file)
-        .autoOrient()
-        .resize({ width, withoutEnlargement: true })
-        .webp({ quality: 82 })
-        .toBuffer();
+      const resized = await resizeImage(file, width);
       headers.set("Content-Type", "image/webp");
       return new Response(new Uint8Array(resized), { headers });
     }
@@ -50,4 +61,12 @@ export async function servePublicImage(request: Request, media: Media | null | u
   } catch {
     return new Response(null, { status: 404 });
   }
+}
+
+function resizeImage(input: string | Buffer, width: number) {
+  return sharp(input)
+    .autoOrient()
+    .resize({ width, withoutEnlargement: true })
+    .webp({ quality: 82 })
+    .toBuffer();
 }

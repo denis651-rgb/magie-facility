@@ -1,5 +1,5 @@
 import config from "@payload-config";
-import { storedImagePath } from "@/lib/serve-public-image";
+import { readPublicImage } from "@/lib/serve-public-image";
 import { getPayload } from "payload";
 import sharp from "sharp";
 
@@ -12,7 +12,7 @@ export async function GET() {
     depth: 1,
     overrideAccess: true,
   });
-  const file = storedImagePath(typeof favicon === "object" ? favicon : undefined);
+  const file = await readPublicImage(payload, typeof favicon === "object" ? favicon : undefined).catch(() => undefined);
   if (file) {
     const png = await sharp(file).autoOrient().resize(64, 64, {
       fit: "contain",
