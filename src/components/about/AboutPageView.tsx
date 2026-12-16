@@ -1,7 +1,7 @@
-import AboutBannerVideo from "./AboutBannerVideo";
-import { youtubeVideoId } from "@/lib/youtube-video";
+import HeroVideo from "@/components/home/HeroVideo";
+import { defaultAboutBannerVideo, directAboutBannerVideo } from "@/lib/about-banner-video";
 import SiteIcon from "@/components/ui/SiteIcon";
-import {createElement, type ReactNode} from 'react'
+import {createElement, type CSSProperties, type ReactNode} from 'react'
 import type {Locale} from '@/i18n/config'
 import type {Media, Page, CompanySetting} from '@/payload-types'
 import {publicMessages} from '@/i18n/public-messages'
@@ -10,6 +10,29 @@ import InlineVisualText, {type VisualTextTag} from '@/components/visual-editor/I
 import PublicImage from '@/components/layout/PublicImage'
 import AboutMotion from './AboutMotion'
 import ValueIcon from './ValueIcon'
+import MetricCounter from './MetricCounter'
+import RevealHeading from './RevealHeading'
+
+const metricIcons = { experience: 'calendar-clock', cities: 'globe', trainedStaff: 'users' } as const
+
+const commitment = {
+  es: {
+    title: 'Nuestro compromiso',
+    quote: 'No solo cuidamos instalaciones, cuidamos la confianza que nuestros clientes depositan en nosotros.',
+  },
+  de: {
+    title: 'Unser Engagement',
+    quote: 'Wir kümmern uns nicht nur um Gebäude und Anlagen, sondern auch um das Vertrauen, das unsere Kunden in uns setzen.',
+  },
+  fr: {
+    title: 'Notre engagement',
+    quote: 'Nous prenons soin de vos installations et de la confiance que nos clients nous accordent.',
+  },
+  it: {
+    title: 'Il nostro impegno',
+    quote: 'Ci prendiamo cura delle strutture e della fiducia che i nostri clienti ripongono in noi.',
+  },
+} satisfies Record<Locale, { title: string; quote: string }>
 
 const statsCopy = {
   es: { title: 'MAGIE en cifras', experience: 'Años de experiencia', cities: 'Ciudades atendidas', staff: 'Personal capacitado' },
@@ -29,17 +52,20 @@ export type AboutVisualControls = {
 export default function AboutPageView({page,locale,company,quoteHref,whatsapp:validPhone,introFallback,introFallbackText,controls}: AboutViewProps & {controls?:AboutVisualControls}) {
   const t = publicMessages[locale]
   const about = page.about
+  const bannerVideoSrc = directAboutBannerVideo(about?.bannerVideoUrl) ?? defaultAboutBannerVideo
   const stats = statsCopy[locale]
-  const indicators = [
+  const indicators = ([
     { key: 'experience', value: about?.experienceValue?.trim() || '+5', label: about?.experienceLabel?.trim() || stats.experience },
     { key: 'cities', value: about?.citiesValue?.trim() || '', label: about?.citiesLabel?.trim() || stats.cities },
     { key: 'trainedStaff', value: about?.trainedStaffValue?.trim() || '100%', label: about?.trainedStaffLabel?.trim() || stats.staff },
-  ].filter(({ value }) => value || controls?.editable)
+  ] satisfies { key: keyof typeof metricIcons; value: string; label: string }[]).filter(({ value }) => value || controls?.editable)
   const name = company.tradeName || 'MAGIE Facility Service C&D'
   const button = about?.buttonLabel || t.quoteShort
   const text = (field: string, value: string, label: string, as: VisualTextTag, className?: string, id?: string) => {
     const textClass = ['about-text',className].filter(Boolean).join(' ')
-    return controls ? <InlineVisualText path={`about.${field}`} {...{value,label,as,id}} className={textClass} multiline={aboutMultilineFields.has(field)} editable={controls.editable} onChange={controls.onChange} /> : createElement(as,{id,className:textClass,'data-reveal':['bannerTitle','valuesTitle','purposeTitle'].includes(field) ? 'up' : undefined},value)
+    if (controls) return <InlineVisualText path={`about.${field}`} {...{value,label,as,id}} className={textClass} multiline={aboutMultilineFields.has(field)} editable={controls.editable} onChange={controls.onChange} />
+    if (as === 'h1' || as === 'h2') return <RevealHeading as={as} {...{value,id}} className={textClass} />
+    return createElement(as, { id, className: textClass, 'data-reveal': field === 'bannerSubtitle' ? 'subtitle' : undefined }, value)
   }
   const imageSrc = (image: Media | number) => '/media/paginas/' + page.id + '?media=' + (typeof image === 'object' ? image.id : image)
   const position = (image: Media | number, defaultY = 50) => typeof image === 'object' ? `${image.focalX ?? 50}% ${image.focalY ?? defaultY}%` : undefined
@@ -58,7 +84,7 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
     return controls?.editable ? <div className="about-edit-photo">
       {picture || <div className="about-photo about-photo-pending">Imagen pendiente</div>}
       <button type="button" className="why-edit-image" onClick={() => controls.onImage(path)}>{image ? 'Cambiar' : 'Añadir'} {aboutImageLabels[path].toLowerCase()}</button>
-    </div> : picture
+    </div> : picture && <div className="about-photo-frame">{picture}</div>
   }
   const content = (
       <main className="about-page" lang={locale}>
@@ -75,7 +101,7 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
             />
           )}
           {about?.bannerMedia !== "image" && (
-            <AboutBannerVideo videoId={youtubeVideoId(about?.bannerVideoUrl ?? "")} />
+            <HeroVideo key={bannerVideoSrc} src={bannerVideoSrc} className="about-banner__video" />
           )}
           <div className="about-banner__shade" />
           <div className="about-container about-banner__content">
@@ -89,10 +115,11 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
           className="about-container about-intro"
           aria-labelledby="about-intro-title"
         >
-          <div className="about-intro__copy" data-reveal="left">
-            <p className="about-eyebrow">{t.about}</p>
+          <div className="about-intro__copy" data-reveal="intro">
             {text('introTitle', about?.introTitle || t.who, 'Título de la presentación', 'h2', undefined, 'about-intro-title')}
-            {(about?.introText || controls) ? text('introText', about?.introText || introFallbackText, 'Presentación de la empresa', 'p', 'about-prose') : introFallback}
+            <div data-reveal="paragraph">
+              {(about?.introText || controls) ? text('introText', about?.introText || introFallbackText, 'Presentación de la empresa', 'p', 'about-prose') : introFallback}
+            </div>
             <a
               className="about-button"
               href={quoteHref}
@@ -105,6 +132,7 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
           </div>
           {(first || second || controls?.editable) && (
             <div
+              data-reveal="photos"
               className={
                 "about-photos" + (!second && !controls?.editable ? " about-photos--single" : "")
               }
@@ -121,7 +149,10 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
             <ul className="about-stats__list" role="list">
               {indicators.map(({ key, value, label }) => (
                 <li className="about-stats__card" data-reveal="up" key={key}>
-                  {text(`${key}Value`, value, `Cifra de ${label}`, 'span', 'about-stats__value')}
+                  <span className="about-stats__icon"><SiteIcon name={metricIcons[key]} /></span>
+                  {controls
+                    ? text(`${key}Value`, value, `Cifra de ${label}`, 'span', 'about-stats__value')
+                    : <MetricCounter value={value} />}
                   {text(`${key}Label`, label, `Etiqueta de ${label}`, 'span', 'about-stats__label')}
                 </li>
               ))}
@@ -138,9 +169,9 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
               <p className="about-eyebrow">{name}</p>
               {text('valuesTitle', about.valuesTitle || t.values, 'Título de valores', 'h2', undefined, 'about-values-title')}
             </div>
-              <div className="about-values__strip" data-marquee><div className="about-values__track">{(controls ? [false] : [false,true]).map(duplicate => <ul className="about-values__list" key={String(duplicate)} aria-hidden={duplicate || undefined} role="list">
+              <div className="about-values__strip" data-marquee style={{ '--about-values-entry-time': `${600 + (about.values.length - 1) * 100}ms` } as CSSProperties}><div className="about-values__track">{(controls ? [false] : [false,true]).map(duplicate => <ul className="about-values__list" key={String(duplicate)} aria-hidden={duplicate || undefined} role="list">
                 {(about.values || []).map((value, index) => (
-                  <li key={value.id || value.label} data-reveal="right">
+                  <li key={value.id || value.label} style={{ '--about-value-delay': `${index * 100}ms` } as CSSProperties}>
                     <span className="about-value-mark" aria-hidden="true">
                       <ValueIcon label={value.label} />
                     </span>
@@ -162,14 +193,14 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
               <p className="about-review-note">{t.provisional}</p>
             )}
             <div className="about-purpose__grid">
-              <section className="about-purpose__card about-purpose__card--mission" data-reveal="up">
+              <section className="about-purpose__card about-purpose__card--mission" data-reveal="left">
                 <span className="about-purpose__mark" aria-hidden="true">
                   <SiteIcon name="rocket" />
                 </span>
                 {text('missionTitle', about?.missionTitle || t.mission, 'Título de misión', 'h3')}
                 {(about?.mission || controls) && text('mission', about?.mission || '', 'Misión', 'p')}
               </section>
-              <section className="about-purpose__card about-purpose__card--vision" data-reveal="up">
+              <section className="about-purpose__card about-purpose__card--vision" data-reveal="right">
                 <span className="about-purpose__mark" aria-hidden="true">
                   <SiteIcon name="lightbulb" />
                 </span>
@@ -178,6 +209,15 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
               </section>
             </div>
           </div>
+        </section>
+        <section className="about-commitment" aria-labelledby="about-commitment-title">
+          <figure className="about-container">
+            {controls
+              ? <h2 className="about-eyebrow" id="about-commitment-title">{commitment[locale].title}</h2>
+              : <RevealHeading as="h2" className="about-eyebrow" id="about-commitment-title" value={commitment[locale].title} />}
+            <blockquote data-reveal="paragraph"><p>{commitment[locale].quote}</p></blockquote>
+            <figcaption>MAGIE FACILITY SERVICE C&amp;D</figcaption>
+          </figure>
         </section>
       </main>
   );

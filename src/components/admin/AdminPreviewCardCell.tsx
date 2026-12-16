@@ -5,6 +5,7 @@ import { Thumbnail } from '@payloadcms/ui'
 import type { DefaultCellComponentProps } from 'payload'
 import Link from 'next/link'
 import { videoEmbed } from '@/lib/video-embed'
+import { defaultAboutBannerVideo, directAboutBannerVideo } from '@/lib/about-banner-video'
 
 type RecordValue = Record<string, unknown>
 
@@ -172,8 +173,9 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
     provider = pageDesignLabels[design] || 'Página del sitio'
     const groupCopy = (pageCopyKeys[design] || []).map((key) => textValue(pageGroup?.[key])).find(Boolean) || ''
     description = shorten(textValue(row.seoDescription) || textValue(row.content) || groupCopy || pageDescriptions[design] || 'Página del sitio MAGIE.')
-    if (!previewURL && typeof pageGroup?.bannerVideoUrl === 'string') {
-      previewURL = videoEmbed(pageGroup.bannerVideoUrl)?.thumbnail || ''
+    if (!previewURL && design === 'about' && pageGroup?.bannerMedia !== 'image') {
+      previewURL = directAboutBannerVideo(textValue(pageGroup?.bannerVideoUrl)) ?? defaultAboutBannerVideo
+      isVideoFile = true
     }
     const homeVideo = relation(pageGroup?.heroVideo)
     if (!previewURL && typeof homeVideo?.url === 'string') {

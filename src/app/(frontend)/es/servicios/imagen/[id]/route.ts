@@ -41,5 +41,5 @@ export async function GET(
     limit: 1,
     where: { id: { equals: mediaID } },
   });
-  return servePublicImage(request, files.docs[0]);
+  return servePublicImage(payload, request, files.docs[0]);
 }

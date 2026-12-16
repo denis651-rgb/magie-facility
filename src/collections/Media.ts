@@ -3,6 +3,7 @@ import type { CollectionConfig } from "payload";
 import { administratorOnly, adminWrites } from "../access/roles";
 import { automaticImageFocus } from "../hooks/automaticImageFocus";
 import { preventLinkedMediaDeletion } from "../hooks/preventLinkedMediaDeletion";
+import { readAmplifyImage, useAmplifyMedia } from "../lib/amplify-media";
 import { mediaStoragePath } from "../lib/media-storage";
 import { adminPreviewField } from "./adminPreviewField";
 
@@ -38,6 +39,18 @@ export const Media: CollectionConfig = {
   },
   upload: {
     staticDir: mediaStoragePath,
+    handlers: useAmplifyMedia ? [async (req, { doc, params }) => {
+      const mimeType = "mimeType" in doc ? doc.mimeType : undefined;
+      if (!("filename" in doc) || doc.filename !== params.filename || typeof mimeType !== "string" ||
+          !["image/jpeg", "image/png", "image/webp", "image/avif"].includes(mimeType)) {
+        return new Response(null, { status: 404 });
+      }
+      const bytes = await readAmplifyImage(req.payload, params.filename);
+      if (!bytes) return new Response(null, { status: 404 });
+      return new Response(new Uint8Array(bytes), {
+        headers: { "Content-Type": mimeType, "Cache-Control": "private, no-cache", "X-Content-Type-Options": "nosniff" },
+      });
+    }] : undefined,
     pasteURL: false,
     mimeTypes: ["image/jpeg", "image/png", "image/webp", "image/avif"],
   },

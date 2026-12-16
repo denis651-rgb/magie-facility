@@ -4,6 +4,7 @@ import type { Service, Media } from '@/payload-types'
 import { publicMessages } from '@/i18n/public-messages'
 import PublicImage from '@/components/layout/PublicImage'
 import CatalogBackLink from './CatalogBackLink'
+import ServicePhotoTransition from './ServicePhotoTransition'
 import { buildWhatsAppUrl } from '@/lib/whatsapp'
 import RecordText, {
   RecordFieldButton,
@@ -53,6 +54,7 @@ export default function ServiceDetailView({
           }
         >
           {(service.coverImage || controls?.editable) && (
+            <ServicePhotoTransition serviceId={service.id} enabled={!controls && Boolean(service.coverImage)}>
             <figure className="service-info__photo">
               {service.coverImage ? (
                 <PublicImage
@@ -83,6 +85,7 @@ export default function ServiceDetailView({
                 controls={controls}
               />
             </figure>
+            </ServicePhotoTransition>
           )}
           <div className="service-info__body">
             <p className="service-info__eyebrow">

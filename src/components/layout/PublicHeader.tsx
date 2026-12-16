@@ -14,6 +14,7 @@ import {
 
 import { isLocale, locales, type Locale } from "@/i18n/config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { rememberLanguageScroll, restoreLanguageScroll } from "@/lib/language-scroll";
 import { publicMessages } from "@/i18n/public-messages";
 import type { PublicServiceGroup } from "@/lib/public-services";
 import HeaderServices from "./HeaderServices";
@@ -97,6 +98,7 @@ export default function PublicHeader({
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
+  useEffect(() => restoreLanguageScroll(pathname), [pathname]);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 0);
     onScroll();
@@ -240,25 +242,28 @@ export default function PublicHeader({
                     const href = alternatives?.[code];
                     const isCurrent = locale === code;
                     return href ? (
-                      <Link
+                      <a
                         key={code}
                         role="menuitem"
                         href={href}
                         lang={code}
                         hrefLang={code}
                         aria-current={isCurrent ? "true" : undefined}
-                        onClick={() => {
-                          try {
-                            window.sessionStorage.setItem("magie_skip_intro", "1");
-                          } catch {}
-                          setLangOpen(false);
-                          setOpen(false);
+                        onClick={(event) => {
+                          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                          event.preventDefault();
+                          if (isCurrent) {
+                            setLangOpen(false);
+                            setOpen(false);
+                            return;
+                          }
+                          window.location.assign(rememberLanguageScroll(href));
                         }}
                       >
                         <LocaleFlag code={code} />
                         <span className="language-dropdown__label">{languageNames[code]}</span>
                         <span className="language-dropdown__badge">{code.toUpperCase()}</span>
-                      </Link>
+                      </a>
                     ) : (
                       <span
                         key={code}
