@@ -1,13 +1,13 @@
 'use client'
 
 import SiteTypographyPanel from './SiteTypographyPanel'
+import VisualEditorWorkspace from './VisualEditorWorkspace'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   useAllFormFields,
   useDocumentInfo,
   useForm,
-  useFormModified,
   useFormProcessing,
   useFormSubmitted,
   useLocale,
@@ -36,8 +36,7 @@ export function RecordVisualEditor({
   const locale = useLocale()?.code || 'es'
   const { getData, getField, dispatchFields, setModified, disabled } = useForm()
   const [fields] = useAllFormFields()
-  const modified = useFormModified(),
-    processing = useFormProcessing(),
+  const processing = useFormProcessing(),
     submitted = useFormSubmitted()
   const [visual, setVisual] = useState(true),
     [mobile, setMobile] = useState(false),
@@ -138,60 +137,17 @@ export function RecordVisualEditor({
       </p>
     )
   return (
-    <div className="why-visual-editor" data-active={visual}>
-      <div className="why-visual-toolbar">
-        <div>
-          <strong>Edición visual · {label}</strong>
-          <span>
-            Idioma: {locale.toUpperCase()} ·{' '}
-            {modified ? 'Cambios sin guardar' : 'Sin cambios pendientes'}
-          </span>
-        </div>
-        <div
-          className="why-visual-tools"
-          aria-label="Opciones del editor visual"
-        >
-          <button
-            type="button"
-            aria-pressed={visual}
-            onClick={() => setVisual(!visual)}
-          >
-            {visual ? 'Ver formulario completo' : 'Volver a edición visual'}
-          </button>
-          {visual && (
-            <>
-              {kind === 'standard' && !locked && (
-                <button type="button" aria-expanded={typographyOpen} onClick={() => setTypographyOpen(!typographyOpen)}>
-                  Tipografía del sitio
-                </button>
-              )}
-              <div className="why-visual-viewport" role="group" aria-label="Tamaño de la vista previa">
-                <button type="button" aria-pressed={!mobile} onClick={() => setMobile(false)}>
-                  Escritorio
-                </button>
-                <button type="button" aria-pressed={mobile} onClick={() => setMobile(true)}>
-                  Móvil
-                </button>
-              </div>
-              <button
-                type="button"
-                aria-pressed={!editable}
-                onClick={() => setEditable(!editable)}
-              >
-                {editable ? 'Ver sin marcas' : 'Activar edición'}
-              </button>
-            </>
-          )}
-        </div>
-      </div>
+    <VisualEditorWorkspace
+      visual={visual} onVisualChange={setVisual} mobile={mobile} onMobileChange={setMobile}
+      editable={editable} onEditableChange={setEditable}
+      settings={kind === 'standard' && !locked ? (
+        <button type="button" aria-expanded={typographyOpen} onClick={() => setTypographyOpen(!typographyOpen)}>
+          Tipografía del sitio
+        </button>
+      ) : undefined}
+    >
       {visual && (
         <>
-          <p className="why-visual-help">
-            Haz clic en los textos para escribir. Los controles junto a las
-            fotos y relaciones abren su edición. Utiliza{' '}
-            <strong>Guardar borrador</strong> o{' '}
-            <strong>Publicar cambios</strong> arriba.
-          </p>
           {panel &&
             (kind === 'project' &&
             (panel === 'gallery' || panel === 'externalMedia') ? (
@@ -231,18 +187,9 @@ export function RecordVisualEditor({
               />
             </div>
           </div>
-          <p className="why-visual-footnote">
-            {kind === 'project'
-              ? 'Esta ficha muestra el mismo bloque que aparece en Trabajos realizados. Asocia los servicios que correspondan y elige si quieres destacar el trabajo en Inicio.'
-              : kind === 'service'
-                ? 'El título, el resumen y la foto de portada se comparten con el catálogo e Inicio. Puedes cambiar la categoría desde esta vista.'
-                : 'El contenido con formato se edita sin perder sus títulos, listas o enlaces.'}{' '}
-            Las opciones de visibilidad y buscadores permanecen en Ver
-            formulario completo.
-          </p>
         </>
       )}
-    </div>
+    </VisualEditorWorkspace>
   )
 }
 export const ServiceVisualEditor: UIFieldClientComponent = (props) => (

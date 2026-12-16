@@ -8,7 +8,7 @@ for (const field of contactEditableFields) {
 }
 for (const path of [
   'title', 'contact', 'contact.submissionChannel', 'contact.showSocial',
-  'contact.messagePrefix', 'company.whatsapp', 'contact.__proto__',
+  'contact.messagePrefix', 'contact.showVisit', 'contact.showMap', 'company.whatsapp', 'contact.__proto__',
   'contact.title.extra', 'contact.constructor', '_status', null, {},
 ]) assert.equal(isEditableContactPath(path), false, String(path))
 
@@ -34,3 +34,5 @@ assert.equal(isEditableContactPath('contact.faqs.0.answer'), false)
 assert.deepEqual(extraEditorial({contact:{showFaq:false,faqTitle:'Dudas',faqs:[{id:'local-only',question:'Pregunta',answer:'Primera línea\nSegunda línea',image:42}]}}).contact,
   {showFaq:false,faqTitle:'Dudas',faqs:[{question:'Pregunta',answer:'Primera línea\nSegunda línea'}]})
 assert.deepEqual(extraEditorial({contact:{faqs:[]}}).contact?.faqs, [])
+assert.deepEqual(extraEditorial({contact:{showVisit:false,showMap:true,visitTitle:'Visitamos tu espacio',visitStepQuote:'Tu propuesta',mapTitle:'Nuestra ubicación'}}).contact,
+  {showVisit:false,showMap:true,visitTitle:'Visitamos tu espacio',visitStepQuote:'Tu propuesta',mapTitle:'Nuestra ubicación'})

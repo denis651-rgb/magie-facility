@@ -55,12 +55,16 @@
   margin-bottom: 0;
 }
 .contact-layout {
+  --contact-bottom-space: 65px;
+  --contact-map-height: 230px;
   display: grid;
   grid-template-columns: 1.25fr 1fr;
-  gap: 70px;
+  column-gap: 70px;
+  row-gap: 24px;
   align-items: start;
-  padding-bottom: 65px;
+  padding-bottom: var(--contact-bottom-space);
 }
+.contact-layout:has(> .contact-company-map) { padding-bottom: 0; }
 .contact-form,
 .contact-form *,
 .contact-review,
@@ -254,6 +258,7 @@
 .contact-company-details {
   font-style: normal;
 }
+.contact-company-map { grid-column: 1 / -1; width: 100%; min-width: 0; }
 .contact-map-card {
   position: relative;
   overflow: hidden;
@@ -269,6 +274,11 @@
   border: 0;
   pointer-events: none;
   background: #e9efdf;
+}
+/* Let the map use the existing bottom gap without moving the next section. */
+.contact-company-map .contact-map-card { margin-bottom: 0; }
+.contact-company-map .contact-map-card iframe {
+  height: calc(var(--contact-map-height) + var(--contact-bottom-space) + 14px);
 }
 .contact-map-card a {
   display: grid;
@@ -546,7 +556,7 @@
     width: calc(100% - 56px);
   }
   .contact-layout {
-    gap: 40px;
+    column-gap: 40px;
   }
   .contact-form-heading {
     padding: 26px;
@@ -573,9 +583,10 @@
     font-size: calc(14px * var(--magie-font-scale, 1));
   }
   .contact-layout {
+    --contact-bottom-space: 32px;
+    --contact-map-height: 170px;
     grid-template-columns: 1fr;
     gap: 22px;
-    padding-bottom: 32px;
   }
   .contact-form-heading {
     padding: 20px 18px 16px;
