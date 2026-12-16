@@ -13,7 +13,10 @@ export const SiteSettings: GlobalConfig = {
       name: "typography",
       label: "Tipografía del sitio",
       type: "group",
-      admin: { description: "Tamaños en porcentaje. Puedes previsualizarlos desde la barra del editor visual de cualquier página." },
+      admin: {
+        hidden: true,
+        description: "Tamaños en porcentaje. Puedes previsualizarlos desde la barra del editor visual de cualquier página.",
+      },
       fields: typographyControls.map(({ name, label }) => ({
         name,
         label,
