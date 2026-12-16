@@ -79,7 +79,7 @@ try {
 
 El respaldo lleva el esquema de Payload y su historial de migraciones. Para este primer traslado, restaura el respaldo en la base vacía antes de intentar inicializar las tablas. Después, comprueba `/admin`, los cuatro idiomas y las páginas de Servicios y Sobre nosotros desde la URL de Amplify.
 
-En `magie-prueba-dev`, las fotos migradas de Payload se leen desde `magie_preview.images` en PostgreSQL usando el nombre de archivo. El esquema queda fuera de la API pública de datos de Amplify. El sitio sigue aplicando los controles de acceso de cada ruta. Esta copia cubre las fotos existentes del entorno de pruebas. Los videos locales y los archivos multimedia que se suban después requieren almacenamiento persistente para nuevas cargas.
+En `magie-prueba-dev`, Payload guarda y lee las fotos de la colección Media en `magie_preview.images` en PostgreSQL usando el nombre de archivo. El esquema queda fuera de la API pública de datos de Amplify. El sitio sigue aplicando los controles de acceso de cada ruta. Los videos de portada gestionados en la colección de videos requieren su propio almacenamiento persistente.
 
 En el administrador, cambia el logotipo en **Configuración → Datos de la empresa → Logotipo** y el favicon en **Configuración → Configuración del sitio → Ícono del sitio**. Ambas selecciones se aplican al sitio y al panel. Al eliminar archivos, Payload comprueba también si están vinculados en versiones anteriores.
 
