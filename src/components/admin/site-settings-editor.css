@@ -1,0 +1,268 @@
+.site-settings-live {
+  margin: 0 0 28px;
+  padding: 22px;
+  border: 1px solid #d7e7e1;
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 120% at 0% 0%, #eef8f2 0%, rgba(238, 248, 242, 0) 55%),
+    linear-gradient(180deg, #fbfffd 0%, #f3f9f7 100%);
+  box-shadow: 0 10px 30px rgba(20, 58, 52, 0.06);
+}
+
+.site-settings-live__intro { margin-bottom: 18px; }
+.site-settings-live__eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1a7a5a;
+}
+.site-settings-live__title {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.15;
+  color: #143a34;
+}
+.site-settings-live__lead {
+  margin: 8px 0 0;
+  max-width: 720px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #48615d;
+}
+
+.site-settings-live__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.site-settings-live__card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #dbe8e4;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(20, 58, 52, 0.05);
+}
+
+.site-settings-live__card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.site-settings-live__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #e9f5ef;
+  color: #17644c;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.site-settings-live__badge--wa { background: #e7f8ee; color: #128c5a; }
+.site-settings-live__hint { font-size: 12px; font-weight: 600; color: #6b8280; }
+
+/* Browser / favicon preview */
+.site-settings-live__browser {
+  overflow: hidden;
+  border: 1px solid #ccdeda;
+  border-radius: 14px;
+  background: #f3f6f5;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+}
+.site-settings-live__browser-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 10px 12px 0;
+  background: #dfeae7;
+  border-bottom: 1px solid #ccdeda;
+}
+.site-settings-live__dots { display: inline-flex; gap: 6px; padding-bottom: 10px; }
+.site-settings-live__dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #becfca;
+}
+.site-settings-live__dots i:nth-child(1) { background: #f2b8b3; }
+.site-settings-live__dots i:nth-child(2) { background: #f3d59a; }
+.site-settings-live__dots i:nth-child(3) { background: #b9dfc8; }
+
+.site-settings-live__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #ccdeda;
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: #ffffff;
+  color: #2d4542;
+  font-size: 13px;
+  font-weight: 600;
+}
+.site-settings-live__tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #f1f6f5;
+}
+.site-settings-live__tab-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.site-settings-live__tab-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.site-settings-live__tab-close { margin-left: 6px; color: #7a8f8d; font-size: 14px; line-height: 1; }
+
+.site-settings-live__browser-url {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 12px 12px;
+  padding: 9px 12px;
+  border: 1px solid #d7e5e1;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #5b7270;
+  font-size: 13px;
+}
+.site-settings-live__lock { font-size: 12px; line-height: 1; }
+
+/* WhatsApp preview */
+.site-settings-live__wa {
+  overflow: hidden;
+  border: 1px solid #cfe3d8;
+  border-radius: 16px;
+  background: #efeae2;
+}
+.site-settings-live__wa-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #0f6a54;
+  color: #ffffff;
+}
+.site-settings-live__wa-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 50%;
+  background: #d9efe6;
+  color: #0f6a54;
+  font-size: 12px;
+  font-weight: 900;
+}
+.site-settings-live__wa-meta { display: flex; flex-direction: column; line-height: 1.2; }
+.site-settings-live__wa-meta strong { font-size: 14px; font-weight: 700; }
+.site-settings-live__wa-meta span { font-size: 12px; color: #cfe9df; }
+
+.site-settings-live__wa-body {
+  min-height: 170px;
+  padding: 16px 14px;
+  background:
+    linear-gradient(180deg, rgba(239, 234, 226, 0.92), rgba(239, 234, 226, 0.92)),
+    radial-gradient(circle at 1px 1px, #d9d2c8 1px, transparent 1px);
+  background-size: auto, 18px 18px;
+}
+.site-settings-live__wa-bubble {
+  position: relative;
+  max-width: 92%;
+  padding: 10px 12px 8px;
+  border-radius: 0 12px 12px 12px;
+  background: #ffffff;
+  color: #1f2c2a;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+.site-settings-live__wa-bubble::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -8px;
+  width: 0;
+  height: 0;
+  border-top: 10px solid #ffffff;
+  border-left: 10px solid transparent;
+}
+.site-settings-live__wa-bubble p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.site-settings-live__wa-time {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1;
+  text-align: right;
+  color: #7a8a87;
+}
+.site-settings-live__wa-ticks { color: #53bdeb; font-weight: 700; margin-left: 4px; }
+
+.site-settings-live__wa-compose {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #f6f3ee;
+  border-top: 1px solid #e3ddd5;
+  color: #8a9694;
+  font-size: 13px;
+}
+.site-settings-live__wa-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  background: #25a86a;
+  color: #ffffff;
+}
+
+.site-settings-live__note {
+  margin: 12px 2px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #5f7573;
+}
+
+@media (max-width: 1100px) {
+  .site-settings-live__grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .site-settings-live { padding: 16px; border-radius: 18px; }
+  .site-settings-live__title { font-size: 24px; }
+  .site-settings-live__card { padding: 14px; }
+  .site-settings-live__card-head { flex-direction: column; align-items: flex-start; }
+  .site-settings-live__tab-title { max-width: 160px; }
+  .site-settings-live__wa-body { min-height: 140px; }
+}

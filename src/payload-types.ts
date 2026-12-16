@@ -1329,11 +1329,21 @@ export interface Navigation {
   createdAt?: string | null;
 }
 /**
+ * Ajustes generales del sitio. Los cambios se ven en la vista previa y se aplican al guardar.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
  */
 export interface SiteSetting {
   id: number;
+  /**
+   * Imagen pequeña que aparece en la pestaña del navegador y en favoritos. Si no eliges una, se usará el logotipo.
+   */
+  favicon?: (number | null) | Media;
+  /**
+   * Este es el primer mensaje que se escribe automáticamente cuando alguien abre WhatsApp desde el sitio.
+   */
+  whatsappDefaultMessage?: string | null;
   /**
    * Tamaños en porcentaje. Puedes previsualizarlos desde la barra del editor visual de cualquier página.
    */
@@ -1344,15 +1354,6 @@ export interface SiteSetting {
     body?: number | null;
     interface?: number | null;
   };
-  whatsappGreeting?: string | null;
-  whatsappWelcome?: string | null;
-  /**
-   * Se usa como icono de la pestaña cuando no hay un logotipo disponible en Datos de la empresa.
-   */
-  favicon?: (number | null) | Media;
-  whatsappDefaultMessage?: string | null;
-  seoDefaultTitle?: string | null;
-  seoDefaultDescription?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1458,6 +1459,8 @@ export interface NavigationSelect<T extends boolean = true> {
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
+  favicon?: T;
+  whatsappDefaultMessage?: T;
   typography?:
     | T
     | {
@@ -1467,12 +1470,6 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         body?: T;
         interface?: T;
       };
-  whatsappGreeting?: T;
-  whatsappWelcome?: T;
-  favicon?: T;
-  whatsappDefaultMessage?: T;
-  seoDefaultTitle?: T;
-  seoDefaultDescription?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

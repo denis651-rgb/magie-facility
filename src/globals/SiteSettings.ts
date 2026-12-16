@@ -6,16 +6,54 @@ import { typographyControls, typographyDefault, typographyMax, typographyMin } f
 export const SiteSettings: GlobalConfig = {
   slug: "site-settings",
   label: "Configuración del sitio",
-  admin: { hideAPIURL: true, group: "Configuración" },
+  admin: {
+    hideAPIURL: true,
+    group: "Configuración",
+    description:
+      "Ajustes generales del sitio. Los cambios se ven en la vista previa y se aplican al guardar.",
+  },
   access: { read: administratorOnly, update: administratorOnly },
   fields: [
+    {
+      name: "settingsLivePreview",
+      type: "ui",
+      admin: {
+        components: {
+          Field: "@/components/admin/SiteSettingsLiveField",
+        },
+      },
+    },
+    {
+      name: "favicon",
+      label: "Ícono del sitio",
+      type: "upload",
+      relationTo: "media",
+      admin: {
+        description:
+          "Imagen pequeña que aparece en la pestaña del navegador y en favoritos. Si no eliges una, se usará el logotipo.",
+      },
+    },
+    {
+      name: "whatsappDefaultMessage",
+      label: "Mensaje predeterminado de WhatsApp",
+      type: "textarea",
+      localized: true,
+      admin: {
+        description:
+          "Este es el primer mensaje que se escribe automáticamente cuando alguien abre WhatsApp desde el sitio.",
+        placeholder:
+          "Hola, me gustaría recibir más información sobre sus servicios de limpieza.",
+        rows: 4,
+      },
+    },
     {
       name: "typography",
       label: "Tipografía del sitio",
       type: "group",
       admin: {
         hidden: true,
-        description: "Tamaños en porcentaje. Puedes previsualizarlos desde la barra del editor visual de cualquier página.",
+        description:
+          "Tamaños en porcentaje. Puedes previsualizarlos desde la barra del editor visual de cualquier página.",
       },
       fields: typographyControls.map(({ name, label }) => ({
         name,
@@ -25,48 +63,6 @@ export const SiteSettings: GlobalConfig = {
         max: typographyMax,
         defaultValue: typographyDefault,
       })),
-    },
-    {
-      name: "whatsappGreeting",
-      label: "Saludo del botón de WhatsApp",
-      type: "text",
-      localized: true,
-      admin: { placeholder: "Hola ¿cómo puedo ayudar?" },
-    },
-    {
-      name: "whatsappWelcome",
-      label: "Texto del recuadro de atención",
-      type: "textarea",
-      localized: true,
-      admin: {
-        placeholder:
-          "Nuestro equipo de atención está aquí para responder a tus preguntas. ¡Cuéntanos qué necesitas!",
-      },
-    },
-    {
-      name: "favicon",
-      label: "Ícono del sitio",
-      type: "upload",
-      relationTo: "media",
-      admin: { description: "Se usa como icono de la pestaña cuando no hay un logotipo disponible en Datos de la empresa." },
-    },
-    {
-      name: "whatsappDefaultMessage",
-      label: "Mensaje predeterminado de WhatsApp",
-      type: "textarea",
-      localized: true,
-    },
-    {
-      name: "seoDefaultTitle",
-      label: "Título SEO predeterminado",
-      type: "text",
-      localized: true,
-    },
-    {
-      name: "seoDefaultDescription",
-      label: "Descripción SEO predeterminada",
-      type: "textarea",
-      localized: true,
     },
   ],
 };

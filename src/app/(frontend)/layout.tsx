@@ -1,4 +1,4 @@
-import { headers } from "next/headers";
+﻿import { headers } from "next/headers";
 import { isLocale, type Locale } from "@/i18n/config";
 import {
   publicMenu,
@@ -78,7 +78,7 @@ async function PublicLayout({
   locale: Locale;
 }) {
   const payload = await getPayload({ config });
-  const [company, menu, languageRoutes, serviceGroups] =
+  const [company, menu, languageRoutes, serviceGroups, siteSettings] =
     await Promise.all([
       payload.findGlobal({
         slug: "company-settings",
@@ -89,6 +89,13 @@ async function PublicLayout({
       publicMenu(),
       publicLanguageRoutes(),
       publicServiceGroups(locale),
+      payload.findGlobal({
+        slug: "site-settings",
+        locale,
+        depth: 0,
+        overrideAccess: true,
+        select: { whatsappDefaultMessage: true },
+      }),
     ]);
   const digits = (
     company.whatsapp ||
@@ -98,7 +105,7 @@ async function PublicLayout({
   const phone = /^[1-9]\d{6,14}$/.test(digits) ? digits : undefined;
   const contactHref = "/" + locale + "/" + contactSegments[locale];
   const quoteHref = phone
-    ? buildWhatsAppUrl(phone, publicMessages[locale].quoteMessage)
+    ? buildWhatsAppUrl(phone, siteSettings.whatsappDefaultMessage || publicMessages[locale].quoteMessage)
     : contactHref;
   const logoSrc = selectedBrandLogoUrl(company.logo) ?? brandLogoUrl;
   return (
@@ -113,9 +120,9 @@ async function PublicLayout({
       />
       <PublicPageContent>{children}</PublicPageContent>
       <FloatingWhatsApp
-        phone={
-          company.whatsapp || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ""
-        }
+        phone={company.whatsapp || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ""}
+        serviceGroups={serviceGroups}
+        defaultMessage={siteSettings.whatsappDefaultMessage}
       />
       <Suspense fallback={null}>
         <Footer

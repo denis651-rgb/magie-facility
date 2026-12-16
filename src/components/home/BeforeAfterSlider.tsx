@@ -146,103 +146,105 @@ export default function BeforeAfterSlider({
       </div>
 
       <PageControl path="home.0.compareItems" label="Administrar fotografías y casos de antes y después"/>
-      <div
-        ref={containerRef}
-        className={`magie-compare__stage ${isDragging ? "is-dragging" : ""}`}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
-        tabIndex={0}
-        role="slider"
-        aria-label={`${title} - ${activeItem.title}`}
-        aria-valuenow={Math.round(position)}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        onKeyDown={handleKeyDown}
-      >
-        {/* Capa DESPUÉS (Base completa) */}
-        <div key={`after-${activeItem.id}`} className="magie-compare__layer magie-compare__layer--after">
-          <img
-            src={activeItem.afterSrc || undefined}
-            alt={activeItem.afterAlt}
-            loading="lazy"
-            draggable={false}
-          />
-          <span className="magie-compare__badge magie-compare__badge--after">
-            <PageText path="home.0.compareAfterLabel" value={afterLabel} fallback={homeCopy[locale].compare.afterLabel} label="Etiqueta Después"/>
-          </span>
-        </div>
-
-        {/* Capa ANTES (Recortada con clip-path) */}
+      <div className="magie-compare__frame">
         <div
-          key={`before-${activeItem.id}`}
-          className="magie-compare__layer magie-compare__layer--before"
-          style={{
-            clipPath: `inset(0 ${100 - position}% 0 0)`,
-          }}
+          ref={containerRef}
+          className={`magie-compare__stage ${isDragging ? "is-dragging" : ""}`}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          tabIndex={0}
+          role="slider"
+          aria-label={`${title} - ${activeItem.title}`}
+          aria-valuenow={Math.round(position)}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          onKeyDown={handleKeyDown}
         >
-          <img
-            src={activeItem.beforeSrc || undefined}
-            alt={activeItem.beforeAlt}
-            style={activeItem.beforeStyle}
-            loading="lazy"
-            draggable={false}
-          />
-          <span className="magie-compare__badge magie-compare__badge--before">
-            <PageText path="home.0.compareBeforeLabel" value={beforeLabel} fallback={homeCopy[locale].compare.beforeLabel} label="Etiqueta Antes"/>
-          </span>
+          {/* Capa DESPUÉS (Base completa) */}
+          <div key={`after-${activeItem.id}`} className="magie-compare__layer magie-compare__layer--after">
+            <img
+              src={activeItem.afterSrc || undefined}
+              alt={activeItem.afterAlt}
+              loading="lazy"
+              draggable={false}
+            />
+            <span className="magie-compare__badge magie-compare__badge--after">
+              <PageText path="home.0.compareAfterLabel" value={afterLabel} fallback={homeCopy[locale].compare.afterLabel} label="Etiqueta Después"/>
+            </span>
+          </div>
+
+          {/* Capa ANTES (Recortada con clip-path) */}
+          <div
+            key={`before-${activeItem.id}`}
+            className="magie-compare__layer magie-compare__layer--before"
+            style={{
+              clipPath: `inset(0 ${100 - position}% 0 0)`,
+            }}
+          >
+            <img
+              src={activeItem.beforeSrc || undefined}
+              alt={activeItem.beforeAlt}
+              style={activeItem.beforeStyle}
+              loading="lazy"
+              draggable={false}
+            />
+            <span className="magie-compare__badge magie-compare__badge--before">
+              <PageText path="home.0.compareBeforeLabel" value={beforeLabel} fallback={homeCopy[locale].compare.beforeLabel} label="Etiqueta Antes"/>
+            </span>
+          </div>
+
+          {/* Botones laterales del carrusel */}
+          {total > 1 && (
+            <>
+              <button
+                type="button"
+                className="magie-compare__nav magie-compare__nav--prev"
+                aria-label={navLabels.prev}
+                onPointerDown={(e) => e.stopPropagation()}
+                onKeyDown={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  goTo(currentIndex - 1);
+                }}
+              >
+                <SiteIcon name="arrow-left" />
+              </button>
+              <button
+                type="button"
+                className="magie-compare__nav magie-compare__nav--next"
+                aria-label={navLabels.next}
+                onPointerDown={(e) => e.stopPropagation()}
+                onKeyDown={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  goTo(currentIndex + 1);
+                }}
+              >
+                <SiteIcon name="arrow-right" />
+              </button>
+            </>
+          )}
+
+          {/* Barra divisoria y botón de arrastre */}
+          <div
+            className="magie-compare__handle"
+            style={{ left: `${position}%` }}
+            aria-hidden="true"
+          >
+            <div className="magie-compare__handle-line" />
+            <div className="magie-compare__handle-circle">
+              <SiteIcon name="compare" />
+            </div>
+          </div>
         </div>
 
-        {/* Nombre y detalle del caso en la esquina inferior izquierda de la imagen */}
+        {/* Nombre y detalle del caso: fuera de la imagen en móvil */}
         <div className="magie-compare__corner" aria-live="polite">
           <PageText as="span" className="magie-compare__tag" path={`home.0.compareItems.${currentIndex}.tag`} value={activeItem.tag} label="Caso de antes y después" multiline/>
           <PageText as="h3" path={`home.0.compareItems.${currentIndex}.title`} value={activeItem.title} label="Caso de antes y después" multiline/>
           <PageText as="p" path={`home.0.compareItems.${currentIndex}.description`} value={activeItem.description} label="Caso de antes y después" multiline/>
-        </div>
-
-        {/* Botones laterales del carrusel */}
-        {total > 1 && (
-          <>
-            <button
-              type="button"
-              className="magie-compare__nav magie-compare__nav--prev"
-              aria-label={navLabels.prev}
-              onPointerDown={(e) => e.stopPropagation()}
-              onKeyDown={(e) => e.stopPropagation()}
-              onClick={(e) => {
-                e.stopPropagation();
-                goTo(currentIndex - 1);
-              }}
-            >
-              <SiteIcon name="arrow-left" />
-            </button>
-            <button
-              type="button"
-              className="magie-compare__nav magie-compare__nav--next"
-              aria-label={navLabels.next}
-              onPointerDown={(e) => e.stopPropagation()}
-              onKeyDown={(e) => e.stopPropagation()}
-              onClick={(e) => {
-                e.stopPropagation();
-                goTo(currentIndex + 1);
-              }}
-            >
-              <SiteIcon name="arrow-right" />
-            </button>
-          </>
-        )}
-
-        {/* Barra divisoria y botón de arrastre */}
-        <div
-          className="magie-compare__handle"
-          style={{ left: `${position}%` }}
-          aria-hidden="true"
-        >
-          <div className="magie-compare__handle-line" />
-          <div className="magie-compare__handle-circle">
-            <SiteIcon name="compare" />
-          </div>
         </div>
       </div>
 
