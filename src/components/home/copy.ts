@@ -222,7 +222,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
         description: "Mantenimiento de gimnasios, canchas, edificios y zonas comunes para espacios limpios y seguros.",
         tag: "Deportivo y comunitario",
       },
-    
+
     ],
     aboutTitle: "Servicios profesionales de limpieza en Suiza.",
     aboutText: "Ofrecemos servicios de limpieza profesional y confiable para empresas, comunidades y residencias en Suiza. Contamos con personal capacitado, maquinaria especializada y productos de primera calidad.",
@@ -273,7 +273,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       { title: "1. Consulta inicial", text: "Escríbenos por WhatsApp o llamada indicando el tipo de espacio y la intervención requerida." },
       { title: "2. Cotización en 24h", text: "Analizamos tu solicitud y preparamos una propuesta clara y sin sorpresas." },
       { title: "3. Ejecución profesional (100% garantizada)", text: "Acordamos la fecha idónea y nuestro equipo acude puntualmente con todo el equipo técnico necesario. El trabajo es 100% GARANTIZADO: si algo no queda como esperabas, lo corregimos." },
-    
+
     ],
     contactText: "Cuéntanos sobre tu proyecto o instalación y recibe una cotización personalizada.",
     projectText: "Una muestra de intervenciones recientes ejecutadas por nuestro equipo técnico.",
