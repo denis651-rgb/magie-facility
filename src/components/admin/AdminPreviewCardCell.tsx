@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Thumbnail } from '@payloadcms/ui'
+import { Thumbnail, useListDrawerContext } from '@payloadcms/ui'
 import type { DefaultCellComponentProps } from 'payload'
 import Link from 'next/link'
 import { videoEmbed } from '@/lib/video-embed'
@@ -78,6 +78,7 @@ const pageCopyKeys: Record<string, string[]> = {
 }
 
 export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: DefaultCellComponentProps) {
+  const { isInDrawer, onSelect } = useListDrawerContext()
   const row = rowData as RecordValue
   const id = typeof row.id === 'string' || typeof row.id === 'number' ? row.id : undefined
   const href = linkURL || (id === undefined ? undefined : `/admin/collections/${collectionSlug}/${id}`)
@@ -212,6 +213,18 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
       </span>
     </span>
   )
+
+  if (isInDrawer && onSelect && id !== undefined) {
+    return (
+      <button
+        className="magie-admin-card-link magie-admin-card-select"
+        type="button"
+        onClick={() => onSelect({ collectionSlug, doc: rowData, docID: String(id) })}
+      >
+        {card}
+      </button>
+    )
+  }
 
   return href ? <Link className="magie-admin-card-link" href={href}>{card}</Link> : card
 }

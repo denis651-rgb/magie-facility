@@ -433,6 +433,15 @@ a:focus-visible {
 
 .magie-admin-card-link { display: block; height: 100%; color: var(--magie-navy); text-decoration: none !important; }
 .magie-admin-card-link:hover { color: var(--magie-teal-dark); }
+.magie-admin-card-select {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
 .magie-admin-card {
   display: flex;
   height: 100%;
