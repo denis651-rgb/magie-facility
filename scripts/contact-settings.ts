@@ -21,11 +21,7 @@ const companyFields = [
   "googleMapsAddressMode",
 ] as const;
 const siteFields = [
-  "whatsappGreeting",
-  "whatsappWelcome",
   "whatsappDefaultMessage",
-  "seoDefaultTitle",
-  "seoDefaultDescription",
 ] as const;
 const pick = (input: unknown, keys: readonly string[]) => {
   const source = asObject(input);

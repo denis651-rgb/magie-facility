@@ -8,10 +8,18 @@ export async function GET(request: Request) {
   const payload = await getPayload({ config });
   const { logo } = await payload.findGlobal({
     slug: "company-settings",
-    depth: 1,
+    depth: 0,
     overrideAccess: true,
   });
-  const image = await servePublicImage(request, typeof logo === "object" ? logo : undefined);
+  const logoId = typeof logo === "object" ? logo?.id : logo;
+  const media = logoId ? await payload.findByID({
+    collection: "media",
+    id: logoId,
+    depth: 0,
+    overrideAccess: true,
+    disableErrors: true,
+  }) : undefined;
+  const image = await servePublicImage(payload, request, media);
   if (image.status !== 404) return image;
   return new Response(null, {
     status: 307,

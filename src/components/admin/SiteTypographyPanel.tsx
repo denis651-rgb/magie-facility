@@ -13,6 +13,30 @@ import {
 } from "@/lib/site-typography";
 
 const endpoint = "/api/globals/site-settings";
+const presets = [
+  { label: "Compacto", value: 95 },
+  { label: "Normal", value: typographyDefault },
+  { label: "Grande", value: 110 },
+] as const;
+const advancedControls = typographyControls.filter(({ name }) => name !== "scale");
+
+function TypographySlider({ label, value, onChange }: {
+  label: string;
+  value: number;
+  onChange: (value: number) => void;
+}) {
+  return (
+    <label>
+      <span>{label}</span>
+      <output aria-hidden="true">{value} %</output>
+      <input
+        type="range" min={typographyMin} max={typographyMax} value={value}
+        aria-label={label} aria-valuetext={`${value} por ciento`}
+        onChange={event => onChange(event.currentTarget.valueAsNumber)}
+      />
+    </label>
+  );
+}
 
 export default function SiteTypographyPanel({
   iframe, onClose,
@@ -66,6 +90,11 @@ export default function SiteTypographyPanel({
     };
   }, [iframe, draft]);
 
+  function updateSize(name: keyof SiteTypography, value: number) {
+    setDraft(current => current && { ...current, [name]: value });
+    setMessage("");
+  }
+
   async function save() {
     if (!draft || saving) return;
     setSaving(true);
@@ -97,25 +126,29 @@ export default function SiteTypographyPanel({
         <h3 id={titleId}>Tipografía del sitio</h3>
         <button type="button" disabled={saving} onClick={onClose}>{changed ? "Cancelar" : "Cerrar"}</button>
       </div>
-      <p>Prueba los tamaños en la página de abajo. Al guardar se aplican a todo el sitio en los cuatro idiomas.</p>
+      <p>Al guardar, los tamaños se aplican a los cuatro idiomas.</p>
       {draft ? (
         <>
-          <fieldset disabled={saving}>
-            <legend className="site-typography-panel__legend">Tamaños de letra</legend>
-            {typographyControls.map(({ name, label }) => (
-              <label key={name}>
-                <span>{label}</span>
-                <output aria-hidden="true">{draft[name]} %</output>
-                <input type="range" min={typographyMin} max={typographyMax} value={draft[name]}
-                  aria-label={label}
-                  aria-valuetext={`${draft[name]} por ciento`}
-                  onChange={event => {
-                    setDraft({ ...draft, [name]: event.currentTarget.valueAsNumber });
-                    setMessage("");
-                  }} />
-              </label>
-            ))}
+          <fieldset className="site-typography-panel__general" disabled={saving}>
+            <legend className="site-typography-panel__legend">Tamaño del texto</legend>
+            <div className="site-typography-panel__presets">
+              {presets.map(({ label, value }) => (
+                <button key={value} type="button" aria-pressed={draft.scale === value}
+                  onClick={() => updateSize("scale", value)}>
+                  {label} <span>{value} %</span>
+                </button>
+              ))}
+            </div>
+            <TypographySlider label="Tamaño general" value={draft.scale} onChange={value => updateSize("scale", value)} />
           </fieldset>
+          <details className="site-typography-panel__advanced">
+            <summary>Ajustes avanzados</summary>
+            <fieldset aria-label="Tamaños por tipo de texto" disabled={saving}>
+              {advancedControls.map(({ name, label }) => (
+                <TypographySlider key={name} label={label} value={draft[name]} onChange={value => updateSize(name, value)} />
+              ))}
+            </fieldset>
+          </details>
           <div className="site-typography-panel__actions">
             <button type="button" className="site-typography-panel__save" disabled={!changed || saving} onClick={() => void save()}>
               {saving ? "Guardando…" : "Guardar tipografía"}

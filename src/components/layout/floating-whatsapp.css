@@ -1,79 +1,480 @@
-.public-floating-whatsapp {
+.magie-mascot {
   position: fixed;
   right: calc(24px + env(safe-area-inset-right, 0px));
   bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-  z-index: 40;
+  z-index: 45;
+  font-family: var(--public-font, "Source Sans 3 Variable", sans-serif);
+}
+
+.magie-mascot__trigger {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
+  width: 140px;
+  height: 140px;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
-  background: #1bce62;
-  color: #fff;
-  box-shadow: 0 8px 28px #25d36655;
-  text-decoration: none;
-  transition:
-    background 160ms,
-    transform 160ms;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: transform 180ms ease, filter 180ms ease;
+  filter: drop-shadow(0 10px 18px rgba(14, 65, 52, 0.28));
 }
-.public-floating-whatsapp:hover {
-  background: #16b655;
-  transform: translateY(-2px);
+.magie-mascot__trigger:active { cursor: grabbing; }
+
+.magie-mascot__trigger:hover {
+  transform: translateY(-3px) scale(1.04);
+  filter: drop-shadow(0 14px 24px rgba(14, 65, 52, 0.34));
 }
-.public-floating-whatsapp--brand,
-.public-floating-whatsapp--brand:hover {
-  background: #fff;
-}
-.public-floating-whatsapp--brand img {
-  display: block;
-}
-.public-floating-whatsapp--brand::after {
-  position: absolute;
-  inset: 0;
-  border: 2px solid #25d366;
-  border-radius: inherit;
-  opacity: 0;
-  pointer-events: none;
-  content: "";
-}
-@media (prefers-reduced-motion: no-preference) {
-  .public-floating-whatsapp--brand::after {
-    animation: floating-whatsapp-pulse 1.6s ease-out 1.2s 2;
-  }
-  .public-floating-whatsapp--brand:is(:hover, :focus-visible)::after {
-    visibility: hidden;
-  }
-}
-@keyframes floating-whatsapp-pulse {
-  0% { opacity: .7; transform: scale(1); }
-  75%, 100% { opacity: 0; transform: scale(1.35); }
-}
-.public-floating-whatsapp:focus-visible {
+
+.magie-mascot__trigger:focus-visible,
+.magie-mascot__bubble-close:focus-visible,
+.magie-mascot__bubble-body:focus-visible,
+.magie-mascot__option:focus-visible,
+.magie-mascot__send:focus-visible,
+.magie-mascot__direct:focus-visible,
+.magie-mascot__close:focus-visible,
+.magie-mascot__back:focus-visible,
+.magie-mascot__field textarea:focus-visible {
   outline: 3px solid #173747;
-  outline-offset: 5px;
+  outline-offset: 3px;
 }
+
+.magie-mascot__trigger.is-open {
+  transform: scale(0.96);
+}
+
+.magie-mascot__trigger-dot {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #25d366;
+  z-index: 2;
+}
+
+.magie-mascot__figure {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.magie-mascot__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.magie-mascot__figure--trigger .magie-mascot__img {
+  transform-origin: 50% 85%;
+}
+
+.magie-mascot__avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fff;
+  overflow: hidden;
+}
+
+.magie-mascot__figure--avatar {
+  width: 46px;
+  height: 46px;
+}
+
+.magie-mascot__figure--avatar .magie-mascot__img {
+  animation: none;
+}
+
+.magie-mascot__bubble {
+  position: absolute;
+  right: 0;
+  bottom: 156px;
+  width: min(300px, calc(100vw - 20px));
+  max-width: calc(100vw - 20px);
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 18px 18px 6px 18px;
+  background: linear-gradient(135deg, #0f8a67 0%, #16a86f 100%);
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(13, 90, 67, 0.32);
+  animation: magie-mascot-in 220ms ease-out;
+}
+.magie-mascot__bubble::after {
+  content: "";
+  position: absolute;
+  left: var(--magie-mascot-tail-left, calc(100% - 46px));
+  bottom: -8px;
+  width: 18px;
+  height: 18px;
+  background: #14a06c;
+  transform: rotate(45deg);
+  border-radius: 0 0 4px 0;
+}
+
+.magie-mascot__bubble-close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.16);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.magie-mascot__bubble-body {
+  display: block;
+  width: 100%;
+  padding: 0 20px 0 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.magie-mascot__bubble-name {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #d8fff1;
+}
+
+.magie-mascot__bubble-text {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+.magie-mascot__panel {
+  position: absolute;
+  right: 0;
+  bottom: 156px;
+  width: min(360px, calc(100vw - 24px));
+  max-height: min(70vh, 620px);
+  overflow: auto;
+  border: 1px solid #d7e7e1;
+  border-radius: 20px;
+  background: #f7fbf9;
+  box-shadow: 0 18px 44px rgba(13, 43, 42, 0.24);
+  animation: magie-mascot-in 180ms ease-out;
+}
+
+.magie-mascot--panel-left .magie-mascot__bubble,
+.magie-mascot--panel-left .magie-mascot__panel {
+  right: auto;
+  left: 0;
+}
+.magie-mascot--panel-left .magie-mascot__bubble {
+  border-radius: 18px 18px 18px 6px;
+}
+.magie-mascot--panel-below .magie-mascot__bubble,
+.magie-mascot--panel-below .magie-mascot__panel {
+  bottom: auto;
+  top: 156px;
+}
+.magie-mascot.is-dragging .magie-mascot__trigger {
+  cursor: grabbing;
+  transition: none;
+}
+
+.magie-mascot__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #0f7a67 0%, #14906f 100%);
+  color: #fff;
+}
+
+.magie-mascot__header-copy {
+  min-width: 0;
+}
+
+.magie-mascot__header-copy strong {
+  display: block;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.magie-mascot__header-copy span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  font-size: 12px;
+  color: #e7f7f1;
+}
+
+.magie-mascot__online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8dffbf;
+}
+
+.magie-mascot__close {
+  margin-left: auto;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.magie-mascot__messages {
+  padding: 16px;
+}
+
+.magie-mascot__message {
+  margin: 0 0 10px;
+  padding: 12px 14px;
+  border-radius: 14px 14px 14px 4px;
+  background: #fff;
+  color: #26413d;
+  font-size: 14px;
+  line-height: 1.6;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.magie-mascot__message--soft {
+  background: #ecf6f2;
+}
+
+.magie-mascot__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.magie-mascot__option {
+  padding: 9px 12px;
+  border: 1px solid #bcd8ce;
+  border-radius: 999px;
+  background: #fff;
+  color: #17554a;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.magie-mascot__option:hover {
+  background: #eef8f4;
+  border-color: #89b9a8;
+}
+
+.magie-mascot__option--ghost {
+  background: #f7fbf9;
+}
+
+.magie-mascot__details {
+  margin-top: 10px;
+}
+
+.magie-mascot__selected {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #e8f5ef;
+  color: #164f44;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.magie-mascot__selected button,
+.magie-mascot__back {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #0f6f5f;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.magie-mascot__field {
+  display: grid;
+  gap: 6px;
+}
+
+.magie-mascot__field span {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f4540;
+}
+
+.magie-mascot__field small {
+  font-weight: 500;
+  color: #647a76;
+}
+
+.magie-mascot__field textarea {
+  width: 100%;
+  min-height: 84px;
+  padding: 10px 12px;
+  border: 1px solid #bfd7ce;
+  border-radius: 10px;
+  background: #fff;
+  color: #1f3f3b;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.magie-mascot__note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #5d7370;
+}
+
+.magie-mascot__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.magie-mascot__send {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #1a9a5a;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.magie-mascot__send:hover {
+  background: #15844d;
+}
+
+.magie-mascot__send:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.magie-mascot__footer {
+  padding: 0 16px 16px;
+}
+
+.magie-mascot__direct {
+  display: inline-block;
+  font-size: 13px;
+  color: #56726e;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@keyframes magie-mascot-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes magie-mascot-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  20% { transform: translateY(-4px) rotate(-2deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-2px) rotate(1.5deg); }
+}
+
+@keyframes magie-mascot-wave {
+  0% { transform: rotate(0deg); }
+  15% { transform: rotate(18deg); }
+  30% { transform: rotate(-8deg); }
+  45% { transform: rotate(18deg); }
+  60% { transform: rotate(-4deg); }
+  75%, 100% { transform: rotate(0deg); }
+}
+
 @media (max-width: 760px) {
-  .public-floating-whatsapp {
+  .magie-mascot {
     right: calc(14px + env(safe-area-inset-right, 0px));
     bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-    width: 48px;
-    height: 48px;
   }
 
-  .public-floating-whatsapp svg {
-    width: 24px;
-    height: 24px;
+  .magie-mascot__trigger {
+    width: 112px;
+    height: 112px;
   }
-  .public-floating-whatsapp--brand img {
-    width: 30px;
-    height: 30px;
+
+  .magie-mascot__bubble,
+  .magie-mascot__panel {
+    bottom: 126px;
   }
+
+  .magie-mascot--panel-below .magie-mascot__bubble,
+  .magie-mascot--panel-below .magie-mascot__panel {
+    top: 126px;
+    bottom: auto;
+  }
+
+  .magie-mascot__panel {
+    width: min(360px, calc(100vw - 20px));
+  }
+
+
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .public-floating-whatsapp {
+  .magie-mascot__trigger,
+  .magie-mascot__option,
+  .magie-mascot__send {
     transition: none;
   }
-  .public-floating-whatsapp:hover {
-    transform: none;
+
+  .magie-mascot__bubble,
+  .magie-mascot__panel {
+    animation: none;
+  }
+
+  .magie-mascot__figure--trigger .magie-mascot__img {
+    animation: none;
   }
 }

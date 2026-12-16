@@ -1,4 +1,4 @@
-.template-minimal:is(.login, .forgot-password) {
+.template-minimal:is(.login, .forgot-password, :has(.reset-password__wrap)) {
   --scene-size: clamp(520px, min(100vw, 100svh), 1120px);
   --card-top: calc(var(--scene-size) * .253);
   --crest-size: calc(var(--scene-size) * .324);
@@ -78,6 +78,14 @@
       transform: scale(1.1111) translateX(-5%);
     }
 
+    &[data-company-logo='true'] img {
+      box-sizing: border-box;
+      padding: 15%;
+      object-fit: contain;
+      clip-path: none;
+      transform: none;
+    }
+
     &::after {
       position: absolute;
       inset: -7%;
@@ -122,7 +130,7 @@
     text-shadow: 0 2px 9px #041c21;
   }
 
-  :is(.login__form, .forgot-password__form) {
+  :is(.login__form, .forgot-password__form, .reset-password__wrap > form) {
     display: grid;
     gap: clamp(10px, 1.4svh, 16px);
     margin: 0;
@@ -134,12 +142,12 @@
     margin: 0;
   }
 
-  :is(.login__form, .forgot-password__form) .field-type {
+  :is(.login__form, .forgot-password__form, .reset-password__wrap > form) .field-type {
     --login-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3Cpath d='M4 22v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2'/%3E%3C/svg%3E");
     position: relative;
     margin: 0;
 
-    &:has(input[name='password']) {
+    &:has(input:is([name='password'], [name='confirm-password'])) {
       --login-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Crect x='4' y='10' width='16' height='12' rx='3'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3m-4 5v3'/%3E%3C/svg%3E");
     }
 
@@ -156,7 +164,7 @@
     }
   }
 
-  :is(.login__form, .forgot-password__form) label {
+  :is(.login__form, .forgot-password__form, .reset-password__wrap > form) label {
     position: absolute;
     z-index: 1;
     top: 5px;
@@ -169,14 +177,14 @@
     cursor: text;
   }
 
-  :is(.login__form, .forgot-password__form) .field-type:not(:focus-within):has(input:is(:not([value]), [value='']):not(:autofill)) label {
+  :is(.login__form, .forgot-password__form, .reset-password__wrap > form) .field-type:not(:focus-within):has(input:is(:not([value]), [value='']):not(:autofill)) label {
     top: 16px;
     font-size: clamp(16px, calc(var(--scene-size) * .021), 23px);
     font-weight: 450;
     line-height: 22px;
   }
 
-  :is(.login__form, .forgot-password__form) :is(input[type='email'], input[type='password'], input[type='text']) {
+  :is(.login__form, .forgot-password__form, .reset-password__wrap > form) :is(input[type='email'], input[type='password'], input[type='text']) {
     min-height: 56px;
     padding: 22px 14px 5px 43px;
     border: 1px solid #c5eee9a3;
@@ -197,7 +205,7 @@
     }
   }
 
-  .login__form .field-type:has(.magie-login-password-toggle) input {
+  :is(.login__form, .reset-password__wrap > form) .field-type:has(.magie-login-password-toggle) input {
     padding-inline-end: 56px;
 
     &::-ms-reveal {
@@ -232,23 +240,23 @@
     }
   }
 
-  :is(.login__form, .forgot-password__form) input[type='email'] {
+  :is(.login__form, .forgot-password__form, .reset-password__wrap > form) input[type='email'] {
     border-color: #a5fff0;
     box-shadow: 0 0 12px #71f5dd61, inset 0 0 10px #6af5e12b;
   }
 
-  :is(.login__form, .forgot-password__form) input:focus-visible {
+  :is(.login__form, .forgot-password__form, .reset-password__wrap > form) input:focus-visible {
     outline: 2px solid #c3fff4;
     outline-offset: 2px;
   }
 
-  :is(.login__form, .forgot-password__form) a {
+  :is(.login__form, .forgot-password__form, .reset-password__wrap > form) a {
     justify-self: end;
     color: #f6fffe;
     text-underline-offset: 3px;
   }
 
-  :is(.login__form, .forgot-password__form) .btn.btn--style-primary {
+  :is(.login__form, .forgot-password__form, .reset-password__wrap > form) .btn.btn--style-primary {
     width: 100%;
     min-height: 54px;
     margin: clamp(3px, 1svh, 10px) 0 0;
@@ -262,7 +270,7 @@
     text-transform: uppercase;
   }
 
-  :is(.login__form, .forgot-password__form) .btn.btn--style-primary:not(:disabled):hover {
+  :is(.login__form, .forgot-password__form, .reset-password__wrap > form) .btn.btn--style-primary:not(:disabled):hover {
     background: linear-gradient(#5c9500, #3b6b01);
   }
 
@@ -273,7 +281,7 @@
   }
 }
 
-.template-minimal.forgot-password {
+.template-minimal:is(.forgot-password, :has(.reset-password__wrap)) {
   display: grid;
   align-items: center;
   padding-block: clamp(24px, 6svh, 64px);
@@ -301,6 +309,19 @@
   .forgot-password__form__actions {
     display: grid;
     gap: 12px;
+  }
+
+  .reset-password__wrap .inputWrap {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+  }
+
+  .reset-password__wrap > a {
+    display: block;
+    margin-top: 16px;
+    color: #f6fffe;
+    text-align: center;
   }
 
   .forgot-password__form a {

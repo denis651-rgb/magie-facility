@@ -6,6 +6,7 @@ import {showsCompanyAddress} from '@/lib/google-maps';
 import ContactForm from './ContactForm';
 import ContactIcon from './ContactIcon';
 import ContactMap from './ContactMap';
+import ContactVisit from './ContactVisit';
 import ContactText, {type ContactVisualControls} from './ContactText';
 import './contact.css';
 import {Plus} from 'lucide-react';
@@ -89,19 +90,9 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
             className="contact-company"
             aria-labelledby="contact-company-title"
           >
-            <ContactText field="sideTitle" value={copy.sideTitle} label="Título junto al mapa" as="h2" id="contact-company-title" controls={controls} />
-            <ContactText field="sideDescription" value={copy.sideDescription} label="Descripción junto al mapa" as="p" className="contact-company-description" controls={controls} />
-            {(company.address || company.googleMapsQuery) && (
-              <ContactMap
-                address={address}
-                locale={locale}
-                title={copy.mapTitle}
-                openLabel={copy.openMap}
-                mapQuery={company.googleMapsQuery}
-                mapURL={company.googleMapsResolvedUrl}
-                showAddress={showsCompanyAddress(company)}
-              />
-            )}
+            <ContactText field="sideTitle" value={copy.sideTitle} label="Título junto al formulario" as="h2" id="contact-company-title" controls={controls} />
+            <ContactText field="sideDescription" value={copy.sideDescription} label="Descripción junto al formulario" as="p" className="contact-company-description" controls={controls} />
+            {settings.showVisit !== false && <ContactVisit copy={copy} controls={controls} />}
             <address className="contact-company-details">
               {company.phone && (
                 <div className="contact-detail-row">
@@ -143,9 +134,23 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
                     </span>
                   </div>
                 )}
-              {showsCompanyAddress(company) && !company.address && address && <p>{address}</p>}
+              {settings.showMap === true && showsCompanyAddress(company) && !company.address && address && <p>{address}</p>}
             </address>
           </aside>
+            {settings.showMap === true && (company.address || company.googleMapsQuery) && (
+              <div className="contact-company-map">
+                <ContactMap
+                  address={address}
+                  locale={locale}
+                  title={copy.mapTitle}
+                  titleNode={controls && <ContactText field="mapTitle" value={copy.mapTitle} label="Título de la ubicación" controls={controls} />}
+                  openLabel={copy.openMap}
+                  mapQuery={company.googleMapsQuery}
+                  mapURL={company.googleMapsResolvedUrl}
+                  showAddress={showsCompanyAddress(company)}
+                />
+              </div>
+            )}
         </div>
         {settings.showSocial !== false && (
           <section

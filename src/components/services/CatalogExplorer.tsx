@@ -4,7 +4,9 @@ import SiteIcon from "@/components/ui/SiteIcon";
 import PageText from "@/components/visual-editor/PageText";
 import PageControl from '@/components/visual-editor/PageControl';
 import PublicImage from "@/components/layout/PublicImage";
-import { useId, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { Flip } from "gsap/Flip";
 import ServiceTile from "./ServiceTile";
 import type { Locale } from "@/i18n/config";
 import { catalogMessages } from "@/i18n/catalog-messages";
@@ -12,7 +14,6 @@ import { publicMessages } from "@/i18n/public-messages";
 import { usePathname, useSearchParams } from "next/navigation";
 import { readCatalogVisit, saveCatalogVisit } from "@/lib/catalog-visit";
 import { usePageVisual } from "@/components/visual-editor/PageVisualContext";
-import { useServiceCardRail } from "./useServiceCardRail";
 type Category = {
   id: number;
   name: string;
@@ -30,6 +31,7 @@ type Card = {
   href: string;
   image?: string;
   alt: string;
+  hasCoverImage: boolean;
   focalX?: number | null;
   focalY?: number | null;
 };
@@ -48,16 +50,43 @@ export default function CatalogExplorer({
     all?: string | null;
     read?: string | null;
     empty?: string | null;
+    categoryAction?: string;
+    resultsTitle?: string;
+    resultsIntro?: string;
   };
 }) {
   const [selected, setSelected] = useState<number | null>(null);
   const editor = usePageVisual();
+  const inEditor = Boolean(editor);
+  const catalog = useRef<HTMLElement>(null);
   const results = useRef<HTMLDivElement>(null);
-  const rail = useRef<HTMLDivElement>(null);
+  const beforeFilter = useRef<ReturnType<typeof Flip.getState> | null>(null);
+  const revealedCards = useRef(new Set<string>());
   const visible = services.filter(
     (service) => selected === null || service.category === selected,
   );
-  useServiceCardRail(rail, selected, visible.length, !editor);
+  const categoryCounts = new Map<number, number>();
+  for (const service of services) {
+    categoryCounts.set(service.category, (categoryCounts.get(service.category) ?? 0) + 1);
+  }
+  useEffect(() => {
+    if (inEditor || !catalog.current || !("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const targets = catalog.current.querySelectorAll<HTMLElement>(".catalog-area, [data-service-id]");
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        const item = target as HTMLElement;
+        if (item.dataset.serviceId) revealedCards.current.add(item.dataset.serviceId);
+        item.dataset.catalogRevealed = "true";
+        observer.unobserve(item);
+      }
+    }, { threshold: 0.12 });
+    targets.forEach((item) => {
+      if (!item.dataset.catalogRevealed && !revealedCards.current.has(item.dataset.serviceId ?? "")) observer.observe(item);
+    });
+    return () => observer.disconnect();
+  }, [inEditor, selected, services]);
   const scrollRequested = useRef(false);
   const pathname = usePathname();
   const returnToken = useSearchParams().get("catalogReturn");
@@ -99,6 +128,12 @@ export default function CatalogExplorer({
     window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
   }, [selected, returnToken]);
   useLayoutEffect(() => {
+    const layout = beforeFilter.current;
+    beforeFilter.current = null;
+    const cards = results.current?.querySelectorAll("[data-service-id]");
+    if (layout && cards?.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      Flip.from(layout, { targets: Array.from(cards), duration: 0.35, ease: "power3.out", scale: false });
+    }
     if (!scrollRequested.current || !results.current) return;
     scrollRequested.current = false;
     const headerHeight =
@@ -120,11 +155,16 @@ export default function CatalogExplorer({
   const t = catalogMessages[locale];
   const select = (category: number | null) => {
     if (selected === category) return;
+    const cards = results.current?.querySelectorAll("[data-service-id]");
+    if (!inEditor && cards?.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.registerPlugin(Flip);
+      beforeFilter.current = Flip.getState(Array.from(cards));
+    }
     scrollRequested.current = true;
     setSelected(category);
   };
   return (
-    <section id="servicios-catalogo" className="catalog-explorer" aria-labelledby={id + "-title"}>
+    <section id="servicios-catalogo" className="catalog-explorer" aria-labelledby={id + "-title"} ref={catalog}>
       <header className="catalog-explorer__intro">
         <PageControl path="servicesContent" label="Administrar textos del catálogo y cotización"/>
         <PageText as="h2" id={id + "-title"} path="servicesContent.catalogTitle" label="Título del catálogo" value={labels?.title || t.areas} fallback={t.areas}/>
@@ -135,7 +175,7 @@ export default function CatalogExplorer({
         role="group"
         aria-label={publicMessages[locale].services}
       >
-        <button className="catalog-all" type="button" aria-pressed={selected===null} aria-controls={id+'-results'} onClick={()=>{scrollRequested.current=true;setSelected(null)}}><PageText path="servicesContent.allLabel" value={labels?.all || t.all} fallback={t.all} label="Botón de todos los servicios"/></button>
+        <button className="catalog-all" type="button" aria-pressed={selected===null} aria-controls={id+'-results'} onClick={() => select(null)}><PageText path="servicesContent.allLabel" value={labels?.all || t.all} fallback={t.all} label="Botón de todos los servicios"/></button>
         <div className="catalog-areas__grid">
           {categories.map((category) => (
             <button
@@ -144,7 +184,9 @@ export default function CatalogExplorer({
               type="button"
               aria-pressed={selected === category.id}
               aria-controls={id + "-results"}
-              onClick={() => select(category.id)}
+              onClick={event => {
+                if (!(event.target as Element).closest('[contenteditable="plaintext-only"]')) select(category.id);
+              }}
             >
               <span className="catalog-area__visual">
                 {category.image ? (
@@ -160,12 +202,13 @@ export default function CatalogExplorer({
               </span>
               <span className="catalog-area__body">
                 <strong>{category.name}</strong>
+                <small className="catalog-area__count">{t.count(categoryCounts.get(category.id) ?? 0)}</small>
                 {category.description &&
                   category.description !== category.name && (
                     <span>{category.description}</span>
                   )}
                 <small className="catalog-area__action">
-                  {t.filter} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
+                  <PageText path="servicesContent.sectionCopy.categoryAction" label="Botón para explorar una categoría" value={labels?.categoryAction || t.filter} fallback={t.filter} /> <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
                 </small>
               </span>
             </button>
@@ -174,24 +217,26 @@ export default function CatalogExplorer({
       </div>
       {categories.map(category=><PageControl key={category.id} collection="service-categories" id={category.id} label={`Editar categoría: ${category.name}`}/>)}
       <div id={id + "-results"} className="catalog-results" ref={results}>
-        <h2 id="catalog-results-start" aria-live="polite">
-          {selected === null
-            ? t.results
-            : categories.find((category) => category.id === selected)?.name}
-        </h2>
-        <div className={editor ? undefined : "service-card-rail"} ref={rail}>
-          <div className="service-tiles" key={selected ?? "all"}>
+        <div className="catalog-results__heading">
+          <div>
+            {selected === null
+              ? <PageText as="h2" id="catalog-results-start" path="servicesContent.sectionCopy.resultsTitle" label="Título del listado de servicios" value={labels?.resultsTitle || t.results} fallback={t.results} />
+              : <h2 id="catalog-results-start">{categories.find((category) => category.id === selected)?.name}</h2>}
+            {selected === null && (labels?.resultsIntro || inEditor) && <PageText as="p" className="catalog-results__intro" path="servicesContent.sectionCopy.resultsIntro" label="Subtítulo del listado de servicios" value={labels?.resultsIntro || ""} />}
+          </div>
+          <p className="catalog-results__count" role="status">{t.count(visible.length)}</p>
+        </div>
+          <div className="service-tiles">
             {visible.map((service) => (
               <ServiceTile
                 key={service.id}
                 service={service}
                 locale={locale}
-                readLabel={labels?.read || publicMessages[locale].serviceRead}
+                readLabel={labels?.read || t.read}
                 onOpen={() => saveCatalogVisit(pathname, selected, service.href)}
               />
             ))}
           </div>
-        </div>
         {!visible.length && <PageText as="p" path="servicesContent.emptyText" label="Mensaje sin servicios" value={labels?.empty || t.empty} fallback={t.empty} multiline />}
       </div>
     </section>

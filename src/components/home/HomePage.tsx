@@ -296,12 +296,45 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
             <p className="magie-home__eyebrow"><PageText path="homeContent.ui.services" value={t.services} label="Texto del enlace"/></p>
             <PageText as="h2" id="home-sectors-heading" path="home.0.sectorsTitle" value={sectorsTitle} label="Texto de Inicio" multiline/>
             <PageText as="p" path="home.0.sectorsIntro" value={sectorsIntro} label="Texto de Inicio" multiline/>
+            <p className="magie-home__sectors-also">{({
+              es: "También trabajamos en:",
+              de: "Wir arbeiten auch in:",
+              fr: "Nous intervenons aussi dans :",
+              it: "Lavoriamo anche in:",
+            } as Record<string,string>)[locale]}</p>
           </div>
+        </div>
+        <div className="magie-home__sectors-chips" aria-label={({
+              es: "Lugares donde trabajamos",
+              de: "Orte, an denen wir arbeiten",
+              fr: "Lieux où nous intervenons",
+              it: "Luoghi in cui lavoriamo",
+            } as Record<string,string>)[locale]}>
+          {(({
+            es: ["Oficinas","Restaurantes","Consultorios","Casas privadas","Gym","Supermercados","Farmacias","Canchas"],
+            de: ["Büros","Restaurants","Arztpraxen","Privathäuser","Fitnessstudios","Supermärkte","Apotheken","Sportplätze"],
+            fr: ["Bureaux","Restaurants","Cabinets médicaux","Maisons privées","Salles de sport","Supermarchés","Pharmacies","Terrains de sport"],
+            it: ["Uffici","Ristoranti","Studi medici","Case private","Palestre","Supermercati","Farmacie","Campi sportivi"],
+          } as Record<string,string[]>)[locale] || ["Oficinas","Restaurantes","Consultorios","Casas privadas","Gym","Supermercados","Farmacias","Canchas"]).map((label, i) => (
+            <span key={label} className="magie-home__sector-chip">
+              <span className="magie-home__sector-chip-icon" aria-hidden="true"><SiteIcon name={(["briefcase","sparkles","shield-check","house-cog","rocket","check","heart","leaf"] as const)[i] as any} /></span>
+              <span>{label}</span>
+            </span>
+          ))}
+          <span className="magie-home__sector-chip magie-home__sector-chip--more">{({
+            es: "+ y más",
+            de: "+ und mehr",
+            fr: "+ et plus",
+            it: "+ e altro",
+          } as Record<string,string>)[locale]}</span>
         </div>
         <div className="magie-home__sectors-grid">
           {sectors.map(({ sector, index }) => (
-            <article data-reveal-item key={index} className="magie-home__sector-card">
-              <PageText as="span" className="magie-home__sector-tag" path={`home.0.sectors.${index}.tag`} value={sector.tag} label="Texto de tarjeta de Inicio" multiline/>
+            <article data-reveal-item key={index} className={`magie-home__sector-card magie-home__sector-card--${(index % 4) + 1}`}>
+              <div className="magie-home__sector-card-top">
+                <span className="magie-home__sector-card-icon" aria-hidden="true"><SiteIcon name={(["briefcase","sparkles","house-cog","leaf"] as const)[index % 4]} /></span>
+                <PageText as="span" className="magie-home__sector-tag" path={`home.0.sectors.${index}.tag`} value={sector.tag} label="Texto de tarjeta de Inicio" multiline/>
+              </div>
               <PageText as="h3" path={`home.0.sectors.${index}.title`} value={sector.title} label="Texto de tarjeta de Inicio" multiline/>
               <PageText as="p" path={`home.0.sectors.${index}.description`} value={sector.description} label="Texto de tarjeta de Inicio" multiline/>
             </article>
@@ -407,9 +440,16 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
         <PageText as="p" className="magie-home__eyebrow" path="home.0.processEyebrow" value={processEyebrow} label="Texto de Inicio" multiline/>
         <PageText as="h2" id="home-process-heading" path="home.0.processTitle" value={processTitle} label="Texto de Inicio" multiline/>
         <ol>
-          {steps.map((step, index) => (
-            <li data-reveal-item key={step.title}><PageText as="h3" path={`home.0.steps.${index}.title`} value={step.title} label="Texto de tarjeta de Inicio" multiline/><PageText as="p" path={`home.0.steps.${index}.text`} value={step.text} label="Texto de tarjeta de Inicio" multiline/></li>
-          ))}
+          {steps.map((step, index) => {
+            const isGuarantee = index === 2;
+            return (
+              <li data-reveal-item key={step.title} className={isGuarantee ? "magie-home__process-step magie-home__process-step--guaranteed" : "magie-home__process-step"}>
+                <PageText as="h3" path={`home.0.steps.${index}.title`} value={step.title} label="Texto de tarjeta de Inicio" multiline/>
+                <PageText as="p" path={`home.0.steps.${index}.text`} value={step.text} label="Texto de tarjeta de Inicio" multiline/>
+                {isGuarantee ? <span className="magie-home__process-guarantee-badge"><SiteIcon name="shield-check" /> 100% GARANTIZADO</span> : null}
+              </li>
+            );
+          })}
         </ol>
         <PageControl path="home.0.steps" label="Administrar pasos del servicio"/>
       </section></Reveal>
@@ -420,9 +460,18 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
             <PageText as="p" className="magie-home__eyebrow" path="home.0.coverageTitle" value={coverageTitle} label="Texto de Inicio" multiline/>
             <PageText as="h2" id="home-coverage-heading" path="home.0.coverageTitle" value={coverageTitle} label="Texto de Inicio" multiline/>
             <PageText as="p" className="magie-home__coverage-intro" path="home.0.coverageIntro" value={coverageIntro} label="Texto de Inicio" multiline/>
+            <p className="magie-home__coverage-focus">
+              <span className="magie-home__coverage-focus-dot" aria-hidden="true" />
+              <strong>{({
+                es: "Cantón de Berna y sus alrededores",
+                de: "Kanton Bern und Umgebung",
+                fr: "Canton de Berne et environs",
+                it: "Cantone di Berna e dintorni",
+              } as Record<string,string>)[locale]}</strong>
+            </p>
             <div className="magie-home__cantons-list">
               {cantons.map((canton,index) => (
-                <span key={canton} className="magie-home__canton-pill">
+                <span key={canton} className={`magie-home__canton-pill${index === 0 ? " magie-home__canton-pill--primary" : ""}`}>
                   <PageText path={`home.0.cantons.${index}.label`} value={canton} label="Zona atendida"/>
                 </span>
               ))}

@@ -1,4 +1,4 @@
-import { headers } from "next/headers";
+﻿import { headers } from "next/headers";
 import { isLocale, type Locale } from "@/i18n/config";
 import {
   publicMenu,
@@ -12,7 +12,7 @@ import { Footer } from "@/components/layout/Footer";
 import { contactSegments } from "@/lib/menu-routes";
 import { publicMessages } from "@/i18n/public-messages";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import { brandFaviconUrl, brandLogoUrl } from "@/lib/brand-media";
+import { brandFaviconUrl, brandLogoUrl, selectedBrandLogoUrl } from "@/lib/brand-media";
 import { normalizeSiteTypography, typographyStyle, typographyStyleId } from "@/lib/site-typography";
 import config from "@payload-config";
 import { getPayload } from "payload";
@@ -25,12 +25,23 @@ import "@/components/about/about.css";
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import Loading from "./loading";
-import { PublicLoading } from "./public-loading";
+import { PublicLoading, PublicPageContent } from "./public-loading";
 
-export const metadata: Metadata = {
-  title: "MAGIE FACILITY SERVICE C&D",
-  icons: { icon: { url: brandFaviconUrl, type: "image/png", sizes: "64x64" } },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const payload = await getPayload({ config });
+  const { logo } = await payload.findGlobal({
+    slug: "company-settings",
+    depth: 0,
+    select: { logo: true },
+    overrideAccess: true,
+  });
+  const logoId = typeof logo === "object" ? logo?.id : logo;
+  const url = logoId ? `${brandFaviconUrl}?logo=${logoId}` : brandFaviconUrl;
+  return {
+    title: "MAGIE FACILITY SERVICE C&D",
+    icons: { icon: { url, type: "image/png", sizes: "64x64" } },
+  };
+}
 
 export default async function Layout({ children }: { children: ReactNode }) {
   const requestedLocale = (await headers()).get("x-magie-locale") || "es";
@@ -67,7 +78,7 @@ async function PublicLayout({
   locale: Locale;
 }) {
   const payload = await getPayload({ config });
-  const [company, menu, languageRoutes, serviceGroups] =
+  const [company, menu, languageRoutes, serviceGroups, siteSettings] =
     await Promise.all([
       payload.findGlobal({
         slug: "company-settings",
@@ -78,6 +89,13 @@ async function PublicLayout({
       publicMenu(),
       publicLanguageRoutes(),
       publicServiceGroups(locale),
+      payload.findGlobal({
+        slug: "site-settings",
+        locale,
+        depth: 0,
+        overrideAccess: true,
+        select: { whatsappDefaultMessage: true },
+      }),
     ]);
   const digits = (
     company.whatsapp ||
@@ -87,9 +105,9 @@ async function PublicLayout({
   const phone = /^[1-9]\d{6,14}$/.test(digits) ? digits : undefined;
   const contactHref = "/" + locale + "/" + contactSegments[locale];
   const quoteHref = phone
-    ? buildWhatsAppUrl(phone, publicMessages[locale].quoteMessage)
+    ? buildWhatsAppUrl(phone, siteSettings.whatsappDefaultMessage || publicMessages[locale].quoteMessage)
     : contactHref;
-  const logoSrc = brandLogoUrl;
+  const logoSrc = selectedBrandLogoUrl(company.logo) ?? brandLogoUrl;
   return (
     <>
       <PublicHeader
@@ -100,11 +118,11 @@ async function PublicLayout({
         languageRoutes={languageRoutes}
         serviceGroups={serviceGroups}
       />
-      {children}
+      <PublicPageContent>{children}</PublicPageContent>
       <FloatingWhatsApp
-        phone={
-          company.whatsapp || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ""
-        }
+        phone={company.whatsapp || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ""}
+        serviceGroups={serviceGroups}
+        defaultMessage={siteSettings.whatsappDefaultMessage}
       />
       <Suspense fallback={null}>
         <Footer

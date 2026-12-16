@@ -93,9 +93,17 @@
           "socialTitle": "Encuéntranos en nuestras redes sociales",
           "socialDescription": "Conoce nuestras novedades y nuestra forma de cuidar los espacios.",
           "messagePrefix": "Hola, equipo de MAGIE Facility Service C&D. Me gustaría solicitar una cotización para el siguiente servicio:",
+          "visitTitle": "Nos desplazamos hasta tu espacio",
+          "visitDescription": "Coordinamos una visita a tu hogar o empresa para conocer el lugar, escuchar lo que necesitas y preparar una cotización según el trabajo a realizar.",
+          "visitStepContact": "Coordinamos la visita",
+          "visitStepReview": "Revisamos el espacio",
+          "visitStepQuote": "Preparamos tu cotización",
+          "mapTitle": "Ubicación de la empresa",
           "submissionChannel": "whatsapp",
           "showSocial": true,
           "showFaq": true,
+          "showVisit": true,
+          "showMap": true,
           "faqs": [
             {
               "question": "¿Cómo puedo solicitar una cotización de limpieza profesional con MAGIE?",
@@ -231,7 +239,13 @@
           "faqTitle": null,
           "socialTitle": "Unsere sozialen Netzwerke",
           "socialDescription": "Entdecken Sie Neuigkeiten und Einblicke in unsere Arbeit.",
-          "messagePrefix": "Guten Tag, liebes Team von MAGIE Facility Service C&D. Ich möchte ein Angebot für die folgende Leistung anfragen:"
+          "messagePrefix": "Guten Tag, liebes Team von MAGIE Facility Service C&D. Ich möchte ein Angebot für die folgende Leistung anfragen:",
+          "visitTitle": "Wir kommen zu Ihnen",
+          "visitDescription": "Wir vereinbaren einen Besuch bei Ihnen zu Hause oder im Betrieb, besichtigen die Räume und besprechen Ihren Bedarf. Anschliessend erstellen wir eine Offerte für die vereinbarten Arbeiten.",
+          "visitStepContact": "Besuch vereinbaren",
+          "visitStepReview": "Räume besichtigen",
+          "visitStepQuote": "Offerte erstellen",
+          "mapTitle": "Standort des Unternehmens"
         }
       }
     },
@@ -321,7 +335,13 @@
           "faqTitle": null,
           "socialTitle": "Retrouvez-nous sur les réseaux",
           "socialDescription": "Découvrez nos actualités et notre façon de prendre soin des espaces.",
-          "messagePrefix": "Bonjour à l’équipe de MAGIE Facility Service C&D. Je souhaiterais recevoir un devis pour la prestation suivante :"
+          "messagePrefix": "Bonjour à l’équipe de MAGIE Facility Service C&D. Je souhaiterais recevoir un devis pour la prestation suivante :",
+          "visitTitle": "Nous nous déplaçons chez vous",
+          "visitDescription": "Nous convenons d’une visite à votre domicile ou dans votre entreprise pour découvrir les lieux, écouter vos besoins et préparer un devis selon les travaux à réaliser.",
+          "visitStepContact": "Organiser la visite",
+          "visitStepReview": "Examiner les lieux",
+          "visitStepQuote": "Préparer votre devis",
+          "mapTitle": "Adresse de l’entreprise"
         }
       }
     },
@@ -411,7 +431,13 @@
           "faqTitle": null,
           "socialTitle": "Seguici sui social",
           "socialDescription": "Scopri le novità e il nostro modo di prenderci cura degli spazi.",
-          "messagePrefix": "Buongiorno al team di MAGIE Facility Service C&D. Vorrei richiedere un preventivo per il seguente servizio:"
+          "messagePrefix": "Buongiorno al team di MAGIE Facility Service C&D. Vorrei richiedere un preventivo per il seguente servizio:",
+          "visitTitle": "Veniamo nel tuo spazio",
+          "visitDescription": "Concordiamo una visita a casa tua o nella tua azienda per conoscere gli spazi, ascoltare le tue esigenze e preparare un preventivo in base ai lavori da svolgere.",
+          "visitStepContact": "Concordiamo la visita",
+          "visitStepReview": "Valutiamo gli spazi",
+          "visitStepQuote": "Prepariamo il preventivo",
+          "mapTitle": "Sede dell’azienda"
         }
       }
     }

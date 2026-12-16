@@ -12,16 +12,7 @@ import CatalogExplorer from "./CatalogExplorer";
 import ServiceCardText from "./ServiceCardText";
 import PublicImage from "@/components/layout/PublicImage";
 import type { Page } from "@/payload-types";
-import { catalogMessages } from "@/i18n/catalog-messages";
-import { slugFromLabel } from "@/hooks/automaticSlug";
-
-const categoryLabels: Record<string, string> = {
-  "mantenimiento-y-consergeria": "Mantenimiento y conserjería",
-  "mantenimiento-y-conserjeria": "Mantenimiento y conserjería",
-  "limpiezas-puntuales-y-especializados": "Limpiezas puntuales y especializadas",
-  "limpiezas-puntuales-y-especializadas": "Limpiezas puntuales y especializadas",
-  "limpieza-de-espacios": "Limpieza de espacios",
-};
+import { cleanServicesSectionCopy } from "@/lib/services-section-copy";
 
 export default async function ServiceCatalog({
   locale = "es",
@@ -43,10 +34,8 @@ export default async function ServiceCatalog({
   if (interactive) {
     const categoryCards = categories.map((category) => ({
       id: category.id,
-      name: (locale === "es" && categoryLabels[slugFromLabel(category.name)]) || category.name,
-      description: locale === "es" && category.description?.startsWith("Cuidamos tus espacios para que disfrutes de lo importante.")
-        ? "Limpieza profesional para viviendas, oficinas, edificios y locales comerciales."
-        : category.description,
+      name: category.name,
+      description: category.description,
       focalX: typeof category.image === "object" ? category.image?.focalX : undefined,
       focalY: typeof category.image === "object" ? category.image?.focalY : undefined,
       image: category.image
@@ -68,6 +57,7 @@ export default async function ServiceCatalog({
         categoryName: category.name,
         href: servicePath(locale, service.slug!),
         image: serviceImage(service, cover) || category.image,
+        hasCoverImage: Boolean(cover),
         focalX: cover ? image?.focalX : category.focalX,
         focalY: cover ? image?.focalY : category.focalY,
         alt: image?.alt || "",
@@ -78,16 +68,18 @@ export default async function ServiceCatalog({
       if (!categoriesWithServices.has(card.category) || card.image)
         categoriesWithServices.set(card.category, card);
     }
-    const catalogTitle = content?.catalogTitle?.trim();
+    const sectionCopy = cleanServicesSectionCopy(content?.sectionCopy);
     return (
       <CatalogExplorer
         labels={{
-          title: locale === "es" && catalogTitle && /^¿?que servicio buscas\??$/i.test(catalogTitle.normalize("NFD").replace(/\p{M}/gu, ""))
-            ? catalogMessages.es.areas : catalogTitle,
+          title: content?.catalogTitle,
           intro: content?.catalogIntro,
           all: content?.allLabel,
           read: content?.readLabel,
           empty: content?.emptyText,
+          categoryAction: sectionCopy.categoryAction,
+          resultsTitle: sectionCopy.resultsTitle,
+          resultsIntro: sectionCopy.resultsIntro,
         }}
         locale={locale}
         categories={categoryCards.flatMap((category) => {

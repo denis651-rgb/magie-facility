@@ -438,12 +438,21 @@ export interface Page {
       }[]
     | null;
   about?: {
+    sectionCopy?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
     /**
      * Para la opción Imagen se usa la imagen principal de la página.
      */
     bannerMedia?: ('video' | 'image') | null;
     /**
-     * Pega el enlace de un video que permita reproducirse en otros sitios. Si vacías el campo, se usa el video local.
+     * Pega un enlace HTTPS directo a un archivo MP4 o WebM. Si el campo está vacío o contiene un enlace anterior de YouTube, se usa el video local.
      */
     bannerVideoUrl?: string | null;
     bannerTitle?: string | null;
@@ -544,6 +553,20 @@ export interface Page {
     intro?: string | null;
     sideTitle?: string | null;
     sideDescription?: string | null;
+    /**
+     * Muestra la animación y los pasos de la visita. Esta opción se comparte entre los cuatro idiomas.
+     */
+    showVisit?: boolean | null;
+    visitTitle?: string | null;
+    visitDescription?: string | null;
+    visitStepContact?: string | null;
+    visitStepReview?: string | null;
+    visitStepQuote?: string | null;
+    /**
+     * Puedes mostrar el mapa junto con la visita o por separado. Ocultarlo conserva su enlace y dirección. Configura el lugar y la visibilidad de la dirección escrita en Datos de la empresa → Contacto.
+     */
+    showMap?: boolean | null;
+    mapTitle?: string | null;
     formTitle?: string | null;
     formDescription?: string | null;
     /**
@@ -580,6 +603,15 @@ export interface Page {
     socialDescription?: string | null;
   };
   servicesContent?: {
+    sectionCopy?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
     heroEyebrow?: string | null;
     heroTitle?: string | null;
     heroSubtitle?: string | null;
@@ -1011,6 +1043,7 @@ export interface PagesSelect<T extends boolean = true> {
   about?:
     | T
     | {
+        sectionCopy?: T;
         bannerMedia?: T;
         bannerVideoUrl?: T;
         bannerTitle?: T;
@@ -1089,6 +1122,14 @@ export interface PagesSelect<T extends boolean = true> {
         intro?: T;
         sideTitle?: T;
         sideDescription?: T;
+        showVisit?: T;
+        visitTitle?: T;
+        visitDescription?: T;
+        visitStepContact?: T;
+        visitStepReview?: T;
+        visitStepQuote?: T;
+        showMap?: T;
+        mapTitle?: T;
         formTitle?: T;
         formDescription?: T;
         submissionChannel?: T;
@@ -1121,6 +1162,7 @@ export interface PagesSelect<T extends boolean = true> {
   servicesContent?:
     | T
     | {
+        sectionCopy?: T;
         heroEyebrow?: T;
         heroTitle?: T;
         heroSubtitle?: T;
@@ -1287,11 +1329,21 @@ export interface Navigation {
   createdAt?: string | null;
 }
 /**
+ * Ajustes generales del sitio. Los cambios se ven en la vista previa y se aplican al guardar.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
  */
 export interface SiteSetting {
   id: number;
+  /**
+   * Imagen pequeña que aparece en la pestaña del navegador y en favoritos. Si no eliges una, se usará el logotipo.
+   */
+  favicon?: (number | null) | Media;
+  /**
+   * Este es el primer mensaje que se escribe automáticamente cuando alguien abre WhatsApp desde el sitio.
+   */
+  whatsappDefaultMessage?: string | null;
   /**
    * Tamaños en porcentaje. Puedes previsualizarlos desde la barra del editor visual de cualquier página.
    */
@@ -1302,12 +1354,6 @@ export interface SiteSetting {
     body?: number | null;
     interface?: number | null;
   };
-  whatsappGreeting?: string | null;
-  whatsappWelcome?: string | null;
-  favicon?: (number | null) | Media;
-  whatsappDefaultMessage?: string | null;
-  seoDefaultTitle?: string | null;
-  seoDefaultDescription?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1413,6 +1459,8 @@ export interface NavigationSelect<T extends boolean = true> {
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
+  favicon?: T;
+  whatsappDefaultMessage?: T;
   typography?:
     | T
     | {
@@ -1422,12 +1470,6 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         body?: T;
         interface?: T;
       };
-  whatsappGreeting?: T;
-  whatsappWelcome?: T;
-  favicon?: T;
-  whatsappDefaultMessage?: T;
-  seoDefaultTitle?: T;
-  seoDefaultDescription?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

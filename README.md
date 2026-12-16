@@ -27,6 +27,60 @@ PostgreSQL escucha en `127.0.0.1:5433`. Docker conserva los datos en un volumen 
 
 Payload guarda los archivos multimedia en `media/` por defecto. Para moverlos a otro directorio, detén la aplicación, copia los archivos existentes a la nueva ubicación, configura `MEDIA_STORAGE_PATH` en `.env.local` y vuelve a iniciarla. PostgreSQL conserva sus referencias. El respaldo requiere la base y ese directorio.
 
+## Entorno de pruebas en AWS Amplify
+
+### Activar el PostgreSQL integrado
+
+1. En **AWS Amplify Gen 3**, crea la aplicación `magie-prueba-dev` con el plan **Basic**. Conecta el repositorio y elige la rama Git `prueba-dev`. Mantén `amplify.jsonc` como configuración de compilación.
+2. Marca **Add a database and authentication**. Si ya creaste la aplicación sin backend, puedes agregarlo con `aws amplifygen3 app edit --app magie-prueba-dev --backend add --region us-east-1`. Usa la región y el nombre reales de tu aplicación.
+3. Agrega `PAYLOAD_SECRET` como secreto de Amplify para el entorno donde se despliega la rama. Genera un valor nuevo y mantenlo estable entre despliegues. Para generar uno en local, ejecuta `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`.
+4. Despliega `prueba-dev`. Amplify proporciona los datos de conexión del backend al servidor. El conector de AWS obtiene los tokens de PostgreSQL y renueva las credenciales para conexiones nuevas. En local, Payload sigue leyendo `DATABASE_URL`. Los usuarios de `/admin` se gestionan desde Payload.
+5. Si necesitas fijar el origen, configura `NEXT_PUBLIC_SERVER_URL` con la URL HTTPS de Amplify y vuelve a desplegar. La app usa `AMPLIFY_APP_URL` como origen cuando AWS la proporciona y no hay un valor explícito.
+
+### Enviar correos de recuperación de Payload
+
+En **Environment variables** de Amplify, agrega `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` y `SMTP_FROM_ADDRESS` al entorno que despliega `prueba-dev`. Usa el servidor SMTP de tu proveedor y una dirección remitente que ese proveedor haya autorizado. Configura `SMTP_PASSWORD` como **Secret** con alcance **All** para que esté disponible en el servidor Next.js. Usa el puerto 587 con STARTTLS o el 465 con TLS directo. Si omites el puerto, se usa el 587.
+
+Vuelve a desplegar y prueba **¿Olvidaste tu contraseña?** con una cuenta administradora de pruebas. Confirma que el correo llega y que el enlace abre el formulario de restablecimiento en la URL de Amplify. `NEXT_PUBLIC_SERVER_URL` puede fijar esa dirección si usas un dominio personalizado.
+
+### Llevar los datos locales a Amplify
+
+Usa AWS CLI v2 con el comando `amplifygen3`, Docker y los clientes de PostgreSQL 17 o posteriores (`psql` y `pg_restore`). Haz la primera restauración sobre una base de pruebas nueva. Si el primer despliegue ya está listo y el esquema todavía está vacío, espera para crear usuarios en `/admin` hasta terminar la importación.
+
+Desde PowerShell en el proyecto, genera un respaldo de la base local fuera del repositorio. El archivo incluye usuarios y hashes de contraseñas, así que guárdalo en un lugar privado.
+
+```powershell
+$magieDump = Join-Path $env:TEMP 'magie-prueba-dev.dump'
+docker compose --env-file .env.local exec -T postgres pg_dump -U magie -d magie_facility --format=custom --schema=public --no-privileges --file=/tmp/magie-prueba-dev.dump
+docker compose --env-file .env.local cp postgres:/tmp/magie-prueba-dev.dump "$magieDump"
+```
+
+En AWS, abre el despliegue de `prueba-dev` y localiza el **ARN de la rama del backend**. Seleccionar el ARN evita restaurar la copia en otra base. Inicia sesión con tu perfil de AWS y confirma que apunta a la base de pruebas. Genera un token nuevo justo antes de restaurar.
+
+```powershell
+$magieBackend = 'ARN_DE_LA_RAMA_DEL_BACKEND'
+$magieToc = Join-Path $env:TEMP 'magie-prueba-dev.toc'
+pg_restore --list "$magieDump" |
+  Where-Object { $_ -notmatch '^\d+;\s+\d+\s+\d+\s+(SCHEMA\s+-\s+public|COMMENT\s+-\s+SCHEMA\s+public)(\s|$)' } |
+  Set-Content -LiteralPath "$magieToc" -Encoding utf8
+
+$magieDbUrl = aws amplifygen3 db token --branch-arn "$magieBackend" --output text --query uri
+if ($LASTEXITCODE -ne 0 -or -not $magieDbUrl) { throw 'No se pudo obtener la conexión de pruebas.' }
+try {
+  $magieExisting = psql --dbname="$magieDbUrl" -X -At -v ON_ERROR_STOP=1 -c "SELECT count(*) FROM pg_tables WHERE schemaname = 'public' AND tablename IN ('pages', 'services', 'users', 'payload_migrations');"
+  if ($LASTEXITCODE -ne 0) { throw 'No se pudo verificar la base de destino.' }
+  if ($magieExisting -ne '0') { throw 'La base de destino ya contiene tablas de Payload.' }
+  pg_restore --dbname="$magieDbUrl" --single-transaction --no-owner --no-privileges --use-list="$magieToc" "$magieDump"
+  if ($LASTEXITCODE -ne 0) { throw 'La restauración no se completó.' }
+} finally {
+  Remove-Variable magieDbUrl
+}
+```
+
+El respaldo lleva el esquema de Payload y su historial de migraciones. Para este primer traslado, restaura el respaldo en la base vacía antes de intentar inicializar las tablas. Después, comprueba `/admin`, los cuatro idiomas y las páginas de Servicios y Sobre nosotros desde la URL de Amplify.
+
+En `magie-prueba-dev`, Payload guarda y lee las fotos de la colección Media en `magie_preview.images` en PostgreSQL usando el nombre de archivo. El esquema queda fuera de la API pública de datos de Amplify. El sitio sigue aplicando los controles de acceso de cada ruta. Los videos de portada gestionados en la colección de videos requieren su propio almacenamiento persistente.
+
 En el administrador, cambia el logotipo en **Configuración → Datos de la empresa → Logotipo** y el favicon en **Configuración → Configuración del sitio → Ícono del sitio**. Ambas selecciones se aplican al sitio y al panel. Al eliminar archivos, Payload comprueba también si están vinculados en versiones anteriores.
 
 Las migraciones inicializan la página **Servicios** en las bases que aún no tienen esa página. Ábrela en `/es/paginas/servicios` y edita sus textos e imagen principal en **Admin → Contenido → Páginas → Servicios**. Ahí encontrarás las pestañas de portada, presentación, catálogo y cotización. Las categorías y fichas se gestionan desde **Catálogo**.
@@ -53,7 +107,7 @@ La vista previa editable requiere una sesión de administrador activo y reutiliz
 
 ## Compartir diseños y textos de páginas
 
-Para recibir el avance actualizado de **codex/nuevas-mejoras**, consulta [la guía del paquete del 9 de diciembre](docs/compartir-nuevas-mejoras.md). La [guía de mejoras-necesarias](docs/compartir-mejoras-necesarias.md) conserva las instrucciones del avance anterior. Después de integrar el código, instalar dependencias y levantar PostgreSQL, `npm.cmd run team:import` aplica las migraciones y carga páginas, catálogo, trabajos de texto y configuración pública. `npm.cmd run team:export` vuelve a exportar el contenido local para compartirlo. Este paquete utiliza `catalog-text.json` y `projects-text.json` y conserva las fotografías locales; los comandos tradicionales de catálogo y trabajos con imágenes siguen disponibles por separado.
+Para recibir el avance actualizado de **codex/nuevas-mejoras**, consulta [la entrega del 15 de diciembre a prueba-dev](docs/entrega-prueba-dev-2026-12-15.md) y [la guía del paquete compartido](docs/compartir-nuevas-mejoras.md). La [guía de mejoras-necesarias](docs/compartir-mejoras-necesarias.md) conserva las instrucciones del avance anterior. Después de integrar el código, instalar dependencias y levantar PostgreSQL, `npm.cmd run team:import` aplica las migraciones y carga páginas, catálogo, trabajos de texto y configuración pública. `npm.cmd run team:export` vuelve a exportar el contenido local para compartirlo. Este paquete utiliza `catalog-text.json` y `projects-text.json` y conserva las fotografías locales; los comandos tradicionales de catálogo y trabajos con imágenes siguen disponibles por separado.
 
 Cada desarrollador guarda sus páginas en Payload y exporta únicamente las que le corresponden. Usa el último segmento de la URL en español, incluso si ya editaste el título visible.
 

@@ -21,6 +21,7 @@ export default function AboutMotion({ children }: { children: ReactNode }) {
         for (const entry of entries) {
           if (entry.target === marquee) {
             marquee.classList.toggle("is-visible", entry.isIntersecting);
+            if (entry.isIntersecting) marquee.classList.add("is-revealed");
             continue;
           }
           if (entry.isIntersecting) {

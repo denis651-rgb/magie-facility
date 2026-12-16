@@ -3,6 +3,7 @@ import type { CollectionConfig } from "payload";
 import { administratorOnly, adminWrites } from "../access/roles";
 import { automaticImageFocus } from "../hooks/automaticImageFocus";
 import { preventLinkedMediaDeletion } from "../hooks/preventLinkedMediaDeletion";
+import { loadAmplifyImageForEdit, serveAmplifyMedia, storeAmplifyImage, useAmplifyMedia } from "../lib/amplify-media";
 import { mediaStoragePath } from "../lib/media-storage";
 import { adminPreviewField } from "./adminPreviewField";
 
@@ -12,7 +13,8 @@ export const Media: CollectionConfig = {
   defaultPopulate: { alt: true, filename: true, url: true, thumbnailURL: true },
   access: { ...adminWrites, read: administratorOnly },
   hooks: {
-    beforeOperation: [automaticImageFocus],
+    beforeOperation: useAmplifyMedia ? [automaticImageFocus, loadAmplifyImageForEdit] : [automaticImageFocus],
+    beforeChange: useAmplifyMedia ? [storeAmplifyImage] : undefined,
     beforeDelete: [preventLinkedMediaDeletion],
     afterRead: [
       ({ doc, req }) => {
@@ -38,6 +40,8 @@ export const Media: CollectionConfig = {
   },
   upload: {
     staticDir: mediaStoragePath,
+    disableLocalStorage: useAmplifyMedia,
+    handlers: useAmplifyMedia ? [serveAmplifyMedia] : undefined,
     pasteURL: false,
     mimeTypes: ["image/jpeg", "image/png", "image/webp", "image/avif"],
   },

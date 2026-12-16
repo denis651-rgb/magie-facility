@@ -3,26 +3,8 @@
 import SiteIcon from "@/components/ui/SiteIcon";
 import PageHeroImage,{PageImageButton} from "@/components/visual-editor/PageHeroImage";
 import PageText from "@/components/visual-editor/PageText";
-import { useEffect, useRef, type PointerEvent, type CSSProperties } from "react";
-
-function moveExploreButton(event: PointerEvent<HTMLAnchorElement>) {
-  if (
-    event.pointerType !== "mouse" ||
-    !window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches
-  ) return;
-
-  const link = event.currentTarget;
-  const bounds = link.getBoundingClientRect();
-  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-  link.style.setProperty("--explore-x", `${x * 14}px`);
-  link.style.setProperty("--explore-y", `${y * 10}px`);
-}
-
-function resetExploreButton(event: PointerEvent<HTMLAnchorElement>) {
-  event.currentTarget.style.removeProperty("--explore-x");
-  event.currentTarget.style.removeProperty("--explore-y");
-}
+import RevealHeading from "@/components/about/RevealHeading";
+import { useEffect, useRef, type CSSProperties } from "react";
 
 type Props = {
   eyebrow: string;
@@ -30,6 +12,7 @@ type Props = {
   defaultTitle?:string;
   defaultEyebrow?:string;
   subtitle?: string | null;
+  description?: string;
   image?: string;
   focalX?: number | null;
   focalY?: number | null;
@@ -45,6 +28,7 @@ export default function ServicesHero({
   defaultTitle,
   defaultEyebrow,
   subtitle,
+  description,
   image,
   focalX,
   focalY,
@@ -56,7 +40,7 @@ export default function ServicesHero({
   const root = useRef<HTMLElement>(null);
   useEffect(() => {
     const element = root.current;
-    if (!element || visualEditor || !parallax || !image) return;
+    if (!element || visualEditor || !parallax || !image || !("IntersectionObserver" in window)) return;
     const media = window.matchMedia(
       "(prefers-reduced-motion: no-preference) and (min-width: 801px)",
     );
@@ -103,7 +87,7 @@ export default function ServicesHero({
   const style = { "--hero-overlay": overlay } as CSSProperties;
   return (
     <section
-      className="services-cover"
+      className={visualEditor ? "services-cover" : "services-cover services-cover--animated"}
       ref={root}
       style={style}
       aria-labelledby="services-cover-title"
@@ -127,19 +111,17 @@ export default function ServicesHero({
       <PageImageButton/>
       <div className="services-cover__content">
         <PageText as="p" className="services-cover__eyebrow" path="servicesContent.heroEyebrow" label="Texto superior de Servicios" value={eyebrow} fallback={defaultEyebrow}/>
-        <PageText as="h1" id="services-cover-title" path="servicesContent.heroTitle" label="Título de Servicios" value={title} fallback={defaultTitle} multiline />
+        {visualEditor
+          ? <PageText as="h1" id="services-cover-title" path="servicesContent.heroTitle" label="Título de Servicios" value={title} fallback={defaultTitle} multiline />
+          : <RevealHeading as="h1" id="services-cover-title" className="services-cover__title" value={title} />}
         {(subtitle || visualEditor) && <PageText as="p" className="services-cover__subtitle" path="servicesContent.heroSubtitle" label="Subtítulo de Servicios" value={subtitle || ""} multiline />}
+        {(description || visualEditor) && <PageText as="p" className="services-cover__description" path="servicesContent.sectionCopy.heroDescription" label="Descripción de la portada" value={description || ""} multiline />}
         <div className="services-cover__actions">
           <a
-            className="services-cover__explore"
+            className="services-action services-action--primary"
             href="#servicios-catalogo"
-            onPointerMove={visualEditor ? undefined : moveExploreButton}
-            onPointerLeave={resetExploreButton}
-            onPointerCancel={resetExploreButton}
           >
-            <span className="services-action services-action--primary">
-              {exploreLabel} <span aria-hidden="true"><SiteIcon name="arrow-down" /></span>
-            </span>
+            <PageText path="servicesContent.sectionCopy.exploreLabel" label="Botón para explorar los servicios" value={exploreLabel} /> <span aria-hidden="true"><SiteIcon name="arrow-down" /></span>
           </a>
           <a
             className="services-action services-action--outline"
@@ -147,7 +129,7 @@ export default function ServicesHero({
             target={externalQuote ? "_blank" : undefined}
             rel={externalQuote ? "noopener noreferrer" : undefined}
           >
-            {quoteLabel} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
+            <PageText path="servicesContent.quoteLabel" label="Botón de cotización" value={quoteLabel} /> <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
           </a>
         </div>
       </div>

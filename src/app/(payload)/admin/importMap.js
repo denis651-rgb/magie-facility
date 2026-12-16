@@ -27,9 +27,12 @@ import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0
 import { ProjectVisualEditor as ProjectVisualEditor_7e51b730e61b076a3d34a87727ad1224 } from '@/components/admin/RecordVisualEditor'
 import { default as default_5fa296e4d0059448612855ea0b3d656f } from '@/components/admin/PageVisualEditor'
 import { PageHeroImageField as PageHeroImageField_bff79b4c5b93b9234f1ccf8ca8e8e727 } from '@/components/admin/BannerImageField'
+import { default as default_58d047ce1fe63e046355969de057c5b4 } from '@/components/admin/AboutSectionCopyField'
 import { default as default_3057301a1c6943d548074fa6f7a94b67 } from '@/components/admin/HomeContentField'
 import { BannerImageField as BannerImageField_bff79b4c5b93b9234f1ccf8ca8e8e727 } from '@/components/admin/BannerImageField'
+import { default as default_5e0243b94c45ec2740cff4293991c169 } from '@/components/admin/ServicesSectionCopyField'
 import { default as default_83a757a8653dd14e3f313ceacc96ca97 } from '@/components/admin/GoogleMapsField'
+import { default as default_6e1bc851d54d3001dbf3bae1269ce215 } from '@/components/admin/SiteSettingsLiveField'
 import { AdminIcon as AdminIcon_66cdd4a9c3bf6b79287efde5c627e612 } from '@/components/layout/AdminBrand'
 import { AdminLogo as AdminLogo_66cdd4a9c3bf6b79287efde5c627e612 } from '@/components/layout/AdminBrand'
 import { default as default_2c1a9ba6591e66293bcc2a729cddbdb1 } from '@/components/admin/AdminLoginHeading'
@@ -69,9 +72,12 @@ export const importMap = {
   "@/components/admin/RecordVisualEditor#ProjectVisualEditor": ProjectVisualEditor_7e51b730e61b076a3d34a87727ad1224,
   "@/components/admin/PageVisualEditor#default": default_5fa296e4d0059448612855ea0b3d656f,
   "@/components/admin/BannerImageField#PageHeroImageField": PageHeroImageField_bff79b4c5b93b9234f1ccf8ca8e8e727,
+  "@/components/admin/AboutSectionCopyField#default": default_58d047ce1fe63e046355969de057c5b4,
   "@/components/admin/HomeContentField#default": default_3057301a1c6943d548074fa6f7a94b67,
   "@/components/admin/BannerImageField#BannerImageField": BannerImageField_bff79b4c5b93b9234f1ccf8ca8e8e727,
+  "@/components/admin/ServicesSectionCopyField#default": default_5e0243b94c45ec2740cff4293991c169,
   "@/components/admin/GoogleMapsField#default": default_83a757a8653dd14e3f313ceacc96ca97,
+  "@/components/admin/SiteSettingsLiveField#default": default_6e1bc851d54d3001dbf3bae1269ce215,
   "@/components/layout/AdminBrand#AdminIcon": AdminIcon_66cdd4a9c3bf6b79287efde5c627e612,
   "@/components/layout/AdminBrand#AdminLogo": AdminLogo_66cdd4a9c3bf6b79287efde5c627e612,
   "@/components/admin/AdminLoginHeading#default": default_2c1a9ba6591e66293bcc2a729cddbdb1,

@@ -39,6 +39,22 @@ const names: Record<string, string> = {
   sicherheit: "safety",
   "respeto al medio ambiente": "environment",
   umweltbewusstsein: "environment",
+  "compromiso con el cliente": "commitment",
+  "excelencia en el servicio": "quality",
+  "seguridad laboral": "safety",
+  "responsabilidad ambiental": "environment",
+  "engagement fur unsere kunden": "commitment",
+  "exzellenter service": "quality",
+  "arbeitssicherheit": "safety",
+  "umweltverantwortung": "environment",
+  "engagement envers nos clients": "commitment",
+  "excellence du service": "quality",
+  "securite au travail": "safety",
+  "responsabilite environnementale": "environment",
+  "impegno verso il cliente": "commitment",
+  "eccellenza nel servizio": "quality",
+  "sicurezza sul lavoro": "safety",
+  "responsabilita ambientale": "environment",
 };
 
 export default function ValueIcon({ label }: { label: string }) {

@@ -6,7 +6,29 @@ const textFields = new Set([
   'statsTitle', 'experienceValue', 'experienceLabel', 'citiesValue', 'citiesLabel',
   'trainedStaffValue', 'trainedStaffLabel',
 ])
-export const aboutMultilineFields = new Set(['bannerSubtitle', 'introText', 'purposeTitle', 'mission', 'vision'])
+export const aboutSectionCopyLabels = {
+  bannerTagline: 'Frase principal de portada',
+  statsIntro: 'Introducción de las cifras',
+  valuesIntro: 'Introducción de los valores',
+  purposeEyebrow: 'Etiqueta de misión y visión',
+  purposeIntro: 'Introducción de misión y visión',
+  commitmentTitle: 'Título del compromiso',
+  commitmentQuote: 'Frase del compromiso',
+} as const
+export function isAboutSectionCopyKey(key: string): boolean {
+  return Object.hasOwn(aboutSectionCopyLabels, key)
+}
+export function cleanAboutSectionCopy(value: unknown): Record<string, string> {
+  if (!value || typeof value !== 'object') return {}
+  return Object.fromEntries(
+    Object.entries(value).filter((entry): entry is [string, string] =>
+      isAboutSectionCopyKey(entry[0]) && typeof entry[1] === 'string'),
+  )
+}
+export const aboutMultilineFields = new Set([
+  'bannerSubtitle', 'introText', 'purposeTitle', 'mission', 'vision', 'commitmentQuote',
+  'statsIntro', 'valuesIntro', 'purposeIntro',
+])
 export const aboutImageLabels: Record<string, string> = {
   heroImage: 'Fotografía del banner',
   'about.firstImage': 'Primera fotografía',
