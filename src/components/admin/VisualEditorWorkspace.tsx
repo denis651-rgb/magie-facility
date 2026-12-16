@@ -31,10 +31,19 @@ export default function VisualEditorWorkspace({
   const locale = useLocale()?.code || 'es'
   const modified = useFormModified()
   const [expanded, setExpanded] = useState(false)
+  const [moreOptions, setMoreOptions] = useState(false)
   const [controlsHost, setControlsHost] = useState<Element | null>(null)
   const root = useRef<HTMLDivElement>(null)
   const expandButton = useRef<HTMLButtonElement>(null)
   const settingsMenu = useRef<HTMLDetailsElement>(null)
+
+  const toggleExpanded = () => {
+    setMoreOptions(false)
+    if (!expanded) {
+      root.current?.querySelector('iframe')?.contentWindow?.scrollTo({ top: 0, behavior: 'instant' })
+    }
+    setExpanded(!expanded)
+  }
 
   // Add supplementary information beside Payload's original status and save controls.
   // The native buttons keep their permissions, validation and publishing behavior.
@@ -43,22 +52,27 @@ export default function VisualEditorWorkspace({
     const collection = editor?.closest('.collection-edit')
     setControlsHost(collection?.querySelector('.doc-controls__content') || null)
     if (!editor || !visual) return
+    const viewport = window.visualViewport
     const resizeCanvas = () => {
       const canvas = editor.querySelector('.why-visual-canvas')
       if (!canvas) return
+      const viewportBottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight
       const height = Math.max(
-        320,
-        window.innerHeight - Math.max(0, canvas.getBoundingClientRect().top) - 16,
+        expanded ? 220 : 320,
+        viewportBottom - Math.max(viewport?.offsetTop ?? 0, canvas.getBoundingClientRect().top) - 16,
       )
       editor.style.setProperty('--visual-canvas-height', `${Math.round(height)}px`)
     }
+    if (expanded) collection?.scrollTo({ top: 0 })
     resizeCanvas()
     const observer = new ResizeObserver(resizeCanvas)
     observer.observe(editor)
     window.addEventListener('resize', resizeCanvas)
+    viewport?.addEventListener('resize', resizeCanvas)
     return () => {
       observer.disconnect()
       window.removeEventListener('resize', resizeCanvas)
+      viewport?.removeEventListener('resize', resizeCanvas)
     }
   }, [visual, expanded])
 
@@ -135,9 +149,10 @@ export default function VisualEditorWorkspace({
             {locale.toUpperCase()} · {modified ? 'Cambios sin guardar' : 'Sin cambios pendientes'}
           </span>
         </div>
-        <div className="why-visual-tools" aria-label="Opciones del editor visual">
+        <div className="why-visual-tools" data-more-options={moreOptions} aria-label="Opciones del editor visual">
           <button
             type="button"
+            className="why-visual-form-toggle"
             onClick={() => {
               setExpanded(false)
               onVisualChange(!visual)
@@ -159,6 +174,7 @@ export default function VisualEditorWorkspace({
               </div>
               <button
                 type="button"
+                className="why-visual-marks"
                 aria-pressed={!editable}
                 onClick={() => onEditableChange(!editable)}
               >
@@ -181,12 +197,22 @@ export default function VisualEditorWorkspace({
                   </div>
                 </details>
               )}
+              {expanded && (
+                <button
+                  type="button"
+                  className="why-visual-more"
+                  aria-expanded={moreOptions}
+                  onClick={() => setMoreOptions(!moreOptions)}
+                >
+                  Más opciones
+                </button>
+              )}
               <button
                 ref={expandButton}
                 type="button"
                 className="why-visual-expand"
                 aria-pressed={expanded}
-                onClick={() => setExpanded(!expanded)}
+                onClick={toggleExpanded}
               >
                 {expanded ? (
                   <Minimize2 aria-hidden="true" size={16} />

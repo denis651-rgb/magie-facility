@@ -3,6 +3,7 @@
 .why-visual-editor[data-active='true'] ~ * { display: none; }
 .why-visual-editor[data-active='true'] { margin-bottom: 0; }
 .why-visual-toolbar {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -36,6 +37,7 @@
 .why-visual-settings-link { text-underline-offset: 3px; }
 .why-visual-tools :is(button, a, summary):hover { background: #e3ede7; }
 .why-visual-tools :is(button, a, summary):focus-visible { outline: 2px solid #14615a; outline-offset: 2px; }
+.why-visual-tools > .why-visual-more { display: none; }
 .why-visual-devices {
   display: inline-flex;
   padding: 2px;
@@ -61,6 +63,7 @@
 .why-visual-loading { margin: 0; padding: 14px 20px; background: #fff; color: #435c5b; font-size: 12px; line-height: 1.7; border: 1px solid #dce5df; }
 .why-visual-canvas { display: flex; justify-content: center; background: #e4eae5; padding: 4px; border: 1px solid #dce5df; border-radius: 0 0 10px 10px; }
 .why-visual-canvas iframe { display: block; width: 100%; height: var(--visual-canvas-height, 65vh); min-height: 320px; border: 1px solid #cbd9cf; background: #f8faf7; }
+.why-visual-editor[data-expanded='true'] .why-visual-canvas iframe { min-height: 220px; }
 .why-visual-canvas[data-mobile='true'] iframe { max-width: 390px; }
 .why-visual-workspace > .site-typography-panel {
   min-width: 0;
@@ -215,15 +218,40 @@
 body:has(.why-visual-editor[data-expanded='true']) { overflow: hidden; }
 body:has(.why-visual-editor[data-expanded='true']) :is(.template-default__nav-toggler, .app-header__mobile-nav-toggler) { display: none; }
 @container visual-editor (max-width: 550px) {
-  .why-visual-toolbar { align-items: flex-start; }
-  .why-visual-status { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .why-visual-toolbar { align-items: flex-start; padding: 8px; gap: 6px; }
+  .why-visual-toolbar > .why-visual-status { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  .why-visual-tools { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; }
+  .why-visual-tools > :is(button, details) { min-width: 0; }
+  .why-visual-tools .why-visual-form-toggle { order: 1; grid-column: 1 / -1; justify-self: start; }
+  .why-visual-devices { padding: 0; }
+  .why-visual-devices button { flex: 1; padding-inline: 5px; gap: 4px; }
+  .why-visual-devices svg { display: none; }
+  .why-visual-settings { position: static; }
+  .why-visual-settings > div {
+    inset-inline: 8px;
+    min-width: 0;
+    max-width: none;
+    max-height: 35dvh;
+    overflow: auto;
+  }
+  .why-visual-editor[data-expanded='true'] .why-visual-toolbar > .why-visual-status { display: none; }
+  .why-visual-editor[data-expanded='true'] .why-visual-toolbar { padding: 4px 8px; }
+  .why-visual-editor[data-expanded='true'] .why-visual-tools {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.2fr);
+  }
+  .why-visual-editor[data-expanded='true'] .why-visual-tools > .why-visual-more { display: inline-flex; }
+  .why-visual-editor[data-expanded='true'] .why-visual-tools > .why-visual-devices { grid-column: span 2; }
+  .why-visual-editor[data-expanded='true'] .why-visual-tools[data-more-options='false'] > :is(.why-visual-form-toggle, .why-visual-devices, .why-visual-marks) {
+    display: none;
+  }
 }
 @media (max-width: 600px) {
-  .why-visual-toolbar { padding: 12px; }
-  .why-visual-tools :is(button, summary, a) { min-height: 44px; }
+  .why-visual-tools :is(button, summary, a) { min-height: 40px; }
   .why-visual-canvas { padding: 0; }
   .collection-edit:has(.why-visual-editor) .doc-controls__content { padding: 4px 12px; position: relative; }
   .collection-edit:has(.why-visual-editor) .doc-controls__controls-wrapper { padding: 8px 12px; }
   .collection-edit:has(.why-visual-editor) .doc-controls__wrapper { gap: 0; }
   .visual-document-name { max-width: 20ch; }
+  .collection-edit:has(.why-visual-editor[data-expanded='true']) :is(.document-fields__edit, .doc-controls) { padding-inline: 0; }
+  .collection-edit:has(.why-visual-editor[data-expanded='true']) .visual-document-date { display: none; }
 }
