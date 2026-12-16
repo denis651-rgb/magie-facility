@@ -205,7 +205,7 @@
     }
   }
 
-  .login__form .field-type:has(.magie-login-password-toggle) input {
+  :is(.login__form, .reset-password__wrap > form) .field-type:has(.magie-login-password-toggle) input {
     padding-inline-end: 56px;
 
     &::-ms-reveal {
