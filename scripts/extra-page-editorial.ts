@@ -77,6 +77,8 @@ export function extraEditorial(
     if (typeof source.showSocial === "boolean")
       contact.showSocial = source.showSocial;
     if (typeof source.showFaq === "boolean") contact.showFaq = source.showFaq;
+    if (typeof source.showVisit === "boolean") contact.showVisit = source.showVisit;
+    if (typeof source.showMap === "boolean") contact.showMap = source.showMap;
     if (source.faqs === null) contact.faqs = null;
     if (Array.isArray(source.faqs)) {
       contact.faqs = source.faqs.map((row) => {

@@ -99,7 +99,7 @@ export default function VisualFieldPanel({
   path: string
   onClose: () => void
   readOnly?: boolean
-  sections?: { title: string; tabs: readonly string[] }
+  sections?: { title: string; tabs: readonly string[]; fields?: readonly string[] }
 }) {
   const { getEntityConfig } = useConfig()
   const { docPermissions } = useDocumentInfo()
@@ -144,9 +144,9 @@ export default function VisualFieldPanel({
       <div className={sections ? 'record-field-panel__fields' : undefined} inert={readOnly || undefined}>
         {sectionTabs.length ? sectionTabs.map((tab) => (
           <section className="record-field-panel__section" key={String(tab.label)}>
-            <h4>{typeof tab.label === 'string' ? tab.label : null}</h4>
+            {tab.label !== sections?.title && <h4>{typeof tab.label === 'string' ? tab.label : null}</h4>}
             <RenderFields
-              fields={tab.fields}
+              fields={sections?.fields ? tab.fields.filter(child => 'name' in child && sections.fields!.includes(child.name)) : tab.fields}
               parentIndexPath=""
               parentPath={path}
               parentSchemaPath={schemaPath}

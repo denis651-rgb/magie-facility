@@ -19,6 +19,7 @@ export const contactEditableFields = new Set([
   'firstNameLabel', 'firstNamePlaceholder', 'lastNameLabel', 'lastNamePlaceholder',
   'cityLabel', 'cityPlaceholder', 'subjectLabel', 'subjectPlaceholder',
   'messageLabel', 'messagePlaceholder', 'socialEyebrow', 'socialTitle', 'socialDescription', 'faqTitle',
+  'visitTitle', 'visitDescription', 'visitStepContact', 'visitStepReview', 'visitStepQuote', 'mapTitle',
 ])
 
 export function isEditableContactPath(path: unknown, page?: Pick<Page, 'contact'>): path is string {

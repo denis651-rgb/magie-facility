@@ -28,6 +28,7 @@ const catalogSections = {
   title: 'Textos del catálogo y cotización',
   tabs: ['Catálogo y categorías', 'Solicitud de cotización'],
 }
+const contactLocationSections = {title: 'Visita y ubicación', tabs: ['Visita y ubicación'], fields: ['showVisit', 'showMap']}
 
 const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
   const {id} = useDocumentInfo()
@@ -121,6 +122,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
     editable={editable} onEditableChange={setEditable}
     settings={<>
         {isContact && <a className="why-visual-settings-link" href="/admin/globals/company-settings" target="_blank" rel="noopener noreferrer">Datos de la empresa ↗</a>}
+        {isContact && <button type="button" aria-expanded={panel === 'contact'} onClick={() => setPanel(panel === 'contact' ? undefined : 'contact')}>Visita y ubicación</button>}
         {['home','services'].includes(design) && <a className="why-visual-settings-link" href="/admin/collections/services" target="_blank" rel="noopener noreferrer">Administrar servicios ↗</a>}
         {['home','projects'].includes(design) && <a className="why-visual-settings-link" href="/admin/collections/projects" target="_blank" rel="noopener noreferrer">Administrar trabajos ↗</a>}
           {design==='home' && <button type="button" aria-expanded={panel === homeVideoPath} onClick={() => setPanel(panel === homeVideoPath ? undefined : homeVideoPath)}>Cambiar video de portada</button>}
@@ -158,7 +160,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
             </FieldPathContext>
           )}
         </section>
-      ) : panel && <VisualFieldPanel collection="pages" path={panel} readOnly={readOnly || processing} onClose={()=>setPanel(undefined)} sections={panel === 'servicesContent' ? catalogSections : undefined}/>}
+      ) : panel && <VisualFieldPanel collection="pages" path={panel} readOnly={readOnly || processing} onClose={()=>setPanel(undefined)} sections={panel === 'servicesContent' ? catalogSections : panel === 'contact' ? contactLocationSections : undefined}/>}
       {imageOpen && !isContact && <section className="why-visual-image-panel" aria-labelledby="why-image-panel-title">
         <div><h3 id="why-image-panel-title">{imagePath === servicesPhotoPath ? 'Imagen de presentación' : aboutImageLabels[imagePath]}</h3><button ref={closeImage} type="button" onClick={() => setImageOpen(false)}>Cerrar selección</button></div>
         <FieldPathContext key={imagePath} value={imagePath}><UploadField path={imagePath} schemaPath={`pages.${imagePath}`} readOnly={readOnly || processing} field={{

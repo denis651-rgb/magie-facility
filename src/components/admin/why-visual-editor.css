@@ -76,6 +76,7 @@
   margin-block-start: 16px;
   border-block-start: 1px solid #dce5df;
 }
+.record-field-panel__section:only-child { grid-column: 1 / -1; }
 .record-field-panel__section h4 {
   margin: 0 0 12px;
   color: #174c45;
