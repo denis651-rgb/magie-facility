@@ -544,6 +544,20 @@ export interface Page {
     intro?: string | null;
     sideTitle?: string | null;
     sideDescription?: string | null;
+    /**
+     * Muestra la animación y los pasos de la visita. Esta opción se comparte entre los cuatro idiomas.
+     */
+    showVisit?: boolean | null;
+    visitTitle?: string | null;
+    visitDescription?: string | null;
+    visitStepContact?: string | null;
+    visitStepReview?: string | null;
+    visitStepQuote?: string | null;
+    /**
+     * Puedes mostrar el mapa junto con la visita o por separado. Ocultarlo conserva su enlace y dirección. Configura el lugar y la visibilidad de la dirección escrita en Datos de la empresa → Contacto.
+     */
+    showMap?: boolean | null;
+    mapTitle?: string | null;
     formTitle?: string | null;
     formDescription?: string | null;
     /**
@@ -1089,6 +1103,14 @@ export interface PagesSelect<T extends boolean = true> {
         intro?: T;
         sideTitle?: T;
         sideDescription?: T;
+        showVisit?: T;
+        visitTitle?: T;
+        visitDescription?: T;
+        visitStepContact?: T;
+        visitStepReview?: T;
+        visitStepQuote?: T;
+        showMap?: T;
+        mapTitle?: T;
         formTitle?: T;
         formDescription?: T;
         submissionChannel?: T;

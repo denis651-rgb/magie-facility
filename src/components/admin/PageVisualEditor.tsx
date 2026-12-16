@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
-  FieldPathContext, SelectField, TextField, UploadField, useAllFormFields, useDocumentInfo, useForm, useFormModified,
+  FieldPathContext, SelectField, TextField, UploadField, useAllFormFields, useDocumentInfo, useForm,
   useFormProcessing, useFormSubmitted, useLocale,
 } from '@payloadcms/ui'
 import type { UIFieldClientComponent } from 'payload'
@@ -17,6 +17,7 @@ import './why-visual-editor.css'
 import {RecordVisualEditor} from './RecordVisualEditor'
 import VisualFieldPanel from './VisualFieldPanel'
 import SiteTypographyPanel from './SiteTypographyPanel'
+import VisualEditorWorkspace from './VisualEditorWorkspace'
 import {aboutBannerMediaField, aboutBannerVideoField} from '@/blocks/AboutFields'
 
 const aboutMediaPath = 'about.bannerMedia'
@@ -27,6 +28,7 @@ const catalogSections = {
   title: 'Textos del catálogo y cotización',
   tabs: ['Catálogo y categorías', 'Solicitud de cotización'],
 }
+const contactLocationSections = {title: 'Visita y ubicación', tabs: ['Visita y ubicación'], fields: ['showVisit', 'showMap']}
 
 const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
   const {id} = useDocumentInfo()
@@ -38,14 +40,8 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
   const design=String(fields.pageDesign?.value)
   const previewKind = design==='why-choose-us' ? 'why' : design
   const previewTitles:Record<string,string>={why:'¿Por qué elegirnos?',contact:'Contacto',about:'Nuestra Empresa',home:'Inicio',services:'Servicios',projects:'Trabajos realizados'}
-  const contentHelp:Record<string,string>={
-    home:'Los textos de misión y visión se comparten con Nuestra Empresa y el formulario con Contacto. Haz clic en el título o resumen de una tarjeta de servicio para editarlo. Los trabajos se editan en sus fichas.',
-    services:'Haz clic en el título o resumen de una tarjeta de servicio para editarlo. Las fotos se gestionan en la ficha del servicio.',
-    projects:'Edita aquí la portada y los textos comunes. El título, la descripción y las fotos de cada trabajo se gestionan en Administrar trabajos. Las opciones de Google están en Ver formulario completo.',
-  }
   const {getData, getField, dispatchFields, setModified, disabled} = useForm()
   readOnly = Boolean(readOnly || disabled)
-  const modified = useFormModified()
   const processing = useFormProcessing()
   const submitted = useFormSubmitted()
   const [visual, setVisual] = useState(true)
@@ -121,27 +117,21 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
   if (!['why-choose-us','contact','about','home','services','projects'].includes(design)) return null
   if (!id) return <p className="why-visual-new">Guarda primero la nueva página para abrir su editor visual.</p>
 
-  return <div className="why-visual-editor" data-active={visual}>
-    <div className="why-visual-toolbar">
-      <div><strong>Edición visual</strong><span>Idioma: {locale.toUpperCase()} · {modified ? 'Cambios sin guardar' : 'Sin cambios pendientes'}</span></div>
-      <div className="why-visual-tools" aria-label="Opciones del editor visual">
+  return <VisualEditorWorkspace
+    visual={visual} onVisualChange={setVisual} mobile={mobile} onMobileChange={setMobile}
+    editable={editable} onEditableChange={setEditable}
+    settings={<>
         {isContact && <a className="why-visual-settings-link" href="/admin/globals/company-settings" target="_blank" rel="noopener noreferrer">Datos de la empresa ↗</a>}
+        {isContact && <button type="button" aria-expanded={panel === 'contact'} onClick={() => setPanel(panel === 'contact' ? undefined : 'contact')}>Visita y ubicación</button>}
         {['home','services'].includes(design) && <a className="why-visual-settings-link" href="/admin/collections/services" target="_blank" rel="noopener noreferrer">Administrar servicios ↗</a>}
         {['home','projects'].includes(design) && <a className="why-visual-settings-link" href="/admin/collections/projects" target="_blank" rel="noopener noreferrer">Administrar trabajos ↗</a>}
-        <button type="button" aria-pressed={visual} onClick={() => setVisual(!visual)}>{visual ? 'Ver formulario completo' : 'Volver a edición visual'}</button>
-        {visual && <>
           {design==='home' && <button type="button" aria-expanded={panel === homeVideoPath} onClick={() => setPanel(panel === homeVideoPath ? undefined : homeVideoPath)}>Cambiar video de portada</button>}
           {!readOnly && <button type="button" aria-expanded={typographyOpen} onClick={() => setTypographyOpen(!typographyOpen)}>Tipografía del sitio</button>}
           {isAbout && <button type="button" aria-expanded={panel === aboutMediaPath} onClick={() => setPanel(panel === aboutMediaPath ? undefined : aboutMediaPath)}>Portada</button>}
-          <button type="button" aria-pressed={!mobile} onClick={() => setMobile(false)}>Escritorio</button>
-          <button type="button" aria-pressed={mobile} onClick={() => setMobile(true)}>Móvil</button>
-          <button type="button" aria-pressed={!editable} onClick={() => setEditable(!editable)}>{editable ? 'Ver sin marcas' : 'Activar edición'}</button>
-        </>}
-      </div>
-    </div>
+    </>}
+  >
     {visual && <>
       {typographyOpen && !readOnly && <SiteTypographyPanel iframe={iframe} onClose={() => setTypographyOpen(false)} />}
-      <p className="why-visual-help">{isContact ? 'Haz clic en los textos, etiquetas o ayudas de los campos para editarlos. Los campos de esta vista no envían solicitudes.' : 'Haz clic en un texto para escribir o en la fotografía para cambiarla.'} Utiliza <strong>Guardar borrador</strong> o <strong>Publicar cambios</strong> arriba. La cabecera, el pie y los datos compartidos se gestionan en sus ajustes.</p>
       {panel === homeVideoPath ? (
         <section className="why-visual-image-panel" aria-label="Cambiar video de portada">
           <div><h3>Video de fondo de la portada</h3><button type="button" onClick={() => setPanel(undefined)}>Cerrar</button></div>
@@ -170,7 +160,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
             </FieldPathContext>
           )}
         </section>
-      ) : panel && <VisualFieldPanel collection="pages" path={panel} readOnly={readOnly || processing} onClose={()=>setPanel(undefined)} sections={panel === 'servicesContent' ? catalogSections : undefined}/>}
+      ) : panel && <VisualFieldPanel collection="pages" path={panel} readOnly={readOnly || processing} onClose={()=>setPanel(undefined)} sections={panel === 'servicesContent' ? catalogSections : panel === 'contact' ? contactLocationSections : undefined}/>}
       {imageOpen && !isContact && <section className="why-visual-image-panel" aria-labelledby="why-image-panel-title">
         <div><h3 id="why-image-panel-title">{imagePath === servicesPhotoPath ? 'Imagen de presentación' : aboutImageLabels[imagePath]}</h3><button ref={closeImage} type="button" onClick={() => setImageOpen(false)}>Cerrar selección</button></div>
         <FieldPathContext key={imagePath} value={imagePath}><UploadField path={imagePath} schemaPath={`pages.${imagePath}`} readOnly={readOnly || processing} field={{
@@ -186,9 +176,8 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
           referrerPolicy="same-origin"
         />
       </div>
-      <p className="why-visual-footnote">{contentHelp[design] || (isContact ? 'Los teléfonos, WhatsApp, correo, dirección del mapa y perfiles sociales se editan en Datos de la empresa. Para añadir, ordenar o eliminar preguntas, abre Ver formulario completo → Preguntas frecuentes. Allí también puedes ocultar esta sección. El canal de solicitud y las opciones de redes están en el formulario completo.' : isAbout ? 'Puedes editar los textos y las tres fotografías. Para añadir, ordenar o eliminar valores y aprobar los textos corporativos, utiliza Ver formulario completo. La vista de edición no muestra animaciones.' : 'Los cambios se muestran aquí antes de publicarse. Para añadir, ordenar o eliminar tarjetas, cambiar iconos o editar las opciones de Google, abre «Ver formulario completo». ')}</p>
     </>}
-  </div>
+  </VisualEditorWorkspace>
 }
 
 export default PageVisualEditor
