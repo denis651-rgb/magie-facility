@@ -25,7 +25,7 @@ import "@/components/about/about.css";
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import Loading from "./loading";
-import { PublicLoading } from "./public-loading";
+import { PublicLoading, PublicPageContent } from "./public-loading";
 
 export async function generateMetadata(): Promise<Metadata> {
   const payload = await getPayload({ config });
@@ -111,7 +111,7 @@ async function PublicLayout({
         languageRoutes={languageRoutes}
         serviceGroups={serviceGroups}
       />
-      {children}
+      <PublicPageContent>{children}</PublicPageContent>
       <FloatingWhatsApp
         phone={
           company.whatsapp || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ""

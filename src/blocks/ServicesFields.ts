@@ -14,6 +14,13 @@ export const servicesFields: Field = {
   admin: { condition: (data) => data.pageDesign === "services" },
   fields: [
     {
+      name: "sectionCopy",
+      label: "Textos complementarios de Servicios",
+      type: "json",
+      localized: true,
+      admin: { components: { Field: "@/components/admin/ServicesSectionCopyField" } },
+    },
+    {
       type: "tabs",
       tabs: [
         {
@@ -71,8 +78,8 @@ export const servicesFields: Field = {
           description:
             "Las categorías, imágenes y fichas se administran desde Catálogo. Aquí solo editas los textos que acompañan al listado.",
           fields: [
-            text("catalogTitle", "Título del catálogo"),
-            text("catalogIntro", "Instrucciones para el visitante", true),
+            text("catalogTitle", "Título de la sección de categorías"),
+            text("catalogIntro", "Introducción de las categorías", true),
             text("allLabel", "Texto del filtro para ver todos"),
             text("readLabel", "Texto para abrir una ficha"),
             text("emptyText", "Mensaje cuando no hay servicios", true),

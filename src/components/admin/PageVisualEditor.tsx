@@ -13,6 +13,7 @@ import {aboutImageLabels, cleanAboutSectionCopy, isAboutImagePath, isAboutSectio
 import {isRemainingTextPath} from '@/lib/remaining-visual-editor'
 import {cleanHomeContent,isHomeTextPath} from '@/lib/home-content'
 import {isNativeHomePath} from '@/lib/home-visual-editor'
+import {cleanServicesSectionCopy, isServicesSectionCopyKey} from '@/lib/services-section-copy'
 import './why-visual-editor.css'
 import {RecordVisualEditor} from './RecordVisualEditor'
 import VisualFieldPanel from './VisualFieldPanel'
@@ -87,14 +88,14 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
       }
       if (message.type !== 'change' || typeof message.value !== 'string' || message.value.length>12000) return
       const data = getData() as unknown as Page
-      const aboutCopyPath = 'about.sectionCopy'
-      if (isAbout && typeof message.path === 'string' && message.path.startsWith(aboutCopyPath + '.')) {
-        const key = message.path.slice(aboutCopyPath.length + 1)
-        if (!isAboutSectionCopyKey(key)) return
-        const field = getField(aboutCopyPath)
-        const current = cleanAboutSectionCopy(field?.value)
+      const copyPath = isAbout ? 'about.sectionCopy' : design === 'services' ? 'servicesContent.sectionCopy' : undefined
+      if (copyPath && typeof message.path === 'string' && message.path.startsWith(copyPath + '.')) {
+        const key = message.path.slice(copyPath.length + 1)
+        if (!(isAbout ? isAboutSectionCopyKey(key) : isServicesSectionCopyKey(key))) return
+        const field = getField(copyPath)
+        const current = isAbout ? cleanAboutSectionCopy(field?.value) : cleanServicesSectionCopy(field?.value)
         if (current[key] === message.value) return
-        dispatchFields({type: 'UPDATE', path: aboutCopyPath, value: {...current, [key]: message.value}, valid: true})
+        dispatchFields({type: 'UPDATE', path: copyPath, value: {...current, [key]: message.value}, valid: true})
         setModified(true)
         return
       }

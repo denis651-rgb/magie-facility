@@ -39,6 +39,7 @@ import * as migration_20261209_210000_site_typography from './20261209_210000_si
 import * as migration_20261215_170527_contact_visit_and_map from './20261215_170527_contact_visit_and_map';
 import * as migration_20261216_015707_about_commitment from './20261216_015707_about_commitment';
 import * as migration_20261216_021725_about_editorial_copy from './20261216_021725_about_editorial_copy';
+import * as migration_20261216_023245_services_editorial_copy from './20261216_023245_services_editorial_copy';
 
 export const migrations = [
   {
@@ -244,6 +245,11 @@ export const migrations = [
   {
     up: migration_20261216_021725_about_editorial_copy.up,
     down: migration_20261216_021725_about_editorial_copy.down,
-    name: '20261216_021725_about_editorial_copy'
+    name: '20261216_021725_about_editorial_copy',
+  },
+  {
+    up: migration_20261216_023245_services_editorial_copy.up,
+    down: migration_20261216_023245_services_editorial_copy.down,
+    name: '20261216_023245_services_editorial_copy'
   },
 ];

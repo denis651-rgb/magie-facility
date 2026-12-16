@@ -603,6 +603,15 @@ export interface Page {
     socialDescription?: string | null;
   };
   servicesContent?: {
+    sectionCopy?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
     heroEyebrow?: string | null;
     heroTitle?: string | null;
     heroSubtitle?: string | null;
@@ -1153,6 +1162,7 @@ export interface PagesSelect<T extends boolean = true> {
   servicesContent?:
     | T
     | {
+        sectionCopy?: T;
         heroEyebrow?: T;
         heroTitle?: T;
         heroSubtitle?: T;

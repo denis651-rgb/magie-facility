@@ -258,6 +258,11 @@ function readEditorial(value: unknown): Editorial {
     services,
     servicesText,
   );
+  if (services.sectionCopy && typeof services.sectionCopy === "object" && !Array.isArray(services.sectionCopy)) {
+    servicesFields.sectionCopy = textFields(services.sectionCopy as Record<string, unknown>, [
+      "heroDescription", "exploreLabel", "categoryAction", "resultsTitle", "resultsIntro", "quoteEyebrow", "quoteNote",
+    ]);
+  }
   if (
     typeof services.heroOverlay === "number" ||
     services.heroOverlay === null

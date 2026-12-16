@@ -14,6 +14,7 @@ import { publicMessages } from "@/i18n/public-messages";
 import { companyContact } from "@/lib/public-services";
 import { contactSegments } from "@/lib/menu-routes";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { cleanServicesSectionCopy } from "@/lib/services-section-copy";
 import ServicesHero from "./ServicesHero";
 import ServicesPresentation from "./ServicesPresentation";
 import "./services-hero.css";
@@ -56,6 +57,7 @@ export default async function ServicesLanding({
   const t = catalogMessages[locale];
   const ui = publicMessages[locale];
   const content = page?.servicesContent;
+  const sectionCopy = cleanServicesSectionCopy(content?.sectionCopy);
   const customPhoto = page && content?.presentationImage && !visualEditor
     ? pagePhoto(page.id, content.presentationImage)
     : undefined;
@@ -89,13 +91,14 @@ export default async function ServicesLanding({
         title={content?.heroTitle || page?.title || ui.servicesTitle}
         defaultTitle={page?.title || ui.servicesTitle}
         subtitle={content?.heroSubtitle || t.subtitle}
+        description={sectionCopy.heroDescription}
         image={imageURL}
         focalX={heroImage?.focalX}
         focalY={heroImage?.focalY}
         overlay={overlay}
         parallax={content?.heroParallax !== false}
-        exploreLabel={t.explore}
-        quoteLabel={ui.quote}
+        exploreLabel={sectionCopy.exploreLabel || t.explore}
+        quoteLabel={content?.quoteLabel || ui.quote}
         quoteHref={quoteHref}
         externalQuote={Boolean(whatsapp)}
       />
@@ -130,17 +133,21 @@ export default async function ServicesLanding({
         <ServiceCatalog locale={locale} interactive content={content} />
         <QuoteMotion>
         <section className="services-contact quote-box" data-reveal={visualEditor ? undefined : "up"}>
+          {(sectionCopy.quoteEyebrow || visualEditor) && <PageText as="p" className="services-contact__eyebrow" path="servicesContent.sectionCopy.quoteEyebrow" label="Etiqueta de la cotización" value={sectionCopy.quoteEyebrow || ""} />}
           <PageText as="h2" path="servicesContent.quoteTitle" label="Título de la cotización" value={content?.quoteTitle || t.quoteTitle} fallback={t.quoteTitle}/>
           <PageText as="p" path="servicesContent.quoteText" label="Texto de la cotización" value={content?.quoteText || t.quoteText} fallback={t.quoteText} multiline />
-          <a
-            className="quote-button"
-            href={whatsapp || "/" + locale + "/" + contactSegments[locale]}
-            target={whatsapp ? "_blank" : undefined}
-            rel={whatsapp ? "noopener noreferrer" : undefined}
-          >
-            <PageText path="servicesContent.quoteLabel" label="Botón de la cotización" value={content?.quoteLabel || (whatsapp ? ui.quote : t.contact)} fallback={whatsapp ? ui.quote : t.contact}/>
-            <SiteIcon name={whatsapp ? "message" : "arrow-up-right"} />
-          </a>
+          <div className="services-contact__cta">
+            <a
+              className="quote-button"
+              href={quoteHref}
+              target={whatsapp ? "_blank" : undefined}
+              rel={whatsapp ? "noopener noreferrer" : undefined}
+            >
+              <PageText path="servicesContent.quoteLabel" label="Botón de la cotización" value={content?.quoteLabel || ui.quote} fallback={ui.quote}/>
+              <SiteIcon name={whatsapp ? "message" : "arrow-up-right"} />
+            </a>
+            {(sectionCopy.quoteNote || visualEditor) && <PageText as="p" className="services-contact__note" path="servicesContent.sectionCopy.quoteNote" label="Texto debajo del botón de cotización" value={sectionCopy.quoteNote || ""} />}
+          </div>
         </section>
         </QuoteMotion>
       </Reveal>

@@ -50,6 +50,9 @@ export default function CatalogExplorer({
     all?: string | null;
     read?: string | null;
     empty?: string | null;
+    categoryAction?: string;
+    resultsTitle?: string;
+    resultsIntro?: string;
   };
 }) {
   const [selected, setSelected] = useState<number | null>(null);
@@ -181,7 +184,9 @@ export default function CatalogExplorer({
               type="button"
               aria-pressed={selected === category.id}
               aria-controls={id + "-results"}
-              onClick={() => select(category.id)}
+              onClick={event => {
+                if (!(event.target as Element).closest('[contenteditable="plaintext-only"]')) select(category.id);
+              }}
             >
               <span className="catalog-area__visual">
                 {category.image ? (
@@ -203,7 +208,7 @@ export default function CatalogExplorer({
                     <span>{category.description}</span>
                   )}
                 <small className="catalog-area__action">
-                  {t.filter} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
+                  <PageText path="servicesContent.sectionCopy.categoryAction" label="Botón para explorar una categoría" value={labels?.categoryAction || t.filter} fallback={t.filter} /> <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
                 </small>
               </span>
             </button>
@@ -213,9 +218,12 @@ export default function CatalogExplorer({
       {categories.map(category=><PageControl key={category.id} collection="service-categories" id={category.id} label={`Editar categoría: ${category.name}`}/>)}
       <div id={id + "-results"} className="catalog-results" ref={results}>
         <div className="catalog-results__heading">
-          <h2 id="catalog-results-start">
-            {selected === null ? t.results : categories.find((category) => category.id === selected)?.name}
-          </h2>
+          <div>
+            {selected === null
+              ? <PageText as="h2" id="catalog-results-start" path="servicesContent.sectionCopy.resultsTitle" label="Título del listado de servicios" value={labels?.resultsTitle || t.results} fallback={t.results} />
+              : <h2 id="catalog-results-start">{categories.find((category) => category.id === selected)?.name}</h2>}
+            {selected === null && (labels?.resultsIntro || inEditor) && <PageText as="p" className="catalog-results__intro" path="servicesContent.sectionCopy.resultsIntro" label="Subtítulo del listado de servicios" value={labels?.resultsIntro || ""} />}
+          </div>
           <p className="catalog-results__count" role="status">{t.count(visible.length)}</p>
         </div>
           <div className="service-tiles">
@@ -224,7 +232,7 @@ export default function CatalogExplorer({
                 key={service.id}
                 service={service}
                 locale={locale}
-                readLabel={labels?.read || publicMessages[locale].serviceRead}
+                readLabel={labels?.read || t.read}
                 onOpen={() => saveCatalogVisit(pathname, selected, service.href)}
               />
             ))}

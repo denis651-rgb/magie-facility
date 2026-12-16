@@ -157,11 +157,11 @@ body ::selection {
   border-radius: 16px;
   padding: 32px;
 }
-.quote-button {
+.services-site .quote-button {
   display: inline-block;
   padding: 14px 24px;
   background: #14615a;
-  color: white !important;
+  color: white;
   border-radius: 8px;
   text-decoration: none;
   font-weight: 650;

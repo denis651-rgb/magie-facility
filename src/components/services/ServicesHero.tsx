@@ -12,6 +12,7 @@ type Props = {
   defaultTitle?:string;
   defaultEyebrow?:string;
   subtitle?: string | null;
+  description?: string;
   image?: string;
   focalX?: number | null;
   focalY?: number | null;
@@ -27,6 +28,7 @@ export default function ServicesHero({
   defaultTitle,
   defaultEyebrow,
   subtitle,
+  description,
   image,
   focalX,
   focalY,
@@ -113,12 +115,13 @@ export default function ServicesHero({
           ? <PageText as="h1" id="services-cover-title" path="servicesContent.heroTitle" label="Título de Servicios" value={title} fallback={defaultTitle} multiline />
           : <RevealHeading as="h1" id="services-cover-title" className="services-cover__title" value={title} />}
         {(subtitle || visualEditor) && <PageText as="p" className="services-cover__subtitle" path="servicesContent.heroSubtitle" label="Subtítulo de Servicios" value={subtitle || ""} multiline />}
+        {(description || visualEditor) && <PageText as="p" className="services-cover__description" path="servicesContent.sectionCopy.heroDescription" label="Descripción de la portada" value={description || ""} multiline />}
         <div className="services-cover__actions">
           <a
             className="services-action services-action--primary"
             href="#servicios-catalogo"
           >
-            {exploreLabel} <span aria-hidden="true"><SiteIcon name="arrow-down" /></span>
+            <PageText path="servicesContent.sectionCopy.exploreLabel" label="Botón para explorar los servicios" value={exploreLabel} /> <span aria-hidden="true"><SiteIcon name="arrow-down" /></span>
           </a>
           <a
             className="services-action services-action--outline"
@@ -126,7 +129,7 @@ export default function ServicesHero({
             target={externalQuote ? "_blank" : undefined}
             rel={externalQuote ? "noopener noreferrer" : undefined}
           >
-            {quoteLabel} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
+            <PageText path="servicesContent.quoteLabel" label="Botón de cotización" value={quoteLabel} /> <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>
           </a>
         </div>
       </div>
