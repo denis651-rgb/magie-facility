@@ -9,7 +9,7 @@ import type { UIFieldClientComponent } from 'payload'
 import type { Page } from '@/payload-types'
 import { isEditableWhyPath, visualChannel } from '@/lib/visual-editor'
 import {isEditableContactPath} from '@/lib/contact-content'
-import {aboutImageLabels, isAboutImagePath, isEditableAboutPath} from '@/lib/about-visual-editor'
+import {aboutImageLabels, cleanAboutSectionCopy, isAboutImagePath, isAboutSectionCopyKey, isEditableAboutPath} from '@/lib/about-visual-editor'
 import {isRemainingTextPath} from '@/lib/remaining-visual-editor'
 import {cleanHomeContent,isHomeTextPath} from '@/lib/home-content'
 import {isNativeHomePath} from '@/lib/home-visual-editor'
@@ -87,6 +87,17 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
       }
       if (message.type !== 'change' || typeof message.value !== 'string' || message.value.length>12000) return
       const data = getData() as unknown as Page
+      const aboutCopyPath = 'about.sectionCopy'
+      if (isAbout && typeof message.path === 'string' && message.path.startsWith(aboutCopyPath + '.')) {
+        const key = message.path.slice(aboutCopyPath.length + 1)
+        if (!isAboutSectionCopyKey(key)) return
+        const field = getField(aboutCopyPath)
+        const current = cleanAboutSectionCopy(field?.value)
+        if (current[key] === message.value) return
+        dispatchFields({type: 'UPDATE', path: aboutCopyPath, value: {...current, [key]: message.value}, valid: true})
+        setModified(true)
+        return
+      }
       if (design==='home' && typeof message.path==='string' && message.path.startsWith('homeContent.')) {
         if (!isHomeTextPath(message.path)) return
         const current=cleanHomeContent(getField('homeContent')?.value)
@@ -143,7 +154,13 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
           </FieldPathContext>
         </section>
       ) : panel === aboutMediaPath ? (
-        <section className="why-visual-image-panel" aria-label="Portada">
+        <section className="why-visual-image-panel" aria-labelledby="about-cover-panel-title">
+          <div>
+            <h3 id="about-cover-panel-title">Portada</h3>
+            <button type="button" className="why-visual-panel-close" aria-label="Cerrar panel de portada" onClick={() => setPanel(undefined)}>
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
           <FieldPathContext value={aboutMediaPath}>
             <SelectField path={aboutMediaPath} field={aboutBannerMediaField} readOnly={readOnly || processing} />
           </FieldPathContext>

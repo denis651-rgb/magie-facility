@@ -5,7 +5,7 @@ import {createElement, type CSSProperties, type ReactNode} from 'react'
 import type {Locale} from '@/i18n/config'
 import type {Media, Page, CompanySetting} from '@/payload-types'
 import {publicMessages} from '@/i18n/public-messages'
-import {aboutMultilineFields, aboutImageLabels} from '@/lib/about-visual-editor'
+import {aboutMultilineFields, aboutImageLabels, cleanAboutSectionCopy, isAboutSectionCopyKey} from '@/lib/about-visual-editor'
 import InlineVisualText, {type VisualTextTag} from '@/components/visual-editor/InlineVisualText'
 import PublicImage from '@/components/layout/PublicImage'
 import AboutMotion from './AboutMotion'
@@ -14,6 +14,13 @@ import MetricCounter from './MetricCounter'
 import RevealHeading from './RevealHeading'
 
 const metricIcons = { experience: 'calendar-clock', cities: 'globe', trainedStaff: 'users' } as const
+
+const bannerTaglines = {
+  es: 'Cuidamos espacios, construimos confianza.',
+  de: 'Wir pflegen Räume und schaffen Vertrauen.',
+  fr: 'Nous prenons soin de vos espaces et bâtissons la confiance.',
+  it: 'Ci prendiamo cura degli spazi, costruiamo fiducia.',
+} satisfies Record<Locale, string>
 
 const commitment = {
   es: {
@@ -35,11 +42,27 @@ const commitment = {
 } satisfies Record<Locale, { title: string; quote: string }>
 
 const statsCopy = {
-  es: { title: 'MAGIE en cifras', experience: 'Años de experiencia', cities: 'Ciudades atendidas', staff: 'Personal capacitado' },
-  de: { title: 'MAGIE in Zahlen', experience: 'Jahre Erfahrung', cities: 'Betreute Städte', staff: 'Geschultes Personal' },
-  fr: { title: 'MAGIE en chiffres', experience: 'Années d’expérience', cities: 'Villes desservies', staff: 'Personnel formé' },
-  it: { title: 'MAGIE in cifre', experience: 'Anni di esperienza', cities: 'Città servite', staff: 'Personale formato' },
-} satisfies Record<Locale, { title: string; experience: string; cities: string; staff: string }>
+  es: {
+    title: 'MAGIE en cifras',
+    intro: 'Nuestra trayectoria refleja el compromiso y la dedicación que nos definen como empresa.',
+    experience: 'Años de experiencia', cities: 'Ciudades atendidas', staff: 'Personal capacitado',
+  },
+  de: {
+    title: 'MAGIE in Zahlen',
+    intro: 'Unser Werdegang spiegelt das Engagement und die Hingabe wider, die uns als Unternehmen auszeichnen.',
+    experience: 'Jahre Erfahrung', cities: 'Betreute Städte', staff: 'Geschultes Personal',
+  },
+  fr: {
+    title: 'MAGIE en chiffres',
+    intro: 'Notre parcours reflète l’engagement et le dévouement qui nous caractérisent en tant qu’entreprise.',
+    experience: 'Années d’expérience', cities: 'Villes desservies', staff: 'Personnel formé',
+  },
+  it: {
+    title: 'MAGIE in cifre',
+    intro: 'Il nostro percorso riflette l’impegno e la dedizione che ci contraddistinguono come azienda.',
+    experience: 'Anni di esperienza', cities: 'Città servite', staff: 'Personale formato',
+  },
+} satisfies Record<Locale, { title: string; intro: string; experience: string; cities: string; staff: string }>
 
 export type AboutViewProps = {
   page: Page; locale: Locale; company: Pick<CompanySetting,'tradeName'>;
@@ -52,6 +75,7 @@ export type AboutVisualControls = {
 export default function AboutPageView({page,locale,company,quoteHref,whatsapp:validPhone,introFallback,introFallbackText,controls}: AboutViewProps & {controls?:AboutVisualControls}) {
   const t = publicMessages[locale]
   const about = page.about
+  const sectionCopy = cleanAboutSectionCopy(about?.sectionCopy)
   const bannerVideoSrc = directAboutBannerVideo(about?.bannerVideoUrl) ?? defaultAboutBannerVideo
   const stats = statsCopy[locale]
   const indicators = ([
@@ -61,11 +85,13 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
   ] satisfies { key: keyof typeof metricIcons; value: string; label: string }[]).filter(({ value }) => value || controls?.editable)
   const name = company.tradeName || 'MAGIE Facility Service C&D'
   const button = about?.buttonLabel || t.quoteShort
+  const commitmentTitle = sectionCopy.commitmentTitle ?? commitment[locale].title
+  const commitmentQuote = sectionCopy.commitmentQuote ?? commitment[locale].quote
   const text = (field: string, value: string, label: string, as: VisualTextTag, className?: string, id?: string) => {
     const textClass = ['about-text',className].filter(Boolean).join(' ')
-    if (controls) return <InlineVisualText path={`about.${field}`} {...{value,label,as,id}} className={textClass} multiline={aboutMultilineFields.has(field)} editable={controls.editable} onChange={controls.onChange} />
+    if (controls) return <InlineVisualText path={isAboutSectionCopyKey(field) ? `about.sectionCopy.${field}` : `about.${field}`} {...{value,label,as,id}} className={textClass} multiline={aboutMultilineFields.has(field)} editable={controls.editable} onChange={controls.onChange} />
     if (as === 'h1' || as === 'h2') return <RevealHeading as={as} {...{value,id}} className={textClass} />
-    return createElement(as, { id, className: textClass, 'data-reveal': field === 'bannerSubtitle' ? 'subtitle' : undefined }, value)
+    return createElement(as, { id, className: textClass }, value)
   }
   const imageSrc = (image: Media | number) => '/media/paginas/' + page.id + '?media=' + (typeof image === 'object' ? image.id : image)
   const position = (image: Media | number, defaultY = 50) => typeof image === 'object' ? `${image.focalX ?? 50}% ${image.focalY ?? defaultY}%` : undefined
@@ -107,7 +133,10 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
           <div className="about-container about-banner__content">
             <p>{name}</p>
             {text('bannerTitle', about?.bannerTitle || t.about, 'Título del banner', 'h1', undefined, 'about-title')}
-            {(about?.bannerSubtitle || controls) && text('bannerSubtitle', about?.bannerSubtitle || '', 'Subtítulo del banner', 'div', 'about-banner__subtitle')}
+            <div data-reveal="subtitle">
+              {text('bannerTagline', sectionCopy.bannerTagline ?? bannerTaglines[locale], 'Frase principal de portada', 'div', 'about-banner__tagline')}
+              {(about?.bannerSubtitle || controls) && text('bannerSubtitle', about?.bannerSubtitle || '', 'Subtítulo del banner', 'div', 'about-banner__subtitle')}
+            </div>
           </div>
         </section>
 
@@ -146,6 +175,7 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
         {about?.statsEnabled !== false && indicators.length > 0 && (
           <section className="about-container about-stats" aria-labelledby="about-stats-title">
             {text('statsTitle', about?.statsTitle?.trim() || stats.title, 'Título de trayectoria y cobertura', 'h2', undefined, 'about-stats-title')}
+            {text('statsIntro', sectionCopy.statsIntro ?? stats.intro, 'Introducción de las cifras', 'p', 'about-stats__intro')}
             <ul className="about-stats__list" role="list">
               {indicators.map(({ key, value, label }) => (
                 <li className="about-stats__card" data-reveal="up" key={key}>
@@ -168,6 +198,7 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
             <div className="about-container">
               <p className="about-eyebrow">{name}</p>
               {text('valuesTitle', about.valuesTitle || t.values, 'Título de valores', 'h2', undefined, 'about-values-title')}
+              {(sectionCopy.valuesIntro || controls) && text('valuesIntro', sectionCopy.valuesIntro ?? '', 'Introducción de los valores', 'p', 'about-section-intro')}
             </div>
               <div className="about-values__strip" data-marquee style={{ '--about-values-entry-time': `${600 + (about.values.length - 1) * 100}ms` } as CSSProperties}><div className="about-values__track">{(controls ? [false] : [false,true]).map(duplicate => <ul className="about-values__list" key={String(duplicate)} aria-hidden={duplicate || undefined} role="list">
                 {(about.values || []).map((value, index) => (
@@ -187,8 +218,9 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
           aria-labelledby="about-purpose-title"
         >
           <div className="about-container">
-            <p className="about-eyebrow">{name}</p>
+            {text('purposeEyebrow', sectionCopy.purposeEyebrow ?? name, 'Etiqueta de misión y visión', 'p', 'about-eyebrow')}
             {text('purposeTitle', about?.purposeTitle || t.purpose, 'Título destacado de misión y visión', 'h2', undefined, 'about-purpose-title')}
+            {(sectionCopy.purposeIntro || controls) && text('purposeIntro', sectionCopy.purposeIntro ?? '', 'Introducción de misión y visión', 'p', 'about-section-intro')}
             {!about?.approved && (
               <p className="about-review-note">{t.provisional}</p>
             )}
@@ -212,10 +244,10 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
         </section>
         <section className="about-commitment" aria-labelledby="about-commitment-title">
           <figure className="about-container">
-            {controls
-              ? <h2 className="about-eyebrow" id="about-commitment-title">{commitment[locale].title}</h2>
-              : <RevealHeading as="h2" className="about-eyebrow" id="about-commitment-title" value={commitment[locale].title} />}
-            <blockquote data-reveal="paragraph"><p>{commitment[locale].quote}</p></blockquote>
+            {text('commitmentTitle', commitmentTitle, 'Título del compromiso', 'h2', 'about-eyebrow', 'about-commitment-title')}
+            <blockquote data-reveal="paragraph">
+              {text('commitmentQuote', commitmentQuote, 'Frase del compromiso', 'p')}
+            </blockquote>
             <figcaption>MAGIE FACILITY SERVICE C&amp;D</figcaption>
           </figure>
         </section>

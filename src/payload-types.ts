@@ -438,6 +438,15 @@ export interface Page {
       }[]
     | null;
   about?: {
+    sectionCopy?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
     /**
      * Para la opción Imagen se usa la imagen principal de la página.
      */
@@ -1025,6 +1034,7 @@ export interface PagesSelect<T extends boolean = true> {
   about?:
     | T
     | {
+        sectionCopy?: T;
         bannerMedia?: T;
         bannerVideoUrl?: T;
         bannerTitle?: T;

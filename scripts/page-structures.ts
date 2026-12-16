@@ -231,6 +231,12 @@ function readEditorial(value: unknown): Editorial {
 
   const about = asObject(data.about);
   const aboutFields: NonNullable<Page["about"]> = textFields(about, aboutText);
+  if (about.sectionCopy && typeof about.sectionCopy === "object" && !Array.isArray(about.sectionCopy)) {
+    aboutFields.sectionCopy = textFields(about.sectionCopy as Record<string, unknown>, [
+      "bannerTagline", "statsIntro", "valuesIntro", "purposeEyebrow", "purposeIntro",
+      "commitmentTitle", "commitmentQuote",
+    ]);
+  }
   if (about.bannerMedia === "image" || about.bannerMedia === "video")
     aboutFields.bannerMedia = about.bannerMedia;
   if (typeof about.bannerVideoUrl === "string" || about.bannerVideoUrl === null)

@@ -43,6 +43,13 @@ export const aboutFields: Field = {
   admin: { condition: (data) => data.pageDesign === "about" },
   fields: [
     {
+      name: "sectionCopy",
+      label: "Textos de las secciones",
+      type: "json",
+      localized: true,
+      admin: { components: { Field: "@/components/admin/AboutSectionCopyField" } },
+    },
+    {
       type: "tabs",
       tabs: [
         {
