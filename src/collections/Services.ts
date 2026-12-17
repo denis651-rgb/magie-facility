@@ -4,17 +4,19 @@ import { administratorOnly, adminWrites, ignorePublicDraftRequests, publishedOrA
 import { automaticSlugField, deriveSlugFrom } from '../hooks/automaticSlug'
 import { organizeEditorialImages, removeEditorialImageFolder } from '../hooks/organizeEditorialImages'
 import { adminPreviewField } from './adminPreviewField'
+import { editorialVersions, retainEditorialHistory } from '../lib/editorial-history'
+import { serializeUploadChanges } from '../lib/upload-lifecycle'
 
 export const Services: CollectionConfig = {
   slug: 'services',
   labels: { singular: 'Servicio', plural: 'Servicios' },
   admin: { hideAPIURL: true, group: 'Catálogo', useAsTitle: 'title', defaultColumns: ['adminPreview'] },
-  versions: { drafts: true },
+  versions: editorialVersions,
   access: { ...adminWrites, read: publishedOrAdministrator, readVersions: administratorOnly },
   hooks: {
-    beforeOperation: [ignorePublicDraftRequests],
+    beforeOperation: [serializeUploadChanges, ignorePublicDraftRequests],
     beforeValidate: [deriveSlugFrom('title')],
-    afterChange: [organizeEditorialImages],
+    afterChange: [retainEditorialHistory, organizeEditorialImages],
     afterDelete: [removeEditorialImageFolder],
   },
   fields: [

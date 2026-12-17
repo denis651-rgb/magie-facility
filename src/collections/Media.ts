@@ -2,22 +2,28 @@ import type { CollectionConfig } from "payload";
 
 import { administratorOnly, adminWrites } from "../access/roles";
 import { automaticImageFocus } from "../hooks/automaticImageFocus";
-import { preventLinkedMediaDeletion } from "../hooks/preventLinkedMediaDeletion";
 import { refreshOrganizedImage } from "../hooks/organizeEditorialImages";
-import { loadAmplifyImageForEdit, serveAmplifyMedia, storeAmplifyImage, useAmplifyMedia } from "../lib/amplify-media";
+import { loadAmplifyImageForEdit, removeUnownedAmplifyImage, serveAmplifyMedia, storeAmplifyImage, useAmplifyMedia } from "../lib/amplify-media";
 import { mediaStoragePath } from "../lib/media-storage";
+import { preventLinkedUploadDeletion, protectUsedUpload, uploadRetentionFields, uploadWriteTransaction } from "../lib/upload-lifecycle";
 import { adminPreviewField } from "./adminPreviewField";
 
 export const Media: CollectionConfig = {
   slug: "media",
   labels: { singular: "Archivo", plural: "Fotos y archivos" },
   defaultPopulate: { alt: true, filename: true, url: true, thumbnailURL: true },
-  access: { ...adminWrites, read: administratorOnly },
+  disableBulkEdit: true,
+  disableBulkDelete: true,
+  access: { ...adminWrites, read: administratorOnly, delete: () => false },
   hooks: {
-    beforeOperation: useAmplifyMedia ? [automaticImageFocus, loadAmplifyImageForEdit] : [automaticImageFocus],
+    beforeOperation: [protectUsedUpload, automaticImageFocus, ...(useAmplifyMedia ? [loadAmplifyImageForEdit] : [])],
     beforeChange: useAmplifyMedia ? [storeAmplifyImage] : undefined,
-    beforeDelete: [preventLinkedMediaDeletion],
+    beforeDelete: [preventLinkedUploadDeletion],
     afterChange: [refreshOrganizedImage],
+    afterDelete: useAmplifyMedia ? [async ({ doc, req }) => {
+      if (doc.filename) await removeUnownedAmplifyImage(await uploadWriteTransaction(req), doc.filename);
+      return doc;
+    }] : undefined,
     afterRead: [
       ({ doc, req }) => {
         const { serverURL, routes, csrf } = req.payload.config;
@@ -57,6 +63,7 @@ export const Media: CollectionConfig = {
   },
   fields: [
     adminPreviewField,
+    ...uploadRetentionFields,
     {
       name: "framingPreview",
       type: "ui",

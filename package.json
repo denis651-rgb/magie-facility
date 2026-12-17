@@ -11,6 +11,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "history:prune": "payload run scripts/trim-editorial-history.ts --",
+    "media:cleanup": "payload run scripts/clean-unused-uploads.ts",
     "payload": "payload",
     "pages:export": "payload run scripts/page-structures.ts -- export",
     "pages:import": "payload run scripts/page-structures.ts -- import",

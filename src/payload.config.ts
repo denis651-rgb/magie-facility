@@ -22,6 +22,8 @@ import { ContactPage } from "./globals/ContactPage";
 import { defaultLocale, locales, localeLabels } from "./i18n/config";
 import { brandFaviconUrl } from "./lib/brand-media";
 import { configurePayloadEmail } from "./lib/payload-email";
+import { uploadCleanupTask } from "./lib/media-cleanup";
+import { administratorOnly } from "./access/roles";
 
 const srcDir = path.dirname(fileURLToPath(import.meta.url));
 const serverURL = process.env.NEXT_PUBLIC_SERVER_URL || process.env.AMPLIFY_APP_URL;
@@ -79,6 +81,13 @@ export default buildConfig({
     : [],
   secret: process.env.PAYLOAD_SECRET ?? "",
   email: configurePayloadEmail(),
+  jobs: {
+    tasks: [uploadCleanupTask],
+    autoRun: amplifyDatabase || process.env.MAGIE_MEDIA_AUTOCLEANUP === "off"
+      ? [] : [{ cron: "*/15 * * * *", queue: "media-maintenance", limit: 1 }],
+    deleteJobOnComplete: true,
+    access: { run: administratorOnly, queue: administratorOnly, cancel: administratorOnly },
+  },
   typescript: { outputFile: path.join(srcDir, "payload-types.ts") },
   db: postgresAdapter({
     pool,

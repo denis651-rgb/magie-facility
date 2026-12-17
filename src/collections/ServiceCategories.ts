@@ -4,6 +4,7 @@ import { activeCategoryOrAdministrator, adminWrites } from '../access/roles'
 import { automaticSlugField, deriveSlugFrom } from '../hooks/automaticSlug'
 import { adminPreviewField } from './adminPreviewField'
 import { organizeEditorialImages, removeEditorialImageFolder } from '../hooks/organizeEditorialImages'
+import { serializeUploadChanges } from '../lib/upload-lifecycle'
 
 export const ServiceCategories: CollectionConfig = {
   slug: 'service-categories',
@@ -12,6 +13,7 @@ export const ServiceCategories: CollectionConfig = {
   admin: { hideAPIURL: true, group: 'Catálogo', useAsTitle: 'name', defaultColumns: ['adminPreview'] },
   access: { ...adminWrites, read: activeCategoryOrAdministrator },
   hooks: {
+    beforeOperation: [serializeUploadChanges],
     beforeValidate: [deriveSlugFrom('name', { syncWithLabel: true })],
     afterChange: [organizeEditorialImages],
     afterDelete: [removeEditorialImageFolder],

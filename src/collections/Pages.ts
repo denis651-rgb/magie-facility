@@ -16,6 +16,8 @@ import { homeFields } from "../blocks/HomeFields";
 import { projectsFields } from "../blocks/ProjectsFields";
 import { servicesFields } from "../blocks/ServicesFields";
 import { adminPreviewField } from "./adminPreviewField";
+import { editorialVersions, retainEditorialHistory } from "../lib/editorial-history";
+import { serializeUploadChanges } from "../lib/upload-lifecycle";
 
 export const Pages: CollectionConfig = {
   slug: "pages",
@@ -26,16 +28,16 @@ export const Pages: CollectionConfig = {
     useAsTitle: "title",
     defaultColumns: ["adminPreview"],
   },
-  versions: { drafts: true },
+  versions: editorialVersions,
   access: {
     ...adminWrites,
     read: publishedOrAdministrator,
     readVersions: administratorOnly,
   },
   hooks: {
-    beforeOperation: [ignorePublicDraftRequests],
+    beforeOperation: [serializeUploadChanges, ignorePublicDraftRequests],
     beforeValidate: [deriveSlugFrom("title")],
-    afterChange: [organizePageMedia],
+    afterChange: [retainEditorialHistory, organizePageMedia],
     afterDelete: [removePageMedia],
   },
   fields: [

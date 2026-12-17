@@ -179,6 +179,7 @@ export default function ProjectMediaManager({
           "_payload",
           JSON.stringify({
             alt: `${projectTitle}: ${file.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ")}`,
+            keepInLibrary: false,
           }),
         );
         const response = await fetch(`/api/media?locale=${locale}`, {
