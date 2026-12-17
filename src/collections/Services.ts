@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { administratorOnly, adminWrites, ignorePublicDraftRequests, publishedOrAdministrator } from '../access/roles'
 import { automaticSlugField, deriveSlugFrom } from '../hooks/automaticSlug'
+import { organizeEditorialImages, removeEditorialImageFolder } from '../hooks/organizeEditorialImages'
 import { adminPreviewField } from './adminPreviewField'
 
 export const Services: CollectionConfig = {
@@ -13,6 +14,8 @@ export const Services: CollectionConfig = {
   hooks: {
     beforeOperation: [ignorePublicDraftRequests],
     beforeValidate: [deriveSlugFrom('title')],
+    afterChange: [organizeEditorialImages],
+    afterDelete: [removeEditorialImageFolder],
   },
   fields: [
     adminPreviewField,

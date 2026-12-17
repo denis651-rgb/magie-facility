@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { activeCategoryOrAdministrator, adminWrites } from '../access/roles'
 import { automaticSlugField, deriveSlugFrom } from '../hooks/automaticSlug'
 import { adminPreviewField } from './adminPreviewField'
+import { organizeEditorialImages, removeEditorialImageFolder } from '../hooks/organizeEditorialImages'
 
 export const ServiceCategories: CollectionConfig = {
   slug: 'service-categories',
@@ -10,7 +11,11 @@ export const ServiceCategories: CollectionConfig = {
   defaultPopulate: { name: true, description: true, image: true, slug: true },
   admin: { hideAPIURL: true, group: 'Catálogo', useAsTitle: 'name', defaultColumns: ['adminPreview'] },
   access: { ...adminWrites, read: activeCategoryOrAdministrator },
-  hooks: { beforeValidate: [deriveSlugFrom('name', { syncWithLabel: true })] },
+  hooks: {
+    beforeValidate: [deriveSlugFrom('name', { syncWithLabel: true })],
+    afterChange: [organizeEditorialImages],
+    afterDelete: [removeEditorialImageFolder],
+  },
   fields: [
     adminPreviewField,
     { name: 'name', label: 'Nombre', type: 'text', localized: true, required: true },

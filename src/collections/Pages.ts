@@ -7,6 +7,7 @@ import {
   publishedOrAdministrator,
 } from "../access/roles";
 import { automaticSlugField, deriveSlugFrom } from "../hooks/automaticSlug";
+import { organizePageMedia, removePageMedia } from "../hooks/organizeEditorialImages";
 
 import { whyChooseUsFields } from "../blocks/WhyChooseUsFields";
 import { contactFields } from "../blocks/ContactFields";
@@ -34,6 +35,8 @@ export const Pages: CollectionConfig = {
   hooks: {
     beforeOperation: [ignorePublicDraftRequests],
     beforeValidate: [deriveSlugFrom("title")],
+    afterChange: [organizePageMedia],
+    afterDelete: [removePageMedia],
   },
   fields: [
     adminPreviewField,

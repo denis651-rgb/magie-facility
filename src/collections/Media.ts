@@ -3,6 +3,7 @@ import type { CollectionConfig } from "payload";
 import { administratorOnly, adminWrites } from "../access/roles";
 import { automaticImageFocus } from "../hooks/automaticImageFocus";
 import { preventLinkedMediaDeletion } from "../hooks/preventLinkedMediaDeletion";
+import { refreshOrganizedImage } from "../hooks/organizeEditorialImages";
 import { loadAmplifyImageForEdit, serveAmplifyMedia, storeAmplifyImage, useAmplifyMedia } from "../lib/amplify-media";
 import { mediaStoragePath } from "../lib/media-storage";
 import { adminPreviewField } from "./adminPreviewField";
@@ -16,6 +17,7 @@ export const Media: CollectionConfig = {
     beforeOperation: useAmplifyMedia ? [automaticImageFocus, loadAmplifyImageForEdit] : [automaticImageFocus],
     beforeChange: useAmplifyMedia ? [storeAmplifyImage] : undefined,
     beforeDelete: [preventLinkedMediaDeletion],
+    afterChange: [refreshOrganizedImage],
     afterRead: [
       ({ doc, req }) => {
         const { serverURL, routes, csrf } = req.payload.config;
