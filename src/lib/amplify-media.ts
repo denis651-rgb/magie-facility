@@ -3,9 +3,18 @@ import { sql } from "@payloadcms/db-postgres";
 import { APIError, type CollectionBeforeChangeHook, type CollectionBeforeOperationHook, type Payload, type PayloadRequest, type UploadConfig } from "payload";
 import { isActiveAdmin } from "../access/roles";
 import type { Media } from "../payload-types";
+import type { DatabaseConnection } from "./upload-lifecycle";
 
 export const useAmplifyMedia = Boolean(process.env.AMPLIFY_BACKEND_BRANCH_ARN);
 const imageMimeTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"]);
+
+export async function removeUnownedAmplifyImage(db: DatabaseConnection, filename: string) {
+  await db.execute(sql`
+    DELETE FROM magie_preview.images
+    WHERE filename = ${filename}
+      AND NOT EXISTS (SELECT 1 FROM media WHERE filename = ${filename})
+  `);
+}
 
 export async function readAmplifyImage(payload: Payload, filename: string, req?: PayloadRequest) {
   const transactionID = await req?.transactionID;

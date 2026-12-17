@@ -1,5 +1,6 @@
 import { UserEmailHelp as UserEmailHelp_22d3b7110b19b5cd67c641a811e7d996 } from '@/components/admin/UserEmailHelp'
 import { AdminPreviewCardCell as AdminPreviewCardCell_2fcca873080fcaea632ce913662160f6 } from '@/components/admin/AdminPreviewCardCell'
+import { default as default_324acde5e8ecfbf56e44759e627bbb8d } from '@/components/admin/KeepInLibraryField'
 import { default as default_22ecee5fc424535c5d16455e1ca3642a } from '@/components/admin/MediaFramingPreview'
 import { ServiceVisualEditor as ServiceVisualEditor_7e51b730e61b076a3d34a87727ad1224 } from '@/components/admin/RecordVisualEditor'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
@@ -46,6 +47,7 @@ import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } f
 export const importMap = {
   "@/components/admin/UserEmailHelp#UserEmailHelp": UserEmailHelp_22d3b7110b19b5cd67c641a811e7d996,
   "@/components/admin/AdminPreviewCardCell#AdminPreviewCardCell": AdminPreviewCardCell_2fcca873080fcaea632ce913662160f6,
+  "@/components/admin/KeepInLibraryField#default": default_324acde5e8ecfbf56e44759e627bbb8d,
   "@/components/admin/MediaFramingPreview#default": default_22ecee5fc424535c5d16455e1ca3642a,
   "@/components/admin/RecordVisualEditor#ServiceVisualEditor": ServiceVisualEditor_7e51b730e61b076a3d34a87727ad1224,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,

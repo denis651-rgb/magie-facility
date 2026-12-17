@@ -1,8 +1,8 @@
 import type { CollectionConfig } from "payload";
 import { administratorOnly, adminWrites } from "../access/roles";
-import { preventLinkedHomeVideoDeletion } from "../hooks/preventLinkedHomeVideoDeletion";
 import { refreshOrganizedImage } from "../hooks/organizeEditorialImages";
 import { homeVideoStoragePath } from "../lib/home-video-storage";
+import { preventLinkedUploadDeletion, protectUsedUpload, uploadRetentionFields } from "../lib/upload-lifecycle";
 import { adminPreviewField } from "./adminPreviewField";
 
 export const HomeVideos: CollectionConfig = {
@@ -18,7 +18,8 @@ export const HomeVideos: CollectionConfig = {
   },
   access: { ...adminWrites, read: administratorOnly },
   hooks: {
-    beforeDelete: [preventLinkedHomeVideoDeletion],
+    beforeOperation: [protectUsedUpload],
+    beforeDelete: [preventLinkedUploadDeletion],
     afterChange: [refreshOrganizedImage],
   },
   upload: {
@@ -26,5 +27,5 @@ export const HomeVideos: CollectionConfig = {
     mimeTypes: ["video/mp4", "video/webm"],
     pasteURL: false,
   },
-  fields: [adminPreviewField],
+  fields: [adminPreviewField, ...uploadRetentionFields],
 };

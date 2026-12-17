@@ -3,6 +3,7 @@ import type { GlobalConfig } from "payload";
 import { administratorOnly } from "../access/roles";
 import { organizeBrandMedia } from "../hooks/organizeEditorialImages";
 import { typographyControls, typographyDefault, typographyMax, typographyMin } from "../lib/site-typography";
+import { serializeGlobalUploadChange } from "../lib/upload-lifecycle";
 
 export const SiteSettings: GlobalConfig = {
   slug: "site-settings",
@@ -14,7 +15,7 @@ export const SiteSettings: GlobalConfig = {
       "Ajustes generales del sitio. Los cambios se ven en la vista previa y se aplican al guardar.",
   },
   access: { read: administratorOnly, update: administratorOnly },
-  hooks: { afterChange: [organizeBrandMedia] },
+  hooks: { beforeChange: [serializeGlobalUploadChange], afterChange: [organizeBrandMedia] },
   fields: [
     {
       name: "settingsLivePreview",

@@ -4,13 +4,18 @@ import { organizeBrandMedia } from "../hooks/organizeEditorialImages";
 import { administratorOnly } from "../access/roles";
 import {companyGoogleMaps} from '../hooks/companyGoogleMaps';
 import {resolveGoogleMapsLink} from '../lib/resolve-google-maps';
+import { serializeGlobalUploadChange } from "../lib/upload-lifecycle";
 
 export const CompanySettings: GlobalConfig = {
   slug: "company-settings",
   label: "Datos de la empresa",
   admin: { hideAPIURL: true, group: "Configuración" },
   access: { read: administratorOnly, update: administratorOnly },
-  hooks: { beforeValidate: [companyGoogleMaps], afterChange: [organizeBrandMedia] },
+  hooks: {
+    beforeValidate: [companyGoogleMaps],
+    beforeChange: [serializeGlobalUploadChange],
+    afterChange: [organizeBrandMedia],
+  },
   endpoints: [{path: '/resolve-map', method: 'post', handler: async (req) => {
     if (!administratorOnly({req})) return Response.json({error: 'Inicia sesión como administrador.'}, {status: 403});
     try {
