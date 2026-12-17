@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { resetPasswordRequirements } from "@/lib/admin-password";
+import { firstUserPasswordRequirements, resetPasswordRequirements } from "@/lib/admin-password";
 import AdminPasswordVisibility from "./AdminPasswordVisibility";
 
 const tracks = [
@@ -64,15 +64,20 @@ export default function AdminLoginBubbles({ children }: { children: ReactNode })
   const [surface, setSurface] = useState<Element | null>(null);
 
   useEffect(() => {
-    setSurface(document.querySelector(".template-minimal:is(.login, .forgot-password, :has(.reset-password__wrap))"));
+    setSurface(document.querySelector(".template-minimal:is(.login, .forgot-password, :has(.reset-password__wrap, .create-first-user))"));
   }, [pathname]);
   const resetHeader = surface?.querySelector(".reset-password__wrap:has(form) .form-header");
+  const firstUserForm = surface?.querySelector(".create-first-user form");
 
   return (
     <>
       {children}
       {resetHeader && createPortal(<p>{resetPasswordRequirements}</p>, resetHeader)}
       {resetHeader && <AdminPasswordVisibility key={pathname} reset />}
+      {firstUserForm && createPortal(
+        <p className="magie-first-user-password-help">{firstUserPasswordRequirements}</p>,
+        firstUserForm,
+      )}
       {surface && createPortal(
         <svg className="magie-login-bubbles" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>

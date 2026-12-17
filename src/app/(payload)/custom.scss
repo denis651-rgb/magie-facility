@@ -1,5 +1,37 @@
 @use './login';
 
+:is(.auth-fields, .create-first-user) .field-type__wrap:has(> .magie-login-password-toggle) {
+  position: relative;
+
+  input {
+    padding-inline-end: 3rem;
+  }
+
+  .magie-login-password-toggle {
+    position: absolute;
+    inset-inline-end: 0.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border: 0;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: var(--theme-elevation-750);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--theme-elevation-100);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--theme-elevation-750);
+    }
+  }
+}
+
 html[data-theme='light'] {
   --magie-navy: #18363e;
   --magie-teal: #14615a;
@@ -271,7 +303,6 @@ a:focus-visible {
   color: #71817c;
 }
 
-.create-first-user form,
 .confirmation-modal__wrapper {
   padding: clamp(16px, 4vw, 32px);
   border: 1px solid var(--magie-border);
