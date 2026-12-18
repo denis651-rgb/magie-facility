@@ -67,6 +67,7 @@ export default function ServiceDetailView({
                   fetchPriority="high"
                   loading="eager"
                   variant="hero"
+                  desktopFraming={service.coverImage}
                   sizes="(max-width: 900px) 92vw, 50vw"
                   style={
                     typeof service.coverImage === 'object'

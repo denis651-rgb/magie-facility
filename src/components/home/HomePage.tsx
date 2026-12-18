@@ -18,6 +18,7 @@ import type { Media, Page } from "@/payload-types";
 import { aboutSegments, contactSegments, projectSegments, servicePath, whySegments } from "@/lib/menu-routes";
 import { publicCatalogPath } from "@/lib/public-pages";
 import { serviceImage } from "@/lib/public-services";
+import { mediaFramingStyle } from "@/lib/desktop-framing";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import ContactForm from "@/components/contact/ContactForm";
 import { contactSectionData } from "@/components/contact/ContactPage";
@@ -269,11 +270,12 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
             <div className="magie-home__grid">
               {homeServices.map((service) => (
                 <article data-reveal-item className="magie-home__card" key={service.id}>
-                  <img
+                  <span className="magie-home__card-image"><img
                     src={service.coverImage ? serviceImage(service, service.coverImage) : "/images/magie-interior.webp"}
                     alt={typeof service.coverImage === "object" ? service.coverImage?.alt || "" : ""}
+                    style={mediaFramingStyle(service.coverImage, "circle")}
                     loading="lazy"
-                  />
+                  /></span>
                   <div>
                     <ServiceCardText id={service.id} title={service.title || ""} summary={service.summary} titleClassName="record-text">
                       <h3 className="record-text"><Link href={servicePath(locale, service.slug || "")}>{service.title}</Link></h3>
@@ -416,22 +418,34 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
           </div>
         </div>
         <div className="magie-home__testimonials-grid">
-          {testimonials.map((item, index) => (
-            <article data-reveal-item key={item.name} className="magie-home__testimonial-card">
-              <div className="magie-home__testimonial-stars" aria-label={`${item.rating} / 5`}>
-                {Array.from({ length: item.rating }).map((_, i) => (
-                  <span key={i} className="magie-home__testimonial-star" aria-hidden="true"><SiteIcon name="star" /></span>
-                ))}
-              </div>
-              <blockquote className="magie-home__testimonial-quote">
-                &ldquo;<PageText path={`home.0.testimonials.${index}.text`} value={item.text} label="Testimonio" multiline/>&rdquo;
-              </blockquote>
-              <div className="magie-home__testimonial-author">
-                <strong><PageText path={`home.0.testimonials.${index}.name`} value={item.name} label="Texto de tarjeta de Inicio" multiline/></strong>
-                <span><PageText path={`home.0.testimonials.${index}.role`} value={item.role} label="Cargo del testimonio"/> &bull; <PageText path={`home.0.testimonials.${index}.location`} value={item.location} label="Lugar del testimonio"/></span>
-              </div>
-            </article>
-          ))}
+          {testimonials.map((item, index) => {
+            const initials = item.name
+              .split(/\s+/)
+              .map((part) => part.replace(/[^\p{L}]/gu, "").charAt(0))
+              .filter(Boolean)
+              .slice(0, 2)
+              .join("")
+              .toUpperCase();
+            return (
+              <article data-reveal-item key={`${item.name}-${index}`} className="magie-home__testimonial-card">
+                <div className="magie-home__testimonial-stars" aria-label={`${item.rating} / 5`}>
+                  {Array.from({ length: item.rating }).map((_, i) => (
+                    <span key={i} className="magie-home__testimonial-star" aria-hidden="true"><SiteIcon name="star" /></span>
+                  ))}
+                </div>
+                <blockquote className="magie-home__testimonial-quote">
+                  &ldquo;<PageText path={`home.0.testimonials.${index}.text`} value={item.text} label="Testimonio" multiline/>&rdquo;
+                </blockquote>
+                <div className="magie-home__testimonial-author">
+                  <span className="magie-home__testimonial-avatar" aria-hidden="true">{initials}</span>
+                  <div className="magie-home__testimonial-person">
+                    <strong><PageText path={`home.0.testimonials.${index}.name`} value={item.name} label="Texto de tarjeta de Inicio" multiline/></strong>
+                    <span><PageText path={`home.0.testimonials.${index}.role`} value={item.role} label="Cargo del testimonio"/> &bull; <PageText path={`home.0.testimonials.${index}.location`} value={item.location} label="Lugar del testimonio"/></span>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
         <PageControl path="home.0.testimonials" label="Administrar testimonios y valoraciones"/>
       </section></Reveal>

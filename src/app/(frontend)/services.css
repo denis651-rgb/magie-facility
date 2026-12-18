@@ -91,7 +91,8 @@ body ::selection {
   border-radius: 16px;
   background: white;
 }
-.service-card > img {
+.service-card__photo { display: block; overflow: hidden; }
+.service-card__photo > img {
   display: block;
   width: 100%;
   height: 240px;
@@ -654,7 +655,7 @@ body :is(.about-banner__content, .services-cover__content, .portfolio-shell .por
     gap: 10px;
     padding: 0 14px 36px;
   }
-  .service-card > img {
+  .service-card__photo > img {
     height: 118px;
   }
   .service-card > div {
@@ -765,3 +766,17 @@ body :is(.about-banner__content, .services-cover__content, .portfolio-shell .por
 @media (prefers-reduced-motion: reduce) { .catalog-area { transition: none; } }
 
 body:has(.contact-banner) .public-header { background-color: #123f39; }
+@media (min-width: 1024px) {
+  img[style*="--magie-desktop-position"] {
+    object-position: var(--magie-desktop-position) !important;
+    transform-origin: var(--magie-desktop-position);
+    scale: var(--magie-desktop-zoom, 1);
+  }
+}
+@media (max-width: 1023px) {
+  img[style*="--magie-mobile-position"] {
+    object-position: var(--magie-mobile-position) !important;
+    transform-origin: var(--magie-mobile-position);
+    scale: var(--magie-mobile-zoom, 1);
+  }
+}

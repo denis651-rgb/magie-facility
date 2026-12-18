@@ -33,7 +33,7 @@ export const SiteSettings: GlobalConfig = {
       relationTo: "media",
       admin: {
         description:
-          "Imagen pequeña que aparece en la pestaña del navegador y en favoritos. Si no eliges una, se usará el logotipo.",
+          "Ícono de reserva para la pestaña del navegador cuando no hay un logotipo seleccionado en Datos de la empresa.",
       },
     },
     {

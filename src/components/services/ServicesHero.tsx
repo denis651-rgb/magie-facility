@@ -5,6 +5,7 @@ import PageHeroImage,{PageImageButton} from "@/components/visual-editor/PageHero
 import PageText from "@/components/visual-editor/PageText";
 import RevealHeading from "@/components/about/RevealHeading";
 import { useEffect, useRef, type CSSProperties } from "react";
+import type { DesktopFraming } from "@/lib/desktop-framing";
 
 type Props = {
   eyebrow: string;
@@ -16,6 +17,7 @@ type Props = {
   image?: string;
   focalX?: number | null;
   focalY?: number | null;
+  desktopFraming?: DesktopFraming;
   overlay: number;
   parallax: boolean;
   visualEditor?:boolean;
@@ -32,6 +34,7 @@ export default function ServicesHero({
   image,
   focalX,
   focalY,
+  desktopFraming,
   overlay,
   parallax,
   visualEditor=false,
@@ -99,6 +102,7 @@ export default function ServicesHero({
             className="services-cover__image"
             src={image}
             variant="hero"
+            desktopFraming={desktopFraming}
             alt=""
             fetchPriority="high"
             loading="eager"

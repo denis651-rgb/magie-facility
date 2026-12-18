@@ -192,6 +192,22 @@ export interface Media {
    */
   keepInLibrary?: boolean | null;
   unusedSince?: string | null;
+  desktopFocalX?: number | null;
+  desktopFocalY?: number | null;
+  desktopZoom?: number | null;
+  mobileFocalX?: number | null;
+  mobileFocalY?: number | null;
+  mobileZoom?: number | null;
+  categoryFocalX?: number | null;
+  categoryFocalY?: number | null;
+  categoryZoom?: number | null;
+  circleFocalX?: number | null;
+  circleFocalY?: number | null;
+  circleZoom?: number | null;
+  loginFocalX?: number | null;
+  loginFocalY?: number | null;
+  loginZoom?: number | null;
+  loginCircular?: boolean | null;
   alt: string;
   credit?: string | null;
   updatedAt: string;
@@ -482,6 +498,11 @@ export interface Page {
      * Si lo dejas vacío, se muestra el Contenido que ya escribiste en esta página.
      */
     introText?: string | null;
+    introMedia?: ('images' | 'video') | null;
+    /**
+     * Pega el enlace HTTPS de un video de YouTube. Se reproducirá automáticamente sin sonido, con controles propios del reproductor.
+     */
+    introVideoUrl?: string | null;
     firstImage?: (number | null) | Media;
     secondImage?: (number | null) | Media;
     buttonLabel?: string | null;
@@ -940,6 +961,22 @@ export interface UsersSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   keepInLibrary?: T;
   unusedSince?: T;
+  desktopFocalX?: T;
+  desktopFocalY?: T;
+  desktopZoom?: T;
+  mobileFocalX?: T;
+  mobileFocalY?: T;
+  mobileZoom?: T;
+  categoryFocalX?: T;
+  categoryFocalY?: T;
+  categoryZoom?: T;
+  circleFocalX?: T;
+  circleFocalY?: T;
+  circleZoom?: T;
+  loginFocalX?: T;
+  loginFocalY?: T;
+  loginZoom?: T;
+  loginCircular?: T;
   alt?: T;
   credit?: T;
   updatedAt?: T;
@@ -1175,6 +1212,8 @@ export interface PagesSelect<T extends boolean = true> {
         bannerSubtitle?: T;
         introTitle?: T;
         introText?: T;
+        introMedia?: T;
+        introVideoUrl?: T;
         firstImage?: T;
         secondImage?: T;
         buttonLabel?: T;
@@ -1494,7 +1533,7 @@ export interface Navigation {
 export interface SiteSetting {
   id: number;
   /**
-   * Imagen pequeña que aparece en la pestaña del navegador y en favoritos. Si no eliges una, se usará el logotipo.
+   * Ícono de reserva para la pestaña del navegador cuando no hay un logotipo seleccionado en Datos de la empresa.
    */
   favicon?: (number | null) | Media;
   /**

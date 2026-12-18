@@ -1,7 +1,8 @@
 import SiteIcon, {type SiteIconName} from "@/components/ui/SiteIcon";
 import Link from "next/link";
 import { createElement, type ReactNode } from "react";
-import type { Page, CompanySetting } from "@/payload-types";
+import type { Page, CompanySetting, Media } from "@/payload-types";
+import { desktopFramingStyle } from "@/lib/desktop-framing";
 import type { Locale } from "@/i18n/config";
 import InlineVisualText, { type VisualTextTag } from "@/components/visual-editor/InlineVisualText";
 import "./why-choose-us.css";
@@ -19,6 +20,7 @@ export type WhyEditorControls = {
   onChange: (path: string, value: string) => void;
   onImage: () => void;
   imageURL?: string;
+  image?: Media;
   editable: boolean;
 };
 const labels = {
@@ -125,6 +127,7 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
               src={controls ? controls.imageURL : `/media/paginas/${page.id}?media=${imageID}`}
               alt=""
               className="why-banner-photo"
+              style={desktopFramingStyle(controls?.image || page.heroImage)}
               fetchPriority="high"
             />
           )}

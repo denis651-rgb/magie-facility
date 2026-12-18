@@ -45,12 +45,12 @@ Abre la web en http://127.0.0.1:3000/es y el panel en http://127.0.0.1:3000/admi
 | page-structures/por-que-elegirnos.json | Presentación, beneficios, proceso y compromisos |
 | page-structures/contacto.json | Presentación, textos y ayudas del formulario, redes y opciones de envío |
 | page-structures/contact-settings.json | Contactos públicos, dirección, redes, textos compartidos y pie |
-| catalog.json | Tres categorías, catorce servicios y sus traducciones existentes |
-| projects-text.json | Cinco trabajos publicados y sus traducciones existentes |
+| content-backups/catalog/catalog.json | Tres categorías, catorce servicios y sus traducciones existentes |
+| content-backups/projects/projects-text.json | Cinco trabajos publicados y sus traducciones existentes |
 
 El código y las migraciones viajan en los commits de Git; los JSON cargan el contenido en PostgreSQL. Descargar la rama por sí solo no importa los textos.
 
-Las fotografías y vídeos de esta exportación quedan pendientes de selección en el administrador. Los archivos multimedia que ya aportó el equipo permanecen en el repositorio y en las bases locales existentes; `team:import` conserva las fotos que tenga asignadas el destinatario. El comando de trabajos usa `--text-only` incluso si projects-text.json se modifica manualmente.
+Las fotografías y vídeos de esta exportación quedan pendientes de selección en el administrador. Los archivos multimedia que ya aportó el equipo permanecen en el repositorio y en las bases locales existentes; `team:import` conserva las fotos que tenga asignadas el destinatario. El comando de trabajos usa `--text-only` incluso si el JSON dentro de `content-backups/projects/` se modifica manualmente.
 
 ## Comportamiento sobre una base existente
 

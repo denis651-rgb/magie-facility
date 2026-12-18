@@ -1,4 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { commitTransaction, createLocalReq, getPayload, initTransaction, killTransaction, type Payload } from "payload";
 import { defaultLocale, locales, type Locale } from "../src/i18n/config";
@@ -11,7 +12,7 @@ const [action, ...flags] = process.argv.slice(2);
 if (!["export", "import"].includes(action) || flags.some((flag) => flag !== "--text-only"))
   throw new Error("Usa catalog:export o catalog:import [--text-only].");
 const textOnly = flags.includes("--text-only");
-const file = textOnly ? "catalog-text.json" : "catalog.json";
+const file = path.resolve("content-backups/catalog", textOnly ? "catalog-text.json" : "catalog.json");
 const validSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const query = { locale: "all", fallbackLocale: false, depth: 0 } as const;
 type Translations<T> = Partial<Record<Locale, T>>;

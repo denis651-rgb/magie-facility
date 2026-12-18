@@ -51,6 +51,7 @@ export default async function ProjectsPage({ locale, page, visualEditor=false }:
             src={heroImage ? `/media/paginas/${page.id}?media=${typeof heroImage === "object" ? heroImage.id : heroImage}` : '/images/magie-interior.webp'}
             alt={heroImage && typeof heroImage === "object" ? heroImage.alt : ""}
             variant="hero"
+            desktopFraming={heroImage}
             loading="eager"
             fetchPriority="high"
             sizes="100vw"

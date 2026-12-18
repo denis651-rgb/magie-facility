@@ -4,7 +4,7 @@ import SiteIcon from "@/components/ui/SiteIcon";
 import PageText from "@/components/visual-editor/PageText";
 import PageControl from '@/components/visual-editor/PageControl';
 import PublicImage from "@/components/layout/PublicImage";
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import gsap from "gsap";
 import { Flip } from "gsap/Flip";
 import ServiceTile from "./ServiceTile";
@@ -19,8 +19,7 @@ type Category = {
   name: string;
   description?: string | null;
   image?: string;
-  focalX?: number | null;
-  focalY?: number | null;
+  categoryStyle: CSSProperties;
 };
 type Card = {
   id: number;
@@ -32,8 +31,7 @@ type Card = {
   image?: string;
   alt: string;
   hasCoverImage: boolean;
-  focalX?: number | null;
-  focalY?: number | null;
+  serviceStyle: CSSProperties;
 };
 export default function CatalogExplorer({
   locale,
@@ -194,9 +192,7 @@ export default function CatalogExplorer({
                     src={category.image}
                     sizes="auto, (max-width: 767px) 92vw, (max-width: 1023px) 46vw, (max-width: 1440px) 31vw, 450px"
                     alt=""
-                    style={{
-                      objectPosition: `${category.focalX ?? 50}% ${category.focalY ?? 50}%`,
-                    }}
+                    style={category.categoryStyle}
                   />
                 ) : <span className="catalog-area__placeholder" aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>}
               </span>

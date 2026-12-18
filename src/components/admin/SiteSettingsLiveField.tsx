@@ -4,6 +4,8 @@ import { useFormFields } from "@payloadcms/ui";
 import { useEffect, useMemo, useState } from "react";
 
 import "./site-settings-editor.css";
+import { framedBrandUrl } from "@/lib/brand-media";
+import type { Media } from "@/payload-types";
 
 type MediaValue = number | string | { id?: number | string; url?: string | null; filename?: string | null } | null | undefined;
 
@@ -28,6 +30,20 @@ export default function SiteSettingsLiveField() {
   const directUrl = useMemo(() => mediaUrlFromValue(faviconValue), [faviconValue]);
   const id = useMemo(() => mediaId(faviconValue), [faviconValue]);
   const [fetchedUrl, setFetchedUrl] = useState<string | null>(null);
+  const [companyLogo, setCompanyLogo] = useState<number | Media | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/globals/company-settings?depth=1", { signal: controller.signal })
+      .then(async (response) => {
+        if (response.ok) {
+          const company = await response.json();
+          if (!controller.signal.aborted) setCompanyLogo(company.logo ?? null);
+        }
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     if (directUrl) {
@@ -55,7 +71,7 @@ export default function SiteSettingsLiveField() {
     return () => controller.abort();
   }, [directUrl, id]);
 
-  const faviconSrc = directUrl || fetchedUrl || "/media/favicon";
+  const faviconSrc = companyLogo ? framedBrandUrl(companyLogo) : directUrl || fetchedUrl || "/media/favicon";
   const message =
     whatsappDefaultMessage.trim() ||
     "Hola, me gustaría recibir más información sobre sus servicios de limpieza.";
@@ -100,7 +116,7 @@ export default function SiteSettingsLiveField() {
           </div>
 
           <p className="site-settings-live__note">
-            Este ícono aparece en la pestaña y en favoritos. Si no eliges uno, se usa el logotipo.
+            {companyLogo ? "La pestaña utiliza el encuadre circular del logotipo de la empresa." : "Este ícono se usa cuando no hay un logotipo de empresa seleccionado."}
           </p>
         </div>
 

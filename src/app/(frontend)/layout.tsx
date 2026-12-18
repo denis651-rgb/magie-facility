@@ -12,7 +12,7 @@ import { Footer } from "@/components/layout/Footer";
 import { contactSegments } from "@/lib/menu-routes";
 import { publicMessages } from "@/i18n/public-messages";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import { brandFaviconUrl, brandLogoUrl, selectedBrandLogoUrl } from "@/lib/brand-media";
+import { framedBrandUrl, brandLogoUrl, selectedBrandLogoUrl } from "@/lib/brand-media";
 import { normalizeSiteTypography, typographyStyle, typographyStyleId } from "@/lib/site-typography";
 import config from "@payload-config";
 import { getPayload } from "payload";
@@ -31,12 +31,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const payload = await getPayload({ config });
   const { logo } = await payload.findGlobal({
     slug: "company-settings",
-    depth: 0,
+    depth: 1,
     select: { logo: true },
     overrideAccess: true,
   });
-  const logoId = typeof logo === "object" ? logo?.id : logo;
-  const url = logoId ? `${brandFaviconUrl}?logo=${logoId}` : brandFaviconUrl;
+  const url = framedBrandUrl(logo);
   return {
     title: "MAGIE FACILITY SERVICE C&D",
     icons: { icon: { url, type: "image/png", sizes: "64x64" } },

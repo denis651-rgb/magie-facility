@@ -30,7 +30,7 @@ export default function PageHeroImage({editButton=true,path='heroImage',...props
   if (!editor) return <PublicImage {...props}/>
   if (path !== 'heroImage' && !props.src && !id && !editor.editable) return null
   return <div className="page-visual-image">
-    {media?.id === id && media?.url ? <PublicImage {...props} src={media.url} alt={path === 'heroImage' ? props.alt : media.alt} style={{...props.style,objectPosition:`${media.focalX ?? 50}% ${media.focalY ?? 50}%`}}/> : props.src && !id ? <PublicImage {...props}/> : null}
+    {media?.id === id && media?.url ? <PublicImage {...props} src={media.url} alt={path === 'heroImage' ? props.alt : media.alt} desktopFraming={path === 'heroImage' ? media : undefined} style={{...props.style,objectPosition:`${media.focalX ?? 50}% ${media.focalY ?? 50}%`}}/> : props.src && !id ? <PublicImage {...props}/> : null}
     {editButton && <PageImageButton path={path}/>}
   </div>
 }

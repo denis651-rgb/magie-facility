@@ -95,6 +95,7 @@ export default async function ServicesLanding({
         image={imageURL}
         focalX={heroImage?.focalX}
         focalY={heroImage?.focalY}
+        desktopFraming={heroImage}
         overlay={overlay}
         parallax={content?.heroParallax !== false}
         exploreLabel={sectionCopy.exploreLabel || t.explore}

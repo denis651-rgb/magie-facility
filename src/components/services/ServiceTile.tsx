@@ -2,7 +2,7 @@
 
 import SiteIcon from "@/components/ui/SiteIcon";
 import Link from "next/link";
-import { useId } from "react";
+import { useId, type CSSProperties } from "react";
 import PublicImage from "@/components/layout/PublicImage";
 import { usePageVisual } from '@/components/visual-editor/PageVisualContext';
 import ServiceCardText from './ServiceCardText';
@@ -20,8 +20,7 @@ type Props = {
     image?: string;
     hasCoverImage: boolean;
     alt: string;
-    focalX?: number | null;
-    focalY?: number | null;
+    serviceStyle: CSSProperties;
   };
   readLabel: string;
   onOpen?: () => void;
@@ -40,9 +39,7 @@ export default function ServiceTile({ service, onOpen,readLabel,locale='es' }: P
               alt={service.alt}
               loading="lazy"
               sizes="auto, (max-width: 600px) 90vw, 35vw"
-              style={{
-                objectPosition: `${service.focalX ?? 50}% ${service.focalY ?? 50}%`,
-              }}
+              style={service.serviceStyle}
             />
           ) : (
             <SiteIcon name="service" />
