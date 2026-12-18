@@ -5,6 +5,7 @@ import { automaticImageFocus } from "../hooks/automaticImageFocus";
 import { refreshOrganizedImage } from "../hooks/organizeEditorialImages";
 import { loadAmplifyImageForEdit, removeUnownedAmplifyImage, serveAmplifyMedia, storeAmplifyImage, useAmplifyMedia } from "../lib/amplify-media";
 import { mediaStoragePath } from "../lib/media-storage";
+import { localUploadURL } from "../lib/admin-upload-url";
 import { preventLinkedUploadDeletion, protectUsedUpload, uploadRetentionFields, uploadWriteTransaction } from "../lib/upload-lifecycle";
 import { adminPreviewField } from "./adminPreviewField";
 
@@ -26,7 +27,7 @@ export const Media: CollectionConfig = {
     }] : undefined,
     afterRead: [
       ({ doc, req }) => {
-        const { serverURL, routes, csrf } = req.payload.config;
+        const { routes, csrf } = req.payload.config;
         const localFiles = `${routes.api}/media/file/`;
         const requestHost = req.headers.get("host");
         const localOrigin = process.env.NODE_ENV === "development" && requestHost
@@ -35,12 +36,11 @@ export const Media: CollectionConfig = {
           : undefined;
         // Upload fields resolve relative paths against serverURL, even on a local alias.
         for (const field of ["url", "thumbnailURL"] as const) {
-          const url = doc[field];
-          if (typeof url !== "string") continue;
-          const filePath = serverURL && url.startsWith(serverURL + localFiles)
-            ? url.slice(serverURL.length)
-            : url;
+          const filePath = localUploadURL(doc[field], "media", routes.api);
           if (filePath.startsWith(localFiles)) doc[field] = (localOrigin ?? "") + filePath;
+        }
+        if (!doc.url && typeof doc.filename === "string" && doc.filename) {
+          doc.url = (localOrigin ?? "") + localFiles + encodeURIComponent(doc.filename);
         }
         return doc;
       },

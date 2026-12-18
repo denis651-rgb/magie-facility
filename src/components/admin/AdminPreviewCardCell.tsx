@@ -1,11 +1,12 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Thumbnail, useListDrawerContext } from '@payloadcms/ui'
+import { useListDrawerContext } from '@payloadcms/ui'
 import type { DefaultCellComponentProps } from 'payload'
 import Link from 'next/link'
 import { videoEmbed } from '@/lib/video-embed'
 import { defaultAboutBannerVideo, directAboutBannerVideo } from '@/lib/about-banner-video'
+import { uploadPreviewSources } from '@/lib/admin-upload-url'
 
 type RecordValue = Record<string, unknown>
 
@@ -46,6 +47,21 @@ function relationId(value: unknown): string | number | undefined {
 function shorten(value: string, length = 132) {
   const text = value.replace(/\s+/g, ' ').trim()
   return text.length > length ? `${text.slice(0, length).trimEnd()}…` : text
+}
+
+function FilePreview({ sources, alt, video, unavailable }: {
+  sources: string[]
+  alt: string
+  video: boolean
+  unavailable: string
+}) {
+  const [index, setIndex] = useState(0)
+  const source = sources[index]
+  if (!source) return <span className="magie-admin-card__placeholder">{unavailable}</span>
+  const next = () => setIndex((previous) => previous + 1)
+  return video
+    ? <video key={source} src={source} muted playsInline preload="metadata" aria-label={alt} onError={next} />
+    : <img key={source} src={source} alt={alt} loading="lazy" onError={next} />
 }
 
 const pageDesignLabels: Record<string, string> = {
@@ -132,7 +148,8 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
     : loadedCategory || categoryObject
   const external = relation(row.externalMedia)
   const externalVideo = typeof external?.url === 'string' ? videoEmbed(external.url) : undefined
-  const mediaURL = textValue(media?.thumbnailURL) || textValue(media?.url)
+  const mediaSources = media ? uploadPreviewSources(media, 'media') : []
+  const mediaURL = mediaSources[0] || ''
   const rawTitle = collectionSlug === 'service-categories' ? row.name : row.title || row.filename || row.alt
   const title = textValue(rawTitle) || 'Contenido sin título'
   const design = textValue(row.pageDesign)
@@ -152,6 +169,7 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
   let previewURL = mediaURL
   let previewAlt = textValue(media?.alt) || title
   let isVideoFile = false
+  let sources: string[] = mediaSources
 
   if (collectionSlug === 'external-media') {
     const url = textValue(row.url)
@@ -163,7 +181,8 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
   } else if (collectionSlug === 'home-videos') {
     isVideoFile = true
     provider = 'Video de portada'
-    previewURL = textValue(row.thumbnailURL) || textValue(row.url)
+    sources = uploadPreviewSources({ ...row, thumbnailURL: undefined }, 'home-videos')
+    previewURL = sources[0] || ''
     description = textValue(row.filename)
   } else if (collectionSlug === 'projects') {
     description = shorten(textValue(row.summary))
@@ -189,21 +208,24 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
     category = textValue(serviceCategory?.name) || (row.category ? 'Categoría asignada' : '')
     description = shorten(textValue(row.summary))
   } else if (collectionSlug === 'media') {
-    previewURL = textValue(row.thumbnailURL) || textValue(row.url)
-    previewAlt = textValue(row.filename) || title
+    sources = uploadPreviewSources(row, 'media')
+    previewURL = sources[0] || ''
+    previewAlt = textValue(row.alt) || textValue(row.filename) || title
+    description = textValue(row.filename) === title ? '' : textValue(row.filename)
   }
 
-  const filename = textValue(media?.filename) || title
+  if (previewURL !== sources[0]) sources = previewURL ? [previewURL] : []
+  const fileCollection = collectionSlug === 'media' || collectionSlug === 'home-videos'
   const card = (
     <span className={`magie-admin-card magie-admin-card--${collectionSlug}`}>
       <span className={`magie-admin-card__image${isVideoFile ? ' magie-admin-card__image--video' : ''}`}>
-        {isVideoFile && previewURL ? (
-          <video src={previewURL} muted playsInline preload="metadata" aria-label={`Vista previa de ${title}`} />
-        ) : previewURL ? (
-          <Thumbnail collectionSlug="media" doc={{ filename }} fileSrc={previewURL} loading="lazy" size="medium" />
-        ) : (
-          <span className="magie-admin-card__placeholder" aria-hidden="true">{provider || 'MAGIE'}</span>
-        )}
+        <FilePreview
+          key={sources.join('|')}
+          sources={sources}
+          alt={previewAlt}
+          video={isVideoFile}
+          unavailable={fileCollection ? 'Archivo no disponible' : provider || 'MAGIE'}
+        />
         {provider && <span className="magie-admin-card__badge">{provider}</span>}
       </span>
       <span className="magie-admin-card__copy">

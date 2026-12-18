@@ -418,6 +418,12 @@ a:focus-visible {
 
 .table:has(.magie-admin-card) thead { display: none; }
 
+.table:has(.magie-admin-card) > table {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
 .table:has(.magie-admin-card) tbody {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
@@ -429,6 +435,7 @@ a:focus-visible {
 .table:has(.magie-admin-card) tbody tr {
   position: relative;
   display: flex;
+  flex-direction: column;
   min-width: 0;
   overflow: hidden;
   border: 1px solid #b6d7c6;
@@ -445,10 +452,20 @@ a:focus-visible {
   box-shadow: 0 9px 20px rgb(24 54 62 / 12%);
 }
 
-.table:has(.magie-admin-card) tbody td { display: block; border: 0; }
-.table:has(.magie-admin-card) tbody td:first-child {
+.table:has(.magie-admin-card) tbody td {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 4px 10px;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+.table:has(.magie-admin-card) tbody td:is(.cell-_select, .cell-_dragHandle) {
   position: absolute;
   z-index: 2;
+  width: auto;
   top: 8px;
   right: 8px;
   padding: 5px;
@@ -456,7 +473,13 @@ a:focus-visible {
   border-radius: 7px;
   background: rgb(232 244 218 / 94%);
 }
-.table:has(.magie-admin-card) tbody td:nth-child(2) {
+.table:has(.magie-admin-card) tbody td.cell-_dragHandle {
+  right: auto;
+  left: 8px;
+}
+.table:has(.magie-admin-card) tbody td:has(.magie-admin-card) {
+  order: -1;
+  flex: 1;
   width: 100%;
   min-width: 0;
   padding: 0;
@@ -475,6 +498,7 @@ a:focus-visible {
 }
 .magie-admin-card {
   display: flex;
+  box-sizing: border-box;
   height: 100%;
   flex-direction: column;
   gap: 9px;
@@ -483,6 +507,7 @@ a:focus-visible {
 .magie-admin-card__image {
   position: relative;
   display: block;
+  flex-shrink: 0;
   overflow: hidden;
   width: 100%;
   aspect-ratio: 16 / 10;
@@ -490,9 +515,18 @@ a:focus-visible {
   background: linear-gradient(140deg, #aee0d5, #d4edac 58%, #b7e5de);
 }
 .magie-admin-card__image .thumbnail,
+.magie-admin-card__image > img,
 .magie-admin-card__image video { display: block; width: 100%; height: 100%; }
 .magie-admin-card__image .thumbnail img,
+.magie-admin-card__image > img,
 .magie-admin-card__image video { width: 100%; height: 100%; object-fit: cover; }
+.magie-admin-card:is(.magie-admin-card--media, .magie-admin-card--home-videos) .magie-admin-card__image {
+  aspect-ratio: 4 / 3;
+  background: #f3f6f4;
+}
+.magie-admin-card:is(.magie-admin-card--media, .magie-admin-card--home-videos) .magie-admin-card__image > :is(img, video) {
+  object-fit: contain;
+}
 .magie-admin-card__placeholder {
   display: grid;
   width: 100%;
