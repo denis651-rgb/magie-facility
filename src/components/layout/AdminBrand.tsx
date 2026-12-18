@@ -1,4 +1,4 @@
-import { brandLogoUrl as logo } from '@/lib/brand-media'
+import { adminBrandLogoUrl as logo } from '@/lib/brand-media'
 
 export const adminLogo = logo
 

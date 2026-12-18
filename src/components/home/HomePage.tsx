@@ -18,6 +18,7 @@ import type { Media, Page } from "@/payload-types";
 import { aboutSegments, contactSegments, projectSegments, servicePath, whySegments } from "@/lib/menu-routes";
 import { publicCatalogPath } from "@/lib/public-pages";
 import { serviceImage } from "@/lib/public-services";
+import { mediaFramingStyle } from "@/lib/desktop-framing";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import ContactForm from "@/components/contact/ContactForm";
 import { contactSectionData } from "@/components/contact/ContactPage";
@@ -269,11 +270,12 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
             <div className="magie-home__grid">
               {homeServices.map((service) => (
                 <article data-reveal-item className="magie-home__card" key={service.id}>
-                  <img
+                  <span className="magie-home__card-image"><img
                     src={service.coverImage ? serviceImage(service, service.coverImage) : "/images/magie-interior.webp"}
                     alt={typeof service.coverImage === "object" ? service.coverImage?.alt || "" : ""}
+                    style={mediaFramingStyle(service.coverImage, "circle")}
                     loading="lazy"
-                  />
+                  /></span>
                   <div>
                     <ServiceCardText id={service.id} title={service.title || ""} summary={service.summary} titleClassName="record-text">
                       <h3 className="record-text"><Link href={servicePath(locale, service.slug || "")}>{service.title}</Link></h3>

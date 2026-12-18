@@ -42,6 +42,32 @@
 
 .frames figure {
   margin: 0;
+  padding: 8px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+}
+
+.frames figure[data-selected='true'] {
+  border-color: var(--theme-success-500);
+  background: var(--theme-elevation-100);
+}
+
+.frameSelect {
+  display: block;
+  width: 100%;
+  padding: 4px 0;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: var(--theme-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .frames figcaption {
@@ -56,11 +82,12 @@
   background: var(--theme-elevation-100);
 }
 
-.frames figure:nth-child(n + 3) .frame {
+.frames figure:nth-child(3) .frame,
+.frame[data-circle='true'] {
   max-width: 170px;
 }
 
-.frames figure:last-child .frame {
+.frame[data-circle='true'] {
   border-radius: 50%;
 }
 
@@ -90,3 +117,82 @@
   width: 100%;
   object-fit: cover;
 }
+
+.loginPreview {
+  position: relative;
+  display: grid;
+  align-items: center;
+  padding: 36% 9% 10%;
+  max-width: 250px;
+  aspect-ratio: 4 / 5;
+  border-radius: 8px;
+  background: #041e27 url('/images/magie-login-waves.webp') center / cover;
+  color: #f2fffd;
+  cursor: pointer;
+}
+
+.loginCard {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 34% 10% 9%;
+  border: 1px solid #e0fff574;
+  border-radius: 10px;
+  background: #48686e99;
+  text-align: center;
+}
+
+.loginCrest {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 65%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 1px solid #b4ffef;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #7ffff3b8, 0 0 14px #26d6bb88;
+}
+
+.loginCrest[data-draggable] {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.loginCard strong { font-size: clamp(12px, 1.2vw, 17px); }
+.loginCard > span {
+  padding: 4px 6px;
+  border: 1px solid #e0fff574;
+  border-radius: 5px;
+  background: #12313c;
+  font-size: 9px;
+  text-align: left;
+}
+.loginCard small {
+  padding: 5px;
+  border: 1px solid #9de73d;
+  border-radius: 99px;
+  background: #508500;
+  color: #fff;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.brandPreviews {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.faviconPreview,
+.adminIconPreview {
+  position: relative;
+  display: block;
+  width: 16px;
+  aspect-ratio: 1;
+}
+
+.adminIconPreview { width: 43px; }

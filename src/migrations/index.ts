@@ -42,6 +42,8 @@ import * as migration_20261216_021725_about_editorial_copy from './20261216_0217
 import * as migration_20261216_023245_services_editorial_copy from './20261216_023245_services_editorial_copy';
 import * as migration_20261217_042731_editorial_history_and_media_cleanup from './20261217_042731_editorial_history_and_media_cleanup';
 import * as migration_20261218_024924_desktop_hero_framing from './20261218_024924_desktop_hero_framing';
+import * as migration_20261218_140732_independent_media_framing from './20261218_140732_independent_media_framing';
+import * as migration_20261218_141651_login_logo_framing from './20261218_141651_login_logo_framing';
 
 export const migrations = [
   {
@@ -262,6 +264,16 @@ export const migrations = [
   {
     up: migration_20261218_024924_desktop_hero_framing.up,
     down: migration_20261218_024924_desktop_hero_framing.down,
-    name: '20261218_024924_desktop_hero_framing'
+    name: '20261218_024924_desktop_hero_framing',
+  },
+  {
+    up: migration_20261218_140732_independent_media_framing.up,
+    down: migration_20261218_140732_independent_media_framing.down,
+    name: '20261218_140732_independent_media_framing',
+  },
+  {
+    up: migration_20261218_141651_login_logo_framing.up,
+    down: migration_20261218_141651_login_logo_framing.down,
+    name: '20261218_141651_login_logo_framing'
   },
 ];

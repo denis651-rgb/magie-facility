@@ -195,6 +195,19 @@ export interface Media {
   desktopFocalX?: number | null;
   desktopFocalY?: number | null;
   desktopZoom?: number | null;
+  mobileFocalX?: number | null;
+  mobileFocalY?: number | null;
+  mobileZoom?: number | null;
+  categoryFocalX?: number | null;
+  categoryFocalY?: number | null;
+  categoryZoom?: number | null;
+  circleFocalX?: number | null;
+  circleFocalY?: number | null;
+  circleZoom?: number | null;
+  loginFocalX?: number | null;
+  loginFocalY?: number | null;
+  loginZoom?: number | null;
+  loginCircular?: boolean | null;
   alt: string;
   credit?: string | null;
   updatedAt: string;
@@ -946,6 +959,19 @@ export interface MediaSelect<T extends boolean = true> {
   desktopFocalX?: T;
   desktopFocalY?: T;
   desktopZoom?: T;
+  mobileFocalX?: T;
+  mobileFocalY?: T;
+  mobileZoom?: T;
+  categoryFocalX?: T;
+  categoryFocalY?: T;
+  categoryZoom?: T;
+  circleFocalX?: T;
+  circleFocalY?: T;
+  circleZoom?: T;
+  loginFocalX?: T;
+  loginFocalY?: T;
+  loginZoom?: T;
+  loginCircular?: T;
   alt?: T;
   credit?: T;
   updatedAt?: T;
@@ -1500,7 +1526,7 @@ export interface Navigation {
 export interface SiteSetting {
   id: number;
   /**
-   * Imagen pequeña que aparece en la pestaña del navegador y en favoritos. Si no eliges una, se usará el logotipo.
+   * Ícono de reserva para la pestaña del navegador cuando no hay un logotipo seleccionado en Datos de la empresa.
    */
   favicon?: (number | null) | Media;
   /**

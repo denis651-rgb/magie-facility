@@ -30,6 +30,12 @@
   aspect-ratio: 16/10;
   object-fit: contain;
 }
+@media (min-width: 1024px) {
+  .service-info__photo img[style*="--magie-desktop-position"] { object-fit: cover; }
+}
+@media (max-width: 1023px) {
+  .service-info__photo img[style*="--magie-mobile-position"] { object-fit: cover; }
+}
 html:active-view-transition-type(service-detail) .service-info__photo {
   animation: none;
 }

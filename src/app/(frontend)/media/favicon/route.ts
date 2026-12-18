@@ -2,10 +2,12 @@ import config from "@payload-config";
 import { readPublicImage } from "@/lib/serve-public-image";
 import { getPayload } from "payload";
 import sharp from "sharp";
+import { circularBrandImage } from "@/lib/circular-brand-image";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(request: Request) {
+  const size = new URL(request.url).searchParams.get("width") === "320" ? 320 : 64;
   const payload = await getPayload({ config });
   const [{ logo }, { favicon }] = await Promise.all([
     payload.findGlobal({ slug: "company-settings", depth: 0, select: { logo: true }, overrideAccess: true }),
@@ -22,11 +24,10 @@ export async function GET() {
       disableErrors: true,
     });
     const file = await readPublicImage(payload, media).catch(() => undefined);
-    if (!file) continue;
-    const png = await sharp(file).autoOrient().resize(64, 64, {
-      fit: "contain",
-      background: "#00000000",
-    }).png().toBuffer().catch(() => null);
+    if (!file || !media) continue;
+    const png = await circularBrandImage(file, media, 320)
+      .then((framed) => size === 320 ? framed : sharp(framed).resize(size, size).png().toBuffer())
+      .catch(() => null);
     if (png) return new Response(new Uint8Array(png), {
       headers: { "Content-Type": "image/png", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },
     });

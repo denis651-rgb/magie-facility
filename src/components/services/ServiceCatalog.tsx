@@ -13,6 +13,12 @@ import ServiceCardText from "./ServiceCardText";
 import PublicImage from "@/components/layout/PublicImage";
 import type { Page } from "@/payload-types";
 import { cleanServicesSectionCopy } from "@/lib/services-section-copy";
+import { mediaFramingStyle, type DesktopFraming, type FramingPresentation } from "@/lib/desktop-framing";
+
+function catalogFraming(image: DesktopFraming | number | null | undefined, presentation: FramingPresentation) {
+  const media = typeof image === "object" ? image : undefined;
+  return { objectPosition: `${media?.focalX ?? 50}% ${media?.focalY ?? 50}%`, ...mediaFramingStyle(media, presentation) };
+}
 
 export default async function ServiceCatalog({
   locale = "es",
@@ -36,8 +42,8 @@ export default async function ServiceCatalog({
       id: category.id,
       name: category.name,
       description: category.description,
-      focalX: typeof category.image === "object" ? category.image?.focalX : undefined,
-      focalY: typeof category.image === "object" ? category.image?.focalY : undefined,
+      categoryStyle: catalogFraming(category.image, "category"),
+      serviceStyle: catalogFraming(category.image, "circle"),
       image: category.image
         ? `/media/categorias/${category.id}?media=${typeof category.image === "object" ? category.image.id : category.image}`
         : undefined,
@@ -58,8 +64,8 @@ export default async function ServiceCatalog({
         href: servicePath(locale, service.slug!),
         image: serviceImage(service, cover) || category.image,
         hasCoverImage: Boolean(cover),
-        focalX: cover ? image?.focalX : category.focalX,
-        focalY: cover ? image?.focalY : category.focalY,
+        categoryStyle: cover ? catalogFraming(image, "category") : category.categoryStyle,
+        serviceStyle: cover ? catalogFraming(image, "circle") : category.serviceStyle,
         alt: image?.alt || "",
       }];
     });
@@ -87,8 +93,7 @@ export default async function ServiceCatalog({
           return card ? [{
             ...category,
             image: category.image || card.image,
-            focalX: category.image ? category.focalX : card.focalX,
-            focalY: category.image ? category.focalY : card.focalY,
+            categoryStyle: category.image ? category.categoryStyle : card.categoryStyle,
           }] : [];
         })}
         services={cards}
@@ -102,7 +107,7 @@ export default async function ServiceCatalog({
         {services.map((service) => (
           <article className="service-card" key={service.id}>
             {service.coverImage && (
-              <PublicImage
+              <span className="service-card__photo"><PublicImage
                 src={serviceImage(service, service.coverImage)}
                 alt={
                   typeof service.coverImage === "object"
@@ -110,7 +115,8 @@ export default async function ServiceCatalog({
                     : ""
                 }
                 sizes="auto, (max-width: 600px) 90vw, 35vw"
-              />
+                style={mediaFramingStyle(service.coverImage, "circle")}
+              /></span>
             )}
             <div>
               <ServiceCardText id={service.id} title={service.title!} summary={service.summary}>

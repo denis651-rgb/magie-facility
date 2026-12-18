@@ -1,5 +1,5 @@
 import config from "@payload-config";
-import { selectedBrandLogoUrl } from "@/lib/brand-media";
+import { framedBrandUrl } from "@/lib/brand-media";
 import { getPayload } from "payload";
 import AdminPasswordVisibility from "./AdminPasswordVisibility";
 import AdminLoginLockCountdown from "./AdminLoginLockCountdown";
@@ -8,11 +8,11 @@ export default async function AdminLoginHeading() {
   const payload = await getPayload({ config });
   const { logo, tradeName } = await payload.findGlobal({
     slug: "company-settings",
-    depth: 0,
+    depth: 1,
     select: { logo: true, tradeName: true },
     overrideAccess: true,
   });
-  const logoSrc = selectedBrandLogoUrl(logo);
+  const logoSrc = logo ? framedBrandUrl(logo, 320) : undefined;
   return (
     <>
       <AdminPasswordVisibility />
