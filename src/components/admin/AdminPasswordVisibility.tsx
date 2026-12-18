@@ -1,7 +1,7 @@
 "use client";
 
 import { Eye, EyeOff } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { firstUserPasswordRequirements } from "@/lib/admin-password";
 
@@ -10,15 +10,26 @@ function PasswordVisibilityToggle({ input, label }: { input: HTMLInputElement; l
   const action = `${visible ? "Ocultar" : "Mostrar"} ${label}`;
   const Icon = visible ? EyeOff : Eye;
 
+  useLayoutEffect(() => {
+    const type = visible ? "text" : "password";
+    const syncType = () => {
+      if (input.type !== type) input.type = type;
+    };
+
+    // Payload reassigns the input type when its controlled value changes.
+    syncType();
+    const observer = new MutationObserver(syncType);
+    observer.observe(input, { attributes: true, attributeFilter: ["type"] });
+    return () => observer.disconnect();
+  }, [input, visible]);
+
   return (
     <button
       aria-controls={input.id || undefined}
       aria-label={action}
+      aria-pressed={visible}
       className="magie-login-password-toggle"
-      onClick={() => {
-        input.type = visible ? "password" : "text";
-        setVisible(!visible);
-      }}
+      onClick={() => setVisible((previous) => !previous)}
       onMouseDown={(event) => event.preventDefault()}
       title={action}
       type="button"
@@ -43,7 +54,7 @@ export default function AdminPasswordVisibility({ reset = false, userForm = fals
     if (!container) return;
 
     const findInputs = () => Array.from(container.querySelectorAll<HTMLInputElement>(
-      userForm ? "input[name='password'], input[name='confirm-password']" : "input[type='password']",
+      "input[name='password'], input[name='confirm-password']",
     ));
     const syncInputs = () => {
       const fields = findInputs();
@@ -56,11 +67,11 @@ export default function AdminPasswordVisibility({ reset = false, userForm = fals
 
     const initialFields = findInputs();
     setInputs(initialFields);
-    const observer = userForm ? new MutationObserver(syncInputs) : undefined;
-    observer?.observe(container, { childList: true, subtree: true });
+    const observer = new MutationObserver(syncInputs);
+    observer.observe(container, { childList: true, subtree: true });
     return () => {
-      observer?.disconnect();
-      (userForm ? findInputs() : initialFields).forEach((input) => { input.type = "password"; });
+      observer.disconnect();
+      findInputs().forEach((input) => { input.type = "password"; });
     };
   }, [reset, userForm]);
 

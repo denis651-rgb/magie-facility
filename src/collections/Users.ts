@@ -1,4 +1,4 @@
-import { APIError, Forbidden, ValidationError, type CollectionConfig, type PayloadRequest } from 'payload'
+import { APIError, AuthenticationError, Forbidden, LockedAuth, ValidationError, type CollectionConfig, type PayloadRequest } from 'payload'
 
 import { administratorOnly, adminWrites, isActiveAdmin } from '../access/roles'
 import {
@@ -38,6 +38,23 @@ export const Users: CollectionConfig = {
   },
   access: { ...adminWrites, admin: administratorOnly, read: administratorOnly, unlock: administratorOnly },
   hooks: {
+    afterError: [
+      async ({ error, req, result }) => {
+        if (!(error instanceof LockedAuth || error instanceof AuthenticationError) || !req.pathname?.endsWith('/users/login')) return
+        const email = typeof req.data?.email === 'string' ? req.data.email.trim().toLowerCase() : ''
+        if (!email) return
+        const user = await req.payload.db.findOne({
+          collection: 'users',
+          where: { email: { equals: email } },
+          select: { lockUntil: true },
+        })
+        if (!user || !('lockUntil' in user) || typeof user.lockUntil !== 'string') return
+        const remaining = Date.parse(user.lockUntil) - Date.now()
+        if (remaining > 0) {
+          return { response: { ...result, errors: [{ message: req.t('error:userLocked') }], lockRemainingMs: remaining } }
+        }
+      },
+    ],
     beforeOperation: [
       async ({ args, operation, req }) => {
         const createsFirstUser = operation === 'create' && req.pathname?.endsWith('/users/first-register')
