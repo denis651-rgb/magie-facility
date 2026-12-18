@@ -12,7 +12,7 @@ import { adminPreviewField } from "./adminPreviewField";
 export const Media: CollectionConfig = {
   slug: "media",
   labels: { singular: "Archivo", plural: "Fotos y archivos" },
-  defaultPopulate: { alt: true, filename: true, url: true, thumbnailURL: true },
+  defaultPopulate: { alt: true, filename: true, url: true, thumbnailURL: true, focalX: true, focalY: true, desktopFocalX: true, desktopFocalY: true, desktopZoom: true },
   disableBulkEdit: true,
   disableBulkDelete: true,
   access: { ...adminWrites, read: administratorOnly, delete: () => false },
@@ -64,6 +64,9 @@ export const Media: CollectionConfig = {
   fields: [
     adminPreviewField,
     ...uploadRetentionFields,
+    { name: "desktopFocalX", type: "number", min: 0, max: 100, admin: { hidden: true } },
+    { name: "desktopFocalY", type: "number", min: 0, max: 100, admin: { hidden: true } },
+    { name: "desktopZoom", type: "number", min: 100, max: 180, admin: { hidden: true } },
     {
       name: "framingPreview",
       type: "ui",

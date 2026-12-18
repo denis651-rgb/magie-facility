@@ -2,6 +2,7 @@
 
 import {
   useDocumentInfo,
+  useField,
   useForm,
   useFormFields,
   useUploadEdits,
@@ -11,13 +12,12 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 import styles from "./media-framing-preview.module.css";
 import { suggestMediaFocus } from "./suggestMediaFocus";
 
-// Sample viewport sizes for the responsive Services page.
-// The hero background extends 80px above and below the visible frame.
+// Representative viewport sizes. Services uses additional height for parallax.
 const frames = [
-  { label: "Tarjeta de categoría", width: 328, height: 160, bleed: 0 },
-  { label: "Portada de escritorio", width: 1440, height: 648, bleed: 80 },
-  { label: "Portada móvil", width: 390, height: 549, bleed: 80 },
-  { label: "Círculo de servicio", width: 1, height: 1, bleed: 0 },
+  { label: "Tarjeta de categoría", width: 328, height: 160, bleed: 0, desktop: false },
+  { label: "Portada de escritorio", width: 1440, height: 630, bleed: 0, desktop: true },
+  { label: "Portada móvil", width: 390, height: 549, bleed: 72, desktop: false },
+  { label: "Círculo de servicio", width: 1, height: 1, bleed: 0, desktop: false },
 ];
 
 type Focus = { x: number; y: number };
@@ -48,10 +48,14 @@ export default function MediaFramingPreview() {
   const { data, hasSavePermission } = useDocumentInfo();
   const { disabled, setModified } = useForm();
   const { updateUploadEdits, uploadEdits } = useUploadEdits();
+  const desktopX = useField<number | null>({ path: "desktopFocalX" });
+  const desktopY = useField<number | null>({ path: "desktopFocalY" });
+  const zoom = useField<number | null>({ path: "desktopZoom" });
+  const [desktopPreview, setDesktopPreview] = useState<"about" | "services">("about");
   const file = useFormFields(([fields]) => fields.file?.value);
   const [localImage, setLocalImage] = useState<{ file: File; url: string }>();
   const [automatic, setAutomatic] = useState<{ source: string; pending: boolean; error?: string }>();
-  const drag = useRef<{ id: number; origin: Focus; point: Focus; overflow: Focus } | null>(null);
+  const drag = useRef<{ id: number; origin: Focus; point: Focus; overflow: Focus; desktop: boolean } | null>(null);
   const activeSource = useRef<string | undefined>(undefined);
 
   useEffect(() => {
@@ -75,6 +79,8 @@ export default function MediaFramingPreview() {
     x: uploadEdits?.focalPoint?.x ?? data?.focalX ?? 50,
     y: uploadEdits?.focalPoint?.y ?? data?.focalY ?? 50,
   };
+  const desktopPoint = { x: desktopX.value ?? point.x, y: desktopY.value ?? point.y };
+  const desktopZoom = zoom.value ?? 100;
   const autoState = automatic?.source === previewUrl ? automatic : undefined;
   const canEdit = !disabled && hasSavePermission && !autoState?.pending;
 
@@ -83,19 +89,28 @@ export default function MediaFramingPreview() {
     setModified(true);
   }
 
-  function startDrag(event: PointerEvent<HTMLDivElement>) {
+  function applyDesktopFocus(nextPoint: Focus) {
+    desktopX.setValue(nextPoint.x);
+    desktopY.setValue(nextPoint.y);
+    setModified(true);
+  }
+
+  function startDrag(event: PointerEvent<HTMLDivElement>, desktop: boolean) {
     if (!canEdit || !event.isPrimary || event.button !== 0) return;
     const image = event.currentTarget.querySelector("img");
     if (!image?.naturalWidth) return;
-    const box = image.getBoundingClientRect();
-    const scale = Math.max(box.width / image.naturalWidth, box.height / image.naturalHeight);
+    const width = image.clientWidth;
+    const height = image.clientHeight;
+    const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+    const zoomFactor = desktop ? desktopZoom / 100 : 1;
     drag.current = {
       id: event.pointerId,
       origin: { x: event.clientX, y: event.clientY },
-      point,
+      point: desktop ? desktopPoint : point,
+      desktop,
       overflow: {
-        x: image.naturalWidth * scale - box.width,
-        y: image.naturalHeight * scale - box.height,
+        x: image.naturalWidth * scale * zoomFactor - width,
+        y: image.naturalHeight * scale * zoomFactor - height,
       },
     };
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -110,7 +125,11 @@ export default function MediaFramingPreview() {
     const y = gesture.overflow.y > 0.5
       ? clampFocus(gesture.point.y - (event.clientY - gesture.origin.y) * 100 / gesture.overflow.y)
       : gesture.point.y;
-    if (x !== point.x || y !== point.y) applyFocus({ x, y });
+    const current = gesture.desktop ? desktopPoint : point;
+    if (x !== current.x || y !== current.y) {
+      if (gesture.desktop) applyDesktopFocus({ x, y });
+      else applyFocus({ x, y });
+    }
   }
 
   async function focusAutomatically(source: string) {
@@ -129,8 +148,8 @@ export default function MediaFramingPreview() {
 
   return (
     <fieldset className={styles.panel} disabled={disabled || !hasSavePermission}>
-      <legend>Vista previa del recorte en Servicios</legend>
-      <p>Arrastra la imagen dentro de un marco para ajustar el enfoque de todos. Revisa el recorte antes de guardar.</p>
+      <legend>Vista previa del recorte</legend>
+      <p>Arrastra la imagen dentro de un marco para ajustar el enfoque. La portada de escritorio se puede ajustar por separado.</p>
       <button
         className={styles.automatic}
         disabled={!canEdit}
@@ -158,31 +177,74 @@ export default function MediaFramingPreview() {
           </label>
         ))}
       </div>
+      <fieldset className={styles.desktopControls}>
+        <legend>Portada de escritorio</legend>
+        <label>
+          Vista previa
+          <select value={desktopPreview} onChange={(event) => setDesktopPreview(event.currentTarget.value as "about" | "services")}>
+            <option value="about">Nuestra empresa</option>
+            <option value="services">Servicios</option>
+          </select>
+        </label>
+        <button
+          className={styles.automatic}
+          type="button"
+          disabled={!canEdit}
+          onClick={() => {
+            desktopX.setValue(null);
+            desktopY.setValue(null);
+            zoom.setValue(null);
+            setModified(true);
+          }}
+        >Usar enfoque general</button>
+        <div className={styles.controls}>
+          {(["x", "y"] as const).map((axis) => (
+            <label key={axis}>
+              {axis === "x" ? "Horizontal (escritorio)" : "Vertical (escritorio)"} <output>{desktopPoint[axis]}%</output>
+              <input type="range" min={0} max={100} disabled={!canEdit} value={desktopPoint[axis]}
+                onChange={(event) => applyDesktopFocus({ ...desktopPoint, [axis]: Number(event.currentTarget.value) })} />
+            </label>
+          ))}
+          <label>
+            Zoom (escritorio) <output>{desktopZoom}%</output>
+            <input type="range" min={100} max={180} step={5} disabled={!canEdit} value={desktopZoom}
+              onChange={(event) => { zoom.setValue(Number(event.currentTarget.value)); setModified(true); }} />
+          </label>
+        </div>
+      </fieldset>
       <div className={styles.frames}>
-        {frames.map(({ label, width, height, bleed }) => (
-          <figure key={label}>
-            <figcaption>{label}</figcaption>
-            <div
-              className={styles.frame}
-              data-draggable={canEdit ? "true" : undefined}
-              onPointerDown={startDrag}
-              onPointerMove={moveImage}
-              onLostPointerCapture={() => { drag.current = null; }}
-              style={{ aspectRatio: width / height }}
-            >
-              <img
-                alt=""
-                draggable={false}
-                src={previewUrl}
-                style={{
-                  objectPosition: `${point.x}% ${point.y}%`,
-                  top: `${(-bleed / height) * 100}%`,
-                  height: `${((height + 2 * bleed) / height) * 100}%`,
-                }}
-              />
-            </div>
-          </figure>
-        ))}
+        {frames.map(({ label, width, height: normalHeight, bleed: normalBleed, desktop }) => {
+          const height = desktop && desktopPreview === "services" ? 603 : normalHeight;
+          const bleed = desktop && desktopPreview === "services" ? 72 : normalBleed;
+          const focus = desktop ? desktopPoint : point;
+          const position = `${focus.x}% ${focus.y}%`;
+          return (
+            <figure key={label}>
+              <figcaption>{label}</figcaption>
+              <div
+                className={styles.frame}
+                data-draggable={canEdit ? "true" : undefined}
+                onPointerDown={(event) => startDrag(event, desktop)}
+                onPointerMove={moveImage}
+                onLostPointerCapture={() => { drag.current = null; }}
+                style={{ aspectRatio: width / height }}
+              >
+                <img
+                  alt=""
+                  draggable={false}
+                  src={previewUrl}
+                  style={{
+                    objectPosition: position,
+                    transformOrigin: position,
+                    scale: desktop ? desktopZoom / 100 : 1,
+                    top: `${(-bleed / height) * 100}%`,
+                    height: `${((height + 2 * bleed) / height) * 100}%`,
+                  }}
+                />
+              </div>
+            </figure>
+          );
+        })}
       </div>
     </fieldset>
   );

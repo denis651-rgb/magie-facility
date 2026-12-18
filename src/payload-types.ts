@@ -192,6 +192,9 @@ export interface Media {
    */
   keepInLibrary?: boolean | null;
   unusedSince?: string | null;
+  desktopFocalX?: number | null;
+  desktopFocalY?: number | null;
+  desktopZoom?: number | null;
   alt: string;
   credit?: string | null;
   updatedAt: string;
@@ -940,6 +943,9 @@ export interface UsersSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   keepInLibrary?: T;
   unusedSince?: T;
+  desktopFocalX?: T;
+  desktopFocalY?: T;
+  desktopZoom?: T;
   alt?: T;
   credit?: T;
   updatedAt?: T;

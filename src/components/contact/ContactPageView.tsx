@@ -62,6 +62,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
               src={heroImageID ? `/media/paginas/${page.id}?media=${heroImageID}` : '/images/contact-phone-v1.webp'}
               alt=""
               variant="hero"
+              desktopFraming={page.heroImage}
               sizes="(max-width: 760px) 100vw, 55vw"
               loading="eager"
               fetchPriority="high"

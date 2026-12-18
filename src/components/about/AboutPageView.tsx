@@ -123,6 +123,7 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
               sizes="100vw"
               loading="eager"
               className="about-banner__image"
+              desktopFraming={bannerPreview || bannerImage}
               style={{ objectPosition: position(bannerPreview || bannerImage) }}
             />
           )}

@@ -765,3 +765,10 @@ body :is(.about-banner__content, .services-cover__content, .portfolio-shell .por
 @media (prefers-reduced-motion: reduce) { .catalog-area { transition: none; } }
 
 body:has(.contact-banner) .public-header { background-color: #123f39; }
+@media (min-width: 1024px) {
+  img[style*="--magie-desktop-position"] {
+    object-position: var(--magie-desktop-position) !important;
+    transform-origin: var(--magie-desktop-position);
+    scale: var(--magie-desktop-zoom, 1);
+  }
+}
