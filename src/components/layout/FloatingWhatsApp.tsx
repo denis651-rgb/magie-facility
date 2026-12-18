@@ -69,10 +69,13 @@ export default function FloatingWhatsApp({
   useEffect(() => { setMounted(true); }, []);
 
   const { primary, more } = buildServiceOptions(serviceGroups);
-  const visibleOptions = primary.length > 0 ? primary : more.slice(0, 6);
-  const hasMore = primary.length > 0 && more.length > 0;
+  const firstOptions = primary.length > 0 ? primary : more;
+  const extraOptions = primary.length > 0 ? more : [];
+  const visibleOptions = firstOptions.slice(0, 4);
+  const moreOptions = [...firstOptions.slice(4), ...extraOptions];
+  const hasMore = moreOptions.length > 0;
   const contactHref = `/${locale}/${contactSegments[locale]}`;
-  const panelWidth = 360;
+  const panelWidth = 320;
 
   useEffect(() => {
     if (open || bubbleDismissed) return;
@@ -217,21 +220,37 @@ export default function FloatingWhatsApp({
     : contactHref;
 
   const rootWidth = rootRef.current?.offsetWidth || 140;
-  const viewportW = typeof window !== "undefined" ? window.innerWidth : 1200;
-  const viewportH = typeof window !== "undefined" ? window.innerHeight : 800;
-  const anchorLeft = pos?.left ?? Math.max(8, viewportW - rootWidth - 24);
-  const anchorTop = pos?.top ?? Math.max(8, viewportH - rootWidth - 24);
+  const rootHeight = rootRef.current?.offsetHeight || 140;
+  const viewportW = typeof window !== "undefined" ? document.documentElement.clientWidth : 1200;
+  const viewportH = typeof window !== "undefined" ? document.documentElement.clientHeight : 800;
+  const rootRect = typeof window !== "undefined" ? rootRef.current?.getBoundingClientRect() : null;
+  const anchorLeft = pos?.left ?? (rootRect ? rootRect.left : Math.max(8, viewportW - rootWidth - 24));
+  const anchorTop = pos?.top ?? (rootRect ? rootRect.top : Math.max(8, viewportH - rootHeight - 24));
   const panelSide = anchorLeft > viewportW / 2 ? "left" : "right";
   const panelVertical = anchorTop < viewportH / 2 ? "below" : "above";
   const margin = 10;
   const bubbleWidth = Math.min(300, viewportW - margin * 2);
   const actualPanelWidth = Math.min(panelWidth, viewportW - margin * 2);
-  const maxLeft = Math.max(margin, viewportW - (panelSide === "left" ? actualPanelWidth : bubbleWidth) - margin);
+  const maxLeft = Math.max(margin, viewportW - actualPanelWidth - margin);
   const minLeft = margin;
   const anchoredLeft = panelSide === "left" ? anchorLeft + rootWidth - actualPanelWidth : anchorLeft;
   const panelLeft = Math.min(maxLeft, Math.max(minLeft, anchoredLeft));
   const panelOffset = panelLeft - anchorLeft;
-  const bubbleOffset = Math.min(Math.max(margin, anchorLeft + rootWidth - bubbleWidth), Math.max(margin, viewportW - bubbleWidth - margin)) - anchorLeft;
+  const bubbleBias = viewportW <= 760 ? 18 : 0;
+  const bubbleLeft = Math.min(
+    Math.max(margin, anchorLeft + rootWidth - bubbleWidth - bubbleBias),
+    Math.max(margin, viewportW - bubbleWidth - margin),
+  );
+  const bubbleOffset = bubbleLeft - anchorLeft;
+  const bubbleTailLeft = Math.min(
+    Math.max(22, anchorLeft + rootWidth / 2 - bubbleLeft - 9),
+    Math.max(22, bubbleWidth - 34),
+  );
+  const panelGap = viewportW <= 760 ? 14 : 16;
+  const panelAvailable = panelVertical === "below"
+    ? viewportH - (anchorTop + rootHeight) - panelGap - 12
+    : anchorTop - panelGap - 12;
+  const panelMaxHeight = Math.max(160, Math.min(460, Math.round(viewportH * 0.56), panelAvailable));
 
   return (
     <div
@@ -245,9 +264,10 @@ export default function FloatingWhatsApp({
           role="status"
           style={{
             left: bubbleOffset,
+            width: bubbleWidth,
             right: "auto",
-            maxWidth: `calc(100vw - ${margin * 2}px)`,
-            ["--magie-mascot-tail-left" as string]: `${Math.min(Math.max(22, anchorLeft - panelLeft + rootWidth / 2 - 9), Math.min(300, viewportW - margin * 2) - 34)}px`,
+            maxWidth: viewportW - margin * 2,
+            ["--magie-mascot-tail-left" as string]: `${bubbleTailLeft}px`,
           }}
         >
           <button
@@ -296,7 +316,7 @@ export default function FloatingWhatsApp({
           role="dialog"
           aria-label={m.mascotRole}
           tabIndex={-1}
-          style={{ left: panelOffset, right: "auto", width: actualPanelWidth, maxWidth: `calc(100vw - ${margin * 2}px)` }}
+          style={{ left: panelOffset, right: "auto", width: actualPanelWidth, maxWidth: `calc(100vw - ${margin * 2}px)`, maxHeight: panelMaxHeight }}
         >
           <div className="magie-mascot__header">
             <span className="magie-mascot__avatar" aria-hidden="true"><MascotFigure className="magie-mascot__figure--avatar" /></span>
@@ -310,14 +330,15 @@ export default function FloatingWhatsApp({
           </div>
 
           <div className="magie-mascot__messages">
-            <p className="magie-mascot__message">{m.mascotIntro}</p>
-            <p className="magie-mascot__message magie-mascot__message--soft">
-              {step === "more" ? m.mascotServicePick : m.mascotServiceQuestion}
-            </p>
+            {(step === "services" || step === "more") && (
+              <p className="magie-mascot__message">
+                {step === "more" ? m.mascotServicePick : m.mascotBubble}
+              </p>
+            )}
 
             {(step === "services" || step === "more") && (
-              <div className="magie-mascot__options" role="group" aria-label={m.mascotServiceQuestion}>
-                {(step === "services" ? visibleOptions : more).map((option) => (
+              <div className="magie-mascot__options" role="group" aria-label={step === "more" ? m.mascotServicePick : m.mascotServiceQuestion}>
+                {(step === "services" ? visibleOptions : moreOptions).map((option) => (
                   <button
                     key={option.id}
                     type="button"
@@ -339,7 +360,7 @@ export default function FloatingWhatsApp({
             )}
 
             {step === "more" && (
-              <button type="button" className="magie-mascot__back" onClick={() => setStep("services")}>
+              <button type="button" className="magie-mascot__back magie-mascot__back--more" onClick={() => setStep("services")}>
                 ← {m.mascotBack}
               </button>
             )}

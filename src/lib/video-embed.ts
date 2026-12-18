@@ -14,6 +14,7 @@ export type VideoEmbed = {
   url: string;
   embeddable: boolean;
   embedUrl?: string;
+  previewEmbedUrl?: string;
   thumbnail?: string;
   vertical?: boolean;
 };
@@ -59,7 +60,8 @@ export function videoEmbed(value: string): VideoEmbed | undefined {
       label: labels.youtube,
       url: url.href,
       embeddable: true,
-      embedUrl: `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&playsinline=1`,
+      embedUrl: `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&enablejsapi=1&rel=0&playsinline=1`,
+      previewEmbedUrl: `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&mute=1&enablejsapi=1&controls=0&loop=1&playlist=${youtubeId}&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0`,
       thumbnail: `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`,
     };
   }
