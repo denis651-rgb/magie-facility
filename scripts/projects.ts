@@ -21,8 +21,8 @@ if (!["export", "import"].includes(action) || flags.some((flag) => flag !== "--t
   throw new Error("Usa projects:export o projects:import [--text-only].");
 }
 const textOnly = flags.includes("--text-only");
-const file = textOnly ? "projects-text.json" : "projects.json";
-const mediaDir = path.resolve("projects-media");
+const file = path.resolve("content-backups/projects", textOnly ? "projects-text.json" : "projects.json");
+const mediaDir = path.resolve("content-backups/projects/media");
 const validSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const query = { locale: "all", fallbackLocale: false, depth: 0 } as const;
 

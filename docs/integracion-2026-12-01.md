@@ -34,7 +34,7 @@ run typecheck
 run build
 ```
 
-El resultado es: seis páginas publicadas (Inicio, Servicios, Nuestra Empresa, Trabajos, Contacto y ¿Por qué elegirnos?), tres categorías, dos fichas de servicios, cinco trabajos y seis registros multimedia. Los cinco archivos de proyectos se importaron desde `projects-media/`, además de conservar la imagen local. El repositorio también incluye imágenes estáticas y un video publicitario.
+El resultado es: seis páginas publicadas (Inicio, Servicios, Nuestra Empresa, Trabajos, Contacto y ¿Por qué elegirnos?), tres categorías, dos fichas de servicios, cinco trabajos y seis registros multimedia. Los cinco archivos de proyectos se importaron desde el respaldo multimedia de trabajos, además de conservar la imagen local. El repositorio también incluye imágenes estáticas y un video publicitario.
 
 Los importadores no incluyen asignaciones de navegación. Se añadió `scripts/link-imported-pages.ts` para enlazar Inicio y el menú conservando las entradas existentes. Se puede repetir después de las importaciones.
 
