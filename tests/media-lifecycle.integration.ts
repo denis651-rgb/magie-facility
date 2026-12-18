@@ -91,6 +91,16 @@ try {
   const videoFile = path.join(homeVideoStoragePath, video.filename!);
   assert.equal((await stat(organizedImage, { bigint: true })).ino, (await stat(imageFile, { bigint: true })).ino);
   assert.equal((await stat(organizedVideo, { bigint: true })).ino, (await stat(videoFile, { bigint: true })).ino);
+  const { GET, HEAD } = await import("../src/app/(frontend)/media/inicio/[id]/route");
+  const videoURL = `http://127.0.0.1/media/inicio/${home.id}?video=${video.id}&locale=es`;
+  const context = { params: Promise.resolve({ id: String(home.id) }) };
+  const videoHeaders = await HEAD(new Request(videoURL, { method: "HEAD" }), context);
+  assert.equal(videoHeaders.status, 200);
+  assert.equal(videoHeaders.headers.get("content-length"), String(movie.length));
+  assert.equal(videoHeaders.body, null);
+  const segment = await GET(new Request(videoURL, { headers: { range: "bytes=0-31" } }), context);
+  assert.equal(segment.status, 206);
+  assert.deepEqual(Buffer.from(await segment.arrayBuffer()), movie.subarray(0, 32));
   const page = await payload.create({
     collection: "pages",
     locale: "es",

@@ -446,7 +446,7 @@ a:focus-visible {
 }
 
 .table:has(.magie-admin-card) tbody td { display: block; border: 0; }
-.table:has(.magie-admin-card) tbody td:first-child {
+.table:has(.magie-admin-card) tbody td.cell-_select {
   position: absolute;
   z-index: 2;
   top: 8px;
@@ -456,7 +456,7 @@ a:focus-visible {
   border-radius: 7px;
   background: rgb(232 244 218 / 94%);
 }
-.table:has(.magie-admin-card) tbody td:nth-child(2) {
+.table:has(.magie-admin-card) tbody td:has(.magie-admin-card) {
   width: 100%;
   min-width: 0;
   padding: 0;

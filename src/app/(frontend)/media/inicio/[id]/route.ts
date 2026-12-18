@@ -50,7 +50,9 @@ export async function GET(
   if (!file || (mimeType !== "video/mp4" && mimeType !== "video/webm")) return new Response(null, { status: 404 });
 
   try {
-    const { size } = await stat(file);
+    const info = await stat(file);
+    if (!info.isFile()) return new Response(null, { status: 404 });
+    const { size } = info;
     const headers = new Headers({
       "Accept-Ranges": "bytes",
       "Cache-Control": "private, no-cache",
@@ -76,9 +78,12 @@ export async function GET(
       headers.set("Content-Range", `bytes ${start}-${end}/${size}`);
     }
     headers.set("Content-Length", String(end - start + 1));
+    if (request.method === "HEAD") return new Response(null, { status, headers });
     const stream = createReadStream(file, { start, end });
     return new Response(Readable.toWeb(stream) as ReadableStream<Uint8Array>, { status, headers });
   } catch {
     return new Response(null, { status: 404 });
   }
 }
+
+export const HEAD = GET;

@@ -1,12 +1,14 @@
-import { APIError, Forbidden, ValidationError, type CollectionConfig, type PayloadRequest } from 'payload'
+import { APIError, Forbidden, ValidationError, type CollectionConfig, type PayloadRequest, type Where } from 'payload'
 
 import { administratorOnly, adminWrites, isActiveAdmin } from '../access/roles'
-import {
-  firstUserPasswordRequirements,
-  meetsFirstUserPasswordRequirements,
-  meetsResetPasswordRequirements,
-  resetPasswordRequirements,
-} from '../lib/admin-password'
+import { adminPasswordRequirements, meetsAdminPasswordRequirements } from '../lib/admin-password'
+import { secureAdminCookies } from '../lib/site-origin'
+
+const activeAdmin: Where = { and: [{ role: { equals: 'admin' } }, { active: { equals: true } }] }
+
+function removesActiveAccess(value: unknown): boolean {
+  return value !== undefined && value !== true && value !== 'true'
+}
 
 async function lockUserOperation(req: PayloadRequest, operation: 1 | 2) {
   const { db } = req.payload
@@ -30,49 +32,47 @@ export const Users: CollectionConfig = {
     maxLoginAttempts: 5,
     lockTime: 15 * 60 * 1000,
     tokenExpiration: 60 * 60,
-    forgotPassword: { expiration: 60 * 60 * 1000 },
+    forgotPassword: { expiration: 60 * 60 * 1000, minRequestInterval: 60 * 1000 },
     cookies: {
       sameSite: 'Lax',
-      secure: process.env.NEXT_PUBLIC_SERVER_URL?.startsWith('https://') ?? false,
+      secure: secureAdminCookies,
     },
   },
   access: { ...adminWrites, admin: administratorOnly, read: administratorOnly, unlock: administratorOnly },
   hooks: {
     beforeOperation: [
       async ({ args, operation, req }) => {
-        const createsFirstUser = operation === 'create' && req.pathname?.endsWith('/users/first-register')
-        const changesPassword = operation === 'update' && Boolean(args.data.password)
-        if ((createsFirstUser || changesPassword) &&
-          !meetsFirstUserPasswordRequirements(args.data.password)) {
+        const setsPassword = operation === 'create' || operation === 'resetPassword' ||
+          (operation === 'update' && args.data.password !== undefined)
+        if (setsPassword && !meetsAdminPasswordRequirements(args.data.password)) {
           throw new ValidationError({
             collection: 'users',
-            errors: [{ message: firstUserPasswordRequirements, path: 'password' }],
-          })
-        }
-        if (operation === 'resetPassword' && !meetsResetPasswordRequirements(args.data.password)) {
-          throw new ValidationError({
-            collection: 'users',
-            errors: [{ message: resetPasswordRequirements, path: 'password' }],
+            errors: [{ message: adminPasswordRequirements, path: 'password' }],
           })
         }
         // A concurrent request must read the token after the previous reset commits.
         if (operation === 'resetPassword') await lockUserOperation(req, 2)
       },
       async ({ args, operation, req }) => {
-        if (operation !== 'delete') return
+        if (operation !== 'delete' && (operation !== 'update' || !removesActiveAccess(args.data.active))) return
+        if (!args.overrideAccess && !isActiveAdmin(req.user)) return
+        const id = 'id' in args ? args.id : undefined
+        const selectedUsers = id != null ? { id: { equals: id } } : 'where' in args ? args.where : undefined
+        if (!selectedUsers) return
 
-        // Keep simultaneous deletions from counting the same remaining users.
+        // Deactivation and deletion must count the same set of remaining administrators.
         await lockUserOperation(req, 1)
 
         const query = { collection: 'users' as const, req, overrideAccess: true }
-        const { totalDocs } = await req.payload.count(query)
+        const { totalDocs } = await req.payload.count({ ...query, where: activeAdmin })
+        if ('limit' in args && args.limit && args.limit > 0 && args.limit < totalDocs) return
         const { totalDocs: selected } = await req.payload.count({
           ...query,
-          where: 'id' in args ? { id: { equals: args.id } } : args.where,
+          where: { and: [activeAdmin, selectedUsers] },
         })
 
         if (selected > 0 && selected === totalDocs) {
-          throw new APIError('No puedes eliminar el último usuario. Debe quedar al menos uno.', 409)
+          throw new APIError('Debe quedar al menos un administrador activo.', 409)
         }
       },
     ],
@@ -82,7 +82,7 @@ export const Users: CollectionConfig = {
       },
     ],
     beforeChange: [
-      ({ data }) => (data.active === false ? { ...data, sessions: [] } : data),
+      ({ data }) => (removesActiveAccess(data.active) ? { ...data, sessions: [] } : data),
     ],
   },
   admin: { hideAPIURL: true, group: 'Administración', useAsTitle: 'email' },

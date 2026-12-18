@@ -3,7 +3,7 @@
 import { Eye, EyeOff } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { firstUserPasswordRequirements } from "@/lib/admin-password";
+import { adminPasswordRequirements } from "@/lib/admin-password";
 
 function PasswordVisibilityToggle({ input, label }: { input: HTMLInputElement; label: string }) {
   const [visible, setVisible] = useState(false);
@@ -82,7 +82,7 @@ export default function AdminPasswordVisibility({ reset = false, userForm = fals
       <span hidden ref={anchor} />
       {controls}
       {passwordField && createPortal(
-        <div className="field-description">{firstUserPasswordRequirements}</div>,
+        <div className="field-description">{adminPasswordRequirements}</div>,
         passwordField,
       )}
     </>
