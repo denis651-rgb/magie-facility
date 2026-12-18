@@ -7,7 +7,7 @@ import { mediaFilePath } from "../src/lib/media-storage";
 import type { Media } from "../src/payload-types";
 import { asObject } from "./portable-content";
 
-const directory = "catalog-media";
+const directory = path.resolve("content-backups/catalog/media");
 const filenamePattern = /^[a-f0-9]{64}\.(?:jpg|png|webp|avif)$/;
 const hash = (buffer: Buffer) => createHash("sha256").update(buffer).digest("hex");
 

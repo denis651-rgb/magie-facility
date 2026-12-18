@@ -25,7 +25,7 @@ Requisitos: Docker Desktop, Git, npm y Node.js compatible con `package.json` (22
 
 PostgreSQL escucha en `127.0.0.1:5433`. Docker conserva los datos en un volumen local al detener e iniciar el servicio. Mantén los valores de `.env.local` para volver a conectar con la base existente.
 
-Payload guarda los archivos multimedia en `media/` por defecto. Para moverlos a otro directorio, detén la aplicación, copia los archivos existentes a la nueva ubicación, configura `MEDIA_STORAGE_PATH` en `.env.local` y vuelve a iniciarla. PostgreSQL conserva sus referencias. El respaldo requiere la base y ese directorio.
+Payload guarda las imágenes cargadas desde el administrador en `media/` por defecto. Esa carpeta local está excluida de Git y debe persistirse junto con PostgreSQL; en un servidor configura `MEDIA_STORAGE_PATH` para apuntarla a un volumen persistente. Las imágenes estáticas del sitio viven en `public/images/`, `public/icons/` y `public/videos/` y sí forman parte del despliegue. Los respaldos exportables de contenido están en `content-backups/`; no son almacenamiento de producción y Next.js los excluye del trazado del servidor.
 
 ## Entorno de pruebas en AWS Amplify
 
@@ -136,19 +136,19 @@ Para recibir o exportar específicamente **Contacto y ¿Por qué elegirnos?**, c
 
 Después de integrar el código y aplicar `npm.cmd run payload -- migrate`, ejecuta `npm.cmd run inicio-trabajos:import`. Importa los textos de ambas páginas, las fichas de trabajos y enlaza Inicio y el menú conservando las opciones existentes. `npm.cmd run inicio-trabajos:export` prepara los archivos para compartirlos. Revisa el JSON antes de importar: los campos presentes actualizan los textos del destino; no sincroniza automáticamente las bases al descargar Git.
 
-Los textos y tarjetas de Inicio se guardan en `home[0]`; las etiquetas adicionales de enlaces se guardan en `homeContent`. La exportación de páginas omite los IDs y las imágenes. Al importar Inicio se conservan las fotos de comparación y los IDs locales de las filas según su posición: si se cambia el orden de los casos, revisa sus fotografías. Las galerías de trabajos usan el mecanismo separado `projects.json` + `projects-media/`.
+Los textos y tarjetas de Inicio se guardan en `home[0]`; las etiquetas adicionales de enlaces se guardan en `homeContent`. La exportación de páginas omite los IDs y las imágenes. Al importar Inicio se conservan las fotos de comparación y los IDs locales de las filas según su posición: si se cambia el orden de los casos, revisa sus fotografías. Las galerías de trabajos usan `content-backups/projects/projects.json` y la carpeta `media/` dentro de ese directorio.
 
 Las ramas de Inicio y del editor visual tienen migraciones independientes. La migración combinada del 5 de diciembre registra su esquema conjunto sin recrear tablas. La copia histórica de Contacto prepara primero los campos necesarios para que Payload también pueda ejecutarla al instalar desde una base vacía.
 
 ## Compartir categorías y fichas de servicios
 
-Ejecuta `npm.cmd run catalog:export` en la base que tiene el catálogo y sube `catalog.json` junto con `catalog-media/` a Git. La exportación incluye los textos, el orden y las relaciones del catálogo, las imágenes de categorías, las portadas y galerías de las fichas publicadas, y la imagen principal de la página Servicios.
+Ejecuta `npm.cmd run catalog:export` en la base que tiene el catálogo. La exportación guarda los JSON y las imágenes en `content-backups/catalog/`. Incluye los textos, el orden y las relaciones del catálogo, las imágenes de categorías, las portadas y galerías de las fichas publicadas, y la imagen principal de la página Servicios.
 
 Después de descargar los cambios, aplicar las migraciones e importar las páginas, ejecuta `npm.cmd run catalog:import`. El comando busca los registros por su identificador en español y restaura las imágenes exportadas en campos vacíos o con archivos faltantes. Conserva las imágenes locales disponibles y los enlaces multimedia. Si hay un borrador de la ficha o de la página, aplica los cambios correspondientes al borrador. Los catálogos anteriores siguen siendo compatibles. Para respaldar todos los datos de Payload, guarda también PostgreSQL y el directorio `media/` juntos.
 
 ## Compartir fichas de trabajos realizados
 
-Ejecuta `npm.cmd run projects:export` en la base que tiene los trabajos y sube `projects.json` junto con `projects-media/` a Git. El archivo guarda las fichas publicadas, sus textos por idioma, la marca de destacado, los servicios vinculados y las fotografías de galería.
+Ejecuta `npm.cmd run projects:export` en la base que tiene los trabajos. La exportación guarda los JSON y las imágenes en `content-backups/projects/`. El archivo guarda las fichas publicadas, sus textos por idioma, la marca de destacado, los servicios vinculados y las fotografías de galería.
 
 Después de descargar los cambios y aplicar las migraciones, ejecuta `npm.cmd run projects:import` para crear o actualizar los trabajos realizados e incorporar sus fotografías en `media/` sin duplicar archivos locales existentes.
 

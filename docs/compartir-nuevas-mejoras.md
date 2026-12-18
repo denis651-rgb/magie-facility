@@ -38,14 +38,14 @@ Los editores visuales de páginas, servicios y trabajos se mantienen disponibles
 | --- | --- |
 | `page-structures/*.json`, excepto `contact-settings.json` | Las 6 páginas y sus textos por idioma: Inicio, Servicios, Trabajos, Nuestra Empresa, Contacto y Por qué elegirnos. |
 | `page-structures/contact-settings.json` | Datos públicos de empresa, configuración de mapa y dirección y textos compartidos existentes. |
-| `catalog-text.json` | 3 categorías y 14 servicios publicados, sin imágenes. |
-| `projects-text.json` | 5 trabajos publicados, textos y vínculos a servicios. |
+| `content-backups/catalog/catalog-text.json` | 3 categorías y 14 servicios publicados, sin imágenes. |
+| `content-backups/projects/projects-text.json` | 5 trabajos publicados, textos y vínculos a servicios. |
 
 Se exportan las traducciones existentes en español, alemán, francés e italiano. Las páginas usan su versión más reciente; el catálogo y los trabajos exportan sus fichas publicadas.
 
 La exportación de contenido excluye archivos multimedia, IDs de otras bases, cuentas, contraseñas, archivos de entorno y respaldos. Se conserva la multimedia que cada compañero ya tenga asignada. Los archivos estáticos del diseño que forman parte del frontend sí viajan con Git, incluida `public/images/contact-phone-v1.webp`; esta imagen no se importa a la colección de archivos de la base.
 
-`team:export` y `team:import` usan `catalog:export -- --text-only` y `catalog:import -- --text-only`. Así el catálogo tampoco importa imágenes aunque alguien las añada manualmente al JSON de texto. Los comandos tradicionales de catálogo siguen utilizando `catalog.json` y `catalog-media/` cuando se quiera compartir multimedia expresamente.
+`team:export` y `team:import` usan `catalog:export -- --text-only` y `catalog:import -- --text-only`. Así el catálogo tampoco importa imágenes aunque alguien las añada manualmente al JSON de texto. Los comandos tradicionales de catálogo usan `content-backups/catalog/catalog.json` y `content-backups/catalog/media/` cuando se quiera compartir multimedia expresamente.
 
 Los vídeos que solo estén subidos al administrador de otra computadora requieren compartir el archivo por separado y seleccionarlo en destino. Los enlaces públicos de vídeo incluidos en los textos sí se conservan como configuración.
 
