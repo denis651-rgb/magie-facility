@@ -29,6 +29,6 @@ export default function AboutVisualFrame(props: AboutViewProps) {
     return () => controller.abort()
   },[imageKey])
   return <div className={`why-visual-frame about-visual-frame${editable ? ' is-editing' : ''}`}>
-    <AboutPageView {...props} page={page} controls={{editable,images,onChange:(path,value)=>send({type:'change',path,value}),onImage:path=>send({type:'image',path})}} />
+    <AboutPageView {...props} page={page} controls={{editable,images,onChange:(path,value)=>send({type:'change',path,value}),onImage:path=>send({type:'image',path}),onMedia:()=>send({type:'field',path:'about.introMedia'})}} />
   </div>
 }

@@ -36,6 +36,35 @@ export const aboutBannerVideoField = {
   },
 } satisfies TextField;
 
+export const aboutIntroMediaField = {
+  name: "introMedia",
+  label: "Contenido multimedia de ¿Quiénes somos?",
+  type: "select",
+  defaultValue: "images",
+  options: [
+    { label: "Dos fotografías", value: "images" },
+    { label: "Video de YouTube", value: "video" },
+  ],
+  admin: { isClearable: false, isSortable: false, placeholder: "Elige imágenes o video" },
+} satisfies SelectField;
+
+export const aboutIntroVideoField = {
+  name: "introVideoUrl",
+  label: "Enlace de YouTube",
+  type: "text",
+  maxLength: 2048,
+  admin: {
+    condition: (_, siblingData) => siblingData?.introMedia === "video",
+    description: "Pega el enlace HTTPS de un video de YouTube. Se reproducirá automáticamente sin sonido, con controles propios del reproductor.",
+    placeholder: "https://www.youtube.com/watch?v=…",
+  },
+  validate: (value: unknown, { siblingData }) => {
+    if (!siblingData || !("introMedia" in siblingData) || siblingData.introMedia !== "video") return true;
+    return typeof value === "string" && value.length <= 2048 && Boolean(youtubeVideoId(value))
+      ? true : "Ingresa un enlace válido de un video de YouTube.";
+  },
+} satisfies TextField;
+
 export const aboutFields: Field = {
   name: "about",
   label: "Contenido de Nosotros",
@@ -85,17 +114,21 @@ export const aboutFields: Field = {
                   "Si lo dejas vacío, se muestra el Contenido que ya escribiste en esta página.",
               },
             },
+            aboutIntroMediaField,
+            aboutIntroVideoField,
             {
               name: "firstImage",
               label: "Primera fotografía",
               type: "upload",
               relationTo: "media",
+              admin: { condition: (_, siblingData) => siblingData?.introMedia !== "video" },
             },
             {
               name: "secondImage",
               label: "Segunda fotografía",
               type: "upload",
               relationTo: "media",
+              admin: { condition: (_, siblingData) => siblingData?.introMedia !== "video" },
             },
             {
               name: "buttonLabel",

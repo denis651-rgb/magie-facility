@@ -498,6 +498,11 @@ export interface Page {
      * Si lo dejas vacío, se muestra el Contenido que ya escribiste en esta página.
      */
     introText?: string | null;
+    introMedia?: ('images' | 'video') | null;
+    /**
+     * Pega el enlace HTTPS de un video de YouTube. Se reproducirá automáticamente sin sonido, con controles propios del reproductor.
+     */
+    introVideoUrl?: string | null;
     firstImage?: (number | null) | Media;
     secondImage?: (number | null) | Media;
     buttonLabel?: string | null;
@@ -1207,6 +1212,8 @@ export interface PagesSelect<T extends boolean = true> {
         bannerSubtitle?: T;
         introTitle?: T;
         introText?: T;
+        introMedia?: T;
+        introVideoUrl?: T;
         firstImage?: T;
         secondImage?: T;
         buttonLabel?: T;

@@ -12,6 +12,8 @@ import AboutMotion from './AboutMotion'
 import ValueIcon from './ValueIcon'
 import MetricCounter from './MetricCounter'
 import RevealHeading from './RevealHeading'
+import AboutIntroVideo from './AboutIntroVideo'
+import {youtubeVideoId} from '@/lib/youtube-video'
 
 const metricIcons = { experience: 'calendar-clock', cities: 'globe', trainedStaff: 'users' } as const
 
@@ -70,7 +72,7 @@ export type AboutViewProps = {
 }
 export type AboutVisualControls = {
   editable: boolean; images: Record<string, Media>;
-  onChange: (path: string, value: string) => void; onImage: (path: string) => void;
+  onChange: (path: string, value: string) => void; onImage: (path: string) => void; onMedia: () => void;
 }
 export default function AboutPageView({page,locale,company,quoteHref,whatsapp:validPhone,introFallback,introFallbackText,controls}: AboutViewProps & {controls?:AboutVisualControls}) {
   const t = publicMessages[locale]
@@ -99,6 +101,8 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
   const bannerPreview = controls?.images.heroImage
   const first = about?.firstImage || page.heroImage
   const second = about?.secondImage
+  const introVideo = about?.introMedia === 'video'
+  const introVideoId = introVideo && about?.introVideoUrl ? youtubeVideoId(about.introVideoUrl) : undefined
   const photo = (image: Media | number | null | undefined, path: string, secondary = false) => {
     const preview = controls?.images[path] || (path === 'about.firstImage' && !about?.firstImage ? controls?.images.heroImage : undefined)
     const imageProps = image ? {
@@ -160,8 +164,12 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
               <span aria-hidden="true"><SiteIcon name="arrow-up-right"/></span>
             </a>
           </div>
-          {(first || second || controls?.editable) && (
-            <div
+          {(introVideo ? introVideoId || controls?.editable : first || second || controls?.editable) && (
+            <div className="about-intro__media">
+              {controls?.editable && <button type="button" className="about-intro__media-edit" onClick={controls.onMedia}>Editar imágenes o video</button>}
+              {introVideo ? (introVideoId ? <AboutIntroVideo key={introVideoId} videoId={introVideoId} locale={locale} /> : (
+                <div className="about-intro-video about-photo-pending">Añade el enlace de YouTube</div>
+              )) : <div
               data-reveal="photos"
               className={
                 "about-photos" + (!second && !controls?.editable ? " about-photos--single" : "")
@@ -169,6 +177,7 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
             >
               {(first || controls?.editable) && photo(first, 'about.firstImage')}
               {(second || controls?.editable) && photo(second, 'about.secondImage', true)}
+              </div>}
             </div>
           )}
         </section>

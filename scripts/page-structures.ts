@@ -241,6 +241,10 @@ function readEditorial(value: unknown): Editorial {
     aboutFields.bannerMedia = about.bannerMedia;
   if (typeof about.bannerVideoUrl === "string" || about.bannerVideoUrl === null)
     aboutFields.bannerVideoUrl = about.bannerVideoUrl;
+  if (about.introMedia === "images" || about.introMedia === "video")
+    aboutFields.introMedia = about.introMedia;
+  if (typeof about.introVideoUrl === "string" || about.introVideoUrl === null)
+    aboutFields.introVideoUrl = about.introVideoUrl;
   if (typeof about.statsEnabled === "boolean") aboutFields.statsEnabled = about.statsEnabled;
   if (typeof about.approved === "boolean" || about.approved === null)
     aboutFields.approved = about.approved;
@@ -311,6 +315,8 @@ function localizedEditorial(
       ...(locale === defaultLocale && {
         bannerMedia: page?.about?.bannerMedia,
         bannerVideoUrl: page?.about?.bannerVideoUrl,
+        introMedia: page?.about?.introMedia,
+        introVideoUrl: page?.about?.introVideoUrl,
       }),
     },
     servicesContent: {
