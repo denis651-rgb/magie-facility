@@ -15,3 +15,5 @@ Framework y runners: seleccionar tras inicializar la app (por ejemplo Vitest y P
 ## Historial y limpieza multimedia
 
 Usa una copia de la base en PostgreSQL local con el nombre `magie_media_lifecycle_test_*` y un administrador activo en esa copia. Apunta `DATABASE_URL` a la copia, configura `MAGIE_MEDIA_AUTOCLEANUP=off` y apunta `MEDIA_STORAGE_PATH` a una carpeta nueva bajo `.local/media-lifecycle-20261217`. Ejecuta `npm run payload -- migrate` y `npm run payload -- run tests/media-lifecycle.integration.ts` con esas variables. La prueba crea publicaciones, borradores y archivos propios, adelanta la fecha de los archivos de prueba y comprueba que se puedan restaurar o retirar según sus referencias.
+
+Con la misma base aislada y un único administrador activo, ejecuta `npm run payload -- run tests/admin-security.integration.ts`. Cubre la validación de contraseñas, la recuperación, los orígenes de las sesiones y la protección del último administrador.

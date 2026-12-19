@@ -4,11 +4,16 @@ import type {ComponentProps} from 'react'
 import type {Media} from '@/payload-types'
 import PublicImage from '@/components/layout/PublicImage'
 import {usePageVisual} from './PageVisualContext'
+import BannerEditButton from './BannerEditButton'
 type PageImagePath = 'heroImage' | 'servicesContent.presentationImage'
 
 export function PageImageButton({path = 'heroImage'}: {path?: PageImagePath} = {}) {
   const editor=usePageVisual()
-  return editor?.editable ? <button type="button" className="why-edit-image" onClick={()=>editor.send({type:'image',path})}>{path === 'heroImage' ? 'Cambiar imagen de portada' : 'Cambiar imagen'}</button> : null
+  if (!editor?.editable) return null
+  const openImage = () => editor.send({ type: 'image', path })
+  return path === 'heroImage'
+    ? <BannerEditButton label="Cambiar fotografía del banner" onClick={openImage} />
+    : <button type="button" className="why-edit-image" onClick={openImage}>Cambiar imagen</button>
 }
 export default function PageHeroImage({editButton=true,path='heroImage',...props}:ComponentProps<typeof PublicImage> & {editButton?:boolean; path?: PageImagePath}) {
   const editor=usePageVisual()

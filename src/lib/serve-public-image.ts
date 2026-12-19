@@ -51,7 +51,8 @@ export async function servePublicImage(payload: Payload, request: Request, media
       if (request.headers.get("if-none-match") === etag) {
         return new Response(null, { status: 304, headers });
       }
-      const resized = await resizeImage(file, width);
+      // Passing a path to Sharp can keep the upload open in libvips on Windows.
+      const resized = await resizeImage(await readFile(file), width);
       headers.set("Content-Type", "image/webp");
       return new Response(new Uint8Array(resized), { headers });
     }
@@ -63,8 +64,8 @@ export async function servePublicImage(payload: Payload, request: Request, media
   }
 }
 
-function resizeImage(input: string | Buffer, width: number) {
-  return sharp(input)
+function resizeImage(input: Buffer, width: number) {
+  return sharp(input, { limitInputPixels: 64_000_000 })
     .autoOrient()
     .resize({ width, withoutEnlargement: true })
     .webp({ quality: 82 })

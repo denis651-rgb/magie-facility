@@ -24,16 +24,17 @@ import { brandFaviconUrl } from "./lib/brand-media";
 import { configurePayloadEmail } from "./lib/payload-email";
 import { uploadCleanupTask } from "./lib/media-cleanup";
 import { administratorOnly } from "./access/roles";
+import { serverOrigin, trustedAdminOrigins } from "./lib/site-origin";
 
 const srcDir = path.dirname(fileURLToPath(import.meta.url));
-const serverURL = process.env.NEXT_PUBLIC_SERVER_URL || process.env.AMPLIFY_APP_URL;
+const payloadSecret = process.env.PAYLOAD_SECRET ?? "";
+if (process.env.NODE_ENV === "production" && payloadSecret.trim().length < 32) {
+  throw new Error("Configura un PAYLOAD_SECRET aleatorio de al menos 32 caracteres para producción.");
+}
 const amplifyDatabase = Boolean(process.env.AMPLIFY_BACKEND_BRANCH_ARN);
 const pool = amplifyDatabase
   ? await createDatabaseConnector().pgConfig()
   : { connectionString: process.env.DATABASE_URL };
-const localOrigin = process.env.NODE_ENV === "development"
-  ? serverURL?.match(/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/)
-  : undefined;
 
 export default buildConfig({
   admin: {
@@ -58,13 +59,13 @@ export default buildConfig({
   },
   collections: [
     Users,
+    Pages,
     Media,
-    ExternalMedia,
     HomeVideos,
+    ExternalMedia,
     ServiceCategories,
     Services,
     Projects,
-    Pages,
   ],
   globals: [CompanySettings, Navigation, SiteSettings, ContactPage],
   editor: lexicalEditor(),
@@ -74,12 +75,10 @@ export default buildConfig({
     defaultLocale,
     fallback: false,
   },
-  serverURL,
-  // Allow the alternate loopback hostname when using the local dev server.
-  csrf: localOrigin
-    ? [`http://${localOrigin[1] === "localhost" ? "127.0.0.1" : "localhost"}${localOrigin[2] ?? ""}`]
-    : [],
-  secret: process.env.PAYLOAD_SECRET ?? "",
+  serverURL: serverOrigin,
+  csrf: trustedAdminOrigins,
+  graphQL: { disableIntrospectionInProduction: true },
+  secret: payloadSecret,
   email: configurePayloadEmail(),
   jobs: {
     tasks: [uploadCleanupTask],

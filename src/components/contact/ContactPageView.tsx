@@ -3,6 +3,7 @@ import type {Locale} from '@/i18n/config';
 import {getContactCopy} from '@/lib/contact-content';
 import {validContactDestination} from '@/lib/contact-form';
 import {showsCompanyAddress} from '@/lib/google-maps';
+import {defaultContactBannerImage} from '@/lib/page-banner-media';
 import ContactForm from './ContactForm';
 import ContactIcon from './ContactIcon';
 import ContactMap from './ContactMap';
@@ -10,7 +11,7 @@ import ContactVisit from './ContactVisit';
 import ContactText, {type ContactVisualControls} from './ContactText';
 import './contact.css';
 import {Plus} from 'lucide-react';
-import PageHeroImage from '@/components/visual-editor/PageHeroImage';
+import PageHeroImage, {PageImageButton} from '@/components/visual-editor/PageHeroImage';
 
 export type ContactCompany = Pick<CompanySetting, 'tradeName' | 'phone' | 'whatsapp' | 'email' | 'address' | 'postalCode' | 'city' | 'country' | 'socialLinks' | 'googleMapsQuery' | 'googleMapsResolvedUrl' | 'googleMapsAddressMode'>;
 export type ContactViewProps = {page: Page; company: ContactCompany; locale: Locale; fallbackWhatsapp?: string};
@@ -59,7 +60,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
         <header className="contact-banner">
           <div className="contact-banner-photo">
             <PageHeroImage
-              src={heroImageID ? `/media/paginas/${page.id}?media=${heroImageID}` : '/images/contact-phone-v1.webp'}
+              src={heroImageID ? `/media/paginas/${page.id}?media=${heroImageID}` : defaultContactBannerImage}
               alt=""
               variant="hero"
               desktopFraming={page.heroImage}
@@ -68,8 +69,10 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
               fetchPriority="high"
               width={1200}
               height={800}
+              editButton={false}
             />
           </div>
+          <PageImageButton />
           <div className="contact-intro contact-container">
           <p className="contact-eyebrow">
             <span />

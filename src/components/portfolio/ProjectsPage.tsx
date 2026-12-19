@@ -11,6 +11,7 @@ import type { Locale } from "@/i18n/config";
 import type { Page } from "@/payload-types";
 import { contactSegments } from "@/lib/menu-routes";
 import { companyContact } from "@/lib/public-services";
+import { defaultProjectsBannerImage } from "@/lib/page-banner-media";
 import { portfolioCopy } from "./copy";
 import "./portfolio.css";
 
@@ -48,7 +49,7 @@ export default async function ProjectsPage({ locale, page, visualEditor=false }:
           <PageHeroImage
             editButton={false}
             className="portfolio-hero__image"
-            src={heroImage ? `/media/paginas/${page.id}?media=${typeof heroImage === "object" ? heroImage.id : heroImage}` : '/images/magie-interior.webp'}
+            src={heroImage ? `/media/paginas/${page.id}?media=${typeof heroImage === "object" ? heroImage.id : heroImage}` : defaultProjectsBannerImage}
             alt={heroImage && typeof heroImage === "object" ? heroImage.alt : ""}
             variant="hero"
             desktopFraming={heroImage}
@@ -59,7 +60,7 @@ export default async function ProjectsPage({ locale, page, visualEditor=false }:
         ) : (
           <img
             className="portfolio-hero__image"
-            src="/images/magie-interior.webp"
+            src={defaultProjectsBannerImage}
             alt=""
           />
         )}

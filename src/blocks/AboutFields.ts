@@ -1,8 +1,8 @@
 import type { Field, SelectField, TextField } from "payload";
 import { youtubeVideoId } from "@/lib/youtube-video";
-import { directAboutBannerVideo } from "@/lib/about-banner-video";
 
-export const aboutBannerMediaField = {
+// Keep the stored legacy values for existing documents and versions.
+const aboutBannerMediaField = {
   name: "bannerMedia",
   label: "Tipo de portada",
   type: "select",
@@ -11,29 +11,15 @@ export const aboutBannerMediaField = {
     { label: "Video", value: "video" },
     { label: "Imagen", value: "image" },
   ],
-  admin: {
-    description: "Para la opción Imagen se usa la imagen principal de la página.",
-    isClearable: false,
-    isSortable: false,
-    placeholder: "Elige el tipo de portada",
-  },
+  admin: { hidden: true },
 } satisfies SelectField;
 
-export const aboutBannerVideoField = {
+const aboutBannerVideoField = {
   name: "bannerVideoUrl",
   label: "Enlace directo del video de portada",
   type: "text",
   maxLength: 2048,
-  admin: {
-    description: "Pega un enlace HTTPS directo a un archivo MP4 o WebM. Si el campo está vacío o contiene un enlace anterior de YouTube, se usa el video local.",
-  },
-  validate: (value: unknown) => {
-    if (value == null) return true;
-    if (typeof value === "string" && (!value.trim() || (value.length <= 2048 && (directAboutBannerVideo(value) || youtubeVideoId(value))))) {
-      return true;
-    }
-    return "Ingresa un enlace HTTPS directo a un archivo MP4 o WebM.";
-  },
+  admin: { hidden: true },
 } satisfies TextField;
 
 export const aboutIntroMediaField = {

@@ -1,5 +1,4 @@
-import HeroVideo from "@/components/home/HeroVideo";
-import { defaultAboutBannerVideo, directAboutBannerVideo } from "@/lib/about-banner-video";
+import { defaultAboutBannerImage } from "@/lib/page-banner-media";
 import SiteIcon from "@/components/ui/SiteIcon";
 import {createElement, type CSSProperties, type ReactNode} from 'react'
 import type {Locale} from '@/i18n/config'
@@ -7,6 +6,7 @@ import type {Media, Page, CompanySetting} from '@/payload-types'
 import {publicMessages} from '@/i18n/public-messages'
 import {aboutMultilineFields, aboutImageLabels, cleanAboutSectionCopy, isAboutSectionCopyKey} from '@/lib/about-visual-editor'
 import InlineVisualText, {type VisualTextTag} from '@/components/visual-editor/InlineVisualText'
+import BannerEditButton from '@/components/visual-editor/BannerEditButton'
 import PublicImage from '@/components/layout/PublicImage'
 import AboutMotion from './AboutMotion'
 import ValueIcon from './ValueIcon'
@@ -78,7 +78,6 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
   const t = publicMessages[locale]
   const about = page.about
   const sectionCopy = cleanAboutSectionCopy(about?.sectionCopy)
-  const bannerVideoSrc = directAboutBannerVideo(about?.bannerVideoUrl) ?? defaultAboutBannerVideo
   const stats = statsCopy[locale]
   const indicators = ([
     { key: 'experience', value: about?.experienceValue?.trim() || '+5', label: about?.experienceLabel?.trim() || stats.experience },
@@ -99,6 +98,8 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
   const position = (image: Media | number, defaultY = 50) => typeof image === 'object' ? `${image.focalX ?? 50}% ${image.focalY ?? defaultY}%` : undefined
   const bannerImage = page.heroImage
   const bannerPreview = controls?.images.heroImage
+  const bannerPhoto = bannerPreview ?? bannerImage
+  const bannerSrc = (controls ? bannerPreview?.url : bannerImage && imageSrc(bannerImage)) || defaultAboutBannerImage
   const first = about?.firstImage || page.heroImage
   const second = about?.secondImage
   const introVideo = about?.introMedia === 'video'
@@ -119,22 +120,23 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
   const content = (
       <main className="about-page" lang={locale}>
         <section className="about-banner" aria-labelledby="about-title">
-          {bannerImage && (
-            <PublicImage
-              src={controls ? bannerPreview?.url || undefined : imageSrc(bannerImage)}
-              alt=""
-              variant="hero"
-              sizes="100vw"
-              loading="eager"
-              className="about-banner__image"
-              desktopFraming={bannerPreview || bannerImage}
-              style={{ objectPosition: position(bannerPreview || bannerImage) }}
+          <PublicImage
+            src={bannerSrc}
+            alt=""
+            variant="hero"
+            sizes="100vw"
+            loading="eager"
+            className="about-banner__image"
+            desktopFraming={bannerPhoto}
+            style={{ objectPosition: bannerPhoto ? position(bannerPhoto) : undefined }}
+          />
+          <div className="about-banner__shade" />
+          {controls?.editable && (
+            <BannerEditButton
+              label="Cambiar fotografía del banner"
+              onClick={() => controls.onImage('heroImage')}
             />
           )}
-          {about?.bannerMedia !== "image" && (
-            <HeroVideo key={bannerVideoSrc} src={bannerVideoSrc} className="about-banner__video" />
-          )}
-          <div className="about-banner__shade" />
           <div className="about-container about-banner__content">
             <p>{name}</p>
             {text('bannerTitle', about?.bannerTitle || t.about, 'Título del banner', 'h1', undefined, 'about-title')}

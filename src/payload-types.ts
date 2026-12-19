@@ -68,13 +68,13 @@ export interface Config {
   blocks: {};
   collections: {
     users: User;
+    pages: Page;
     media: Media;
-    'external-media': ExternalMedia;
     'home-videos': HomeVideo;
+    'external-media': ExternalMedia;
     'service-categories': ServiceCategory;
     services: Service;
     projects: Project;
-    pages: Page;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -84,13 +84,13 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
-    'external-media': ExternalMediaSelect<false> | ExternalMediaSelect<true>;
     'home-videos': HomeVideosSelect<false> | HomeVideosSelect<true>;
+    'external-media': ExternalMediaSelect<false> | ExternalMediaSelect<true>;
     'service-categories': ServiceCategoriesSelect<false> | ServiceCategoriesSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
-    pages: PagesSelect<false> | PagesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -178,172 +178,6 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
-}
-/**
- * Las fotos nuevas reciben un punto de enfoque automático si no has elegido uno. Puedes ajustarlo al editar la imagen para indicar qué zona debe mantenerse visible en portadas, categorías y círculos. La foto original se conserva.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  /**
-   * Mantiene este archivo disponible aunque deje de usarse en el sitio.
-   */
-  keepInLibrary?: boolean | null;
-  unusedSince?: string | null;
-  desktopFocalX?: number | null;
-  desktopFocalY?: number | null;
-  desktopZoom?: number | null;
-  mobileFocalX?: number | null;
-  mobileFocalY?: number | null;
-  mobileZoom?: number | null;
-  categoryFocalX?: number | null;
-  categoryFocalY?: number | null;
-  categoryZoom?: number | null;
-  circleFocalX?: number | null;
-  circleFocalY?: number | null;
-  circleZoom?: number | null;
-  loginFocalX?: number | null;
-  loginFocalY?: number | null;
-  loginZoom?: number | null;
-  loginCircular?: boolean | null;
-  alt: string;
-  credit?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "external-media".
- */
-export interface ExternalMedia {
-  id: number;
-  title: string;
-  /**
-   * Pega el enlace HTTPS de la publicación. El archivo seguirá alojado en la plataforma original.
-   */
-  url: string;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * Videos que puedes elegir para la portada de Inicio.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "home-videos".
- */
-export interface HomeVideo {
-  id: number;
-  /**
-   * Mantiene este archivo disponible aunque deje de usarse en el sitio.
-   */
-  keepInLibrary?: boolean | null;
-  unusedSince?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "service-categories".
- */
-export interface ServiceCategory {
-  id: number;
-  name: string;
-  slug?: string | null;
-  description?: string | null;
-  parent?: (number | null) | ServiceCategory;
-  image?: (number | null) | Media;
-  sortOrder?: number | null;
-  active?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "services".
- */
-export interface Service {
-  id: number;
-  title: string;
-  slug?: string | null;
-  /**
-   * Selecciona el grupo al que pertenece este servicio.
-   */
-  category: number | ServiceCategory;
-  summary?: string | null;
-  description?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  benefits?:
-    | {
-        text: string;
-        id?: string | null;
-      }[]
-    | null;
-  coverImage?: (number | null) | Media;
-  gallery?: (number | Media)[] | null;
-  externalMedia?: (number | ExternalMedia)[] | null;
-  /**
-   * Permite mostrar este servicio entre los destacados de Inicio. Si Inicio muestra el catálogo completo, aparecen todos los servicios publicados.
-   */
-  featured?: boolean | null;
-  sortOrder?: number | null;
-  seoTitle?: string | null;
-  seoDescription?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "projects".
- */
-export interface Project {
-  id: number;
-  title: string;
-  slug?: string | null;
-  summary?: string | null;
-  services?: (number | Service)[] | null;
-  gallery?: (number | Media)[] | null;
-  /**
-   * Pega enlaces de YouTube, Vimeo, Facebook, Instagram o TikTok. Los videos aparecen antes que las fotos.
-   */
-  externalMedia?: (number | ExternalMedia)[] | null;
-  featured?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -483,13 +317,7 @@ export interface Page {
       | number
       | boolean
       | null;
-    /**
-     * Para la opción Imagen se usa la imagen principal de la página.
-     */
     bannerMedia?: ('video' | 'image') | null;
-    /**
-     * Pega un enlace HTTPS directo a un archivo MP4 o WebM. Si el campo está vacío o contiene un enlace anterior de YouTube, se usa el video local.
-     */
     bannerVideoUrl?: string | null;
     bannerTitle?: string | null;
     bannerSubtitle?: string | null;
@@ -730,6 +558,172 @@ export interface Page {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Las fotos nuevas reciben un punto de enfoque automático si no has elegido uno. Puedes ajustarlo al editar la imagen para indicar qué zona debe mantenerse visible en portadas, categorías y círculos. La foto original se conserva.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * Mantiene este archivo disponible aunque deje de usarse en el sitio.
+   */
+  keepInLibrary?: boolean | null;
+  unusedSince?: string | null;
+  desktopFocalX?: number | null;
+  desktopFocalY?: number | null;
+  desktopZoom?: number | null;
+  mobileFocalX?: number | null;
+  mobileFocalY?: number | null;
+  mobileZoom?: number | null;
+  categoryFocalX?: number | null;
+  categoryFocalY?: number | null;
+  categoryZoom?: number | null;
+  circleFocalX?: number | null;
+  circleFocalY?: number | null;
+  circleZoom?: number | null;
+  loginFocalX?: number | null;
+  loginFocalY?: number | null;
+  loginZoom?: number | null;
+  loginCircular?: boolean | null;
+  alt: string;
+  credit?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * Videos que puedes elegir para la portada de Inicio.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-videos".
+ */
+export interface HomeVideo {
+  id: number;
+  /**
+   * Mantiene este archivo disponible aunque deje de usarse en el sitio.
+   */
+  keepInLibrary?: boolean | null;
+  unusedSince?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "external-media".
+ */
+export interface ExternalMedia {
+  id: number;
+  title: string;
+  /**
+   * Pega el enlace HTTPS de la publicación. El archivo seguirá alojado en la plataforma original.
+   */
+  url: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "service-categories".
+ */
+export interface ServiceCategory {
+  id: number;
+  name: string;
+  slug?: string | null;
+  description?: string | null;
+  parent?: (number | null) | ServiceCategory;
+  image?: (number | null) | Media;
+  sortOrder?: number | null;
+  active?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services".
+ */
+export interface Service {
+  id: number;
+  title: string;
+  slug?: string | null;
+  /**
+   * Selecciona el grupo al que pertenece este servicio.
+   */
+  category: number | ServiceCategory;
+  summary?: string | null;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  benefits?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  coverImage?: (number | null) | Media;
+  gallery?: (number | Media)[] | null;
+  externalMedia?: (number | ExternalMedia)[] | null;
+  /**
+   * Permite mostrar este servicio entre los destacados de Inicio. Si Inicio muestra el catálogo completo, aparecen todos los servicios publicados.
+   */
+  featured?: boolean | null;
+  sortOrder?: number | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects".
+ */
+export interface Project {
+  id: number;
+  title: string;
+  slug?: string | null;
+  summary?: string | null;
+  services?: (number | Service)[] | null;
+  gallery?: (number | Media)[] | null;
+  /**
+   * Pega enlaces de YouTube, Vimeo, Facebook, Instagram o TikTok. Los videos aparecen antes que las fotos.
+   */
+  externalMedia?: (number | ExternalMedia)[] | null;
+  featured?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -859,16 +853,20 @@ export interface PayloadLockedDocument {
         value: number | User;
       } | null)
     | ({
+        relationTo: 'pages';
+        value: number | Page;
+      } | null)
+    | ({
         relationTo: 'media';
         value: number | Media;
       } | null)
     | ({
-        relationTo: 'external-media';
-        value: number | ExternalMedia;
-      } | null)
-    | ({
         relationTo: 'home-videos';
         value: number | HomeVideo;
+      } | null)
+    | ({
+        relationTo: 'external-media';
+        value: number | ExternalMedia;
       } | null)
     | ({
         relationTo: 'service-categories';
@@ -881,10 +879,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'projects';
         value: number | Project;
-      } | null)
-    | ({
-        relationTo: 'pages';
-        value: number | Page;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -953,130 +947,6 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
- */
-export interface MediaSelect<T extends boolean = true> {
-  keepInLibrary?: T;
-  unusedSince?: T;
-  desktopFocalX?: T;
-  desktopFocalY?: T;
-  desktopZoom?: T;
-  mobileFocalX?: T;
-  mobileFocalY?: T;
-  mobileZoom?: T;
-  categoryFocalX?: T;
-  categoryFocalY?: T;
-  categoryZoom?: T;
-  circleFocalX?: T;
-  circleFocalY?: T;
-  circleZoom?: T;
-  loginFocalX?: T;
-  loginFocalY?: T;
-  loginZoom?: T;
-  loginCircular?: T;
-  alt?: T;
-  credit?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "external-media_select".
- */
-export interface ExternalMediaSelect<T extends boolean = true> {
-  title?: T;
-  url?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "home-videos_select".
- */
-export interface HomeVideosSelect<T extends boolean = true> {
-  keepInLibrary?: T;
-  unusedSince?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "service-categories_select".
- */
-export interface ServiceCategoriesSelect<T extends boolean = true> {
-  name?: T;
-  slug?: T;
-  description?: T;
-  parent?: T;
-  image?: T;
-  sortOrder?: T;
-  active?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "services_select".
- */
-export interface ServicesSelect<T extends boolean = true> {
-  title?: T;
-  slug?: T;
-  category?: T;
-  summary?: T;
-  description?: T;
-  benefits?:
-    | T
-    | {
-        text?: T;
-        id?: T;
-      };
-  coverImage?: T;
-  gallery?: T;
-  externalMedia?: T;
-  featured?: T;
-  sortOrder?: T;
-  seoTitle?: T;
-  seoDescription?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "projects_select".
- */
-export interface ProjectsSelect<T extends boolean = true> {
-  title?: T;
-  slug?: T;
-  summary?: T;
-  services?: T;
-  gallery?: T;
-  externalMedia?: T;
-  featured?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1369,6 +1239,130 @@ export interface PagesSelect<T extends boolean = true> {
   content?: T;
   seoTitle?: T;
   seoDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  keepInLibrary?: T;
+  unusedSince?: T;
+  desktopFocalX?: T;
+  desktopFocalY?: T;
+  desktopZoom?: T;
+  mobileFocalX?: T;
+  mobileFocalY?: T;
+  mobileZoom?: T;
+  categoryFocalX?: T;
+  categoryFocalY?: T;
+  categoryZoom?: T;
+  circleFocalX?: T;
+  circleFocalY?: T;
+  circleZoom?: T;
+  loginFocalX?: T;
+  loginFocalY?: T;
+  loginZoom?: T;
+  loginCircular?: T;
+  alt?: T;
+  credit?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-videos_select".
+ */
+export interface HomeVideosSelect<T extends boolean = true> {
+  keepInLibrary?: T;
+  unusedSince?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "external-media_select".
+ */
+export interface ExternalMediaSelect<T extends boolean = true> {
+  title?: T;
+  url?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "service-categories_select".
+ */
+export interface ServiceCategoriesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  description?: T;
+  parent?: T;
+  image?: T;
+  sortOrder?: T;
+  active?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services_select".
+ */
+export interface ServicesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  category?: T;
+  summary?: T;
+  description?: T;
+  benefits?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  coverImage?: T;
+  gallery?: T;
+  externalMedia?: T;
+  featured?: T;
+  sortOrder?: T;
+  seoTitle?: T;
+  seoDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects_select".
+ */
+export interface ProjectsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  summary?: T;
+  services?: T;
+  gallery?: T;
+  externalMedia?: T;
+  featured?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
