@@ -12,5 +12,30 @@
 .why-visual-frame .why-cta [data-visual-field]:focus { outline-color: #d7e8b9; background: #ffffff12; }
 .why-edit-image { position: absolute; z-index: 2; inset: 16px 16px auto auto; padding: 12px 16px; border: 1px solid #b9cbbf; border-radius: 7px; background: #fff; color: #154b43; font: 600 13px 'Segoe UI', sans-serif; cursor: pointer; box-shadow: 0 3px 12px #16324725; }
 .why-edit-image:focus-visible { outline: 3px solid #14615a; outline-offset: 4px; }
+.visual-banner-edit {
+  z-index: 4;
+  inset: calc(var(--visual-header-height, 96px) + var(--visual-banner-gap, 16px)) 16px auto auto;
+  min-height: 44px;
+  max-width: calc(100% - 32px);
+}
+.visual-banner-edit:hover { background: #edf5ef; border-color: #648c7e; }
+@media (max-width: 1023px) {
+  .why-visual-frame :has(> .visual-banner-edit) {
+    --visual-banner-copy-start: calc(var(--visual-header-height, 72px) + var(--visual-banner-gap, 16px) + 56px);
+  }
+  .why-visual-frame .magie-home__hero:has(> .visual-banner-edit) {
+    padding-block-start: max(clamp(96px, 15vh, 160px), var(--visual-banner-copy-start));
+  }
+  .why-visual-frame :has(> .visual-banner-edit) > :is(.portfolio-hero__content, .services-cover__content, .about-banner__content) {
+    padding-block-start: var(--visual-banner-copy-start);
+  }
+}
+@media (max-width: 760px) {
+  .why-visual-frame { --visual-banner-gap: 10px; }
+  .visual-banner-edit { padding: 8px 12px; }
+  .why-visual-frame .contact-banner:has(> .visual-banner-edit) > .contact-intro {
+    padding-block-start: max(116px, var(--visual-banner-copy-start));
+  }
+}
 .why-visual-frame:not(.is-editing) .why-edit-image { display: none; }
 .why-visual-frame .why-button > [data-visual-field] { min-width: 80px; }

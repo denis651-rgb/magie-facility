@@ -19,10 +19,8 @@ import {RecordVisualEditor} from './RecordVisualEditor'
 import VisualFieldPanel from './VisualFieldPanel'
 import SiteTypographyPanel from './SiteTypographyPanel'
 import VisualEditorWorkspace from './VisualEditorWorkspace'
-import {aboutBannerMediaField, aboutBannerVideoField, aboutIntroMediaField, aboutIntroVideoField} from '@/blocks/AboutFields'
+import {aboutIntroMediaField, aboutIntroVideoField} from '@/blocks/AboutFields'
 
-const aboutMediaPath = 'about.bannerMedia'
-const aboutVideoPath = 'about.bannerVideoUrl'
 const aboutIntroMediaPath = 'about.introMedia'
 const aboutIntroVideoPath = 'about.introVideoUrl'
 const homeVideoPath = 'home.0.heroVideo'
@@ -72,21 +70,33 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
     sendState()
   }, [sendState])
 
+  const openImage = useCallback((path: string) => {
+    setPanel(undefined)
+    setImagePath(path)
+    setImageOpen(true)
+  }, [])
+
   useEffect(() => {
     function receive(event: MessageEvent) {
       if (event.origin !== window.location.origin || event.source !== iframe.current?.contentWindow || event.data?.channel !== visualChannel) return
       const message = event.data
       if (message.type === 'ready') { setReady(true); sendState(); return }
       if (readOnly || processing || !editable) return
+      if (message.type === 'field' && design === 'home' && message.path === homeVideoPath) {
+        setImageOpen(false)
+        setPanel(message.path)
+        return
+      }
       if(message.type==='field' && design==='home' && /^home\.0\.(pillars|compareItems|sectors|qualities|testimonials|steps|cantons)$/.test(message.path)) {setPanel(message.path);return}
       if(message.type==='field' && ((design==='projects' && message.path==='projectsContent') || (design==='services' && message.path==='servicesContent'))) {setPanel(message.path);return}
       if(message.type==='field' && isAbout && message.path===aboutIntroMediaPath) {setPanel(aboutIntroMediaPath);setImageOpen(false);return}
       if (message.type === 'image') {
+        if (design === 'home') return
         if (isAbout && !isAboutImagePath(message.path)) return
         const isServicesPhoto = design === 'services' && message.path === servicesPhotoPath
-        if (['home','services','projects'].includes(design) && message.path!=='heroImage' && !isServicesPhoto) return
-        setImagePath(isServicesPhoto ? servicesPhotoPath : isAbout ? message.path : 'heroImage')
-        setImageOpen(true)
+        if (['services','projects'].includes(design) && message.path!=='heroImage' && !isServicesPhoto) return
+        if (isContact && message.path !== 'heroImage') return
+        openImage(isServicesPhoto ? servicesPhotoPath : isAbout ? message.path : 'heroImage')
         return
       }
       if (message.type !== 'change' || typeof message.value !== 'string' || message.value.length>12000) return
@@ -120,10 +130,12 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
     window.addEventListener('message', receive)
     connectFrame()
     return () => window.removeEventListener('message', receive)
-  }, [getData, getField, dispatchFields, setModified, readOnly, processing, editable, sendState, connectFrame, isContact, isAbout, design,locale])
+  }, [getData, getField, dispatchFields, setModified, readOnly, processing, editable, sendState, connectFrame, openImage, isContact, isAbout, design,locale])
 
   useEffect(() => { if (ready) sendState() }, [fields, ready, sendState])
-  useEffect(() => { if (imageOpen) closeImage.current?.focus() }, [imageOpen])
+  useEffect(() => {
+    if (imageOpen || panel === homeVideoPath) closeImage.current?.focus()
+  }, [imageOpen, panel])
   useEffect(() => {
     if (submitted && invalidPaths) setVisual(false)
   }, [submitted, invalidPaths])
@@ -140,46 +152,23 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
         {isContact && <button type="button" aria-expanded={panel === 'contact'} onClick={() => setPanel(panel === 'contact' ? undefined : 'contact')}>Visita y ubicación</button>}
         {['home','services'].includes(design) && <a className="why-visual-settings-link" href="/admin/collections/services" target="_blank" rel="noopener noreferrer">Administrar servicios ↗</a>}
         {['home','projects'].includes(design) && <a className="why-visual-settings-link" href="/admin/collections/projects" target="_blank" rel="noopener noreferrer">Administrar trabajos ↗</a>}
-          {design==='home' && <button type="button" aria-expanded={panel === homeVideoPath} onClick={() => setPanel(panel === homeVideoPath ? undefined : homeVideoPath)}>Cambiar video de portada</button>}
+          {design==='home' && <button type="button" aria-expanded={panel === homeVideoPath} onClick={() => setPanel(panel === homeVideoPath ? undefined : homeVideoPath)}>Cambiar video del banner</button>}
           {!readOnly && <button type="button" aria-expanded={typographyOpen} onClick={() => setTypographyOpen(!typographyOpen)}>Tipografía del sitio</button>}
-          {isAbout && <button type="button" aria-expanded={panel === aboutMediaPath} onClick={() => setPanel(panel === aboutMediaPath ? undefined : aboutMediaPath)}>Portada</button>}
+          {isAbout && <button type="button" disabled={readOnly || processing} onClick={() => openImage('heroImage')}>Fotografía del banner</button>}
           {isAbout && <button type="button" aria-expanded={panel === aboutIntroMediaPath} onClick={() => {setPanel(panel === aboutIntroMediaPath ? undefined : aboutIntroMediaPath);setImageOpen(false)}}>Presentación multimedia</button>}
     </>}
   >
     {visual && <>
       {panel === homeVideoPath ? (
-        <section className="why-visual-image-panel" aria-label="Cambiar video de portada">
-          <div><h3>Video de fondo de la portada</h3><button type="button" onClick={() => setPanel(undefined)}>Cerrar</button></div>
-          <p>Elige un video de tu dispositivo. Acepta MP4 y WebM. Si no seleccionas otro, se seguirá mostrando el video actual de MAGIE. El cambio se guarda al publicar la página.</p>
+        <section className="why-visual-image-panel" aria-labelledby="home-banner-video-title">
+          <div><h3 id="home-banner-video-title">Video del banner</h3><button ref={closeImage} type="button" onClick={() => setPanel(undefined)}>Cerrar</button></div>
+          <p>Selecciona un video de la biblioteca o sube un archivo MP4 o WebM. Guarda un borrador o publica para conservar el cambio.</p>
           <FieldPathContext value={homeVideoPath}>
             <UploadField path={homeVideoPath} schemaPath="pages.home.heroVideo" readOnly={readOnly || processing} field={{
               name: 'heroVideo', type: 'upload', relationTo: 'home-videos', label: 'Seleccionar o subir video',
-              admin: { sortOptions: '-updatedAt', description: 'Puedes seleccionar un video ya subido o elegir uno desde tu dispositivo.' },
+              admin: { sortOptions: '-updatedAt' },
             }} />
           </FieldPathContext>
-        </section>
-      ) : panel === aboutMediaPath ? (
-        <section className="why-visual-image-panel" aria-labelledby="about-cover-panel-title">
-          <div>
-            <h3 id="about-cover-panel-title">Portada</h3>
-            <button type="button" className="why-visual-panel-close" aria-label="Cerrar panel de portada" onClick={() => setPanel(undefined)}>
-              <span aria-hidden="true">×</span>
-            </button>
-          </div>
-          <FieldPathContext value={aboutMediaPath}>
-            <SelectField path={aboutMediaPath} field={aboutBannerMediaField} readOnly={readOnly || processing} />
-          </FieldPathContext>
-          {fields[aboutMediaPath]?.value === 'image' ? (
-            <FieldPathContext value="heroImage">
-              <UploadField path="heroImage" schemaPath="pages.heroImage" readOnly={readOnly || processing} field={{
-                name: 'heroImage', type: 'upload', relationTo: 'media', label: 'Imagen de portada',
-              }} />
-            </FieldPathContext>
-          ) : (
-            <FieldPathContext value={aboutVideoPath}>
-              <TextField path={aboutVideoPath} field={aboutBannerVideoField} validate={aboutBannerVideoField.validate} readOnly={readOnly || processing} />
-            </FieldPathContext>
-          )}
         </section>
       ) : panel === aboutIntroMediaPath ? (
         <section className="why-visual-image-panel" aria-labelledby="about-intro-media-title">
@@ -203,7 +192,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
           ))}
         </section>
       ) : panel && <VisualFieldPanel collection="pages" path={panel} readOnly={readOnly || processing} onClose={()=>setPanel(undefined)} sections={panel === 'servicesContent' ? catalogSections : panel === 'contact' ? contactLocationSections : undefined}/>}
-      {imageOpen && !isContact && <section className="why-visual-image-panel" aria-labelledby="why-image-panel-title">
+      {imageOpen && <section className="why-visual-image-panel" aria-labelledby="why-image-panel-title">
         <div><h3 id="why-image-panel-title">{imagePath === servicesPhotoPath ? 'Imagen de presentación' : aboutImageLabels[imagePath]}</h3><button ref={closeImage} type="button" onClick={() => setImageOpen(false)}>Cerrar selección</button></div>
         <FieldPathContext key={imagePath} value={imagePath}><UploadField path={imagePath} schemaPath={`pages.${imagePath}`} readOnly={readOnly || processing} field={{
           name: imagePath.split('.').at(-1)!, type: 'upload', relationTo: 'media', label: 'Elige o sube una fotografía',

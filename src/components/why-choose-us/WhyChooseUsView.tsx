@@ -5,6 +5,7 @@ import type { Page, CompanySetting, Media } from "@/payload-types";
 import { desktopFramingStyle } from "@/lib/desktop-framing";
 import type { Locale } from "@/i18n/config";
 import InlineVisualText, { type VisualTextTag } from "@/components/visual-editor/InlineVisualText";
+import BannerEditButton from "@/components/visual-editor/BannerEditButton";
 import "./why-choose-us.css";
 
 export type WhyViewProps = {
@@ -131,7 +132,7 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
               fetchPriority="high"
             />
           )}
-          {controls && <button type="button" className="why-edit-image" onClick={controls.onImage}>Cambiar fotografía del banner</button>}
+          {controls?.editable && <BannerEditButton label="Cambiar fotografía del banner" onClick={controls.onImage} />}
           <div className="why-container"><div className="why-hero-copy">
             <p className="why-eyebrow">
               <span />

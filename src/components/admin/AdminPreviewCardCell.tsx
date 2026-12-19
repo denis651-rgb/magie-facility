@@ -1,12 +1,12 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type RefObject, type SyntheticEvent } from 'react'
 import { useListDrawerContext } from '@payloadcms/ui'
 import type { DefaultCellComponentProps } from 'payload'
 import Link from 'next/link'
 import { videoEmbed } from '@/lib/video-embed'
-import { defaultAboutBannerVideo, directAboutBannerVideo } from '@/lib/about-banner-video'
 import { uploadPreviewSources } from '@/lib/admin-upload-url'
+import { defaultAboutBannerImage, defaultContactBannerImage, defaultHomeBannerVideo, defaultProjectsBannerImage, homeVideoFileUrl } from '@/lib/page-banner-media'
 
 type RecordValue = Record<string, unknown>
 
@@ -49,18 +49,37 @@ function shorten(value: string, length = 132) {
   return text.length > length ? `${text.slice(0, length).trimEnd()}…` : text
 }
 
-function FilePreview({ sources, alt, video, unavailable }: {
+function showHomePreviewFrame(event: SyntheticEvent<HTMLVideoElement>) {
+  const video = event.currentTarget
+  if (Number.isFinite(video.duration)) {
+    video.currentTime = Math.min(1, video.duration / 2)
+  }
+}
+
+function FilePreview({ sources, alt, video, unavailable, homePreview }: {
   sources: string[]
   alt: string
   video: boolean
   unavailable: string
+  homePreview?: RefObject<HTMLVideoElement | null>
 }) {
   const [index, setIndex] = useState(0)
   const source = sources[index]
   if (!source) return <span className="magie-admin-card__placeholder">{unavailable}</span>
   const next = () => setIndex((previous) => previous + 1)
   return video
-    ? <video key={source} src={source} muted playsInline preload="metadata" aria-label={alt} onError={next} />
+    ? <video
+        key={source}
+        ref={homePreview}
+        src={source}
+        muted
+        loop={Boolean(homePreview)}
+        playsInline
+        preload="metadata"
+        aria-label={alt}
+        onLoadedMetadata={homePreview ? showHomePreviewFrame : undefined}
+        onError={next}
+      />
     : <img key={source} src={source} alt={alt} loading="lazy" onError={next} />
 }
 
@@ -98,7 +117,12 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
   const row = rowData as RecordValue
   const id = typeof row.id === 'string' || typeof row.id === 'number' ? row.id : undefined
   const href = linkURL || (id === undefined ? undefined : `/admin/collections/${collectionSlug}/${id}`)
-  const mediaRef = collectionSlug === 'services'
+  const design = textValue(row.pageDesign)
+  const isHomePage = collectionSlug === 'pages' && design === 'home'
+  const homeVideo = isHomePage ? relation(row.home)?.heroVideo : undefined
+  const homeVideoId = relationId(homeVideo)
+  const homeVideoURL = homeVideoFileUrl(relation(homeVideo)?.filename)
+  const mediaRef = isHomePage ? undefined : collectionSlug === 'services'
     ? relationRef(row.coverImage) ?? relationRef(row.gallery)
     : collectionSlug === 'projects'
       ? relationRef(row.gallery)
@@ -110,11 +134,14 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
   const categoryId = relationId(serviceCategoryRef)
   const [loadedMedia, setLoadedMedia] = useState<RecordValue>()
   const [loadedCategory, setLoadedCategory] = useState<RecordValue>()
+  const [loadedHomeVideo, setLoadedHomeVideo] = useState<RecordValue>()
+  const homePreview = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
     const controller = new AbortController()
     setLoadedMedia(undefined)
     setLoadedCategory(undefined)
+    setLoadedHomeVideo(undefined)
 
     const load = async (slug: string, relationID: string | number, setter: (value: RecordValue | undefined) => void) => {
       try {
@@ -124,7 +151,7 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
         })
         if (!response.ok) return
         const doc = objectValue(await response.json())
-        if (doc) setter(doc)
+        if (doc && !controller.signal.aborted) setter(doc)
       } catch {
         // Keep the card usable if an optional preview cannot be loaded.
       }
@@ -136,9 +163,12 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
     if (categoryId !== undefined && !textValue(categoryObject?.name)) {
       void load('service-categories', categoryId, setLoadedCategory)
     }
+    if (homeVideoId !== undefined && !homeVideoURL) {
+      void load('home-videos', homeVideoId, setLoadedHomeVideo)
+    }
 
     return () => controller.abort()
-  }, [categoryId, categoryObject?.name, mediaId, mediaObject?.thumbnailURL, mediaObject?.url])
+  }, [categoryId, categoryObject?.name, homeVideoId, homeVideoURL, mediaId, mediaObject?.thumbnailURL, mediaObject?.url])
 
   const media = mediaObject && (textValue(mediaObject.url) || textValue(mediaObject.thumbnailURL))
     ? mediaObject
@@ -152,7 +182,6 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
   const mediaURL = mediaSources[0] || ''
   const rawTitle = collectionSlug === 'service-categories' ? row.name : row.title || row.filename || row.alt
   const title = textValue(rawTitle) || 'Contenido sin título'
-  const design = textValue(row.pageDesign)
   const pageGroupKeys: Record<string, string> = {
     home: 'home',
     about: 'about',
@@ -193,14 +222,15 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
     provider = pageDesignLabels[design] || 'Página del sitio'
     const groupCopy = (pageCopyKeys[design] || []).map((key) => textValue(pageGroup?.[key])).find(Boolean) || ''
     description = shorten(textValue(row.seoDescription) || textValue(row.content) || groupCopy || pageDescriptions[design] || 'Página del sitio MAGIE.')
-    if (!previewURL && design === 'about' && pageGroup?.bannerMedia !== 'image') {
-      previewURL = directAboutBannerVideo(textValue(pageGroup?.bannerVideoUrl)) ?? defaultAboutBannerVideo
+    if (isHomePage) {
+      previewURL = homeVideoURL || homeVideoFileUrl(loadedHomeVideo?.filename) || defaultHomeBannerVideo
       isVideoFile = true
-    }
-    const homeVideo = relation(pageGroup?.heroVideo)
-    if (!previewURL && typeof homeVideo?.url === 'string') {
-      previewURL = homeVideo.url
-      isVideoFile = true
+    } else if (!previewURL && design === 'about') {
+      previewURL = defaultAboutBannerImage
+    } else if (!previewURL && design === 'contact') {
+      previewURL = defaultContactBannerImage
+    } else if (!previewURL && design === 'projects') {
+      previewURL = defaultProjectsBannerImage
     }
   } else if (collectionSlug === 'service-categories') {
     description = shorten(textValue(row.description))
@@ -216,15 +246,28 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
 
   if (previewURL !== sources[0]) sources = previewURL ? [previewURL] : []
   const fileCollection = collectionSlug === 'media' || collectionSlug === 'home-videos'
+  const playHomePreview = () => {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      void homePreview.current?.play().catch(() => {})
+    }
+  }
+  const pauseHomePreview = () => homePreview.current?.pause()
+  const homePreviewEvents = isHomePage ? {
+    onMouseEnter: playHomePreview,
+    onMouseLeave: pauseHomePreview,
+    onFocus: playHomePreview,
+    onBlur: pauseHomePreview,
+  } : undefined
   const card = (
     <span className={`magie-admin-card magie-admin-card--${collectionSlug}`}>
       <span className={`magie-admin-card__image${isVideoFile ? ' magie-admin-card__image--video' : ''}`}>
         <FilePreview
           key={sources.join('|')}
           sources={sources}
-          alt={previewAlt}
+          alt={isHomePage ? `Vista previa de ${title}` : previewAlt}
           video={isVideoFile}
           unavailable={fileCollection ? 'Archivo no disponible' : provider || 'MAGIE'}
+          homePreview={isHomePage ? homePreview : undefined}
         />
         {provider && <span className="magie-admin-card__badge">{provider}</span>}
       </span>
@@ -241,6 +284,7 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
       <button
         className="magie-admin-card-link magie-admin-card-select"
         type="button"
+        {...homePreviewEvents}
         onClick={() => onSelect({ collectionSlug, doc: rowData, docID: String(id) })}
       >
         {card}
@@ -248,5 +292,5 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
     )
   }
 
-  return href ? <Link className="magie-admin-card-link" href={href}>{card}</Link> : card
+  return href ? <Link className="magie-admin-card-link" href={href} {...homePreviewEvents}>{card}</Link> : card
 }

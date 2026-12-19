@@ -560,7 +560,6 @@
   color: #f0f7f3;
   font-size: clamp(1rem, 1.4vw, 1.2rem);
 }
-.why-banner .why-edit-image { top: 110px; }
 .why-visual-frame .why-banner [data-visual-field] { outline-color: #e0eeaf99; }
 .why-visual-frame .why-banner [data-visual-field]:focus {
   outline-color: #e0eeaf;
@@ -574,7 +573,6 @@
   .why-banner::before { background: rgb(4 25 29 / 76%); }
   .why-banner-photo { object-position: 65% center; }
   .why-banner h1 { font-size: clamp(2.2rem, 8vw, 3.3rem); }
-  .why-banner .why-edit-image { top: 86px; font-size: 12px; padding: 8px 12px; }
 }
 
 /* Benefits follow the mission and vision cards, including their hover feedback. */

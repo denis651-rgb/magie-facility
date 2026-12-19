@@ -2,7 +2,7 @@ import SiteIcon from "@/components/ui/SiteIcon";
 import PageTextBase from '@/components/visual-editor/PageText'
 import type {ComponentProps} from 'react'
 import PageControl from '@/components/visual-editor/PageControl'
-import PageHeroImage,{PageImageButton} from '@/components/visual-editor/PageHeroImage'
+import HomeBannerVideo from '@/components/visual-editor/HomeBannerVideo'
 import {getHomeUI} from '@/lib/home-content'
 import config from "@payload-config";
 import Link from "next/link";
@@ -184,7 +184,7 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
   return (
     <main className="magie-home">
       <section className="magie-home__hero">
-        <HeroVideo src={heroVideoSrc}/>
+        {visualEditor ? <HomeBannerVideo /> : <HeroVideo src={heroVideoSrc} />}
         {!visualEditor && <div className="magie-home__hero-light" aria-hidden="true"><LightRays raysOrigin="top-right" raysColor="#a8d98b" raysSpeed={0.32} rayLength={1.3} lightSpread={0.85} raySharpness={0.12} intensity={0.75} maxDevicePixelRatio={0.75} followMouse={false} clickPulse={false} intro={false}/></div>}
         <div className="magie-home__hero-copy">
           <p className="magie-home__brand">{companyName}</p>

@@ -237,10 +237,6 @@ function readEditorial(value: unknown): Editorial {
       "commitmentTitle", "commitmentQuote",
     ]);
   }
-  if (about.bannerMedia === "image" || about.bannerMedia === "video")
-    aboutFields.bannerMedia = about.bannerMedia;
-  if (typeof about.bannerVideoUrl === "string" || about.bannerVideoUrl === null)
-    aboutFields.bannerVideoUrl = about.bannerVideoUrl;
   if (about.introMedia === "images" || about.introMedia === "video")
     aboutFields.introMedia = about.introMedia;
   if (typeof about.introVideoUrl === "string" || about.introVideoUrl === null)
@@ -313,8 +309,6 @@ function localizedEditorial(
       ...localizedGroup(page?.about),
       statsEnabled: page?.about?.statsEnabled,
       ...(locale === defaultLocale && {
-        bannerMedia: page?.about?.bannerMedia,
-        bannerVideoUrl: page?.about?.bannerVideoUrl,
         introMedia: page?.about?.introMedia,
         introVideoUrl: page?.about?.introVideoUrl,
       }),

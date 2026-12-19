@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-
-const heroVideoSrc = "/videos/MAGIE_FACILITY_VIDEO_PUBLICITARIO.mp4";
+import { defaultHomeBannerVideo } from "@/lib/page-banner-media";
 
 export default function HeroVideo({
-  src = heroVideoSrc,
+  src = defaultHomeBannerVideo,
   className = "magie-home__hero-media",
 }: {
   src?: string;
