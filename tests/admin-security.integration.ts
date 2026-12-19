@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { randomUUID } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { getPayload } from "payload";
 import config from "../src/payload.config";
 
@@ -19,14 +19,15 @@ try {
   assert.equal(existing.totalDocs, 1, "La copia debe empezar con un solo administrador activo.");
   const administrator = existing.docs[0];
   const email = `seguridad-${randomUUID()}@example.test`;
-  const validPassword = `una frase privada ${randomUUID()}`;
-  const changedPassword = `una frase diferente ${randomUUID()}`;
+  const validPassword = randomBytes(5).toString("hex");
+  const changedPassword = randomBytes(5).toString("hex");
+  const tooShort = validPassword.slice(0, 9);
   const user = { collection: "users" as const, user: administrator, overrideAccess: false };
   const data = { email, name: "Administrador de prueba", role: "admin" as const, active: false };
 
-  await assert.rejects(payload.create({ ...user, data: { ...data, password: "Mag1!" } }), { status: 400 });
+  await assert.rejects(payload.create({ ...user, data: { ...data, password: tooShort } }), { status: 400 });
   const inactive = await payload.create({ ...user, data: { ...data, password: validPassword } });
-  await assert.rejects(payload.update({ ...user, id: inactive.id, data: { password: "Magie12!" } }), { status: 400 });
+  await assert.rejects(payload.update({ ...user, id: inactive.id, data: { password: tooShort } }), { status: 400 });
 
   await assert.rejects(payload.delete({ ...user, id: administrator.id }), { status: 409 });
   for (const active of [false, null, "false" as unknown as boolean]) {
@@ -35,7 +36,7 @@ try {
   await assert.rejects(payload.update({
     ...user, where: { role: { equals: "admin" } }, data: { active: false },
   }), { status: 409 });
-  await payload.update({ ...user, id: inactive.id, data: { active: true } });
+  await payload.update({ ...user, id: inactive.id, data: { active: true, password: validPassword } });
   await payload.update({ ...user, id: administrator.id, data: { active: false } });
 
   const auth = await payload.login({ collection: "users", data: { email, password: validPassword } });
@@ -55,7 +56,7 @@ try {
   });
   assert.ok(resetToken);
   await assert.rejects(payload.resetPassword({
-    collection: "users", overrideAccess: false, data: { token: resetToken, password: "Magie12!" },
+    collection: "users", overrideAccess: false, data: { token: resetToken, password: tooShort },
   }), { status: 400 });
   await payload.resetPassword({
     collection: "users", overrideAccess: false, data: { token: resetToken, password: changedPassword },
