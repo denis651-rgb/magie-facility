@@ -29,8 +29,11 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { default as default_c1cd5a68ab0cc43aa7224c005a91d90a } from '@/components/admin/PageVersionPreviewLink'
 import { default as default_324acde5e8ecfbf56e44759e627bbb8d } from '@/components/admin/KeepInLibraryField'
 import { default as default_22ecee5fc424535c5d16455e1ca3642a } from '@/components/admin/MediaFramingPreview'
+import { default as default_da03492310ed3182144400d87b6a2b72 } from '@/components/admin/MediaStoragePanel'
+import { default as default_b72cc3c63e4be5b84f3c91abaf1aa31c } from '@/components/admin/MediaPageFilter'
 import { ServiceVisualEditor as ServiceVisualEditor_7e51b730e61b076a3d34a87727ad1224 } from '@/components/admin/RecordVisualEditor'
 import { ProjectVisualEditor as ProjectVisualEditor_7e51b730e61b076a3d34a87727ad1224 } from '@/components/admin/RecordVisualEditor'
 import { default as default_83a757a8653dd14e3f313ceacc96ca97 } from '@/components/admin/GoogleMapsField'
@@ -76,8 +79,11 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "@/components/admin/PageVersionPreviewLink#default": default_c1cd5a68ab0cc43aa7224c005a91d90a,
   "@/components/admin/KeepInLibraryField#default": default_324acde5e8ecfbf56e44759e627bbb8d,
   "@/components/admin/MediaFramingPreview#default": default_22ecee5fc424535c5d16455e1ca3642a,
+  "@/components/admin/MediaStoragePanel#default": default_da03492310ed3182144400d87b6a2b72,
+  "@/components/admin/MediaPageFilter#default": default_b72cc3c63e4be5b84f3c91abaf1aa31c,
   "@/components/admin/RecordVisualEditor#ServiceVisualEditor": ServiceVisualEditor_7e51b730e61b076a3d34a87727ad1224,
   "@/components/admin/RecordVisualEditor#ProjectVisualEditor": ProjectVisualEditor_7e51b730e61b076a3d34a87727ad1224,
   "@/components/admin/GoogleMapsField#default": default_83a757a8653dd14e3f313ceacc96ca97,

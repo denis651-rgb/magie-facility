@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { Page } from '@/payload-types'
+import { pageImageURL } from '@/lib/page-preview-media'
 import type { Locale } from '@/i18n/config'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import PublicImage from './PublicImage'
@@ -10,6 +11,7 @@ import RecordText, {
 
 export default function StandardPageView({
   page,
+  locale,
   controls,
   catalog,
 }: {
@@ -24,7 +26,7 @@ export default function StandardPageView({
       ? image?.url || undefined
       : undefined
     : image
-      ? `/media/paginas/${page.id}?media=${typeof image === 'object' ? image.id : image}`
+      ? pageImageURL(page, image, locale)
       : undefined
   return (
     <main className="services-site">

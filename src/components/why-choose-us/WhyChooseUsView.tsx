@@ -2,6 +2,7 @@ import SiteIcon, {type SiteIconName} from "@/components/ui/SiteIcon";
 import Link from "next/link";
 import { createElement, type ReactNode } from "react";
 import type { Page, CompanySetting, Media } from "@/payload-types";
+import { pageImageURL } from "@/lib/page-preview-media";
 import { desktopFramingStyle } from "@/lib/desktop-framing";
 import type { Locale } from "@/i18n/config";
 import InlineVisualText, { type VisualTextTag } from "@/components/visual-editor/InlineVisualText";
@@ -125,7 +126,7 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
         <section className="why-hero why-banner" aria-labelledby="why-title">
           {(controls ? controls.imageURL : imageID) && (
             <img
-              src={controls ? controls.imageURL : `/media/paginas/${page.id}?media=${imageID}`}
+              src={controls ? controls.imageURL : page.heroImage ? pageImageURL(page, page.heroImage, locale) : undefined}
               alt=""
               className="why-banner-photo"
               style={desktopFramingStyle(controls?.image || page.heroImage)}

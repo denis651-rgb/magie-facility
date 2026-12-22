@@ -16,6 +16,8 @@ import HeroHeadline from "./HeroHeadline";
 import LightRays from "./react-bits/LightRays";
 import type { Locale } from "@/i18n/config";
 import type { Media, Page } from "@/payload-types";
+import { pageImageURL, type VersionPreviewPage } from "@/lib/page-preview-media";
+import { homeVideoFileUrl } from "@/lib/page-banner-media";
 import { aboutSegments, contactSegments, projectSegments, servicePath, whySegments } from "@/lib/menu-routes";
 import { publicCatalogPath } from "@/lib/public-pages";
 import { serviceImage } from "@/lib/public-services";
@@ -86,12 +88,14 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
     ? selectedHeroVideo.id
     : selectedHeroVideo;
   const heroVideoSrc = selectedHeroVideoID && page
-    ? `/media/inicio/${page.id}?video=${selectedHeroVideoID}&locale=${locale}`
+    ? (page as VersionPreviewPage).versionPreview && typeof selectedHeroVideo === "object" && selectedHeroVideo?.filename
+      ? homeVideoFileUrl(selectedHeroVideo.filename)
+      : `/media/inicio/${page.id}?video=${selectedHeroVideoID}&locale=${locale}`
     : undefined;
   const t=getHomeUI(locale,page?.homeContent);
   const pageMediaSrc = (media: number | Media | null | undefined, fallback: string) => {
     const mediaID = typeof media === "object" ? media?.id : media;
-    return mediaID && page ? `/media/paginas/${page.id}?media=${mediaID}` : fallback;
+    return mediaID && page && media ? pageImageURL(page, media, locale) : fallback;
   };
   const pageTitleIsDefault = !page?.title || /^(inicio|home|startseite|accueil)(?:\s*[|:–-].*)?$/i.test(page.title.trim());
   const heroHeadline = h?.headline || (pageTitleIsDefault ? copy.headline : page.title!);

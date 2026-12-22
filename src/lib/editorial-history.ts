@@ -8,6 +8,8 @@ const versionTables = {
   projects: "_projects_v",
 } as const;
 
+const publicationLimits = { pages: 3, services: 4, projects: 4 } as const;
+
 // Disable Payload's common cap so drafts cannot push publications out of history.
 export const editorialVersions = { drafts: true, maxPerDoc: 0 } as const;
 
@@ -30,7 +32,7 @@ export async function trimEditorialHistory(
     SELECT id FROM ${table}
     WHERE ${scope} AND latest IS NOT TRUE
       AND (version__status = 'draft' OR id IN (
-        SELECT id FROM publication_history WHERE position > 4
+        SELECT id FROM publication_history WHERE position > ${publicationLimits[collection]}
       ))
   `;
   if (apply) {

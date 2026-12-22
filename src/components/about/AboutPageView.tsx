@@ -1,4 +1,5 @@
 import { defaultAboutBannerImage } from "@/lib/page-banner-media";
+import { pageImageURL } from "@/lib/page-preview-media";
 import SiteIcon from "@/components/ui/SiteIcon";
 import {createElement, type CSSProperties, type ReactNode} from 'react'
 import type {Locale} from '@/i18n/config'
@@ -94,7 +95,7 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
     if (as === 'h1' || as === 'h2') return <RevealHeading as={as} {...{value,id}} className={textClass} />
     return createElement(as, { id, className: textClass }, value)
   }
-  const imageSrc = (image: Media | number) => '/media/paginas/' + page.id + '?media=' + (typeof image === 'object' ? image.id : image)
+  const imageSrc = (image: Media | number) => pageImageURL(page, image, locale)
   const position = (image: Media | number, defaultY = 50) => typeof image === 'object' ? `${image.focalX ?? 50}% ${image.focalY ?? defaultY}%` : undefined
   const bannerImage = page.heroImage
   const bannerPreview = controls?.images.heroImage

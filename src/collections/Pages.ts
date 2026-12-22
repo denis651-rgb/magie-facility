@@ -27,6 +27,7 @@ export const Pages: CollectionConfig = {
     group: "Contenido",
     useAsTitle: "title",
     defaultColumns: ["adminPreview"],
+    components: { views: { edit: { version: { actions: ["@/components/admin/PageVersionPreviewLink"] } } } },
   },
   versions: editorialVersions,
   access: {

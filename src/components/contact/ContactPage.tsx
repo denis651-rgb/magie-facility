@@ -55,8 +55,9 @@ export default async function ContactPage({locale}: {locale: Locale}) {
   return <PageTypographyScope pageId={page.id}><ContactPageView page={page} company={publicContactCompany(company)} locale={locale} fallbackWhatsapp={process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ''} /></PageTypographyScope>;
 }
 
-export async function ContactPreview({page,locale}: {page: Page; locale: Locale}) {
+export async function ContactPreview({page,locale,readOnly=false}: {page: Page; locale: Locale; readOnly?: boolean}) {
   const payload = await getPayload({config});
   const company = await payload.findGlobal({slug:'company-settings', locale, fallbackLocale:false, depth:0, overrideAccess:true});
-  return <PageTypographyScope pageId={page.id}><ContactVisualFrame page={page} company={publicContactCompany(company)} locale={locale} fallbackWhatsapp={process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ''} /></PageTypographyScope>;
+  const props = {page, company: publicContactCompany(company), locale, fallbackWhatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ''};
+  return <PageTypographyScope pageId={page.id}>{readOnly ? <ContactPageView {...props} /> : <ContactVisualFrame {...props} />}</PageTypographyScope>;
 }

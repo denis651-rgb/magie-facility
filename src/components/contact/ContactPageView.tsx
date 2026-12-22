@@ -4,6 +4,7 @@ import {getContactCopy} from '@/lib/contact-content';
 import {validContactDestination} from '@/lib/contact-form';
 import {showsCompanyAddress} from '@/lib/google-maps';
 import {defaultContactBannerImage} from '@/lib/page-banner-media';
+import {pageImageURL} from '@/lib/page-preview-media';
 import ContactForm from './ContactForm';
 import ContactIcon from './ContactIcon';
 import ContactMap from './ContactMap';
@@ -60,7 +61,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
         <header className="contact-banner">
           <div className="contact-banner-photo">
             <PageHeroImage
-              src={heroImageID ? `/media/paginas/${page.id}?media=${heroImageID}` : defaultContactBannerImage}
+              src={heroImageID && page.heroImage ? pageImageURL(page, page.heroImage, locale) : defaultContactBannerImage}
               alt=""
               variant="hero"
               desktopFraming={page.heroImage}

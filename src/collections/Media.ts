@@ -8,6 +8,9 @@ import { mediaStoragePath } from "../lib/media-storage";
 import { localUploadURL } from "../lib/admin-upload-url";
 import { preventLinkedUploadDeletion, protectUsedUpload, uploadRetentionFields, uploadWriteTransaction } from "../lib/upload-lifecycle";
 import { adminPreviewField } from "./adminPreviewField";
+import { optimizeNewImage } from "../lib/image-optimization";
+import { mediaStorageReport } from "../lib/media-storage-report";
+import { mediaPageFilter } from "../lib/media-page-filter";
 
 export const Media: CollectionConfig = {
   slug: "media",
@@ -16,8 +19,12 @@ export const Media: CollectionConfig = {
   disableBulkEdit: true,
   disableBulkDelete: true,
   access: { ...adminWrites, read: administratorOnly, delete: () => false },
+  endpoints: [
+    { path: "/storage-report", method: "get", handler: mediaStorageReport },
+    { path: "/page-filter", method: "get", handler: mediaPageFilter },
+  ],
   hooks: {
-    beforeOperation: [protectUsedUpload, automaticImageFocus, ...(useAmplifyMedia ? [loadAmplifyImageForEdit] : [])],
+    beforeOperation: [protectUsedUpload, optimizeNewImage, automaticImageFocus, ...(useAmplifyMedia ? [loadAmplifyImageForEdit] : [])],
     beforeChange: useAmplifyMedia ? [storeAmplifyImage] : undefined,
     beforeDelete: [preventLinkedUploadDeletion],
     afterChange: [refreshOrganizedImage],
@@ -58,8 +65,9 @@ export const Media: CollectionConfig = {
     group: "Contenido",
     useAsTitle: "alt",
     defaultColumns: ["adminPreview"],
+    components: { beforeList: ["@/components/admin/MediaStoragePanel", "@/components/admin/MediaPageFilter"] },
     description:
-      "Las fotos nuevas reciben un punto de enfoque automático si no has elegido uno. Puedes ajustarlo al editar la imagen para indicar qué zona debe mantenerse visible en portadas, categorías y círculos. La foto original se conserva.",
+      "Las imágenes nuevas se optimizan a WebP (máximo 1920 × 1080 px, 10 MB de subida) y reciben un enfoque automático. Puedes reutilizarlas y ajustar su encuadre sin recortar el archivo almacenado.",
   },
   fields: [
     adminPreviewField,
