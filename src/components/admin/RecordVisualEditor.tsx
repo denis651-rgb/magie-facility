@@ -171,7 +171,7 @@ export function RecordVisualEditor({
           )}
           <div className="why-visual-workspace">
             {kind === 'standard' && typographyOpen && !locked && (
-              <SiteTypographyPanel iframe={iframe} onClose={() => setTypographyOpen(false)} />
+              <SiteTypographyPanel iframe={iframe} pageId={Number(id)} onClose={() => setTypographyOpen(false)} />
             )}
             <div className="why-visual-canvas" data-mobile={mobile}>
               <iframe

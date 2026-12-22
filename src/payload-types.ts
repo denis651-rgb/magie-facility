@@ -1544,6 +1544,15 @@ export interface SiteSetting {
     body?: number | null;
     interface?: number | null;
   };
+  pageTypography?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1678,6 +1687,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         body?: T;
         interface?: T;
       };
+  pageTypography?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

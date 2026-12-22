@@ -45,6 +45,7 @@ import * as migration_20261218_024924_desktop_hero_framing from './20261218_0249
 import * as migration_20261218_140732_independent_media_framing from './20261218_140732_independent_media_framing';
 import * as migration_20261218_141651_login_logo_framing from './20261218_141651_login_logo_framing';
 import * as migration_20261218_150252_about_intro_media from './20261218_150252_about_intro_media';
+import * as migration_20261222_131821_page_typography from './20261222_131821_page_typography';
 
 export const migrations = [
   {
@@ -280,6 +281,11 @@ export const migrations = [
   {
     up: migration_20261218_150252_about_intro_media.up,
     down: migration_20261218_150252_about_intro_media.down,
-    name: '20261218_150252_about_intro_media'
+    name: '20261218_150252_about_intro_media',
+  },
+  {
+    up: migration_20261222_131821_page_typography.up,
+    down: migration_20261222_131821_page_typography.down,
+    name: '20261222_131821_page_typography'
   },
 ];

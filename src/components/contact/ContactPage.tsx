@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import type { Page } from "@/payload-types";
 import ContactPageView, {publicContactCompany} from "./ContactPageView";
 import ContactVisualFrame from "@/components/visual-editor/ContactVisualFrame";
+import PageTypographyScope from "@/components/layout/PageTypographyScope";
 
 export const contactSectionData = cache(async (locale: Locale) => {
   const payload = await getPayload({ config });
@@ -51,11 +52,11 @@ export const contactPageData = cache(async (locale:Locale) => {
 
 export default async function ContactPage({locale}: {locale: Locale}) {
   const {company,page} = await contactPageData(locale);
-  return <ContactPageView page={page} company={publicContactCompany(company)} locale={locale} fallbackWhatsapp={process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ''} />;
+  return <PageTypographyScope pageId={page.id}><ContactPageView page={page} company={publicContactCompany(company)} locale={locale} fallbackWhatsapp={process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ''} /></PageTypographyScope>;
 }
 
 export async function ContactPreview({page,locale}: {page: Page; locale: Locale}) {
   const payload = await getPayload({config});
   const company = await payload.findGlobal({slug:'company-settings', locale, fallbackLocale:false, depth:0, overrideAccess:true});
-  return <ContactVisualFrame page={page} company={publicContactCompany(company)} locale={locale} fallbackWhatsapp={process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ''} />;
+  return <PageTypographyScope pageId={page.id}><ContactVisualFrame page={page} company={publicContactCompany(company)} locale={locale} fallbackWhatsapp={process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ''} /></PageTypographyScope>;
 }

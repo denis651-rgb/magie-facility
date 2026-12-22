@@ -1,4 +1,5 @@
 import ProjectCardView from './ProjectCardView'
+import PageTypographyScope from '@/components/layout/PageTypographyScope'
 import PageControl from '@/components/visual-editor/PageControl'
 import {projectCardLabels} from '@/lib/project-card'
 import PageTextBase from "@/components/visual-editor/PageText";
@@ -43,7 +44,7 @@ export default async function ProjectsPage({ locale, page, visualEditor=false }:
   const contact = `/${locale}/${contactSegments[locale]}`;
 
   return (
-    <main className="portfolio-shell">
+    <PageTypographyScope pageId={page?.id}><main className="portfolio-shell">
       <header className="portfolio-hero">
         {page && (heroImage || visualEditor) ? (
           <PageHeroImage
@@ -95,6 +96,6 @@ export default async function ProjectsPage({ locale, page, visualEditor=false }:
         <Link href={contact} className="portfolio-button"><PageText path="projectsContent.contactLabel" label="Botón de contacto" value={contactLabel}/> <span aria-hidden="true">↗</span></Link>
       </section>
       </div>
-    </main>
+    </main></PageTypographyScope>
   );
 }

@@ -201,7 +201,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
       </section>}
       {!ready && <p className="why-visual-loading" role="status">Cargando la página para editar… Si no aparece, puedes utilizar el formulario completo.</p>}
       <div className="why-visual-workspace">
-        {typographyOpen && !readOnly && <SiteTypographyPanel iframe={iframe} onClose={() => setTypographyOpen(false)} />}
+        {typographyOpen && !readOnly && <SiteTypographyPanel iframe={iframe} pageId={Number(id)} onClose={() => setTypographyOpen(false)} />}
         <div className="why-visual-canvas" data-mobile={mobile}>
           <iframe
             key={`${id}-${locale}-${previewKind}`} ref={iframe} title={`Página ${previewTitles[previewKind]} editable`}

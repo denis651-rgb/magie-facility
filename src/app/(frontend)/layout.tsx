@@ -14,6 +14,7 @@ import { publicMessages } from "@/i18n/public-messages";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { framedBrandUrl, brandLogoUrl, selectedBrandLogoUrl } from "@/lib/brand-media";
 import { normalizeSiteTypography, typographyStyle, typographyStyleId } from "@/lib/site-typography";
+import { publicTypography } from "@/lib/public-typography";
 import config from "@payload-config";
 import { getPayload } from "payload";
 import "@fontsource-variable/source-sans-3";
@@ -45,13 +46,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Layout({ children }: { children: ReactNode }) {
   const requestedLocale = (await headers()).get("x-magie-locale") || "es";
   const locale = isLocale(requestedLocale) ? requestedLocale : "es";
-  const payload = await getPayload({ config });
-  const settings = await payload.findGlobal({
-    slug: "site-settings",
-    depth: 0,
-    select: { typography: true },
-    overrideAccess: true,
-  });
+  const settings = await publicTypography();
   return (
     <html lang={locale}>
       <head>

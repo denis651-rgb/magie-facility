@@ -1,4 +1,5 @@
 import PageText from "@/components/visual-editor/PageText";
+import PageTypographyScope from "@/components/layout/PageTypographyScope";
 import type { Locale } from "@/i18n/config";
 import type { Page } from "@/payload-types";
 import { RichText } from "@payloadcms/richtext-lexical/react";
@@ -82,7 +83,7 @@ export default async function ServicesLanding({
   const overlay = Math.min(0.85, Math.max(0.45, content?.heroOverlay ?? 0.6));
   const QuoteMotion = visualEditor ? Fragment : AboutMotion;
   return (
-    <main className="services-landing-shell">
+    <PageTypographyScope pageId={page?.id}><main className="services-landing-shell">
       <ServicesHero
         key={(page?.id ?? "catalog") + "-" + locale}
         visualEditor={visualEditor}
@@ -152,6 +153,6 @@ export default async function ServicesLanding({
         </section>
         </QuoteMotion>
       </Reveal>
-    </main>
+    </main></PageTypographyScope>
   );
 }

@@ -1,4 +1,5 @@
-body {
+body,
+[data-page-typography] {
   --magie-font-role: var(--magie-type-body, 1);
   --magie-font-scale: calc(var(--magie-type-scale, 1) * var(--magie-font-role));
   font-size: calc(1rem * var(--magie-font-scale));

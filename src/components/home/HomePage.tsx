@@ -1,4 +1,5 @@
 import SiteIcon from "@/components/ui/SiteIcon";
+import PageTypographyScope from "@/components/layout/PageTypographyScope";
 import PageTextBase from '@/components/visual-editor/PageText'
 import type {ComponentProps} from 'react'
 import PageControl from '@/components/visual-editor/PageControl'
@@ -182,7 +183,7 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
   }
 
   return (
-    <main className="magie-home">
+    <PageTypographyScope pageId={page?.id}><main className="magie-home">
       <section className="magie-home__hero">
         {visualEditor ? <HomeBannerVideo /> : <HeroVideo src={heroVideoSrc} />}
         {!visualEditor && <div className="magie-home__hero-light" aria-hidden="true"><LightRays raysOrigin="top-right" raysColor="#a8d98b" raysSpeed={0.32} rayLength={1.3} lightSpread={0.85} raySharpness={0.12} intensity={0.75} maxDevicePixelRatio={0.75} followMouse={false} clickPulse={false} intro={false}/></div>}
@@ -509,6 +510,6 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
           destination={contactData.destination}
         />
       </section></Reveal>
-    </main>
+    </main></PageTypographyScope>
   );
 }
