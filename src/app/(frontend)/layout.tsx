@@ -17,9 +17,6 @@ import { normalizeSiteTypography, typographyStyle, typographyStyleId } from "@/l
 import { publicTypography } from "@/lib/public-typography";
 import config from "@payload-config";
 import { getPayload } from "payload";
-import "@fontsource-variable/source-sans-3";
-import "@fontsource/barlow-condensed/latin-600.css";
-import "@fontsource/barlow-condensed/latin-700.css";
 import "./typography.css";
 import "./services.css";
 import "@/components/about/about.css";
