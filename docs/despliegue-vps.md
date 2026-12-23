@@ -106,7 +106,7 @@ sudo install -d -o ubuntu -g caddy -m 2750 /srv/magie/data/media/public
 
 git -c core.sshCommand="ssh -i $HOME/.ssh/magie-github -o IdentitiesOnly=yes" \
   clone --branch main --single-branch --filter=blob:none --no-checkout \
-  git@github.com:denis651-rgb/magie-facility.git /srv/magie/app
+  git@github.com:magieservice9/magie-facility.git /srv/magie/app
 
 cd /srv/magie/app
 git config core.sshCommand "ssh -i $HOME/.ssh/magie-github -o IdentitiesOnly=yes"
@@ -510,7 +510,7 @@ En producción se confirmó que el correo de recuperación llegó y que el sitio
 
 ## 13. Despliegue automático mediante GitHub Actions
 
-El repositorio se mantiene en la cuenta personal `denis651-rgb`. La empresa administra el VPS en Infomaniak. El repositorio y la cuenta de alojamiento pueden ser distintos.
+Desde el 23 de diciembre de 2026, el repositorio pertenece a la cuenta de la empresa `magieservice9`. Fue transferido desde la cuenta personal `denis651-rgb`. La empresa administra también el VPS en Infomaniak. El repositorio oficial es [magieservice9/magie-facility](https://github.com/magieservice9/magie-facility).
 
 El workflow [despliegue-vps.yml](../.github/workflows/despliegue-vps.yml) está configurado para ejecutar automáticamente **cada push a main** y admite ejecución manual desde GitHub Actions en esa rama. El [script deploy-vps.sh](../scripts/deploy-vps.sh) se instala una vez en Ubuntu como `/usr/local/sbin/magie-deploy`. Este es el flujo activo tras el primer despliegue automático:
 
@@ -539,7 +539,7 @@ Hay dos conexiones automatizadas independientes, además de la clave habitual pa
 | `~/.ssh/magie-github-deploy` | VPS | Descargar el repositorio desde GitHub sin intervención |
 | `~/.ssh/magie-github-deploy.pub` | Deploy keys de MAGIE (solo lectura) | Autorizar las descargas |
 
-Antes de registrar una clave o secreto, comprueba que la dirección del navegador empieza por `github.com/denis651-rgb/magie-facility/`. En la puesta en marcha, una clave y dos secretos se registraron inicialmente en otro repositorio. Se retiraron de ese repositorio, se rotó la clave de Actions y se corrigieron las asociaciones. GitHub permite una sola asociación por clave de despliegue. [Claves de despliegue](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys)
+Antes de registrar una clave o secreto, comprueba que la dirección del navegador empieza por `github.com/magieservice9/magie-facility/`. En la puesta en marcha, una clave y dos secretos se registraron inicialmente en otro repositorio. Se retiraron de ese repositorio, se rotó la clave de Actions y se corrigieron las asociaciones. GitHub permite una sola asociación por clave de despliegue. [Claves de despliegue](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys)
 
 ### 13.2 Crear la clave entrante (GitHub Actions → VPS)
 
@@ -550,7 +550,7 @@ ssh-keygen -t ed25519 -f "$env:USERPROFILE\.ssh\magie-actions-vps-v2" -C "magie-
 Get-Content -Raw "$env:USERPROFILE\.ssh\magie-actions-vps-v2" | Set-Clipboard
 ```
 
-Desde [Settings → Secrets and variables → Actions](https://github.com/denis651-rgb/magie-facility/settings/secrets/actions), pulsa **New repository secret** y guarda el contenido privado como `VPS_SSH_KEY`. Evita imprimirlo o enviarlo por chat. [Secretos de GitHub Actions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions)
+Desde [Settings → Secrets and variables → Actions](https://github.com/magieservice9/magie-facility/settings/secrets/actions), pulsa **New repository secret** y guarda el contenido privado como `VPS_SSH_KEY`. Evita imprimirlo o enviarlo por chat. [Secretos de GitHub Actions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions)
 
 Sube el script del repositorio al VPS usando la sesión local de MobaXterm, desde la cual se acceden a las unidades de Windows por `/drives/c/`. Sustituye la ruta de la clave habitual si es distinta:
 
@@ -597,7 +597,7 @@ ssh-keygen -t ed25519 -f ~/.ssh/magie-github-deploy -C "magie-vps-lectura"
 cat ~/.ssh/magie-github-deploy.pub
 ```
 
-En [Settings → Deploy keys](https://github.com/denis651-rgb/magie-facility/settings/keys) añade la clave pública como **MAGIE VPS automático**, con **Allow write access** desmarcado. Conserva la clave privada en Ubuntu. No reutilices la misma clave pública de despliegue en otro repositorio.
+En [Settings → Deploy keys](https://github.com/magieservice9/magie-facility/settings/keys) añade la clave pública como **MAGIE VPS automático**, con **Allow write access** desmarcado. Conserva la clave privada en Ubuntu. No reutilices la misma clave pública de despliegue en otro repositorio.
 
 Comprueba la descarga sin interacción:
 
@@ -684,14 +684,14 @@ Si se cambia el script de despliegue, recuerda actualizar también la copia inst
 
 El flujo de trabajo previsto para el equipo es:
 
-1. Desarrollar en ramas de colaboradores y probar los cambios en `prueba-dev`, la rama conectada a Amplify.
-2. Fusionar los cambios aprobados a `main` en GitHub. La nueva ejecución aparece en [Actions → Desplegar MAGIE en el VPS](https://github.com/denis651-rgb/magie-facility/actions).
+1. Desarrollar en ramas de colaboradores y probar los cambios en local o en `prueba-dev`. Si se utiliza Amplify, verificar su autorización con la cuenta empresarial y reconectar el repositorio existente cuando corresponda.
+2. Fusionar los cambios aprobados a `main` en GitHub. La nueva ejecución aparece en [Actions → Desplegar MAGIE en el VPS](https://github.com/magieservice9/magie-facility/actions).
 3. Revisar que termine en verde y que el registro muestre `Despliegue verificado` con el mismo commit.
 4. Comprobar la web, el login y las secciones afectadas. Para editar contenido publicado directamente en Payload, basta con guardarlo y publicarlo desde el panel.
 
 Para una ejecución manual, abre ese workflow en Actions, pulsa **Run workflow** y selecciona `main`. GitHub permite disparar este workflow mediante `workflow_dispatch`, y la tarea comprueba la rama antes de conectarse. [Concurrencia de GitHub Actions](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency)
 
-La primera ejecución fue verificada el 18 de diciembre de 2026. Publicó `f06b45bb473bfeb8c2d26c5628033615fbe00c1a` en 2 minutos y 33 segundos, generó un respaldo, aplicó la migración `20261217_042731_editorial_history_and_media_cleanup` y comprobó la web y el login. También se verificaron las cuatro versiones de idioma y el fondo del login desde fuera del VPS. [Registro del primer despliegue](https://github.com/denis651-rgb/magie-facility/actions/runs/50201117053)
+La primera ejecución fue verificada el 18 de diciembre de 2026. Publicó `f06b45bb473bfeb8c2d26c5628033615fbe00c1a` en 2 minutos y 33 segundos, generó un respaldo, aplicó la migración `20261217_042731_editorial_history_and_media_cleanup` y comprobó la web y el login. También se verificaron las cuatro versiones de idioma y el fondo del login desde fuera del VPS. [Registro del primer despliegue](https://github.com/magieservice9/magie-facility/actions/runs/50201117053)
 
 ## 14. Operación del sitio y recuperación ante fallos
 
@@ -745,3 +745,110 @@ sudo docker compose -f /srv/magie/app/compose.yaml --project-directory /srv/magi
 - La carpeta `releases` y las copias de diseño y respaldos crecen con cada actualización. Revisar `df -h` y definir una política de retención. Conserva la versión activa, su diseño y las versiones que quieras poder recuperar. La limpieza automática de releases aún no está configurada.
 - Tras las actualizaciones de paquetes de Ubuntu, planificar los reinicios cuando sean necesarios y comprobar que Docker, MAGIE y Caddy arrancan de nuevo.
 - Revisar la configuración de permisos del repositorio y los colaboradores. El workflow se activa para cualquier push a `main`. Si se quiere exigir una compilación o revisión antes de aceptar una fusión, debe configurarse esa protección en GitHub conforme al plan de la cuenta.
+
+## 15. Transferencia de propiedad a la cuenta de MAGIE
+
+El 23 de diciembre de 2026 se transfirió el repositorio de GitHub desde la cuenta personal `denis651-rgb` a la cuenta empresarial `magieservice9`. El sitio seguía publicado en el mismo VPS de Infomaniak, con el dominio y la base de datos existentes.
+
+### 15.1 Copia de seguridad previa
+
+Antes de transferir, se verificaron los servicios con `systemctl is-active magie caddy docker` (los tres activos) y el espacio del disco con `df -h /srv/magie` (57 GB disponibles). Durante el respaldo se deben pausar las ediciones en el administrador.
+
+En Ubuntu, para repetir este procedimiento:
+
+```bash
+(
+  set -e
+  umask 077
+  cd /srv/magie/app
+  stamp="$(date -u +%Y%m%d-%H%M%S)"
+  dest="/srv/magie/backups/pre-transferencia-$stamp"
+  mkdir -p "$dest"
+
+  sudo docker compose --env-file .env.local exec -T postgres \
+    pg_dump -U magie -d magie_facility -Fc > "$dest/database.dump"
+
+  sudo tar -czf "$dest/vps.tar.gz" \
+    /srv/magie/app \
+    /srv/magie/data \
+    /srv/magie/releases \
+    /srv/magie/current \
+    /etc/caddy \
+    /var/lib/caddy \
+    /etc/systemd/system \
+    /etc/ssh \
+    /etc/sudoers.d \
+    /home/ubuntu/.ssh \
+    /usr/local/sbin/magie-deploy
+
+  sudo chown ubuntu:ubuntu "$dest/vps.tar.gz"
+  chmod 600 "$dest/"*
+  cd "$dest"
+  sha256sum database.dump vps.tar.gz > SHA256SUMS
+  sha256sum -c SHA256SUMS
+  ls -lh
+)
+```
+
+El respaldo realizado quedó en `/srv/magie/backups/pre-transferencia-20261223-191120/`:
+
+| Archivo | Tamaño |
+| --- | --- |
+| `database.dump` | 420 KB |
+| `vps.tar.gz` | 5.4 GB |
+| `SHA256SUMS` | 157 bytes |
+
+Ambas sumas SHA-256 devolvieron `OK`. El listado de PostgreSQL confirmó 846 entradas y PostgreSQL 17.12. Para repetir la comprobación desde la carpeta que contiene el respaldo:
+
+```bash
+sha256sum -c SHA256SUMS
+sudo docker compose -f /srv/magie/app/compose.yaml \
+  --env-file /srv/magie/app/.env.local \
+  exec -T postgres pg_restore --list < database.dump | head -20
+```
+
+La copia incluye archivos de la aplicación, medios, versiones compiladas y configuraciones seleccionadas del servidor. Es un respaldo de aplicación, no una imagen completa de Ubuntu. La comprobación del listado del dump no sustituye una restauración de prueba. La descarga mediante MobaXterm SFTP se inició antes de transferir; su finalización no se confirmó. Descargar los tres archivos y verificar sus sumas en el destino. Guardar el respaldo en un medio cifrado de acceso restringido, ya que contiene credenciales y claves privadas. No subirlo a GitHub.
+
+### 15.2 Transferir la propiedad en GitHub
+
+1. Acceder al repositorio con la cuenta propietaria.
+2. En **Settings → General → Danger Zone**, seleccionar **Transfer ownership**.
+3. Indicar el nombre de usuario de destino, `magieservice9`, conservar el nombre `magie-facility` y confirmar.
+4. Desde la cuenta empresarial, aceptar la transferencia cuando GitHub lo solicite.
+5. Verificar las ramas, commits, colaboradores, workflows, secretos de Actions y claves de despliegue. GitHub conserva los secretos y las claves asociados al repositorio transferido.
+
+[Transferencia de repositorios de GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository)
+
+### 15.3 Actualizar las conexiones
+
+En Windows PowerShell, en el proyecto local:
+
+```powershell
+cd C:\Users\hp\IdeaProjects\magie-facility-web
+git remote set-url origin https://github.com/magieservice9/magie-facility.git
+git fetch origin
+git remote -v
+```
+
+Cada colaborador debe actualizar la URL de su propio checkout. En Ubuntu:
+
+```bash
+cd /srv/magie/app
+git remote set-url origin git@github.com:magieservice9/magie-facility.git
+git remote -v
+
+GIT_SSH_COMMAND="ssh -i $HOME/.ssh/magie-github-deploy -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes" \
+  git ls-remote --exit-code origin refs/heads/main
+```
+
+La consulta devolvió `dfa00ba8aa929c23aad6458dc573416221c950d2 refs/heads/main`. El script instalado emplea el remoto `origin`, por lo que el cambio no requiere modificar el mecanismo SSH de despliegue.
+
+### 15.4 Verificar GitHub Actions y el VPS
+
+En el nuevo repositorio, revisar [Secrets de Actions](https://github.com/magieservice9/magie-facility/settings/secrets/actions) (`VPS_SSH_KEY` y `VPS_KNOWN_HOSTS`) y [Deploy keys](https://github.com/magieservice9/magie-facility/settings/keys) (MAGIE VPS automático, solo lectura).
+
+Desde [Actions](https://github.com/magieservice9/magie-facility/actions), seleccionar **Desplegar MAGIE en el VPS → Run workflow → main**. La ejecución manual posterior a la transferencia finalizó correctamente y obtuvo `main` desde el nuevo repositorio. El registro indicó que el commit `dfa00ba8aa929c23aad6458dc573416221c950d2` ya estaba publicado, por lo que se omitió una recompilación innecesaria. [Ejecución de verificación](https://github.com/magieservice9/magie-facility/actions/runs/51436527422)
+
+Para comprobar un despliegue de una nueva revisión, fusionar un cambio aprobado en `main`, revisar que su workflow termine con `Despliegue verificado: <sha>` y contrastar el SHA con `/srv/magie/current/.magie-revision`. Comprobar también los servicios y las rutas HTTP de la sección 14.1.
+
+Si se mantiene la aplicación de pruebas de Amplify, autorizar la GitHub App de Amplify en la cuenta empresarial y reconectar la aplicación existente con `prueba-dev` si pierde acceso. La reconexión de Amplify no fue verificada durante esta transferencia. [Acceso de Amplify a GitHub](https://docs.aws.amazon.com/amplify/hosting/userguide/setting-up-GitHub-access.html)
