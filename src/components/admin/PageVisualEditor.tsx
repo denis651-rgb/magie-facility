@@ -21,6 +21,7 @@ import SiteTypographyPanel from './SiteTypographyPanel'
 import VisualEditorWorkspace from './VisualEditorWorkspace'
 import {aboutIntroMediaField, aboutIntroVideoField} from '@/blocks/AboutFields'
 import { SocialPreviewEditor } from './SocialPreviewField'
+import { VersionedImageField } from './VersionedImageField'
 
 const aboutIntroMediaPath = 'about.introMedia'
 const aboutIntroVideoPath = 'about.introVideoUrl'
@@ -187,7 +188,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
             </FieldPathContext>
           ) : (['about.firstImage', 'about.secondImage'] as const).map(path => (
             <FieldPathContext key={path} value={path}>
-              <UploadField path={path} schemaPath={`pages.${path}`} readOnly={readOnly || processing} field={{
+              <VersionedImageField path={path} schemaPath={`pages.${path}`} readOnly={readOnly || processing} field={{
                 name: path.split('.').at(-1)!, type: 'upload', relationTo: 'media', label: aboutImageLabels[path],
               }} />
             </FieldPathContext>
@@ -196,7 +197,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
       ) : panel && <VisualFieldPanel collection="pages" path={panel} readOnly={readOnly || processing} onClose={()=>setPanel(undefined)} sections={panel === 'servicesContent' ? catalogSections : panel === 'contact' ? contactLocationSections : undefined}/>}
       {imageOpen && <section className="why-visual-image-panel" aria-labelledby="why-image-panel-title">
         <div><h3 id="why-image-panel-title">{imagePath === servicesPhotoPath ? 'Imagen de presentación' : aboutImageLabels[imagePath]}</h3><button ref={closeImage} type="button" onClick={() => setImageOpen(false)}>Cerrar selección</button></div>
-        <FieldPathContext key={imagePath} value={imagePath}><UploadField path={imagePath} schemaPath={`pages.${imagePath}`} readOnly={readOnly || processing} field={{
+        <FieldPathContext key={imagePath} value={imagePath}><VersionedImageField path={imagePath} schemaPath={`pages.${imagePath}`} readOnly={readOnly || processing} field={{
           name: imagePath.split('.').at(-1)!, type: 'upload', relationTo: 'media', label: 'Elige o sube una fotografía',
           admin: {sortOptions: '-updatedAt', description: 'La selección se guarda al guardar el borrador o publicar la página.'},
         }} /></FieldPathContext>

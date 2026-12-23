@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { FieldPathContext, UploadField, useDocumentInfo, useField, useFormFields, useLocale } from "@payloadcms/ui";
+import { FieldPathContext, useDocumentInfo, useField, useFormFields, useLocale } from "@payloadcms/ui";
+import { VersionedImageField } from "./VersionedImageField";
 import { isLocale } from "@/i18n/config";
 import { shareCopy, type ShareDesign } from "@/lib/share-copy";
 import "./social-preview.css";
@@ -56,7 +57,7 @@ export function SocialPreviewEditor({ readOnly, onClose }: { readOnly?: boolean;
       <label htmlFor="social-share-description">Descripción del enlace</label>
       <textarea id="social-share-description" value={description.value || ""} onChange={event => description.setValue(event.target.value)} disabled={readOnly} maxLength={150} placeholder="Usar descripción automática" rows={3} />
       <FieldPathContext value={mediaPath}>
-        <UploadField path={mediaPath} schemaPath={`${collectionSlug}.${mediaPath}`} readOnly={readOnly} field={{ name: mediaPath, type: "upload", relationTo: "media", label: "Fotografía de portada para compartir" }} />
+        <VersionedImageField path={mediaPath} schemaPath={`${collectionSlug}.${mediaPath}`} readOnly={readOnly} field={{ name: mediaPath, type: "upload", relationTo: "media", label: "Fotografía de portada para compartir" }} />
       </FieldPathContext>
       <SocialPreviewField />
     </section>

@@ -1,0 +1,81 @@
+/* Payload renders validation messages as absolute tooltips. Place them in the
+   document flow so they stay readable below the input on desktop and mobile. */
+.field-error.tooltip {
+  position: static;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 7px 0 0;
+  padding: 0;
+  transform: none;
+  background: transparent;
+  color: #af2424;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  opacity: 1;
+  visibility: visible;
+}
+
+.field-error.tooltip::after { display: none; }
+.field-error.tooltip .tooltip-content { overflow: visible; text-overflow: clip; }
+
+.field-type__wrap:has(> .field-error),
+.field-type__wrap:has(> .company-map-field__error) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.field-type__wrap > :is(.field-error, .company-map-field__error) { order: 2; }
+.field-type__wrap:has(> .field-error) > .field-description { order: 3; }
+
+.field-type.upload:has(> .upload__wrap > .field-error),
+.file-field:has(> .field-error) {
+  display: flex;
+  flex-direction: column;
+}
+.field-type.upload > .upload__wrap:has(> .field-error),
+.file-field > .field-error { order: 2; }
+.field-type.upload:has(> .upload__wrap > .field-error) > .field-description { order: 3; }
+
+.field-type.error :is(input:not([type="hidden"]), textarea, select, .rs__control, [contenteditable="true"]),
+:is(input, textarea, select, [contenteditable="true"])[aria-invalid="true"],
+[data-admin-invalid="true"] :is(input:not([type="hidden"]), textarea, select),
+.field-type.upload.error .upload__dropzoneAndUpload,
+.file-field:has(> .field-error) :is(.file-field__upload, .file-details),
+[data-admin-invalid="true"]:is(input, textarea, select, label, .dropzone) {
+  border-color: #c33131 !important;
+  box-shadow: 0 0 0 1px #c33131 !important;
+}
+
+:is(.field-type.error, .file-field:has(> .field-error), [data-admin-invalid="true"]) {
+  scroll-margin-block: 110px;
+}
+
+.company-map-field__error,
+[data-admin-field-error] {
+  color: #af2424;
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.template-minimal .field-error.tooltip,
+.template-minimal [data-admin-field-error] { color: #ffd0cf; }
+.template-minimal .field-type.error input,
+.template-minimal input[aria-invalid="true"] {
+  border-color: #ff9393 !important;
+  background-color: #14333b !important;
+  color: #f4fffe !important;
+  -webkit-text-fill-color: #f4fffe !important;
+  /* The inset fill also covers the browser's autofill background. */
+  box-shadow: 0 0 0 100px #14333b inset, 0 0 0 1px #ff9393 !important;
+}
+
+/* Keep the custom password visibility control aligned with the input. */
+:is(.auth-fields, .create-first-user) .field-type__wrap:has(> .field-error) > .magie-login-password-toggle {
+  top: 1.6rem;
+}

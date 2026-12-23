@@ -66,7 +66,7 @@ export const servicesFields: Field = {
         {
           label: "Presentación",
           fields: [
-            { name: "presentationImage", label: "Imagen de presentación", type: "upload", relationTo: "media" },
+            { name: "presentationImage", label: "Imagen de presentación", type: "upload", relationTo: "media", admin: { components: { Field: "@/components/admin/VersionedImageField#VersionedImageField" } } },
             text("introTitle", "Título de la presentación"),
             text("introText", "Presentación de los servicios", true),
             text("approachTitle", "Título de la propuesta"),
