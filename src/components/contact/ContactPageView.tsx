@@ -10,9 +10,9 @@ import ContactForm from './ContactForm';
 import ContactIcon from './ContactIcon';
 import ContactMap from './ContactMap';
 import ContactVisit from './ContactVisit';
+import ContactFaqItem from './ContactFaqItem';
 import ContactText, {type ContactVisualControls} from './ContactText';
 import './contact.css';
-import {Plus} from 'lucide-react';
 import PageHeroImage, {PageImageButton} from '@/components/visual-editor/PageHeroImage';
 
 export type ContactCompany = Pick<CompanySetting, 'tradeName' | 'phone' | 'whatsapp' | 'email' | 'address' | 'postalCode' | 'city' | 'country' | 'socialLinks' | 'googleMapsQuery' | 'googleMapsResolvedUrl' | 'googleMapsAddressMode'>;
@@ -99,11 +99,11 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
           >
             <ContactText field="sideTitle" value={copy.sideTitle} label="Título junto al formulario" as="h2" id="contact-company-title" controls={controls} />
             <ContactText field="sideDescription" value={copy.sideDescription} label="Descripción junto al formulario" as="p" className="contact-company-description" controls={controls} />
-            {settings.showVisit !== false && <ContactVisit copy={copy} controls={controls} />}
+            {settings.showVisit !== false && <ContactVisit copy={copy} locale={locale} controls={controls} />}
             <address className="contact-company-details">
               {company.phone && (
                 <div className="contact-detail-row">
-                  <span className="contact-detail-icon">
+                  <span className="contact-detail-icon" data-channel="phone">
                     <ContactIcon name="phone" />
                   </span>
                   <span>
@@ -117,7 +117,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
               )}
               {company.whatsapp && (
                 <div className="contact-detail-row">
-                  <span className="contact-detail-icon">
+                  <span className="contact-detail-icon" data-channel="whatsapp">
                     <ContactIcon name="whatsapp" />
                   </span>
                   <span>
@@ -129,7 +129,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
               {company.email &&
                 validContactDestination("email", company.email) && (
                   <div className="contact-detail-row">
-                    <span className="contact-detail-icon">
+                    <span className="contact-detail-icon" data-channel="email">
                       <ContactIcon name="email" />
                     </span>
                     <span>
@@ -179,7 +179,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <ContactIcon name={item.platform} />
+                      <span className="contact-social-icon" aria-hidden="true"><ContactIcon name={item.platform} url={item.url} /></span>
                       <strong>{item.platform}</strong>
                       {item.handle && <span>{item.handle}</span>}
                       <span className="contact-social-arrow" aria-hidden="true">
@@ -193,7 +193,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
                       className="contact-social-soon"
                       aria-disabled="true"
                     >
-                      <ContactIcon name={platform} />
+                      <span className="contact-social-icon" aria-hidden="true"><ContactIcon name={platform} /></span>
                       <strong>{platform}</strong>
                       <span>{copy.soon}</span>
                     </div>
@@ -214,10 +214,9 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
                     {answer}
                   </div>
                 ) : (
-                  <details className="contact-faq-item" key={item.id || index}>
-                    <summary className="contact-faq-question">{question}<Plus aria-hidden="true" className="contact-faq-toggle" size={20} /></summary>
+                  <ContactFaqItem question={question} key={item.id || index}>
                     {answer}
-                  </details>
+                  </ContactFaqItem>
                 );
               })}
             </div>

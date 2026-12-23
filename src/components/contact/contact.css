@@ -332,8 +332,12 @@
   background: #e9efdf;
   color: var(--ct-green);
 }
+.contact-detail-icon[data-channel='phone'] { background: #12864a; color: #fff; }
+.contact-detail-icon[data-channel='whatsapp'] { background: #fff; }
+.contact-detail-icon[data-channel='email'] { background: #1768c4; color: #fff; }
+.contact-detail-icon[data-channel='whatsapp'] > :is(img, svg) { display: block; width: 28px; height: 28px; object-fit: contain; }
 @media (hover: hover) {
-  .contact-detail-row:hover .contact-detail-icon {
+  .contact-detail-row:hover .contact-detail-icon:not([data-channel]) {
     background: #0a454b;
     color: #a6d352;
   }
@@ -407,39 +411,41 @@
   padding: 12px 15px;
   overflow-wrap: anywhere;
 }
-.contact-social-grid svg {
+.contact-social-grid .contact-social-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
   margin-bottom: 8px;
-}
-.contact-social-grid > a > svg {
-  box-sizing: content-box;
-  padding: 12px;
   border-radius: 50%;
-  background: #e9efdf;
+  border: 1px solid var(--ct-line);
+  background: #fff;
 }
-.contact-social-grid > a:focus-visible > svg {
-  background: #0a454b;
-  color: #a6d352;
+.contact-social-icon > :is(img, svg) {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
 }
-@media (hover: hover) {
-  .contact-social-grid > a:hover > svg {
-    background: #0a454b;
-    color: #a6d352;
-  }
+.contact-social-grid > a:focus-visible > .contact-social-icon {
+  border-color: var(--ct-green);
 }
 @media (prefers-reduced-motion: no-preference) {
   .contact-detail-icon {
     transition: background-color .25s ease-out, color .25s ease-out;
   }
-  .contact-social-grid > a > svg {
-    transition: background-color .25s ease-out, color .25s ease-out, transform .25s ease-out;
+  .contact-social-grid > a > .contact-social-icon {
+    transition: border-color .25s ease-out, transform .25s ease-out;
   }
-  .contact-social-grid > a:focus-visible > svg {
-    transform: scale(1.15);
+  .contact-social-grid > a:focus-visible > .contact-social-icon {
+    transform: scale(1.08);
   }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .contact-social-grid > a:hover > svg {
-    transform: scale(1.15);
+  .contact-social-grid > a:hover > .contact-social-icon {
+    transform: scale(1.08);
+    border-color: var(--ct-green);
   }
 }
 .contact-social-grid strong {
@@ -714,9 +720,28 @@
   list-style: none;
   overflow-wrap: anywhere;
 }
-summary.contact-faq-question { cursor: pointer; }
+summary.contact-faq-question {
+  cursor: pointer;
+  padding-inline: 16px;
+  border-radius: 6px;
+}
 .contact-faq-question::-webkit-details-marker { display: none; }
-summary.contact-faq-question:hover { color: #10665b; }
+.contact-faq-item[open] > summary.contact-faq-question {
+  color: #0a454b;
+}
+.contact-faq-item[open] > summary .contact-faq-toggle {
+  background: #0a454b;
+  color: #a6d352;
+}
+@media (hover: hover) {
+  summary.contact-faq-question:hover {
+    color: #0a454b;
+  }
+  summary.contact-faq-question:hover .contact-faq-toggle {
+    background: #0a454b;
+    color: #a6d352;
+  }
+}
 summary.contact-faq-question:focus-visible {
   outline: 2px solid var(--ct-green);
   outline-offset: 4px;
@@ -729,7 +754,19 @@ summary.contact-faq-question:focus-visible {
   border-radius: 50%;
   background: #e5efe8;
 }
-.contact-faq-item[open] .contact-faq-toggle > :last-child { display: none; }
+.contact-faq-toggle > :last-child {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 320ms cubic-bezier(0.4, 0, 0.2, 1), opacity 240ms ease;
+}
+.contact-faq-item[data-expanded='true'] .contact-faq-toggle > :last-child {
+  transform: scaleY(0);
+  opacity: 0;
+}
+.contact-faq-body { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .contact-faq-toggle > :last-child { transition: none; }
+}
 .contact-faq-answer {
   max-width: 72ch;
   margin: 0;
