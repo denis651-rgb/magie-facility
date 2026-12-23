@@ -54,6 +54,12 @@
     "sharp": "0.35.6"
   },
   "overrides": {
+    "@aws-amplifygen3/auth-js": {
+      "better-auth": "1.7.31"
+    },
+    "monaco-editor": {
+      "dompurify": "3.5.2"
+    },
     "@esbuild-kit/core-utils": {
       "esbuild": "0.25.12"
     },
