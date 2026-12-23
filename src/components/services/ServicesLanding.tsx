@@ -8,7 +8,6 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import ServiceCatalog from "./ServiceCatalog";
 import { catalogMessages } from "@/i18n/catalog-messages";
-import Reveal from "@/components/home/Reveal";
 import AboutMotion from "@/components/about/AboutMotion";
 import { Fragment } from "react";
 import SiteIcon from "@/components/ui/SiteIcon";
@@ -102,7 +101,7 @@ export default async function ServicesLanding({
         quoteHref={quoteHref}
         externalQuote={Boolean(whatsapp)}
       />
-      <Reveal className="services-site services-landing">
+      <div className="services-site services-landing">
         <section className="services-hero">
           <div className="services-hero__copy">
             {page?.pageDesign === "services" || content?.introText ? (
@@ -150,7 +149,7 @@ export default async function ServicesLanding({
           </div>
         </section>
         </QuoteMotion>
-      </Reveal>
+      </div>
     </main></PageTypographyScope>
   );
 }

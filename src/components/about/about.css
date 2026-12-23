@@ -780,8 +780,8 @@
 }
 .about-motion.motion-enabled [data-reveal].is-revealed {
   transition:
-    opacity 1s ease,
-    transform 1s ease;
+    opacity var(--magie-motion-title) ease,
+    transform var(--magie-motion-title) var(--magie-motion-ease);
   transition-delay: 0s;
   opacity: 1;
   transform: none;

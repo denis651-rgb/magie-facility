@@ -152,9 +152,9 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
           className="about-container about-intro"
           aria-labelledby="about-intro-title"
         >
-          <div className="about-intro__copy" data-reveal="intro">
+          <div className="about-intro__copy">
             {text('introTitle', about?.introTitle || t.who, 'Título de la presentación', 'h2', undefined, 'about-intro-title')}
-            <div data-reveal="paragraph">
+            <div data-reveal="left">
               {(about?.introText || controls) ? text('introText', about?.introText || introFallbackText, 'Presentación de la empresa', 'p', 'about-prose') : introFallback}
             </div>
             <a
@@ -168,7 +168,7 @@ export default function AboutPageView({page,locale,company,quoteHref,whatsapp:va
             </a>
           </div>
           {(introVideo ? introVideoId || controls?.editable : first || second || controls?.editable) && (
-            <div className="about-intro__media">
+            <div className="about-intro__media" data-site-reveal={!controls && introVideo ? "fade" : undefined}>
               {controls?.editable && <button type="button" className="about-intro__media-edit" onClick={controls.onMedia}>Editar imágenes o video</button>}
               {introVideo ? (introVideoId ? <AboutIntroVideo key={introVideoId} videoId={introVideoId} locale={locale} /> : (
                 <div className="about-intro-video about-photo-pending">Añade el enlace de YouTube</div>

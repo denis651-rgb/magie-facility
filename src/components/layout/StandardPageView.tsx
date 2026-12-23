@@ -4,6 +4,7 @@ import { pageImageURL } from '@/lib/page-preview-media'
 import type { Locale } from '@/i18n/config'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import PublicImage from './PublicImage'
+import RevealHeading from '@/components/about/RevealHeading'
 import RecordText, {
   RecordFieldButton,
   type RecordControls,
@@ -31,16 +32,17 @@ export default function StandardPageView({
   return (
     <main className="services-site">
       <article className="service-detail">
-        <RecordText
+        {controls ? <RecordText
           as="h1"
           path="title"
           value={page.title}
           label="Título de la página"
           controls={controls}
-        />
+        /> : <RevealHeading as="h1" value={page.title} variant="site" />}
         {image && (
           <PublicImage
             className="service-cover"
+            data-site-reveal={!controls ? "image" : undefined}
             src={src}
             alt={typeof image === 'object' ? image.alt : ''}
             variant="hero"
@@ -58,7 +60,7 @@ export default function StandardPageView({
           controls={controls}
         />
         {page.content && (
-          <div className="service-copy">
+          <div className="service-copy" data-site-reveal={!controls ? "fade" : undefined}>
             <RichText data={page.content} />
           </div>
         )}

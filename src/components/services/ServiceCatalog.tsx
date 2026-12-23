@@ -102,10 +102,10 @@ export default async function ServiceCatalog({
   }
   return (
     <section className="connected-section" aria-label={t.services}>
-      <h2>{t.servicesTitle}</h2>
+      <h2 data-site-reveal="up">{t.servicesTitle}</h2>
       <div className="service-grid">
         {services.map((service) => (
-          <article className="service-card" key={service.id}>
+          <article className="service-card" key={service.id} data-site-reveal="stagger">
             {service.coverImage && (
               <span className="service-card__photo"><PublicImage
                 src={serviceImage(service, service.coverImage)}

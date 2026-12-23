@@ -6,6 +6,7 @@ import {
 } from "@/lib/public-pages";
 import CleaningIntroReveal from "@/components/home/CleaningIntroReveal";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
+import SiteMotion from "@/components/layout/SiteMotion";
 import PublicHeader from "@/components/layout/PublicHeader";
 import { publicServiceGroups } from "@/lib/public-services";
 import { Footer } from "@/components/layout/Footer";
@@ -18,6 +19,7 @@ import { publicTypography } from "@/lib/public-typography";
 import config from "@payload-config";
 import { getPayload } from "payload";
 import "./typography.css";
+import "./motion.css";
 import "./services.css";
 import "@/components/about/about.css";
 import type { Metadata } from "next";
@@ -50,6 +52,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
         <style id={typographyStyleId}>{typographyStyle(normalizeSiteTypography(settings.typography))}</style>
       </head>
       <body>
+        <SiteMotion />
         <CleaningIntroReveal />
         <PublicLoading>
           <Suspense fallback={<Loading />}>

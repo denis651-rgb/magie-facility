@@ -8,23 +8,6 @@
   background: #f6f8f7;
 }
 
-.services-landing-shell .services-landing[data-reveal-root][data-reveal-ready="true"] [data-reveal-item] {
-  opacity: 1;
-  transform: none;
-  transition: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .services-landing-shell .services-landing[data-reveal-root][data-reveal-ready="true"] [data-reveal-item]:not(:focus-within) {
-    transition: opacity 340ms ease-out, transform 340ms ease-out;
-  }
-
-  .services-landing-shell .services-landing[data-reveal-root][data-reveal-ready="true"] [data-reveal-item]:not([data-visible="true"]):not(:focus-within) {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-
 .services-cover {
   position: relative;
   isolation: isolate;
@@ -557,11 +540,6 @@
   to { transform: translateY(0); }
 }
 
-@keyframes services-image-reveal {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0); }
-}
-
 .services-cover [data-reveal="heading"]::after { content: none; }
 .services-cover .services-action:focus-visible,
 .catalog-explorer :is(.catalog-area, .catalog-all):focus-visible,
@@ -575,42 +553,32 @@
     animation: services-cover-zoom 1200ms cubic-bezier(.22, 1, .36, 1) both;
   }
   .services-cover--animated .about-reveal-word { overflow: clip; }
-  .services-cover--animated .about-reveal-word:nth-child(2n) { --services-word-delay: 75ms; }
   .services-cover--animated .about-reveal-word > span {
     animation: services-title-reveal 800ms cubic-bezier(.22, 1, .36, 1)
-      calc(var(--about-line-delay, 0ms) + var(--services-word-delay, 0ms)) both;
+      var(--about-line-delay, 0ms) both;
   }
   .services-cover--animated :is(.services-cover__subtitle, .services-cover__description) {
     animation: services-enter 600ms cubic-bezier(.22, 1, .36, 1)
-      calc(230ms + var(--about-title-last-delay, 0ms)) both;
+      calc(800ms + var(--about-title-last-delay, 0ms)) both;
   }
   .services-cover--animated .services-cover__actions > a {
     animation: services-enter 600ms cubic-bezier(.22, 1, .36, 1)
-      calc(340ms + var(--about-title-last-delay, 0ms)) both;
+      calc(950ms + var(--about-title-last-delay, 0ms)) both;
   }
   .services-cover--animated .services-cover__actions > a + a {
-    animation-delay: calc(430ms + var(--about-title-last-delay, 0ms));
+    animation-delay: calc(1050ms + var(--about-title-last-delay, 0ms));
   }
   body:has(.magie-clean-intro) .services-cover--animated :is(.services-cover__image, .about-reveal-word > span, .services-cover__subtitle, .services-cover__description, .services-cover__actions > a) {
     animation-play-state: paused;
-  }
-  .services-presentation.has-motion .services-presentation__media.is-visible {
-    animation: services-image-reveal 1000ms cubic-bezier(.22, 1, .36, 1);
-  }
-  .services-presentation.has-motion .services-presentation__block.is-visible h2 {
-    animation: services-enter 600ms cubic-bezier(.22, 1, .36, 1);
-  }
-  .services-presentation.has-motion .services-presentation__block.is-visible p {
-    animation: services-enter 600ms cubic-bezier(.22, 1, .36, 1) 110ms backwards;
   }
   .catalog-area[data-catalog-revealed] {
     animation: services-enter 600ms cubic-bezier(.22, 1, .36, 1) var(--services-card-delay, 0ms) backwards;
   }
   .service-tile[data-catalog-revealed] {
-    animation: services-enter 500ms cubic-bezier(.22, 1, .36, 1) var(--services-card-delay, 0ms) backwards;
+    animation: services-enter 600ms cubic-bezier(.22, 1, .36, 1) var(--services-card-delay, 0ms) backwards;
   }
-  :is(.catalog-area, .service-tile):nth-child(3n + 2) { --services-card-delay: 65ms; }
-  :is(.catalog-area, .service-tile):nth-child(3n) { --services-card-delay: 130ms; }
+  :is(.catalog-area, .service-tile):nth-child(3n + 2) { --services-card-delay: 100ms; }
+  :is(.catalog-area, .service-tile):nth-child(3n) { --services-card-delay: 200ms; }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -673,8 +641,7 @@
   .services-cover__background,
   .services-cover__image,
   .services-cover h1,
-  .services-landing-shell .service-tiles,
-  .services-presentation.has-motion .services-presentation__block {
+  .services-landing-shell .service-tiles {
     opacity: 1;
     transform: none;
     animation: none;

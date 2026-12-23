@@ -5,6 +5,7 @@ import {validContactDestination} from '@/lib/contact-form';
 import {showsCompanyAddress} from '@/lib/google-maps';
 import {defaultContactBannerImage} from '@/lib/page-banner-media';
 import {pageImageURL} from '@/lib/page-preview-media';
+import RevealHeading from '@/components/about/RevealHeading';
 import ContactForm from './ContactForm';
 import ContactIcon from './ContactIcon';
 import ContactMap from './ContactMap';
@@ -79,8 +80,8 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
             <span />
             <ContactText field="eyebrow" value={copy.eyebrow} label="Texto sobre el título" controls={controls} />
           </p>
-          <ContactText field="title" value={copy.title} label="Título principal" as="h1" controls={controls} />
-          <ContactText field="intro" value={copy.intro} label="Introducción" as="p" controls={controls} />
+          {controls ? <ContactText field="title" value={copy.title} label="Título principal" as="h1" controls={controls} /> : <RevealHeading as="h1" value={copy.title} className="contact-text" variant="site" />}
+          <ContactText field="intro" value={copy.intro} label="Introducción" as="p" controls={controls} reveal="after-title" />
           </div>
         </header>
         <div className="contact-container contact-body">
@@ -90,9 +91,10 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
             copy={copy}
             channel={channel}
             destination={destination}
+            reveal
           />
           <aside
-            className="contact-company"
+            className="contact-company" data-site-reveal="right"
             aria-labelledby="contact-company-title"
           >
             <ContactText field="sideTitle" value={copy.sideTitle} label="Título junto al formulario" as="h2" id="contact-company-title" controls={controls} />
@@ -143,7 +145,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
             </address>
           </aside>
             {settings.showMap === true && (company.address || company.googleMapsQuery) && (
-              <div className="contact-company-map">
+              <div className="contact-company-map" data-site-reveal="fade">
                 <ContactMap
                   address={address}
                   locale={locale}
@@ -159,7 +161,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
         </div>
         {settings.showSocial !== false && (
           <section
-            className="contact-social"
+            className="contact-social" data-site-reveal="up"
             aria-labelledby="contact-social-title"
           >
             <p className="contact-eyebrow">
@@ -200,7 +202,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
           </section>
         )}
         {settings.showFaq !== false && Boolean(settings.faqs?.length) && (
-          <section className="contact-faq" aria-labelledby="contact-faq-title">
+          <section className="contact-faq" aria-labelledby="contact-faq-title" data-site-reveal="up">
             <ContactText field="faqTitle" value={copy.faqTitle} label="Título de preguntas frecuentes" as="h2" id="contact-faq-title" controls={controls} />
             <div className="contact-faq-list">
               {settings.faqs?.map((item, index) => {

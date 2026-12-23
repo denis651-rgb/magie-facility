@@ -1,6 +1,7 @@
 import ProjectCardView from './ProjectCardView'
 import PageTypographyScope from '@/components/layout/PageTypographyScope'
 import PageControl from '@/components/visual-editor/PageControl'
+import RevealHeading from '@/components/about/RevealHeading'
 import {projectCardLabels} from '@/lib/project-card'
 import PageTextBase from "@/components/visual-editor/PageText";
 import type {ComponentProps} from 'react';
@@ -70,10 +71,10 @@ export default async function ProjectsPage({ locale, page, visualEditor=false }:
         <PageImageButton/>
         <div className="portfolio-hero__content">
           <PageText as="p" className="portfolio-hero__eyebrow" path="projectsContent.eyebrow" label="Texto superior de Trabajos" value={eyebrow} />
-          <PageText as="h1" path="projectsContent.title" label="Título de Trabajos" value={heading} multiline />
-          <PageText as="p" className="portfolio-hero__intro" path="projectsContent.intro" label="Introducción de Trabajos" value={intro} multiline />
+          {visualEditor ? <PageText as="h1" path="projectsContent.title" label="Título de Trabajos" value={heading} multiline /> : <RevealHeading as="h1" value={heading} variant="site" />}
+          <PageText as="p" className="portfolio-hero__intro" path="projectsContent.intro" label="Introducción de Trabajos" value={intro} multiline reveal="after-title" />
           {projects.length > 0 && (
-            <p className="portfolio-project-count">
+            <p className="portfolio-project-count" data-site-reveal="after-title">
               <strong>{projects.length.toString().padStart(2, "0")}</strong>
               <PageText as="span" path="projectsContent.countLabel" label="Etiqueta del contador" value={countLabel} />
             </p>
@@ -87,12 +88,12 @@ export default async function ProjectsPage({ locale, page, visualEditor=false }:
           {projects.map(project=><ProjectCardView key={project.id} project={project} locale={locale} whatsapp={company.whatsapp} labels={projectCardLabels(locale,content)}/>)}
         </div>
       ) : (
-        <section className="portfolio-empty">
+        <section className="portfolio-empty" data-site-reveal="up">
           <figure><img src="/images/magie-interior.webp" alt="" width={1200} height={900} /><figcaption>{t.illustrativeImage}</figcaption></figure>
           <div><PageText as="h2" path="projectsContent.emptyTitle" label="Título sin trabajos" value={emptyTitle} /><PageText as="p" path="projectsContent.emptyText" label="Mensaje sin trabajos" value={emptyText} multiline /><Link className="portfolio-text-link" href={contact}><PageText path="projectsContent.contactLabel" label="Botón de contacto" value={contactLabel}/> <span aria-hidden="true">↗</span></Link></div>
         </section>
       )}
-      <section className="portfolio-cta">
+      <section className="portfolio-cta" data-site-reveal="up">
         <div><PageText as="h2" path="projectsContent.contactTitle" label="Título del contacto final" value={contactTitle} /><PageText as="p" path="projectsContent.contactText" label="Texto del contacto final" value={contactText} multiline /></div>
         <Link href={contact} className="portfolio-button"><PageText path="projectsContent.contactLabel" label="Botón de contacto" value={contactLabel}/> <span aria-hidden="true">↗</span></Link>
       </section>
