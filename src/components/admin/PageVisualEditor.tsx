@@ -20,6 +20,7 @@ import VisualFieldPanel from './VisualFieldPanel'
 import SiteTypographyPanel from './SiteTypographyPanel'
 import VisualEditorWorkspace from './VisualEditorWorkspace'
 import {aboutIntroMediaField, aboutIntroVideoField} from '@/blocks/AboutFields'
+import { SocialPreviewEditor } from './SocialPreviewField'
 
 const aboutIntroMediaPath = 'about.introMedia'
 const aboutIntroVideoPath = 'about.introVideoUrl'
@@ -148,6 +149,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
     visual={visual} onVisualChange={setVisual} mobile={mobile} onMobileChange={setMobile}
     editable={editable} onEditableChange={setEditable}
     settings={<>
+        <button type="button" aria-expanded={panel === 'socialPreview'} onClick={() => {setPanel(panel === 'socialPreview' ? undefined : 'socialPreview');setImageOpen(false)}}>Vista previa de redes sociales</button>
         {isContact && <a className="why-visual-settings-link" href="/admin/globals/company-settings" target="_blank" rel="noopener noreferrer">Datos de la empresa ↗</a>}
         {isContact && <button type="button" aria-expanded={panel === 'contact'} onClick={() => setPanel(panel === 'contact' ? undefined : 'contact')}>Visita y ubicación</button>}
         {['home','services'].includes(design) && <a className="why-visual-settings-link" href="/admin/collections/services" target="_blank" rel="noopener noreferrer">Administrar servicios ↗</a>}
@@ -159,7 +161,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
     </>}
   >
     {visual && <>
-      {panel === homeVideoPath ? (
+      {panel === 'socialPreview' ? <SocialPreviewEditor readOnly={readOnly || processing} onClose={() => setPanel(undefined)} /> : panel === homeVideoPath ? (
         <section className="why-visual-image-panel" aria-labelledby="home-banner-video-title">
           <div><h3 id="home-banner-video-title">Video del banner</h3><button ref={closeImage} type="button" onClick={() => setPanel(undefined)}>Cerrar</button></div>
           <p>Selecciona un video de la biblioteca o sube un archivo MP4 o WebM. Guarda un borrador o publica para conservar el cambio.</p>

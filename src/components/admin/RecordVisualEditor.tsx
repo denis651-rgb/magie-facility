@@ -23,6 +23,7 @@ import {
 } from '@/lib/record-visual-editor'
 import VisualFieldPanel from './VisualFieldPanel'
 import ProjectMediaManager from './ProjectMediaManager'
+import { SocialPreviewEditor } from './SocialPreviewField'
 import './why-visual-editor.css'
 
 export function RecordVisualEditor({
@@ -140,15 +141,14 @@ export function RecordVisualEditor({
     <VisualEditorWorkspace
       visual={visual} onVisualChange={setVisual} mobile={mobile} onMobileChange={setMobile}
       editable={editable} onEditableChange={setEditable}
-      settings={kind === 'standard' && !locked ? (
-        <button type="button" aria-expanded={typographyOpen} onClick={() => setTypographyOpen(!typographyOpen)}>
-          Tipografía del sitio
-        </button>
-      ) : undefined}
+      settings={kind !== 'project' ? <>
+        <button type="button" aria-expanded={panel === 'socialPreview'} onClick={() => setPanel(panel === 'socialPreview' ? undefined : 'socialPreview')}>Vista previa de redes sociales</button>
+        {kind === 'standard' && !locked && <button type="button" aria-expanded={typographyOpen} onClick={() => setTypographyOpen(!typographyOpen)}>Tipografía del sitio</button>}
+      </> : undefined}
     >
       {visual && (
         <>
-          {panel &&
+          {panel === 'socialPreview' ? <SocialPreviewEditor readOnly={locked} onClose={() => setPanel(undefined)} /> : panel &&
             (kind === 'project' &&
             (panel === 'gallery' || panel === 'externalMedia') ? (
               <ProjectMediaManager

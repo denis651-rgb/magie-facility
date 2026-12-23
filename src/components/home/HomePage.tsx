@@ -1,3 +1,4 @@
+import PublicImage from "@/components/layout/PublicImage";
 import SiteIcon from "@/components/ui/SiteIcon";
 import PageTypographyScope from "@/components/layout/PageTypographyScope";
 import PageTextBase from '@/components/visual-editor/PageText'
@@ -274,7 +275,7 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
             <div className="magie-home__grid">
               {homeServices.map((service) => (
                 <article className="magie-home__card" key={service.id} data-site-reveal="stagger">
-                  <span className="magie-home__card-image"><img
+                  <span className="magie-home__card-image"><PublicImage sizes="(max-width: 700px) 94vw, 360px"
                     src={service.coverImage ? serviceImage(service, service.coverImage) : "/images/magie-interior.webp"}
                     alt={typeof service.coverImage === "object" ? service.coverImage?.alt || "" : ""}
                     style={mediaFramingStyle(service.coverImage, "circle")}
@@ -384,7 +385,7 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
                 <article className="magie-home__project-blob-card" key={project.id} data-site-reveal="stagger">
                   {photo && (
                     <div className="magie-home__project-blob-media">
-                      <img
+                      <PublicImage sizes="(max-width: 760px) 90vw, 420px"
                         src={`/media/trabajos/${project.id}?media=${typeof photo === "object" ? photo.id : photo}`}
                         alt={typeof photo === "object" ? photo.alt : ""}
                         loading="lazy"

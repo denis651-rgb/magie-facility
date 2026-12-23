@@ -11,17 +11,19 @@ import { adminPreviewField } from "./adminPreviewField";
 import { optimizeNewImage } from "../lib/image-optimization";
 import { mediaStorageReport } from "../lib/media-storage-report";
 import { mediaPageFilter } from "../lib/media-page-filter";
+import { mediaThumbnail } from "../lib/media-thumbnail";
 
 export const Media: CollectionConfig = {
   slug: "media",
   labels: { singular: "Archivo", plural: "Fotos y archivos" },
-  defaultPopulate: { alt: true, filename: true, url: true, thumbnailURL: true, focalX: true, focalY: true, desktopFocalX: true, desktopFocalY: true, desktopZoom: true, mobileFocalX: true, mobileFocalY: true, mobileZoom: true, categoryFocalX: true, categoryFocalY: true, categoryZoom: true, circleFocalX: true, circleFocalY: true, circleZoom: true, loginFocalX: true, loginFocalY: true, loginZoom: true, loginCircular: true },
+  defaultPopulate: { alt: true, updatedAt: true, filename: true, url: true, thumbnailURL: true, focalX: true, focalY: true, desktopFocalX: true, desktopFocalY: true, desktopZoom: true, mobileFocalX: true, mobileFocalY: true, mobileZoom: true, categoryFocalX: true, categoryFocalY: true, categoryZoom: true, circleFocalX: true, circleFocalY: true, circleZoom: true, loginFocalX: true, loginFocalY: true, loginZoom: true, loginCircular: true },
   disableBulkEdit: true,
   disableBulkDelete: true,
   access: { ...adminWrites, read: administratorOnly, delete: () => false },
   endpoints: [
     { path: "/storage-report", method: "get", handler: mediaStorageReport },
     { path: "/page-filter", method: "get", handler: mediaPageFilter },
+    { path: "/:id/thumbnail", method: "get", handler: mediaThumbnail },
   ],
   hooks: {
     beforeOperation: [protectUsedUpload, optimizeNewImage, automaticImageFocus, ...(useAmplifyMedia ? [loadAmplifyImageForEdit] : [])],

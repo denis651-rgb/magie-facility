@@ -1,3 +1,4 @@
+import PublicImage from "@/components/layout/PublicImage";
 import SiteIcon, {type SiteIconName} from "@/components/ui/SiteIcon";
 import Link from "next/link";
 import { createElement, type ReactNode } from "react";
@@ -127,7 +128,7 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
       <main>
         <section className="why-hero why-banner" aria-labelledby="why-title">
           {(controls ? controls.imageURL : imageID) && (
-            <img
+            <PublicImage variant="hero" sizes="100vw"
               src={controls ? controls.imageURL : page.heroImage ? pageImageURL(page, page.heroImage, locale) : undefined}
               alt=""
               className="why-banner-photo"

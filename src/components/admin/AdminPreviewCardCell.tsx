@@ -180,7 +180,9 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
   const externalVideo = typeof external?.url === 'string' ? videoEmbed(external.url) : undefined
   const mediaSources = media ? uploadPreviewSources(media, 'media') : []
   const mediaURL = mediaSources[0] || ''
-  const rawTitle = collectionSlug === 'service-categories' ? row.name : row.title || row.filename || row.alt
+  const rawTitle = collectionSlug === 'service-categories' ? row.name
+    : collectionSlug === 'media' ? row.alt || row.filename
+    : row.title || row.filename || row.alt
   const title = textValue(rawTitle) || 'Contenido sin título'
   const pageGroupKeys: Record<string, string> = {
     home: 'home',
@@ -238,7 +240,7 @@ export function AdminPreviewCardCell({ collectionSlug, linkURL, rowData }: Defau
     category = textValue(serviceCategory?.name) || (row.category ? 'Categoría asignada' : '')
     description = shorten(textValue(row.summary))
   } else if (collectionSlug === 'media') {
-    sources = uploadPreviewSources(row, 'media')
+    sources = [...(id !== undefined ? [`/api/media/${id}/thumbnail`] : []), ...uploadPreviewSources(row, 'media')]
     previewURL = sources[0] || ''
     previewAlt = textValue(row.alt) || textValue(row.filename) || title
     description = textValue(row.filename) === title ? '' : textValue(row.filename)

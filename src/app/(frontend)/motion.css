@@ -26,7 +26,7 @@
   [data-site-motion="running"][data-site-reveal="after-title"] {
     animation: magie-site-fade var(--magie-motion-enter) ease-out calc(var(--magie-motion-title) + var(--about-title-last-delay, 0ms)) backwards;
   }
-  [data-site-motion="pending"][data-site-reveal="image"] { clip-path: inset(0 100% 0 0); }
+  [data-site-motion="pending"][data-site-reveal="image"] { opacity: 0; }
   [data-site-motion="running"][data-site-reveal="image"] { animation: magie-site-image var(--magie-motion-image) var(--magie-motion-ease) backwards; }
   [data-site-reveal="heading"] .about-reveal-word { overflow: clip; }
   [data-site-motion="pending"][data-site-reveal="heading"] .about-reveal-word > span { transform: translateY(110%); }

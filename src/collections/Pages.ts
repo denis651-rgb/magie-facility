@@ -139,21 +139,22 @@ export const Pages: CollectionConfig = {
     },
     {
       type: "collapsible",
-      label: "Opciones para Google",
+      label: "Buscadores y redes sociales",
       admin: { initCollapsed: true },
       fields: [
         {
           name: "seoTitle",
-          label: "Título en buscadores (opcional)",
+          label: "Título en buscadores y redes sociales (opcional)",
           type: "text",
           localized: true,
         },
         {
           name: "seoDescription",
-          label: "Resumen en buscadores (opcional)",
+          label: "Resumen en buscadores y redes sociales (opcional)",
           type: "textarea",
           localized: true,
         },
+        { name: "socialPreview", type: "ui", admin: { components: { Field: "@/components/admin/SocialPreviewField" } } },
       ],
     },
   ],

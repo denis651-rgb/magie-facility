@@ -30,7 +30,7 @@ export const BannerImageField: UIFieldClientComponent = ({ readOnly }) => {
 
 export const PageHeroImageField: UploadFieldClientComponent = (props) => {
   const design = useFormFields(([fields]) => fields.pageDesign?.value);
-  if (design === "home" || design === "why-choose-us") return null;
-  const field = design === "about" ? { ...props.field, label: "Fotografía del banner" } : props.field;
+  if (design === "why-choose-us") return null;
+  const field = design === "home" ? { ...props.field, label: "Imagen para compartir Inicio en redes sociales" } : design === "about" ? { ...props.field, label: "Fotografía del banner" } : props.field;
   return <UploadField {...props} field={field} />;
 };
