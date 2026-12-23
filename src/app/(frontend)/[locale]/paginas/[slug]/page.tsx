@@ -1,3 +1,4 @@
+import { pageShareMetadata } from "@/lib/share-metadata";
 import { isLocale } from "@/i18n/config";
 import PublishedPage from "@/components/layout/PublishedPage";
 import { notFound } from "next/navigation";
@@ -11,10 +12,7 @@ export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) return {};
   const page = await publicPage(slug, locale);
-  return {
-    title: page?.seoTitle || page?.title,
-    description: page?.seoDescription || undefined,
-  };
+  return page ? pageShareMetadata(page, locale) : {};
 }
 
 export default async function ContentPage({ params }: Props) {

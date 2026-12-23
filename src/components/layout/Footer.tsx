@@ -72,7 +72,7 @@ export async function Footer({
     }
   });
   return (
-    <footer className="corporate-footer">
+    <footer className="corporate-footer" data-site-reveal="fade">
       <div className="about-container corporate-footer__intro">
         <section className="corporate-footer__company">
           <Link href={"/" + locale} aria-label={name}>

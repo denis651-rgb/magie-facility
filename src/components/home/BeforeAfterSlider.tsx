@@ -1,4 +1,5 @@
 "use client";
+import PublicImage from "@/components/layout/PublicImage";
 import SiteIcon from "@/components/ui/SiteIcon";
 
 import PageText from "@/components/visual-editor/PageText";
@@ -164,7 +165,7 @@ export default function BeforeAfterSlider({
         >
           {/* Capa DESPUÉS (Base completa) */}
           <div key={`after-${activeItem.id}`} className="magie-compare__layer magie-compare__layer--after">
-            <img
+            <PublicImage variant="gallery" sizes="(max-width: 760px) 94vw, 1100px"
               src={activeItem.afterSrc || undefined}
               alt={activeItem.afterAlt}
               loading="lazy"
@@ -183,7 +184,7 @@ export default function BeforeAfterSlider({
               clipPath: `inset(0 ${100 - position}% 0 0)`,
             }}
           >
-            <img
+            <PublicImage variant="gallery" sizes="(max-width: 760px) 94vw, 1100px"
               src={activeItem.beforeSrc || undefined}
               alt={activeItem.beforeAlt}
               style={activeItem.beforeStyle}

@@ -1,6 +1,7 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
 import { servePublicImage } from "@/lib/serve-public-image";
+import { defaultLocale, isLocale } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 
@@ -9,7 +10,10 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> },
 ) {
   const id = Number((await params).id);
-  const mediaID = Number(new URL(request.url).searchParams.get("media"));
+  const paramsQuery = new URL(request.url).searchParams;
+  const mediaID = Number(paramsQuery.get("media"));
+  const requestedLocale = paramsQuery.get("locale");
+  const locale = requestedLocale && isLocale(requestedLocale) ? requestedLocale : defaultLocale;
   if (
     !Number.isSafeInteger(id) ||
     !Number.isSafeInteger(mediaID) ||
@@ -20,6 +24,8 @@ export async function GET(
   const payload = await getPayload({ config });
   const services = await payload.find({
     collection: "pages",
+    locale,
+    fallbackLocale: false,
     overrideAccess: true,
     draft: false,
     depth: 0,

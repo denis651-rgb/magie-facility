@@ -9,6 +9,7 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import ServiceCatalog from "@/components/services/ServiceCatalog";
 import WhyChooseUsView from "./WhyChooseUsView";
 import WhyVisualFrame from "@/components/visual-editor/WhyVisualFrame";
+import PageTypographyScope from "@/components/layout/PageTypographyScope";
 
 export default async function WhyChooseUsPage({
   page,
@@ -54,5 +55,5 @@ export default async function WhyChooseUsPage({
     editorial: page.content ? <RichText data={page.content} /> : undefined,
     catalog: page.showServices ? <ServiceCatalog locale={locale} /> : undefined,
   };
-  return visualEditor ? <WhyVisualFrame {...props} /> : <WhyChooseUsView {...props} />;
+  return <PageTypographyScope pageId={page.id}>{visualEditor ? <WhyVisualFrame {...props} /> : <WhyChooseUsView {...props} />}</PageTypographyScope>;
 }

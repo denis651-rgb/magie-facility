@@ -1,0 +1,31 @@
+.magie-versioned-image__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.magie-versioned-image__actions button {
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid var(--theme-elevation-250);
+  border-radius: 6px;
+  background: var(--theme-elevation-100);
+  color: var(--theme-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.magie-versioned-image__actions button:hover {
+  background: var(--theme-elevation-150);
+}
+
+.magie-versioned-image__actions .magie-versioned-image__remove {
+  background: transparent;
+}
+
+.magie-versioned-image__note {
+  margin: 0 0 14px;
+  color: var(--theme-elevation-650);
+  font-size: 13px;
+}

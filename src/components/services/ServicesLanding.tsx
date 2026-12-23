@@ -1,12 +1,13 @@
 import PageText from "@/components/visual-editor/PageText";
+import PageTypographyScope from "@/components/layout/PageTypographyScope";
 import type { Locale } from "@/i18n/config";
 import type { Page } from "@/payload-types";
+import { pageImageURL } from "@/lib/page-preview-media";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import ServiceCatalog from "./ServiceCatalog";
 import { catalogMessages } from "@/i18n/catalog-messages";
-import Reveal from "@/components/home/Reveal";
 import AboutMotion from "@/components/about/AboutMotion";
 import { Fragment } from "react";
 import SiteIcon from "@/components/ui/SiteIcon";
@@ -19,9 +20,9 @@ import ServicesHero from "./ServicesHero";
 import ServicesPresentation from "./ServicesPresentation";
 import "./services-hero.css";
 
-function pagePhoto(pageID: number, photo: NonNullable<NonNullable<Page["servicesContent"]>["presentationImage"]>) {
+function pagePhoto(page: Page, photo: NonNullable<NonNullable<Page["servicesContent"]>["presentationImage"]>, locale: Locale) {
   return {
-    src: `/media/paginas/${pageID}?media=${typeof photo === "object" ? photo.id : photo}`,
+    src: pageImageURL(page, photo, locale),
     alt: typeof photo === "object" ? photo.alt || "" : "",
     focalX: typeof photo === "object" ? photo.focalX : undefined,
     focalY: typeof photo === "object" ? photo.focalY : undefined,
@@ -42,7 +43,7 @@ async function teamPhoto(locale: Locale) {
   });
   const photo = about?.about?.firstImage || about?.about?.secondImage;
   if (!photo) return;
-  return pagePhoto(about.id, photo);
+  return pagePhoto(about as Page, photo, locale);
 }
 
 export default async function ServicesLanding({
@@ -59,7 +60,7 @@ export default async function ServicesLanding({
   const content = page?.servicesContent;
   const sectionCopy = cleanServicesSectionCopy(content?.sectionCopy);
   const customPhoto = page && content?.presentationImage && !visualEditor
-    ? pagePhoto(page.id, content.presentationImage)
+    ? pagePhoto(page, content.presentationImage, locale)
     : undefined;
   const [company, fallbackPhoto] = await Promise.all([
     companyContact(),
@@ -74,15 +75,12 @@ export default async function ServicesLanding({
   const heroImage = image && typeof image === "object" ? image : undefined;
   const imageURL =
     image && page
-      ? "/media/paginas/" +
-        page.id +
-        "?media=" +
-        (typeof image === "object" ? image.id : image)
+      ? pageImageURL(page, image, locale)
       : undefined;
   const overlay = Math.min(0.85, Math.max(0.45, content?.heroOverlay ?? 0.6));
   const QuoteMotion = visualEditor ? Fragment : AboutMotion;
   return (
-    <main className="services-landing-shell">
+    <PageTypographyScope pageId={page?.id}><main className="services-landing-shell">
       <ServicesHero
         key={(page?.id ?? "catalog") + "-" + locale}
         visualEditor={visualEditor}
@@ -103,7 +101,7 @@ export default async function ServicesLanding({
         quoteHref={quoteHref}
         externalQuote={Boolean(whatsapp)}
       />
-      <Reveal className="services-site services-landing">
+      <div className="services-site services-landing">
         <section className="services-hero">
           <div className="services-hero__copy">
             {page?.pageDesign === "services" || content?.introText ? (
@@ -151,7 +149,7 @@ export default async function ServicesLanding({
           </div>
         </section>
         </QuoteMotion>
-      </Reveal>
-    </main>
+      </div>
+    </main></PageTypographyScope>
   );
 }

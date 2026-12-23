@@ -1,0 +1,11 @@
+.magie-social-preview { margin-block: 18px 28px; padding: 20px; border: 1px solid var(--theme-elevation-150); border-radius: 14px; }
+.magie-social-preview h3 { margin: 0 0 8px; font-size: 17px; }
+.magie-social-preview p { max-width: 620px; margin: 0 0 16px; line-height: 1.5; color: var(--theme-elevation-650); }
+.magie-social-preview__card { max-width: 540px; overflow: hidden; border: 1px solid var(--theme-elevation-200); border-radius: 12px; background: var(--theme-elevation-50); }
+.magie-social-preview__card img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; background: #103f43; }
+.magie-social-preview__copy { padding: 14px; display: grid; gap: 7px; overflow-wrap: anywhere; }
+.magie-social-preview__copy strong { font-size: 16px; }
+.magie-social-preview__copy span { font-size: 14px; line-height: 1.45; }
+.magie-social-preview p.magie-social-preview__counts { margin: 10px 0 0; font-size: 13px; }
+.magie-social-editor > label { display: block; margin: 10px 0 5px; font-weight: 600; }
+.magie-social-editor > :is(input, textarea) { width: 100%; max-width: 620px; box-sizing: border-box; padding: 10px; border: 1px solid var(--theme-elevation-250); border-radius: 8px; background: var(--theme-input-bg); color: var(--theme-text); font: inherit; }

@@ -43,7 +43,7 @@ export const Services: CollectionConfig = {
         {
           label: 'Foto y visibilidad',
           fields: [
-            { name: 'coverImage', label: 'Imagen de portada', type: 'upload', relationTo: 'media' },
+            { name: 'coverImage', label: 'Imagen de portada', type: 'upload', relationTo: 'media', admin: { components: { Field: '@/components/admin/VersionedImageField#VersionedImageField' } } },
             { name: 'gallery', label: 'Galería', type: 'relationship', relationTo: 'media', hasMany: true, admin: { hidden: true } },
             { name: 'externalMedia', label: 'Enlaces multimedia', type: 'relationship', relationTo: 'external-media', hasMany: true, admin: { hidden: true } },
             { name: 'featured', label: 'Destacar en el sitio', type: 'checkbox', defaultValue: false, admin: { description: 'Permite mostrar este servicio entre los destacados de Inicio. Si Inicio muestra el catálogo completo, aparecen todos los servicios publicados.' } },
@@ -51,11 +51,12 @@ export const Services: CollectionConfig = {
           ],
         },
         {
-          label: 'Buscadores',
-          description: 'Este texto puede aparecer cuando alguien encuentra el servicio en Google. Completarlo es opcional.',
+          label: 'Buscadores y redes sociales',
+          description: 'Personaliza la información que aparece en Google y al compartir el servicio en redes sociales.',
           fields: [
-            { name: 'seoTitle', label: 'Título en buscadores', type: 'text', localized: true },
-            { name: 'seoDescription', label: 'Resumen en buscadores', type: 'textarea', localized: true },
+            { name: 'seoTitle', label: 'Título en buscadores y redes sociales', type: 'text', localized: true },
+            { name: 'seoDescription', label: 'Resumen en buscadores y redes sociales', type: 'textarea', localized: true },
+            { name: 'socialPreview', type: 'ui', admin: { components: { Field: '@/components/admin/SocialPreviewField' } } },
           ],
         },
       ],

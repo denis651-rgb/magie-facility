@@ -21,7 +21,7 @@ body {
     radial-gradient(circle at 82% 85%, rgba(195, 229, 75, 0.15) 0%, transparent 45%),
     #f6faf8;
   color: var(--mf-ink);
-  font-family: "Segoe UI", system-ui, sans-serif;
+  font-family: var(--public-font);
   overflow-x: hidden;
   max-width: 100%;
 }
@@ -54,9 +54,9 @@ img {
 
 .mf-eyebrow {
   color: #377374;
-  font-size: calc(.78rem * var(--magie-font-scale, 1));
-  font-weight: 750;
-  letter-spacing: .15em;
+  font-size: calc(var(--magie-size-secondary) * var(--magie-font-scale, 1));
+  font-weight: var(--magie-weight-bold);
+  letter-spacing: var(--magie-tracking-label);
   text-transform: uppercase;
 }
 
@@ -71,7 +71,7 @@ img {
   background: var(--mf-lime);
   color: #153c29;
   border: 1px solid transparent;
-  font-weight: 700;
+  font-weight: var(--magie-weight-semibold);
   text-decoration: none;
 }
 
@@ -154,7 +154,7 @@ select:focus-visible {
 }
 
 .public-brand strong {
-  font-size: calc(23px * var(--magie-font-scale, 1));
+  font-size: calc(var(--magie-size-brand) * var(--magie-font-scale, 1));
   letter-spacing: .13em;
 }
 
@@ -197,7 +197,7 @@ select:focus-visible {
 .header-quote {
   background: var(--mf-lime);
   color: #173c2c;
-  font-size: calc(12px * var(--magie-font-scale, 1));
+  font-size: calc(var(--magie-size-control) * var(--magie-font-scale, 1));
   padding: 12px;
 }
 
@@ -236,14 +236,14 @@ select:focus-visible {
 }
 
 .mf-footer__brand>span {
-  font-size: calc(27px * var(--magie-font-scale, 1));
-  letter-spacing: .14em;
-  font-weight: 750;
+  font-size: calc(var(--magie-size-secondary) * var(--magie-font-scale, 1));
+  letter-spacing: var(--magie-tracking-label);
+  font-weight: var(--magie-weight-bold);
 }
 
 .mf-footer__brand small {
   display: block;
-  font-size: calc(9px * var(--magie-font-scale, 1));
+  font-size: calc(var(--magie-size-secondary) * var(--magie-font-scale, 1));
   letter-spacing: .06em;
 }
 
@@ -254,7 +254,7 @@ select:focus-visible {
 .mf-footer h2 {
   color: white;
   margin: 0 0 15px;
-  font-size: calc(16px * var(--magie-font-scale, 1));
+  font-size: calc(var(--magie-size-h2) * var(--magie-font-scale, 1));
 }
 
 .mf-footer nav,
@@ -360,7 +360,7 @@ select:focus-visible {
   }
 
   .public-brand strong {
-    font-size: calc(20px * var(--magie-font-scale, 1));
+    font-size: calc(var(--magie-size-brand) * var(--magie-font-scale, 1));
   }
 
   .mf-footer__grid {

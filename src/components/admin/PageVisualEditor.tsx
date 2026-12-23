@@ -20,6 +20,8 @@ import VisualFieldPanel from './VisualFieldPanel'
 import SiteTypographyPanel from './SiteTypographyPanel'
 import VisualEditorWorkspace from './VisualEditorWorkspace'
 import {aboutIntroMediaField, aboutIntroVideoField} from '@/blocks/AboutFields'
+import { SocialPreviewEditor } from './SocialPreviewField'
+import { VersionedImageField } from './VersionedImageField'
 
 const aboutIntroMediaPath = 'about.introMedia'
 const aboutIntroVideoPath = 'about.introVideoUrl'
@@ -148,6 +150,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
     visual={visual} onVisualChange={setVisual} mobile={mobile} onMobileChange={setMobile}
     editable={editable} onEditableChange={setEditable}
     settings={<>
+        <button type="button" aria-expanded={panel === 'socialPreview'} onClick={() => {setPanel(panel === 'socialPreview' ? undefined : 'socialPreview');setImageOpen(false)}}>Vista previa de redes sociales</button>
         {isContact && <a className="why-visual-settings-link" href="/admin/globals/company-settings" target="_blank" rel="noopener noreferrer">Datos de la empresa ↗</a>}
         {isContact && <button type="button" aria-expanded={panel === 'contact'} onClick={() => setPanel(panel === 'contact' ? undefined : 'contact')}>Visita y ubicación</button>}
         {['home','services'].includes(design) && <a className="why-visual-settings-link" href="/admin/collections/services" target="_blank" rel="noopener noreferrer">Administrar servicios ↗</a>}
@@ -159,7 +162,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
     </>}
   >
     {visual && <>
-      {panel === homeVideoPath ? (
+      {panel === 'socialPreview' ? <SocialPreviewEditor readOnly={readOnly || processing} onClose={() => setPanel(undefined)} /> : panel === homeVideoPath ? (
         <section className="why-visual-image-panel" aria-labelledby="home-banner-video-title">
           <div><h3 id="home-banner-video-title">Video del banner</h3><button ref={closeImage} type="button" onClick={() => setPanel(undefined)}>Cerrar</button></div>
           <p>Selecciona un video de la biblioteca o sube un archivo MP4 o WebM. Guarda un borrador o publica para conservar el cambio.</p>
@@ -185,7 +188,7 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
             </FieldPathContext>
           ) : (['about.firstImage', 'about.secondImage'] as const).map(path => (
             <FieldPathContext key={path} value={path}>
-              <UploadField path={path} schemaPath={`pages.${path}`} readOnly={readOnly || processing} field={{
+              <VersionedImageField path={path} schemaPath={`pages.${path}`} readOnly={readOnly || processing} field={{
                 name: path.split('.').at(-1)!, type: 'upload', relationTo: 'media', label: aboutImageLabels[path],
               }} />
             </FieldPathContext>
@@ -194,14 +197,14 @@ const PageVisualEditor: UIFieldClientComponent = ({readOnly}) => {
       ) : panel && <VisualFieldPanel collection="pages" path={panel} readOnly={readOnly || processing} onClose={()=>setPanel(undefined)} sections={panel === 'servicesContent' ? catalogSections : panel === 'contact' ? contactLocationSections : undefined}/>}
       {imageOpen && <section className="why-visual-image-panel" aria-labelledby="why-image-panel-title">
         <div><h3 id="why-image-panel-title">{imagePath === servicesPhotoPath ? 'Imagen de presentación' : aboutImageLabels[imagePath]}</h3><button ref={closeImage} type="button" onClick={() => setImageOpen(false)}>Cerrar selección</button></div>
-        <FieldPathContext key={imagePath} value={imagePath}><UploadField path={imagePath} schemaPath={`pages.${imagePath}`} readOnly={readOnly || processing} field={{
+        <FieldPathContext key={imagePath} value={imagePath}><VersionedImageField path={imagePath} schemaPath={`pages.${imagePath}`} readOnly={readOnly || processing} field={{
           name: imagePath.split('.').at(-1)!, type: 'upload', relationTo: 'media', label: 'Elige o sube una fotografía',
           admin: {sortOptions: '-updatedAt', description: 'La selección se guarda al guardar el borrador o publicar la página.'},
         }} /></FieldPathContext>
       </section>}
       {!ready && <p className="why-visual-loading" role="status">Cargando la página para editar… Si no aparece, puedes utilizar el formulario completo.</p>}
       <div className="why-visual-workspace">
-        {typographyOpen && !readOnly && <SiteTypographyPanel iframe={iframe} onClose={() => setTypographyOpen(false)} />}
+        {typographyOpen && !readOnly && <SiteTypographyPanel iframe={iframe} pageId={Number(id)} onClose={() => setTypographyOpen(false)} />}
         <div className="why-visual-canvas" data-mobile={mobile}>
           <iframe
             key={`${id}-${locale}-${previewKind}`} ref={iframe} title={`Página ${previewTitles[previewKind]} editable`}
