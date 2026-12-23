@@ -8,11 +8,33 @@ permissions:
 jobs:
   entorno:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URL: postgresql://magie:ci-only@127.0.0.1:5432/magie_ci
+      PAYLOAD_SECRET: magie-ci-only-secret-not-for-production
+      NEXT_PUBLIC_SERVER_URL: http://localhost:3000
+      MAGIE_MEDIA_AUTOCLEANUP: 'off'
+      MEDIA_STORAGE_PATH: .local/ci-media
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: magie_ci
+          POSTGRES_USER: magie
+          POSTGRES_PASSWORD: ci-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U magie -d magie_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24.24.0'
+          cache: npm
       - name: Verificar herramientas
         run: |
           node --version
@@ -38,3 +60,20 @@ jobs:
         run: npm ci
       - name: Verificar tipos
         run: npm run typecheck
+      - name: Ejecutar pruebas unitarias y de componentes
+        run: node --import tsx --test tests/*.test.ts tests/*.test.tsx tests/*.test.mjs
+      - name: Preparar base de datos temporal
+        run: npm run payload -- migrate
+      - name: Compilar proyecto
+        run: npm run build
+  dependencias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+          cache: npm
+      - name: Auditar dependencias de producción
+        run: npm audit --omit=dev --audit-level=high

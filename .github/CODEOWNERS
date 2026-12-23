@@ -1,0 +1,10 @@
+# Los cambios de infraestructura, autenticación y migraciones requieren
+# revisión de la empresa o de su responsable técnico.
+/.github/CODEOWNERS @magieservice9 @denis651-rgb
+/.github/workflows/ @magieservice9 @denis651-rgb
+/scripts/deploy-vps.sh @magieservice9 @denis651-rgb
+/src/payload.config.ts @magieservice9 @denis651-rgb
+/src/collections/Users.ts @magieservice9 @denis651-rgb
+/src/access/ @magieservice9 @denis651-rgb
+/src/migrations/ @magieservice9 @denis651-rgb
+/migrations/ @magieservice9 @denis651-rgb
