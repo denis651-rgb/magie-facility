@@ -8,9 +8,9 @@ const versionTables = {
   projects: "_projects_v",
 } as const;
 
-const publicationLimits = { pages: 3, services: 4, projects: 4 } as const;
+export const editorialVersionLimit = 3;
 
-// Disable Payload's common cap so drafts cannot push publications out of history.
+// Keep the current published content and the active draft (if any) inside the same limit.
 export const editorialVersions = { drafts: true, maxPerDoc: 0 } as const;
 
 export const editorialCollections = ["pages", "services", "projects"] as const;
@@ -24,16 +24,20 @@ export async function trimEditorialHistory(
   const table = sql.identifier(versionTables[collection]);
   const scope = parentId === undefined ? sql`parent_id IS NOT NULL` : sql`parent_id = ${parentId}`;
   const obsolete = sql`
-    WITH publication_history AS (
-      SELECT id, ROW_NUMBER() OVER (PARTITION BY parent_id ORDER BY updated_at DESC, id DESC) AS position
+    WITH ranked_history AS (
+      SELECT id, latest, version__status,
+        ROW_NUMBER() OVER (
+          PARTITION BY parent_id
+          ORDER BY (latest IS TRUE) DESC,
+            (version__status = 'published') DESC NULLS LAST,
+            updated_at DESC, id DESC
+        ) AS position
       FROM ${table}
-      WHERE ${scope} AND version__status = 'published'
+      WHERE ${scope}
     )
-    SELECT id FROM ${table}
-    WHERE ${scope} AND latest IS NOT TRUE
-      AND (version__status = 'draft' OR id IN (
-        SELECT id FROM publication_history WHERE position > ${publicationLimits[collection]}
-      ))
+    SELECT id FROM ranked_history
+    WHERE position > ${editorialVersionLimit}
+      OR (version__status = 'draft' AND latest IS NOT TRUE)
   `;
   if (apply) {
     const result = await db.execute(sql`

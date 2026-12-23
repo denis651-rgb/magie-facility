@@ -46,6 +46,7 @@ import * as migration_20261218_140732_independent_media_framing from './20261218
 import * as migration_20261218_141651_login_logo_framing from './20261218_141651_login_logo_framing';
 import * as migration_20261218_150252_about_intro_media from './20261218_150252_about_intro_media';
 import * as migration_20261222_131821_page_typography from './20261222_131821_page_typography';
+import * as migration_20261223_023000_limit_editorial_versions from './20261223_023000_limit_editorial_versions';
 
 export const migrations = [
   {
@@ -287,5 +288,10 @@ export const migrations = [
     up: migration_20261222_131821_page_typography.up,
     down: migration_20261222_131821_page_typography.down,
     name: '20261222_131821_page_typography'
+  },
+  {
+    up: migration_20261223_023000_limit_editorial_versions.up,
+    down: migration_20261223_023000_limit_editorial_versions.down,
+    name: '20261223_023000_limit_editorial_versions'
   },
 ];
