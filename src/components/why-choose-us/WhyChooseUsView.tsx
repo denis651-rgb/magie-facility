@@ -1,7 +1,10 @@
+import PublicImage from "@/components/layout/PublicImage";
 import SiteIcon, {type SiteIconName} from "@/components/ui/SiteIcon";
 import Link from "next/link";
 import { createElement, type ReactNode } from "react";
 import type { Page, CompanySetting, Media } from "@/payload-types";
+import { pageImageURL } from "@/lib/page-preview-media";
+import RevealHeading from "@/components/about/RevealHeading";
 import { desktopFramingStyle } from "@/lib/desktop-framing";
 import type { Locale } from "@/i18n/config";
 import InlineVisualText, { type VisualTextTag } from "@/components/visual-editor/InlineVisualText";
@@ -117,15 +120,16 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
     const textClass = ['why-text', className].filter(Boolean).join(' ');
     return controls
       ? <InlineVisualText key={path} {...{path,value,label,as,id}} className={textClass} editable={controls.editable} onChange={controls.onChange} />
-      : createElement(as, {className: textClass, id}, value);
+      : as === "h1" ? <RevealHeading as="h1" id={id} className={textClass} value={value} variant="site" />
+      : createElement(as, {className: textClass, id, 'data-site-reveal': path === "whyChooseUs.intro" ? "after-title" : undefined}, value);
   };
   return (
     <div className="why-page">
       <main>
         <section className="why-hero why-banner" aria-labelledby="why-title">
           {(controls ? controls.imageURL : imageID) && (
-            <img
-              src={controls ? controls.imageURL : `/media/paginas/${page.id}?media=${imageID}`}
+            <PublicImage variant="hero" sizes="100vw"
+              src={controls ? controls.imageURL : page.heroImage ? pageImageURL(page, page.heroImage, locale) : undefined}
               alt=""
               className="why-banner-photo"
               style={desktopFramingStyle(controls?.image || page.heroImage)}
@@ -149,7 +153,7 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
             aria-labelledby="why-benefits-title"
           >
             <div className="why-container">
-              <div className="why-section-heading">
+              <div className="why-section-heading" data-site-reveal="up">
                 <p className="why-eyebrow">
                   <span />
                   MAGIE FACILITY SERVICE C&amp;D
@@ -159,7 +163,7 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
               </div>
               <div className="why-benefit-grid">
                 {benefits.map((item, index) => (
-                  <article className="why-benefit why-benefit-card" key={item.id || index}>
+                  <article className="why-benefit why-benefit-card" key={item.id || index} data-site-reveal="stagger">
                     <div className="why-benefit-top">
                       <span className="why-icon" aria-hidden="true">
                         <SiteIcon name={benefitIcons[item.icon || 'calidad'] || 'badge-check'} />
@@ -179,7 +183,7 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
             className="why-process why-container"
             aria-labelledby="why-process-title"
           >
-            <div className="why-process-intro">
+            <div className="why-process-intro" data-site-reveal="up">
               <p className="why-eyebrow">
                 <span />
                 {t.next}
@@ -189,7 +193,7 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
             </div>
             <ol className="why-steps why-timeline">
               {steps.map((item, index) => (
-                <li key={item.id || index}>
+                <li key={item.id || index} data-site-reveal="stagger">
                   <span className="why-step-marker" aria-hidden="true">
                     <SiteIcon name={processIcons[index] || 'clipboard-check'} />
                     <span className="why-step-count">{String(index + 1).padStart(2, "0")}</span>
@@ -209,7 +213,7 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
             className="why-commitments why-container"
             aria-labelledby="why-commitments-title"
           >
-            <div className="why-commitment-panel">
+            <div className="why-commitment-panel" data-site-reveal="up">
               <div>
                 <p className="why-eyebrow">
                   <span />
@@ -231,7 +235,7 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
         )}
 
         {page.content && (
-          <section className="why-editorial why-container">
+          <section className="why-editorial why-container" data-site-reveal="fade">
             {editorial}
           </section>
         )}
@@ -242,7 +246,7 @@ export default function WhyChooseUsView({page, locale, company, quoteHref, whats
         )}
 
         <section className="why-cta" aria-labelledby="why-cta-title">
-          <div className="why-container">
+          <div className="why-container" data-site-reveal="up">
             <div>
               <p className="why-eyebrow">
                 <span />

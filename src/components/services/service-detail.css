@@ -44,9 +44,9 @@
   gap: 12px;
   color: #14615a;
   text-transform: uppercase;
-  font-size: calc(0.8rem * var(--magie-font-scale, 1));
-  font-weight: 750;
-  letter-spacing: 0.12em;
+  font-size: calc(var(--magie-size-secondary) * var(--magie-font-scale, 1));
+  font-weight: var(--magie-weight-bold);
+  letter-spacing: var(--magie-tracking-label);
   margin: 0 0 20px;
 }
 .service-info__eyebrow::before {
@@ -58,16 +58,16 @@
 }
 .service-info-page h1 {
   color: #163247;
-  font-size: calc(clamp(1.8rem, 2.7vw, 2.8rem) * var(--magie-font-scale, 1));
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  font-size: calc(var(--magie-size-compact-heading) * var(--magie-font-scale, 1));
+  line-height: var(--magie-leading-heading);
+  letter-spacing: var(--magie-tracking-heading);
   margin: 0 0 24px;
   overflow-wrap: anywhere;
 }
 .service-info__summary {
   color: #526776;
-  font-size: calc(1.06rem * var(--magie-font-scale, 1));
-  line-height: 1.8;
+  font-size: calc(var(--magie-size-body) * var(--magie-font-scale, 1));
+  line-height: var(--magie-leading-body);
   overflow-wrap: anywhere;
 }
 .service-info__summary {
@@ -77,8 +77,8 @@
   margin-top: 36px;
 }
 .service-info-page .service-info__quote h2 {
-  font-size: calc(0.8rem * var(--magie-font-scale, 1));
-  line-height: 1.5;
+  font-size: calc(var(--magie-size-card-title) * var(--magie-font-scale, 1));
+  line-height: var(--magie-leading-subheading);
 }
 .services-site .service-info__contact {
   display: flex;
@@ -94,7 +94,7 @@
   padding: 15px 22px;
   color: #14615a;
   background: white;
-  font-weight: 750;
+  font-weight: var(--magie-weight-semibold);
   text-decoration: none;
   overflow-wrap: anywhere;
   transition:
@@ -124,22 +124,22 @@
   }
   .service-info__eyebrow {
     margin-bottom: 10px;
-    font-size: calc(0.72rem * var(--magie-font-scale, 1));
+    font-size: calc(var(--magie-size-secondary) * var(--magie-font-scale, 1));
   }
   .service-info-page h1 {
-    font-size: calc(clamp(1.45rem, 5.8vw, 1.9rem) * var(--magie-font-scale, 1));
+    font-size: calc(var(--magie-size-compact-heading) * var(--magie-font-scale, 1));
     margin-bottom: 14px;
   }
   .service-info__summary {
-    font-size: calc(0.92rem * var(--magie-font-scale, 1));
-    line-height: 1.6;
+    font-size: calc(var(--magie-size-body) * var(--magie-font-scale, 1));
+    line-height: var(--magie-leading-body);
   }
   .services-site .service-info__contact {
     width: 100%;
     margin-left: 0;
     padding: 12px 16px;
     gap: 10px;
-    font-size: calc(0.88rem * var(--magie-font-scale, 1));
+    font-size: calc(var(--magie-size-control) * var(--magie-font-scale, 1));
   }
 }
 @media (prefers-reduced-motion: reduce) {

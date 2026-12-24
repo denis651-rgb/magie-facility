@@ -19,11 +19,13 @@ export default function ContactForm({
   channel,
   destination,
   visualControls,
+  reveal = false,
 }: {
   copy: ContactCopy;
   channel: "whatsapp" | "email";
   destination: string;
   visualControls?: ContactVisualControls;
+  reveal?: boolean;
 }) {
   const pageEditor=usePageVisual();
   if (!visualControls && pageEditor) visualControls={editable:false,onChange:()=>{}};
@@ -89,7 +91,7 @@ export default function ContactForm({
   return (
     <>
       <form
-        className="contact-form"
+        className="contact-form" data-site-reveal={reveal && !visualControls ? "up" : undefined}
         onSubmit={submit}
         noValidate
         aria-labelledby="contact-form-title"

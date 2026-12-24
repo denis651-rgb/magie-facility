@@ -4,13 +4,15 @@ import {getContactCopy} from '@/lib/contact-content';
 import {validContactDestination} from '@/lib/contact-form';
 import {showsCompanyAddress} from '@/lib/google-maps';
 import {defaultContactBannerImage} from '@/lib/page-banner-media';
+import {pageImageURL} from '@/lib/page-preview-media';
+import RevealHeading from '@/components/about/RevealHeading';
 import ContactForm from './ContactForm';
 import ContactIcon from './ContactIcon';
 import ContactMap from './ContactMap';
 import ContactVisit from './ContactVisit';
+import ContactFaqItem from './ContactFaqItem';
 import ContactText, {type ContactVisualControls} from './ContactText';
 import './contact.css';
-import {Plus} from 'lucide-react';
 import PageHeroImage, {PageImageButton} from '@/components/visual-editor/PageHeroImage';
 
 export type ContactCompany = Pick<CompanySetting, 'tradeName' | 'phone' | 'whatsapp' | 'email' | 'address' | 'postalCode' | 'city' | 'country' | 'socialLinks' | 'googleMapsQuery' | 'googleMapsResolvedUrl' | 'googleMapsAddressMode'>;
@@ -60,7 +62,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
         <header className="contact-banner">
           <div className="contact-banner-photo">
             <PageHeroImage
-              src={heroImageID ? `/media/paginas/${page.id}?media=${heroImageID}` : defaultContactBannerImage}
+              src={heroImageID && page.heroImage ? pageImageURL(page, page.heroImage, locale) : defaultContactBannerImage}
               alt=""
               variant="hero"
               desktopFraming={page.heroImage}
@@ -78,8 +80,8 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
             <span />
             <ContactText field="eyebrow" value={copy.eyebrow} label="Texto sobre el título" controls={controls} />
           </p>
-          <ContactText field="title" value={copy.title} label="Título principal" as="h1" controls={controls} />
-          <ContactText field="intro" value={copy.intro} label="Introducción" as="p" controls={controls} />
+          {controls ? <ContactText field="title" value={copy.title} label="Título principal" as="h1" controls={controls} /> : <RevealHeading as="h1" value={copy.title} className="contact-text" variant="site" />}
+          <ContactText field="intro" value={copy.intro} label="Introducción" as="p" controls={controls} reveal="after-title" />
           </div>
         </header>
         <div className="contact-container contact-body">
@@ -89,18 +91,19 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
             copy={copy}
             channel={channel}
             destination={destination}
+            reveal
           />
           <aside
-            className="contact-company"
+            className="contact-company" data-site-reveal="right"
             aria-labelledby="contact-company-title"
           >
             <ContactText field="sideTitle" value={copy.sideTitle} label="Título junto al formulario" as="h2" id="contact-company-title" controls={controls} />
             <ContactText field="sideDescription" value={copy.sideDescription} label="Descripción junto al formulario" as="p" className="contact-company-description" controls={controls} />
-            {settings.showVisit !== false && <ContactVisit copy={copy} controls={controls} />}
+            {settings.showVisit !== false && <ContactVisit copy={copy} locale={locale} controls={controls} />}
             <address className="contact-company-details">
               {company.phone && (
                 <div className="contact-detail-row">
-                  <span className="contact-detail-icon">
+                  <span className="contact-detail-icon" data-channel="phone">
                     <ContactIcon name="phone" />
                   </span>
                   <span>
@@ -114,7 +117,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
               )}
               {company.whatsapp && (
                 <div className="contact-detail-row">
-                  <span className="contact-detail-icon">
+                  <span className="contact-detail-icon" data-channel="whatsapp">
                     <ContactIcon name="whatsapp" />
                   </span>
                   <span>
@@ -126,7 +129,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
               {company.email &&
                 validContactDestination("email", company.email) && (
                   <div className="contact-detail-row">
-                    <span className="contact-detail-icon">
+                    <span className="contact-detail-icon" data-channel="email">
                       <ContactIcon name="email" />
                     </span>
                     <span>
@@ -142,7 +145,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
             </address>
           </aside>
             {settings.showMap === true && (company.address || company.googleMapsQuery) && (
-              <div className="contact-company-map">
+              <div className="contact-company-map" data-site-reveal="fade">
                 <ContactMap
                   address={address}
                   locale={locale}
@@ -158,7 +161,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
         </div>
         {settings.showSocial !== false && (
           <section
-            className="contact-social"
+            className="contact-social" data-site-reveal="up"
             aria-labelledby="contact-social-title"
           >
             <p className="contact-eyebrow">
@@ -176,7 +179,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <ContactIcon name={item.platform} />
+                      <span className="contact-social-icon" aria-hidden="true"><ContactIcon name={item.platform} url={item.url} /></span>
                       <strong>{item.platform}</strong>
                       {item.handle && <span>{item.handle}</span>}
                       <span className="contact-social-arrow" aria-hidden="true">
@@ -190,7 +193,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
                       className="contact-social-soon"
                       aria-disabled="true"
                     >
-                      <ContactIcon name={platform} />
+                      <span className="contact-social-icon" aria-hidden="true"><ContactIcon name={platform} /></span>
                       <strong>{platform}</strong>
                       <span>{copy.soon}</span>
                     </div>
@@ -199,7 +202,7 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
           </section>
         )}
         {settings.showFaq !== false && Boolean(settings.faqs?.length) && (
-          <section className="contact-faq" aria-labelledby="contact-faq-title">
+          <section className="contact-faq" aria-labelledby="contact-faq-title" data-site-reveal="up">
             <ContactText field="faqTitle" value={copy.faqTitle} label="Título de preguntas frecuentes" as="h2" id="contact-faq-title" controls={controls} />
             <div className="contact-faq-list">
               {settings.faqs?.map((item, index) => {
@@ -211,10 +214,9 @@ export default function ContactPageView({page,company,locale,fallbackWhatsapp=''
                     {answer}
                   </div>
                 ) : (
-                  <details className="contact-faq-item" key={item.id || index}>
-                    <summary className="contact-faq-question">{question}<Plus aria-hidden="true" className="contact-faq-toggle" size={20} /></summary>
+                  <ContactFaqItem question={question} key={item.id || index}>
                     {answer}
-                  </details>
+                  </ContactFaqItem>
                 );
               })}
             </div>

@@ -1,4 +1,5 @@
 "use client";
+import PublicImage from "@/components/layout/PublicImage";
 
 import SiteIcon from "@/components/ui/SiteIcon";
 import { useRef, useState } from "react";
@@ -56,7 +57,7 @@ export default function ProjectGallery({
             onClick={() => dialog.current?.showModal()}
             aria-label={`${openLabel || t.openPhoto} · ${title}`}
           >
-            <img src={slide.photo.src} alt={slide.photo.alt} loading="lazy" width={900} height={650} />
+            <PublicImage variant="gallery" sizes="(max-width: 760px) 94vw, 55vw" src={slide.photo.src} alt={slide.photo.alt} loading="lazy" width={900} height={650} />
             <span className="project-gallery__enlarge" aria-hidden="true">{openLabel || t.openPhoto} <SiteIcon name="arrow-up-right" /></span>
           </button>
         )}
@@ -74,7 +75,7 @@ export default function ProjectGallery({
                 onClick={() => setSelected(slideIndex)}
               >
                 {item.kind === "photo" ? (
-                  <img src={item.photo.src} alt="" loading="lazy" width={88} height={66} />
+                  <PublicImage variant="thumbnail" src={item.photo.src} alt="" loading="lazy" width={88} height={66} />
                 ) : (
                   <span className="project-gallery__video-thumb">
                     {item.video.thumbnail ? <img src={item.video.thumbnail} alt="" loading="lazy" width={88} height={66} /> : <VideoProviderIcon provider={item.video.provider} />}
@@ -94,7 +95,7 @@ export default function ProjectGallery({
         }}>
           <div className="project-gallery__modal">
             <button type="button" className="project-gallery__close" onClick={() => dialog.current?.close()} aria-label={t.close}><SiteIcon name="close" /></button>
-            <img src={slide.photo.src} alt={slide.photo.alt} width={1200} height={900} />
+            <PublicImage variant="hero" sizes="(max-width: 760px) 94vw, 90vw" fetchPriority="auto" src={slide.photo.src} alt={slide.photo.alt} width={1200} height={900} loading="lazy" />
             <div className="project-gallery__controls">
               <button type="button" disabled={photos.length < 2} aria-label={t.previous} onClick={() => movePhoto(-1)}>←</button>
               <p aria-live="polite">{photos.findIndex((photo) => photo.src === slide.photo.src) + 1} / {photos.length}{slide.photo.alt && <span>{slide.photo.alt}</span>}</p>

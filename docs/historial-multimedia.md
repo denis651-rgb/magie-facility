@@ -1,6 +1,6 @@
 # Historial y archivos multimedia
 
-Cada página, servicio y trabajo conserva su publicación actual, hasta tres publicaciones anteriores y el borrador vigente. El límite se aplica al guardar. El comando `history:prune` permite aplicarlo también al historial que ya existe.
+Cada página, servicio y trabajo conserva como máximo tres versiones en total, incluyendo la publicación actual y el borrador vigente si existe. Las plazas restantes se destinan a las publicaciones anteriores más recientes. El límite se aplica al guardar. La migración `20261223_023000_limit_editorial_versions` aplica el límite al historial existente y el comando `history:prune` permite volver a comprobarlo.
 
 ## Actualizar una base local
 

@@ -22,6 +22,7 @@ const GoogleMapsField: TextFieldClientComponent = ({path, readOnly}) => {
   useEffect(() => () => request.current?.abort(), []);
   const selected = checked?.source === value ? checked.location : value === initialValue && savedQuery && savedURL ? {query: savedQuery, url: savedURL, label: 'Ubicación guardada'} : undefined;
   const locked = Boolean(readOnly || disabled);
+  const message = error || (showError ? errorMessage : undefined);
   const pending = value !== initialValue;
   const mode: MapAddressMode = modeValue === 'map-only' ? 'map-only' : 'address';
   const changedPlace = Boolean(value?.trim()) && value?.trim() !== (initialValue?.trim() || '');
@@ -52,12 +53,12 @@ const GoogleMapsField: TextFieldClientComponent = ({path, readOnly}) => {
     </div>
     <p className="company-map-field__guide">Busca y selecciona el lugar en Google Maps. Pulsa <strong>Compartir → Copiar enlace</strong>, pégalo aquí y guarda los cambios.</p>
     <div className="company-map-field__input">
-      <TextInput path={path} label="Enlace del lugar" value={value || ''} placeholder="https://maps.app.goo.gl/…" readOnly={locked} showError={showError} Error={showError ? <p role="alert" className="company-map-field__error">{errorMessage}</p> : undefined} onChange={(event: ChangeEvent<HTMLInputElement>) => {
+      <TextInput path={path} label="Enlace del lugar" value={value || ''} placeholder="https://maps.app.goo.gl/…" readOnly={locked} showError={Boolean(message)} Error={message ? <p role="alert" data-admin-field-error className="company-map-field__error">{message}</p> : undefined} onChange={(event: ChangeEvent<HTMLInputElement>) => {
         request.current?.abort(); setChecking(false); setError(''); setChecked(undefined); setReviewedFor(null); setValue(event.target.value);
       }}/>
       <button className="company-map-field__check" type="button" disabled={locked || !value?.trim() || checking} onClick={checkLocation}>{checking ? 'Comprobando…' : 'Comprobar ubicación'}</button>
     </div>
-    {error && <p role="alert" className="company-map-field__error">{error}</p>}
+
     {checking && <p role="status">Estamos leyendo el lugar que compartiste…</p>}
     {selected ? <div className="company-map-field__preview">
       <iframe key={selected.query} title="Vista previa de la ubicación de la empresa" src={mapEmbedURL(selected.query)} loading="lazy" referrerPolicy="no-referrer-when-downgrade"/>

@@ -1,9 +1,6 @@
 import SiteIcon from "@/components/ui/SiteIcon";
 import {showsCompanyAddress} from '@/lib/google-maps';
-import {
-  faBluesky, faDiscord, faLinkedin, faPinterestP, faRedditAlien, faSnapchat,
-  faTelegram, faThreads, faTiktok, faTwitch, faXTwitter, faYoutube,
-} from "@fortawesome/free-brands-svg-icons";
+import SocialBrandIcon, { socialBrand } from "@/components/ui/SocialBrandIcon";
 import type { Locale } from "@/i18n/config";
 import { publicMessages } from "@/i18n/public-messages";
 import { menuLabel } from "@/lib/menu-routes";
@@ -13,33 +10,6 @@ import type { MenuEntry } from "@/lib/menu-routes";
 import { publicServiceGroups } from "@/lib/public-services";
 import { publicFooterContent } from "@/lib/public-pages";
 import FooterServices from "./FooterServices";
-
-const socialBrands = [
-  { src: "/icons/facebook.png", domains: ["facebook.com", "fb.com", "fb.me"], names: ["facebook", "fb"] },
-  { src: "/icons/instagram.png", domains: ["instagram.com"], names: ["instagram", "ig"] },
-  { src: "/icons/whatsapp.svg", domains: ["whatsapp.com", "wa.me"], names: ["whatsapp"] },
-  { icon: faLinkedin, color: "#0a66c2", domains: ["linkedin.com", "lnkd.in"], names: ["linkedin"] },
-  { icon: faPinterestP, color: "#e60023", domains: ["pinterest.com", "pin.it"], names: ["pinterest"] },
-  { icon: faSnapchat, color: "#000", domains: ["snapchat.com"], names: ["snapchat"] },
-  { icon: faTelegram, color: "#229ed9", domains: ["telegram.org", "t.me"], names: ["telegram"] },
-  { icon: faThreads, color: "#000", domains: ["threads.net", "threads.com"], names: ["threads"] },
-  { icon: faTiktok, color: "#000", domains: ["tiktok.com"], names: ["tiktok"] },
-  { icon: faXTwitter, color: "#000", domains: ["x.com", "twitter.com", "t.co"], names: ["x", "twitter", "xtwitter", "twitterx"] },
-  { icon: faYoutube, color: "#ff0033", domains: ["youtube.com", "youtu.be"], names: ["youtube"] },
-  { icon: faBluesky, color: "#0085ff", domains: ["bsky.app", "bsky.social"], names: ["bluesky", "bsky"] },
-  { icon: faDiscord, color: "#5865f2", domains: ["discord.com", "discord.gg"], names: ["discord"] },
-  { icon: faRedditAlien, color: "#ff4500", domains: ["reddit.com", "redd.it"], names: ["reddit"] },
-  { icon: faTwitch, color: "#9146ff", domains: ["twitch.tv"], names: ["twitch"] },
-];
-
-function socialBrand(platform: string, hostname: string) {
-  const name = platform.toLowerCase().replace(/[^a-z]/g, "");
-  return (
-    socialBrands.find(({ domains }) =>
-      domains.some((domain) => hostname === domain || hostname.endsWith(`.${domain}`)),
-    ) ?? socialBrands.find(({ names }) => names.includes(name))
-  );
-}
 
 type Props = {
   locale: Locale;
@@ -72,7 +42,7 @@ export async function Footer({
     }
   });
   return (
-    <footer className="corporate-footer">
+    <footer className="corporate-footer" data-site-reveal="fade">
       <div className="about-container corporate-footer__intro">
         <section className="corporate-footer__company">
           <Link href={"/" + locale} aria-label={name}>
@@ -139,20 +109,7 @@ export async function Footer({
                   aria-label={item.platform}
                   title={item.platform}
                 >
-                  {item.brand?.src ? (
-                    <img src={item.brand.src} alt="" width={26} height={26} />
-                  ) : item.brand?.icon ? (
-                    <svg
-                      width="24"
-                      height="24"
-                      viewBox={`0 0 ${item.brand.icon.icon[0]} ${item.brand.icon.icon[1]}`}
-                      fill={item.brand.color}
-                      aria-hidden="true"
-                      focusable="false"
-                    >
-                      {[item.brand.icon.icon[4]].flat().map((path, index) => <path key={index} d={path} />)}
-                    </svg>
-                  ) : <SiteIcon name="link" />}
+                  <SocialBrandIcon brand={item.brand} />
                 </a>
               </li>
             ))}

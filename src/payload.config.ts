@@ -25,6 +25,7 @@ import { configurePayloadEmail } from "./lib/payload-email";
 import { uploadCleanupTask } from "./lib/media-cleanup";
 import { administratorOnly } from "./access/roles";
 import { serverOrigin, trustedAdminOrigins } from "./lib/site-origin";
+import { translateAdminErrors } from "./hooks/adminErrors";
 
 const srcDir = path.dirname(fileURLToPath(import.meta.url));
 const payloadSecret = process.env.PAYLOAD_SECRET ?? "";
@@ -45,7 +46,7 @@ export default buildConfig({
     },
     components: {
       beforeLogin: ["@/components/admin/AdminLoginHeading"],
-      providers: ["@/components/admin/AdminLoginBubbles"],
+      providers: ["@/components/admin/AdminLoginBubbles", "@/components/admin/AdminErrorFeedback"],
       beforeNavLinks: ["@/components/admin/AdminNavHeader"],
       views: {
         dashboard: { Component: "@/components/layout/AdminShortcuts" },
@@ -70,6 +71,7 @@ export default buildConfig({
   globals: [CompanySettings, Navigation, SiteSettings, ContactPage],
   editor: lexicalEditor(),
   i18n: { fallbackLanguage: "es", supportedLanguages: { es } },
+  hooks: { afterError: [translateAdminErrors] },
   localization: {
     locales: locales.map((code) => ({ code, label: localeLabels[code] })),
     defaultLocale,

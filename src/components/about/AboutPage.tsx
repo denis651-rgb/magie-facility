@@ -9,6 +9,7 @@ import {RichText} from '@payloadcms/richtext-lexical/react'
 import {convertLexicalToPlaintext} from '@payloadcms/richtext-lexical/plaintext'
 import AboutPageView from './AboutPageView'
 import AboutVisualFrame from '@/components/visual-editor/AboutVisualFrame'
+import PageTypographyScope from '@/components/layout/PageTypographyScope'
 
 export default async function AboutPage({page,locale,visualEditor=false}: {page:Page; locale:Locale; visualEditor?:boolean}) {
   const t = publicMessages[locale]
@@ -40,5 +41,5 @@ export default async function AboutPage({page,locale,visualEditor=false}: {page:
   const quoteHref = validPhone ? buildWhatsAppUrl(phone, message) : contact;
   const introFallback = page.content ? <div className="about-prose"><RichText data={page.content} converters={({defaultConverters}) => ({...defaultConverters,heading:({node,nodesToJSX}) => <h3>{nodesToJSX({nodes:node.children})}</h3>})} /></div> : company.about ? <p className="about-prose">{company.about}</p> : undefined
   const props = {page,locale,company:{tradeName:company.tradeName},quoteHref,whatsapp:validPhone,introFallback,introFallbackText:page.content ? convertLexicalToPlaintext({data:page.content}) : company.about || ''}
-  return visualEditor ? <AboutVisualFrame {...props} /> : <AboutPageView {...props} />
+  return <PageTypographyScope pageId={page.id}>{visualEditor ? <AboutVisualFrame {...props} /> : <AboutPageView {...props} />}</PageTypographyScope>
 }

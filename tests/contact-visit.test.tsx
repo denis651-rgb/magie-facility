@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { Page } from '../src/payload-types'
 import { contactMessages } from '../src/i18n/contact-messages'
+import { contactVisitMessages } from '../src/i18n/contact-visit-messages'
 import ContactPageView, { type ContactCompany } from '../src/components/contact/ContactPageView'
 
 // Contract test of the rendered public view: the switches are independent,
@@ -32,8 +33,11 @@ assert.ok(render(undefined).includes('class="contact-visit"'))
 assert.equal(render(undefined).includes('class="contact-map-card"'), false)
 for (const locale of ['es','de','fr','it'] as const) {
   const html = render({showVisit: true}, company, locale)
-  for (const key of ['visitTitle','visitStepContact','visitStepReview','visitStepQuote'] as const)
+  for (const key of ['visitTitle','visitDescription'] as const)
     assert.ok(html.includes(contactMessages[locale][key]), `${locale}: ${key}`)
+  const scene = contactVisitMessages[locale]
+  for (const message of [...scene.messages, scene.arrival])
+    assert.ok(html.includes(message), `${locale}: ${message}`)
 }
 const custom = render({showVisit: true, visitTitle: 'Visita adaptada', visitDescription: 'Primera línea\nSegunda línea'})
 assert.ok(custom.includes('Visita adaptada'))

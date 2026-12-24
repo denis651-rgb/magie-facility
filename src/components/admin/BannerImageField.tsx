@@ -1,6 +1,7 @@
 "use client";
 
-import { FieldPathContext, UploadField, useFormFields } from "@payloadcms/ui";
+import { FieldPathContext, useFormFields } from "@payloadcms/ui";
+import { VersionedImageField } from "./VersionedImageField";
 import type {
   UIFieldClientComponent,
   UploadFieldClientComponent,
@@ -9,7 +10,7 @@ import type {
 // El dato sigue siendo pages.heroImage: solo cambia su ubicación en el formulario.
 export const BannerImageField: UIFieldClientComponent = ({ readOnly }) => {
   return (
-    <FieldPathContext value="heroImage"><UploadField
+    <FieldPathContext value="heroImage"><VersionedImageField
       path="heroImage"
       schemaPath="pages.heroImage"
       readOnly={readOnly}
@@ -30,7 +31,7 @@ export const BannerImageField: UIFieldClientComponent = ({ readOnly }) => {
 
 export const PageHeroImageField: UploadFieldClientComponent = (props) => {
   const design = useFormFields(([fields]) => fields.pageDesign?.value);
-  if (design === "home" || design === "why-choose-us") return null;
-  const field = design === "about" ? { ...props.field, label: "Fotografía del banner" } : props.field;
-  return <UploadField {...props} field={field} />;
+  if (design === "why-choose-us") return null;
+  const field = design === "home" ? { ...props.field, label: "Imagen para compartir Inicio en redes sociales" } : design === "about" ? { ...props.field, label: "Fotografía del banner" } : props.field;
+  return <VersionedImageField {...props} field={field} />;
 };

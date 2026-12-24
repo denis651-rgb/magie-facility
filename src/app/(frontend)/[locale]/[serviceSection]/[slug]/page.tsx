@@ -1,3 +1,4 @@
+import { serviceShareMetadata } from "@/lib/share-metadata";
 import ServiceDetail from "@/components/services/ServiceDetail";
 import { publicService } from "@/lib/public-services";
 import { isLocale } from "@/i18n/config";
@@ -12,10 +13,7 @@ export async function generateMetadata({ params }: Props) {
   if (!isLocale(locale) || serviceSection !== serviceSegments[locale])
     return {};
   const service = await publicService(slug, locale);
-  return {
-    title: service?.seoTitle || service?.title,
-    description: service?.seoDescription || service?.summary,
-  };
+  return service ? serviceShareMetadata(service, locale) : {};
 }
 export default async function ServicePage({ params }: Props) {
   const { locale, serviceSection, slug } = await params;

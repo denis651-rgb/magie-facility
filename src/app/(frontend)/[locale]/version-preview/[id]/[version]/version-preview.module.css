@@ -1,0 +1,9 @@
+.bar { position: fixed; z-index: 9999; inset: auto 12px 12px; display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 12px 18px; background: #174c45; color: white; border: 1px solid #759e93; border-radius: 10px; box-shadow: 0 6px 20px #0004; font-size: 14px; }
+.bar div { display: grid; gap: 3px; }
+.bar strong { font-size: 16px; }
+.bar small { color: #d4e5dc; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.bar a { padding: 7px 10px; color: white; border-radius: 5px; text-decoration: none; }
+.bar a[aria-current="page"], .bar a:hover { background: #dcebbd; color: #174c45; }
+.bar .back { background: #dcebbd; color: #174c45; font-weight: 600; }
+@media (max-width: 600px) { .bar { gap: 8px; padding: 10px; } .bar div { width: 100%; } }

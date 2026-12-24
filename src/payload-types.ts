@@ -558,7 +558,7 @@ export interface Page {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Las fotos nuevas reciben un punto de enfoque automático si no has elegido uno. Puedes ajustarlo al editar la imagen para indicar qué zona debe mantenerse visible en portadas, categorías y círculos. La foto original se conserva.
+ * Las imágenes nuevas se optimizan a WebP (máximo 1920 × 1080 px, 10 MB de subida) y reciben un enfoque automático. Puedes reutilizarlas y ajustar su encuadre sin recortar el archivo almacenado.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
@@ -1544,6 +1544,15 @@ export interface SiteSetting {
     body?: number | null;
     interface?: number | null;
   };
+  pageTypography?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1678,6 +1687,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         body?: T;
         interface?: T;
       };
+  pageTypography?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

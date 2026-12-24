@@ -12,6 +12,7 @@ import { publicCatalogPage } from "@/lib/public-pages";
 
 
 import StandardPageView from './StandardPageView';
+import PageTypographyScope from './PageTypographyScope';
 
 export default async function PublishedPage({
   page,
@@ -36,5 +37,5 @@ export default async function PublishedPage({
   )
     return <ServicesLanding page={page} locale={locale} />;
 
-  return <StandardPageView page={page} locale={locale} catalog={page.showServices?<ServiceCatalog locale={locale}/>:undefined}/>;
+  return <PageTypographyScope pageId={page.id}><StandardPageView page={page} locale={locale} catalog={page.showServices?<ServiceCatalog locale={locale}/>:undefined}/></PageTypographyScope>;
 }

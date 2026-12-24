@@ -107,14 +107,14 @@ export const aboutFields: Field = {
               label: "Primera fotografía",
               type: "upload",
               relationTo: "media",
-              admin: { condition: (_, siblingData) => siblingData?.introMedia !== "video" },
+              admin: { condition: (_, siblingData) => siblingData?.introMedia !== "video", components: { Field: "@/components/admin/VersionedImageField#VersionedImageField" } },
             },
             {
               name: "secondImage",
               label: "Segunda fotografía",
               type: "upload",
               relationTo: "media",
-              admin: { condition: (_, siblingData) => siblingData?.introMedia !== "video" },
+              admin: { condition: (_, siblingData) => siblingData?.introMedia !== "video", components: { Field: "@/components/admin/VersionedImageField#VersionedImageField" } },
             },
             {
               name: "buttonLabel",

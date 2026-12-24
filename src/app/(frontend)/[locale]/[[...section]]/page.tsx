@@ -1,3 +1,4 @@
+import { pageShareMetadata, shareMetadata, sharePageByDesign } from "@/lib/share-metadata";
 import SiteIcon from "@/components/ui/SiteIcon";
 import ServicesLanding from "@/components/services/ServicesLanding";
 import { isLocale } from "@/i18n/config";
@@ -45,13 +46,14 @@ export async function generateMetadata({
   params: Promise<{ locale: string; section?: string[] }>;
 }) {
   const { locale, section = [] } = await params;
-  if (!isLocale(locale) || section.join("/") !== contactSegments[locale])
-    return {};
-  const { copy, page } = await contactPageData(locale);
-  return {
-    title: page.seoTitle || copy.title,
-    description: page.seoDescription || copy.intro,
-  };
+  if (!isLocale(locale)) return {};
+  const key = section.join("/");
+  const design = key === "" ? "home" : key === contactSegments[locale] ? "contact"
+    : key === serviceSegments[locale] ? "services" : key === aboutSegments[locale] ? "about"
+    : key === projectSegments[locale] ? "projects" : key === whySegments[locale] ? "why-choose-us" : undefined;
+  if (!design) return {};
+  const page = await sharePageByDesign(locale, design);
+  return page ? pageShareMetadata(page, locale) : shareMetadata(locale, "/" + locale + (key ? "/" + key : ""), undefined, design);
 }
 
 export default async function SectionPage({

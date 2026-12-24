@@ -74,7 +74,7 @@ export default function ProjectCardView({
       }${mediaVideos.length ? ' portfolio-project--video' : ''}`}
     >
       {(hasMedia || controls?.editable) && (
-        <div className="portfolio-project__media">
+        <div className="portfolio-project__media" data-site-reveal={!controls ? "image" : undefined}>
           {photos.length > 0 || mediaVideos.length > 0 ? (
             <ProjectGallery
               photos={photos}
@@ -96,7 +96,7 @@ export default function ProjectCardView({
           />
         </div>
       )}
-      <div className="portfolio-project__copy">
+      <div className="portfolio-project__copy" data-site-reveal={!controls ? "up" : undefined}>
         <PageControl
           collection="projects"
           id={project.id}

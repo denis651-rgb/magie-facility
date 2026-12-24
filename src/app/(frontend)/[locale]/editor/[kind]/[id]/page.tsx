@@ -14,6 +14,7 @@ import {projectCardLabels} from '@/lib/project-card'
 import {companyContact} from '@/lib/public-services'
 import {publicCatalogPath} from '@/lib/public-pages'
 import ServiceCatalog from '@/components/services/ServiceCatalog'
+import PageTypographyScope from '@/components/layout/PageTypographyScope'
 export const dynamic='force-dynamic'
 export const metadata={title:'Edición visual · MAGIE',robots:{index:false,follow:false}}
 export default async function VisualContentPage({params}:{params:Promise<{locale:string;kind:string;id:string}>}) {
@@ -27,7 +28,7 @@ export default async function VisualContentPage({params}:{params:Promise<{locale
     const record=await payload.findByID({collection:recordCollections[recordKind],id:Number(id),locale,fallbackLocale:false,draft:true,depth:1,user,overrideAccess:false,disableErrors:true})
     if(!record || (kind==='standard'&&(!('pageDesign' in record)||record.pageDesign!=='standard')))notFound()
     const [company,catalogPath,projectPages]=await Promise.all([companyContact(),publicCatalogPath(locale),kind==='project'?payload.find({collection:'pages',locale,fallbackLocale:false,draft:false,depth:0,overrideAccess:true,where:{and:[{pageDesign:{equals:'projects'}},{_status:{equals:'published'}}]},limit:1}):undefined])
-    return <RecordVisualFrame kind={recordKind} record={record} locale={locale} whatsapp={company.whatsapp} catalogPath={catalogPath} projectLabels={projectCardLabels(locale,projectPages?.docs[0]?.projectsContent)} catalog={kind==='standard'?<ServiceCatalog locale={locale}/>:undefined}/>
+    return <PageTypographyScope pageId={kind==='standard'?Number(id):undefined}><RecordVisualFrame kind={recordKind} record={record} locale={locale} whatsapp={company.whatsapp} catalogPath={catalogPath} projectLabels={projectCardLabels(locale,projectPages?.docs[0]?.projectsContent)} catalog={kind==='standard'?<ServiceCatalog locale={locale}/>:undefined}/></PageTypographyScope>
   }
   const page=await payload.findByID({collection:'pages',id:Number(id),locale,fallbackLocale:false,draft:true,depth:1,user,overrideAccess:false,disableErrors:true})
   if (!page || page.pageDesign!==kind) notFound()

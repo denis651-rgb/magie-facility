@@ -157,6 +157,7 @@
   font: inherit;
 }
 .site-typography-panel .site-typography-panel__save { background: #174c45; color: #fff; }
+.site-typography-panel button.why-visual-panel-close { min-height: 36px; padding: 0; font-size: 24px; line-height: 1; }
 .site-typography-panel button:disabled { opacity: .55; cursor: default; }
 .site-typography-panel :is(button, input, summary):focus-visible { outline: 2px solid #14615a; outline-offset: 3px; }
 .why-visual-new { padding: 18px; border: 1px solid #dce5df; border-radius: 8px; background: white; }
