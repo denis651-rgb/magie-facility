@@ -10,6 +10,8 @@ import { getPayload } from "payload";
 
 import ServiceCatalog from "@/components/services/ServiceCatalog";
 import ServiceCardText from "@/components/services/ServiceCardText";
+import { catalogIcon, catalogTone } from "@/components/services/catalog-visuals";
+import { catalogMessages } from "@/i18n/catalog-messages";
 import HeroVideo from "./HeroVideo";
 import HeroHeadline from "./HeroHeadline";
 import LightRays from "./react-bits/LightRays";
@@ -23,6 +25,8 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import ContactForm from "@/components/contact/ContactForm";
 import { contactSectionData } from "@/components/contact/ContactPage";
 import "@/components/contact/contact.css";
+import ProjectCardView from "@/components/portfolio/ProjectCardView";
+import { projectCardLabels } from "@/lib/project-card";
 import { homeCopy } from "./copy";
 import BeforeAfterSlider from "./BeforeAfterSlider";
 import Reveal from "./Reveal";
@@ -33,7 +37,7 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
   const copy = homeCopy[locale];
   const scope = { locale, fallbackLocale: false, overrideAccess: true } as const;
   const published = { _status: { equals: "published" } };
-  const [navigation, company, services, projects, catalog, contactData, aboutPages] = await Promise.all([
+  const [navigation, company, services, projects, catalog, contactData, aboutPages, serviceCategories] = await Promise.all([
     payload.findGlobal({ slug: "navigation", depth: 0 }),
     payload.findGlobal({ slug: "company-settings", depth: 1, ...scope }),
     payload.find({
@@ -63,6 +67,15 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
       depth: 0,
       limit: 1,
       where: { ...published, pageDesign: { equals: "about" } },
+    }),
+    payload.find({
+      collection: "service-categories",
+      ...scope,
+      overrideAccess: true,
+      depth: 1,
+      pagination: false,
+      where: { active: { equals: true } },
+      sort: "sortOrder",
     }),
   ]);
   const selected = navigation.homePage;
@@ -167,6 +180,31 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
   const availableServices = services.docs.filter((service) => service.title && service.slug);
   const featuredServices = availableServices.filter((service) => service.featured);
   const homeServices = (featuredServices.length ? featuredServices : availableServices).slice(0, 3);
+  const catalogT = catalogMessages[locale];
+  const categoryServiceCounts = new Map<number, number>();
+  for (const service of availableServices) {
+    const categoryId = typeof service.category === "object" ? service.category?.id : service.category;
+    if (categoryId != null) {
+      categoryServiceCounts.set(categoryId, (categoryServiceCounts.get(categoryId) ?? 0) + 1);
+    }
+  }
+  const homeCategories = serviceCategories.docs
+    .filter((category) => category.name)
+    .map((category, index) => {
+      const media = typeof category.image === "object" ? category.image : undefined;
+      const mediaId = typeof category.image === "object" ? category.image?.id : category.image;
+      return {
+        id: category.id,
+        name: category.name,
+        description: category.description,
+        image: mediaId ? `/media/categorias/${category.id}?media=${mediaId}` : undefined,
+        imageAlt: media?.alt || category.name,
+        imagePosition: `${media?.focalX ?? 50}% ${media?.focalY ?? 50}%`,
+        tone: catalogTone(index),
+        icon: catalogIcon(index),
+        count: categoryServiceCounts.get(category.id) ?? 0,
+      };
+    });
   const featuredProjects = projects.docs.filter((project) => project.title).slice(0, 3);
 
   function quoteButton() {
@@ -216,11 +254,13 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
 
         <div className="magie-purpose__grid">
           <div className="magie-purpose__card magie-purpose__card--mission">
-            <PageText as="span" className="magie-purpose__card-tag" path={aboutData?.missionTitle ? "" : "home.0.missionTitle"} value={purpose.missionTitle} label="Texto de Inicio" multiline/>
+            <span className="magie-purpose__card-icon" aria-hidden="true"><SiteIcon name="rocket" /></span>
+            <PageText as="h3" path={aboutData?.missionTitle ? "" : "home.0.missionTitle"} value={purpose.missionTitle} label="Texto de Inicio" multiline/>
             <PageText as="p" path={aboutData?.mission ? "" : "home.0.missionText"} value={purpose.missionText} label="Texto de Inicio" multiline/>
           </div>
           <div className="magie-purpose__card magie-purpose__card--vision">
-            <PageText as="span" className="magie-purpose__card-tag" path={aboutData?.visionTitle ? "" : "home.0.visionTitle"} value={purpose.visionTitle} label="Texto de Inicio" multiline/>
+            <span className="magie-purpose__card-icon" aria-hidden="true"><SiteIcon name="lightbulb" /></span>
+            <PageText as="h3" path={aboutData?.visionTitle ? "" : "home.0.visionTitle"} value={purpose.visionTitle} label="Texto de Inicio" multiline/>
             <PageText as="p" path={aboutData?.vision ? "" : "home.0.visionText"} value={purpose.visionText} label="Texto de Inicio" multiline/>
           </div>
         </div>
@@ -266,7 +306,34 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
             </div>
             <Link className="magie-home__section-link" href={catalog}><PageText path="homeContent.ui.allServices" value={t.allServices} label="Texto del enlace"/> <span aria-hidden="true"><SiteIcon name="arrow-right"/></span></Link>
           </div>
-          {homeServices.length > 0 ? (
+          {homeCategories.length > 0 ? (
+            <div className="magie-home__categories">
+              {homeCategories.map((category) => (
+                <Link
+                  key={category.id}
+                  className="magie-home__category"
+                  data-catalog-tone={category.tone}
+                  href={`${catalog}?categoria=${category.id}#servicios-catalogo`}
+                >
+                  <span className="magie-home__category-visual">
+                    {category.image ? (
+                      <img src={category.image} alt={category.imageAlt} style={{ objectPosition: category.imagePosition }} loading="lazy" />
+                    ) : (
+                      <span className="magie-home__category-placeholder" aria-hidden="true"><SiteIcon name={category.icon} /></span>
+                    )}
+                  </span>
+                  <span className="magie-home__category-body">
+                    <strong>{category.name}</strong>
+                    <small className="magie-home__category-count">{catalogT.count(category.count)}</small>
+                    {category.description && category.description !== category.name && (
+                      <span className="magie-home__category-desc">{category.description}</span>
+                    )}
+                    <small className="magie-home__category-action">{catalogT.filter} <span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span></small>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          ) : homeServices.length > 0 ? (
             <div className="magie-home__grid">
               {homeServices.map((service) => (
                 <article data-reveal-item className="magie-home__card" key={service.id}>
@@ -373,33 +440,16 @@ export default async function HomePage({ locale, page: passedPage, pageOverride,
             </div>
             <Link className="magie-home__section-link" href={`/${locale}/${projectSegments[locale]}`}><PageText path="homeContent.ui.projectsTitle" value={t.projectsTitle} label="Texto del enlace"/> <span aria-hidden="true"><SiteIcon name="arrow-right"/></span></Link>
           </div>
-          <div className="magie-home__projects-showcase">
-            {featuredProjects.map((project) => {
-              const photo = project.gallery?.[0];
-              return (
-                <article data-reveal-item className="magie-home__project-blob-card" key={project.id}>
-                  {photo && (
-                    <div className="magie-home__project-blob-media">
-                      <img
-                        src={`/media/trabajos/${project.id}?media=${typeof photo === "object" ? photo.id : photo}`}
-                        alt={typeof photo === "object" ? photo.alt : ""}
-                        loading="lazy"
-                      />
-                    </div>
-                  )}
-                  <div className="magie-home__project-blob-copy">
-                    <h3 className="record-text">
-                      <Link href={`/${locale}/${projectSegments[locale]}`}>{project.title}</Link>
-                    </h3>
-                    {project.summary && <p className="record-text">{project.summary}</p>}
-                    <PageControl collection="projects" id={project.id} label="Editar este trabajo"/>
-                    <Link className="magie-home__section-link" href={`/${locale}/${projectSegments[locale]}`}>
-                      <PageText path="homeContent.ui.projectsTitle" value={t.projectsTitle} label="Texto del enlace"/> <span aria-hidden="true"><SiteIcon name="arrow-right"/></span>
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
+          <div className="portfolio-projects magie-home__featured-projects">
+            {featuredProjects.map((project) => (
+              <ProjectCardView
+                key={project.id}
+                project={project}
+                locale={locale}
+                whatsapp={company.whatsapp || ""}
+                labels={projectCardLabels(locale)}
+              />
+            ))}
           </div>
           <div className="magie-home__projects-more">
             <Link className="magie-home__button magie-home__button--projects" href={`/${locale}/${projectSegments[locale]}`}>

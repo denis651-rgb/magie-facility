@@ -8,6 +8,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties
 import gsap from "gsap";
 import { Flip } from "gsap/Flip";
 import ServiceTile from "./ServiceTile";
+import { catalogIcon, catalogShape, catalogTone } from "./catalog-visuals";
 import type { Locale } from "@/i18n/config";
 import { catalogMessages } from "@/i18n/catalog-messages";
 import { publicMessages } from "@/i18n/public-messages";
@@ -67,6 +68,7 @@ export default function CatalogExplorer({
   for (const service of services) {
     categoryCounts.set(service.category, (categoryCounts.get(service.category) ?? 0) + 1);
   }
+  const categoryOrder = new Map(categories.map((category, index) => [category.id, index]));
   useEffect(() => {
     if (inEditor || !catalog.current || !("IntersectionObserver" in window)) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -87,7 +89,9 @@ export default function CatalogExplorer({
   }, [inEditor, selected, services]);
   const scrollRequested = useRef(false);
   const pathname = usePathname();
-  const returnToken = useSearchParams().get("catalogReturn");
+  const searchParams = useSearchParams();
+  const returnToken = searchParams.get("catalogReturn");
+  const categoryParam = searchParams.get("categoria");
   const pendingReturn = useRef<{
     category: number | null;
     y: number;
@@ -108,6 +112,15 @@ export default function CatalogExplorer({
     };
     setSelected(category);
   }, [pathname, returnToken, categories]);
+  const appliedCategoryParam = useRef(false);
+  useLayoutEffect(() => {
+    if (returnToken || appliedCategoryParam.current) return;
+    const requested = Number(categoryParam);
+    if (!Number.isInteger(requested) || requested <= 0) return;
+    if (!categories.some((category) => category.id === requested)) return;
+    appliedCategoryParam.current = true;
+    setSelected(requested);
+  }, [categoryParam, returnToken, categories]);
   useLayoutEffect(() => {
     const visit = pendingReturn.current;
     if (!visit || selected !== visit.category || !results.current) return;
@@ -175,11 +188,13 @@ export default function CatalogExplorer({
       >
         <button className="catalog-all" type="button" aria-pressed={selected===null} aria-controls={id+'-results'} onClick={() => select(null)}><PageText path="servicesContent.allLabel" value={labels?.all || t.all} fallback={t.all} label="Botón de todos los servicios"/></button>
         <div className="catalog-areas__grid">
-          {categories.map((category) => (
+          {categories.map((category, index) => (
             <button
               key={category.id}
               className="catalog-area"
               type="button"
+              data-catalog-tone={catalogTone(index)}
+              data-catalog-shape={catalogShape(index)}
               aria-pressed={selected === category.id}
               aria-controls={id + "-results"}
               onClick={event => {
@@ -194,7 +209,7 @@ export default function CatalogExplorer({
                     alt=""
                     style={category.categoryStyle}
                   />
-                ) : <span className="catalog-area__placeholder" aria-hidden="true"><SiteIcon name="arrow-up-right" /></span>}
+                ) : <span className="catalog-area__placeholder" aria-hidden="true"><SiteIcon name={catalogIcon(index)} /></span>}
               </span>
               <span className="catalog-area__body">
                 <strong>{category.name}</strong>
@@ -223,15 +238,21 @@ export default function CatalogExplorer({
           <p className="catalog-results__count" role="status">{t.count(visible.length)}</p>
         </div>
           <div className="service-tiles">
-            {visible.map((service) => (
-              <ServiceTile
-                key={service.id}
-                service={service}
-                locale={locale}
-                readLabel={labels?.read || t.read}
-                onOpen={() => saveCatalogVisit(pathname, selected, service.href)}
-              />
-            ))}
+            {visible.map((service, index) => {
+              const categoryIndex = categoryOrder.get(service.category) ?? 0;
+              return (
+                <ServiceTile
+                  key={service.id}
+                  service={service}
+                  locale={locale}
+                  tone={catalogTone(categoryIndex)}
+                  shape={catalogShape(index)}
+                  categoryIcon={catalogIcon(categoryIndex)}
+                  readLabel={labels?.read || t.read}
+                  onOpen={() => saveCatalogVisit(pathname, selected, service.href)}
+                />
+              );
+            })}
           </div>
         {!visible.length && <PageText as="p" path="servicesContent.emptyText" label="Mensaje sin servicios" value={labels?.empty || t.empty} fallback={t.empty} multiline />}
       </div>

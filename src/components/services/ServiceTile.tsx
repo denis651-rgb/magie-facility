@@ -10,6 +10,7 @@ import ServicePhotoTransition, { serviceDetailTransition } from "./ServicePhotoT
 import PageText from '@/components/visual-editor/PageText';
 import type {Locale} from '@/i18n/config';
 import {publicMessages} from '@/i18n/public-messages';
+import type {CatalogIconName} from './catalog-visuals';
 type Props = {
   service: {
     id: number;
@@ -25,8 +26,11 @@ type Props = {
   readLabel: string;
   onOpen?: () => void;
   locale?:Locale;
+  tone?: number;
+  shape?: number;
+  categoryIcon?: CatalogIconName;
 };
-export default function ServiceTile({ service, onOpen,readLabel,locale='es' }: Props) {
+export default function ServiceTile({ service, onOpen,readLabel,locale='es',tone,shape,categoryIcon }: Props) {
   const editor = usePageVisual();
   const editing = editor?.editable;
   const sharePhoto = !editor && service.hasCoverImage && Boolean(service.image);
@@ -50,7 +54,10 @@ export default function ServiceTile({ service, onOpen,readLabel,locale='es' }: P
     <>
         <ServicePhotoTransition serviceId={service.id} enabled={sharePhoto}>{visual}</ServicePhotoTransition>
         <div className="service-tile__caption">
-          <span className="service-tile__category">{service.categoryName}</span>
+          <span className="service-tile__category">
+            {categoryIcon && <SiteIcon name={categoryIcon} />}
+            {service.categoryName}
+          </span>
           <ServiceCardText id={service.id} title={service.title} summary={service.summary} titleClassName="service-tile__title record-text">
             <h3><span className="service-tile__title record-text">{service.title}</span></h3>
             {service.summary && <p id={summaryId} className="record-text">{service.summary}</p>}
@@ -60,7 +67,12 @@ export default function ServiceTile({ service, onOpen,readLabel,locale='es' }: P
     </>
   );
   return (
-    <article className="service-tile" data-service-id={service.id}>
+    <article
+      className="service-tile"
+      data-service-id={service.id}
+      data-catalog-tone={tone}
+      data-catalog-shape={shape}
+    >
       {editing ? <div className="service-tile__link service-tile__link--editing">{content}</div> : (
         <Link className="service-tile__link" href={service.href} aria-label={service.title}
           aria-describedby={service.summary ? summaryId : undefined}
